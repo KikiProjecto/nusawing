@@ -1,0 +1,322 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]: Prototipe akademik · Jadwal, tarif, pembayaran, dan e-ticket merupakan simulasi.
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e9] [cursor=pointer]:
+        - generic [ref=e10]: NusaWing
+        - generic [ref=e11]: Domestik
+      - navigation [ref=e12]:
+        - button "Cari Penerbangan" [ref=e13] [cursor=pointer]
+        - button "Promo Spesial" [ref=e17] [cursor=pointer]
+        - button "Pesanan Saya ( 0 )" [ref=e21] [cursor=pointer]:
+          - text: Pesanan Saya (
+          - generic [ref=e25]: "0"
+          - text: )
+      - generic [ref=e26]:
+        - button "Bantuan" [ref=e27] [cursor=pointer]
+        - button "Daftar / Login" [ref=e33] [cursor=pointer]
+  - main [ref=e39]:
+    - generic [ref=e40]:
+      - generic [ref=e44]:
+        - generic [ref=e45]: Terbang Nyaman ke Seluruh Penjuru Nusantara
+        - heading "Jelajahi Langit Indonesia Tanpa Batas" [level=1] [ref=e46]
+        - paragraph [ref=e47]: Bandingkan jadwal maskapai nasional terbaik, pilih kursi favorit langsung di kabin, dan dapatkan E-Ticket instan dalam hitungan detik.
+      - generic [ref=e49]:
+        - generic [ref=e50]:
+          - generic [ref=e51]:
+            - button "Sekali Jalan" [ref=e52] [cursor=pointer]
+            - button "Pulang-Pergi" [ref=e55] [cursor=pointer]
+          - generic [ref=e61]:
+            - generic [ref=e62]: "Rute Populer:"
+            - button "Jakarta → Bali" [ref=e65] [cursor=pointer]
+            - button "Jakarta → Ambon" [ref=e66] [cursor=pointer]
+            - button "Surabaya → Makassar" [ref=e67] [cursor=pointer]
+        - generic [ref=e68]:
+          - generic [ref=e69]:
+            - generic [ref=e70]: Kota Asal
+            - combobox [ref=e72] [cursor=pointer]:
+              - option "Jakarta (CGK) - Soekarno-Hatta Intl" [selected]
+              - option "Denpasar Bali (DPS) - I Gusti Ngurah Rai"
+              - option "Surabaya (SUB) - Juanda Intl"
+              - option "Makassar (UPG) - Sultan Hasanuddin"
+              - option "Ambon (AMQ) - Pattimura"
+              - option "Medan (KNO) - Kualanamu Intl"
+              - option "Yogyakarta (YIA) - Yogyakarta Intl"
+              - option "Balikpapan (BPN) - SAMS Sepinggan"
+              - option "Jayapura (DJJ) - Sentani"
+          - button "Tukar Rute" [ref=e74] [cursor=pointer]
+          - generic [ref=e78]:
+            - generic [ref=e79]: Kota Tujuan
+            - combobox [ref=e81] [cursor=pointer]:
+              - option "Jakarta (CGK) - Soekarno-Hatta Intl"
+              - option "Denpasar Bali (DPS) - I Gusti Ngurah Rai" [selected]
+              - option "Surabaya (SUB) - Juanda Intl"
+              - option "Makassar (UPG) - Sultan Hasanuddin"
+              - option "Ambon (AMQ) - Pattimura"
+              - option "Medan (KNO) - Kualanamu Intl"
+              - option "Yogyakarta (YIA) - Yogyakarta Intl"
+              - option "Balikpapan (BPN) - SAMS Sepinggan"
+              - option "Jayapura (DJJ) - Sentani"
+          - generic [ref=e83]:
+            - generic [ref=e84]: Tanggal Pergi
+            - textbox [ref=e86]: 2026-11-26
+          - generic [ref=e87]:
+            - generic [ref=e88]: Penumpang & Kelas
+            - button [ref=e89] [cursor=pointer]:
+              - generic [ref=e90]:
+                - paragraph [ref=e91]: 1 Penumpang
+                - paragraph [ref=e92]: Ekonomi
+          - button "Cari Jadwal Penerbangan" [ref=e96] [cursor=pointer]
+      - generic [ref=e100]:
+        - generic [ref=e101]:
+          - generic [ref=e106]:
+            - generic [ref=e107]:
+              - heading "Jakarta (CGK) → Denpasar Bali (DPS)" [level=2] [ref=e108]
+              - generic [ref=e109]: Sekali Jalan
+            - paragraph [ref=e110]: Kam, 26 Nov 2026 • 1 Penumpang • Kelas Ekonomi
+          - generic [ref=e111]:
+            - generic [ref=e112]: "Urutkan:"
+            - button "Termurah" [ref=e116] [cursor=pointer]
+            - button "Paling Awal" [ref=e117] [cursor=pointer]
+            - button "Tercepat" [ref=e118] [cursor=pointer]
+        - generic [ref=e119]:
+          - complementary [ref=e120]:
+            - generic [ref=e121]:
+              - generic [ref=e122]:
+                - heading "Filter Jadwal" [level=3] [ref=e123]
+                - button "Reset" [ref=e125] [cursor=pointer]
+              - generic [ref=e126]:
+                - paragraph [ref=e127]: Maskapai
+                - generic [ref=e128]:
+                  - generic [ref=e129] [cursor=pointer]:
+                    - generic [ref=e130]:
+                      - checkbox "Garuda Indonesia GA" [checked] [ref=e131]
+                      - generic [ref=e132]: Garuda Indonesia
+                    - generic [ref=e133]: GA
+                  - generic [ref=e134] [cursor=pointer]:
+                    - generic [ref=e135]:
+                      - checkbox "Batik Air ID" [checked] [ref=e136]
+                      - generic [ref=e137]: Batik Air
+                    - generic [ref=e138]: ID
+                  - generic [ref=e139] [cursor=pointer]:
+                    - generic [ref=e140]:
+                      - checkbox "Citilink QG" [checked] [ref=e141]
+                      - generic [ref=e142]: Citilink
+                    - generic [ref=e143]: QG
+                  - generic [ref=e144] [cursor=pointer]:
+                    - generic [ref=e145]:
+                      - checkbox "Super Air Jet IU" [checked] [ref=e146]
+                      - generic [ref=e147]: Super Air Jet
+                    - generic [ref=e148]: IU
+                  - generic [ref=e149] [cursor=pointer]:
+                    - generic [ref=e150]:
+                      - checkbox "Pelita Air IP" [checked] [ref=e151]
+                      - generic [ref=e152]: Pelita Air
+                    - generic [ref=e153]: IP
+                  - generic [ref=e154] [cursor=pointer]:
+                    - generic [ref=e155]:
+                      - checkbox "Indonesia AirAsia QZ" [checked] [ref=e156]
+                      - generic [ref=e157]: Indonesia AirAsia
+                    - generic [ref=e158]: QZ
+              - generic [ref=e159]:
+                - paragraph [ref=e160]: Jumlah Transit
+                - generic [ref=e161]:
+                  - generic [ref=e162] [cursor=pointer]:
+                    - checkbox "Langsung (Direct)" [checked] [ref=e163]
+                    - generic [ref=e164]: Langsung (Direct)
+                  - generic [ref=e165] [cursor=pointer]:
+                    - checkbox "1 Transit" [checked] [ref=e166]
+                    - generic [ref=e167]: 1 Transit
+              - generic [ref=e168]:
+                - paragraph [ref=e169]: Waktu Keberangkatan
+                - generic [ref=e170]:
+                  - button [ref=e171] [cursor=pointer]:
+                    - paragraph [ref=e172]: Pagi
+                    - paragraph [ref=e173]: 05:00 - 11:59
+                  - button [ref=e174] [cursor=pointer]:
+                    - paragraph [ref=e175]: Siang
+                    - paragraph [ref=e176]: 12:00 - 17:59
+                  - button [ref=e177] [cursor=pointer]:
+                    - paragraph [ref=e178]: Malam
+                    - paragraph [ref=e179]: 18:00 - 23:59
+          - generic [ref=e180]:
+            - generic [ref=e182]:
+              - generic [ref=e183]:
+                - generic [ref=e184]:
+                  - img "Indonesia AirAsia" [ref=e185]
+                  - img [ref=e187]:
+                    - generic [ref=e189]: aa
+                - generic [ref=e190]:
+                  - text: Value LCC
+                  - heading "Indonesia AirAsia" [level=4] [ref=e191]
+                  - paragraph [ref=e192]: QZ-545 • Airbus A320-200
+              - generic [ref=e193]:
+                - generic [ref=e194]:
+                  - paragraph [ref=e195]: 18:20
+                  - paragraph [ref=e196]: CGK WIB
+                - generic [ref=e197]:
+                  - paragraph [ref=e198]: 1j 53m
+                  - paragraph [ref=e203]: Langsung
+                - generic [ref=e204]:
+                  - paragraph [ref=e205]: 21:13
+                  - paragraph [ref=e206]: DPS WITA
+              - generic [ref=e207]:
+                - generic [ref=e208]:
+                  - paragraph [ref=e209]: Rp 1.043.000 / org
+                  - paragraph [ref=e210]: Kabin 7 kg
+                - generic [ref=e216]:
+                  - button "Detail" [ref=e217] [cursor=pointer]
+                  - button "Pilih" [ref=e218] [cursor=pointer]
+            - generic [ref=e220]:
+              - generic [ref=e221]:
+                - img "Citilink" [ref=e223]
+                - generic [ref=e229]:
+                  - text: Medium Service
+                  - heading "Citilink" [level=4] [ref=e230]
+                  - paragraph [ref=e231]: QG-404 • Airbus A320neo
+              - generic [ref=e232]:
+                - generic [ref=e233]:
+                  - paragraph [ref=e234]: 10:25
+                  - paragraph [ref=e235]: CGK WIB
+                - generic [ref=e236]:
+                  - paragraph [ref=e237]: 3j 8m
+                  - paragraph [ref=e242]: 1 Transit (Surabaya (SUB))
+                - generic [ref=e243]:
+                  - paragraph [ref=e244]: 14:33
+                  - paragraph [ref=e245]: DPS WITA
+              - generic [ref=e246]:
+                - generic [ref=e247]:
+                  - paragraph [ref=e248]: Rp 1.082.000 / org
+                  - paragraph [ref=e249]: 15 kg + Kabin 7 kg
+                - generic [ref=e255]:
+                  - button "Detail" [ref=e256] [cursor=pointer]
+                  - button "Pilih" [ref=e257] [cursor=pointer]
+            - generic [ref=e259]:
+              - generic [ref=e260]:
+                - img "Super Air Jet" [ref=e262]
+                - generic [ref=e268]:
+                  - text: Smart LCC
+                  - heading "Super Air Jet" [level=4] [ref=e269]
+                  - paragraph [ref=e270]: IU-451 • Airbus A320-200
+              - generic [ref=e271]:
+                - generic [ref=e272]:
+                  - paragraph [ref=e273]: 13:10
+                  - paragraph [ref=e274]: CGK WIB
+                - generic [ref=e275]:
+                  - paragraph [ref=e276]: 1j 53m
+                  - paragraph [ref=e281]: Langsung
+                - generic [ref=e282]:
+                  - paragraph [ref=e283]: 16:03
+                  - paragraph [ref=e284]: DPS WITA
+              - generic [ref=e285]:
+                - generic [ref=e286]:
+                  - paragraph [ref=e287]: Rp 1.090.000 / org
+                  - paragraph [ref=e288]: 15 kg + Kabin 7 kg
+                - generic [ref=e294]:
+                  - button "Detail" [ref=e295] [cursor=pointer]
+                  - button "Pilih" [ref=e296] [cursor=pointer]
+            - generic [ref=e298]:
+              - generic [ref=e299]:
+                - img "Pelita Air" [ref=e301]
+                - generic [ref=e307]:
+                  - text: Medium Service
+                  - heading "Pelita Air" [level=4] [ref=e308]
+                  - paragraph [ref=e309]: IP-498 • Airbus A320-200
+              - generic [ref=e310]:
+                - generic [ref=e311]:
+                  - paragraph [ref=e312]: 15:45
+                  - paragraph [ref=e313]: CGK WIB
+                - generic [ref=e314]:
+                  - paragraph [ref=e315]: 3j 8m
+                  - paragraph [ref=e320]: 1 Transit (Surabaya (SUB))
+                - generic [ref=e321]:
+                  - paragraph [ref=e322]: 19:53
+                  - paragraph [ref=e323]: DPS WITA
+              - generic [ref=e324]:
+                - generic [ref=e325]:
+                  - paragraph [ref=e326]: Rp 1.155.000 / org
+                  - paragraph [ref=e327]: 20 kg + Kabin 7 kg
+                - generic [ref=e333]:
+                  - button "Detail" [ref=e334] [cursor=pointer]
+                  - button "Pilih" [ref=e335] [cursor=pointer]
+            - generic [ref=e337]:
+              - generic [ref=e338]:
+                - img "Batik Air" [ref=e340]
+                - generic [ref=e346]:
+                  - text: Full Service
+                  - heading "Batik Air" [level=4] [ref=e347]
+                  - paragraph [ref=e348]: ID-357 • Airbus A320-200
+              - generic [ref=e349]:
+                - generic [ref=e350]:
+                  - paragraph [ref=e351]: 08:40
+                  - paragraph [ref=e352]: CGK WIB
+                - generic [ref=e353]:
+                  - paragraph [ref=e354]: 1j 53m
+                  - paragraph [ref=e359]: Langsung
+                - generic [ref=e360]:
+                  - paragraph [ref=e361]: 11:33
+                  - paragraph [ref=e362]: DPS WITA
+              - generic [ref=e363]:
+                - generic [ref=e364]:
+                  - paragraph [ref=e365]: Rp 1.446.000 / org
+                  - paragraph [ref=e366]: 20 kg + Kabin 7 kg
+                - generic [ref=e372]:
+                  - button "Detail" [ref=e373] [cursor=pointer]
+                  - button "Pilih" [ref=e374] [cursor=pointer]
+            - generic [ref=e376]:
+              - generic [ref=e377]:
+                - img "Garuda Indonesia" [ref=e379]
+                - generic [ref=e385]:
+                  - text: Full Service
+                  - heading "Garuda Indonesia" [level=4] [ref=e386]
+                  - paragraph [ref=e387]: GA-310 • Boeing 737-800NG
+              - generic [ref=e388]:
+                - generic [ref=e389]:
+                  - paragraph [ref=e390]: 06:15
+                  - paragraph [ref=e391]: CGK WIB
+                - generic [ref=e392]:
+                  - paragraph [ref=e393]: 1j 53m
+                  - paragraph [ref=e398]: Langsung
+                - generic [ref=e399]:
+                  - paragraph [ref=e400]: 09:08
+                  - paragraph [ref=e401]: DPS WITA
+              - generic [ref=e402]:
+                - generic [ref=e403]:
+                  - paragraph [ref=e404]: Rp 1.718.000 / org
+                  - paragraph [ref=e405]: 20 kg + Kabin 7 kg
+                - generic [ref=e411]:
+                  - button "Detail" [ref=e412] [cursor=pointer]
+                  - button "Pilih" [ref=e413] [cursor=pointer]
+            - generic [ref=e415]:
+              - generic [ref=e416]:
+                - img "Garuda Indonesia" [ref=e418]
+                - generic [ref=e424]:
+                  - text: Full Service
+                  - heading "Garuda Indonesia" [level=4] [ref=e425]
+                  - paragraph [ref=e426]: GA-592 • Boeing 737-800NG
+              - generic [ref=e427]:
+                - generic [ref=e428]:
+                  - paragraph [ref=e429]: 20:50
+                  - paragraph [ref=e430]: CGK WIB
+                - generic [ref=e431]:
+                  - paragraph [ref=e432]: 1j 53m
+                  - paragraph [ref=e437]: Langsung
+                - generic [ref=e438]:
+                  - paragraph [ref=e439]: 23:43
+                  - paragraph [ref=e440]: DPS WITA
+              - generic [ref=e441]:
+                - generic [ref=e442]:
+                  - paragraph [ref=e443]: Rp 1.718.000 / org
+                  - paragraph [ref=e444]: 20 kg + Kabin 7 kg
+                - generic [ref=e450]:
+                  - button "Detail" [ref=e451] [cursor=pointer]
+                  - button "Pilih" [ref=e452] [cursor=pointer]
+  - contentinfo [ref=e453]:
+    - generic [ref=e454]:
+      - generic [ref=e455]:
+        - generic [ref=e459]: NusaWing
+        - generic [ref=e460]: • Platform Pemesanan Tiket Pesawat Indonesia
+      - generic [ref=e461]:
+        - button "Pusat Bantuan 24/7" [ref=e462] [cursor=pointer]
+        - button "Syarat Promo" [ref=e463] [cursor=pointer]
+        - button "Akun Member" [ref=e464] [cursor=pointer]

@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NusaWing | Perjalanan Domestik Berkelas</title>
+  <meta name="description" content="NusaWing adalah platform pemesanan penerbangan domestik dengan pengalaman premium dan harga transparan.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Crect width=%2748%27 height=%2748%27 rx=%2712%27 fill=%27%231769D3%27/%3E%3Cpath d=%27M10 25 38 12 25 39 22 28Z%27 fill=%27%23FFFFFF%27/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#F4F8FC">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Geist', 'Inter', 'system-ui', 'Segoe UI', 'sans-serif'] },
+          colors: {
+            charcoal: {
+              700: '#DCE6F0',
+              800: '#254762',
+              900: '#152C43'
+            },
+            tealbrand: {
+              DEFAULT: '#1769D3',
+              dark: '#1053AC',
+              light: '#EAF2FC'
+            },
+            coral: {
+              DEFAULT: '#1769D3',
+              dark: '#1053AC',
+              light: '#EAF2FC'
+            },
+            surface: '#F4F8FC'
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide icons: consistent, accessible, and crisp at every density -->
+  <script src="https://unpkg.com/lucide@0.468.0"></script>
+
+  <link rel="stylesheet" href="/redesign.css">
+</head>
+<body class="bg-surface text-charcoal-900 font-sans min-h-screen flex flex-col selection:bg-tealbrand selection:text-white">
+
+  <a class="skip-link" href="#flight-search">Langsung ke pencarian</a>
+  <div class="prototype-notice no-print text-center text-xs py-2 px-4 bg-charcoal-900 text-slate-300">Prototipe akademik · Jadwal, tarif, pembayaran, dan e-ticket merupakan simulasi.</div>
+
+  <!-- NAVBAR UTAMA -->
+  <header class="site-header bg-charcoal-900 border-b border-charcoal-800 sticky top-0 z-40 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <button type="button" aria-label="NusaWing, beranda" class="brand flex items-center gap-3" onclick="switchMainTab('search')">
+        <div class="w-10 h-10 rounded-xl bg-tealbrand flex items-center justify-center text-white shadow-lg shadow-tealbrand/30">
+          <i data-lucide="plane" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <span class="text-white font-extrabold text-lg tracking-tight">Nusa<span class="text-tealbrand">Wing</span></span>
+          <span class="hidden sm:inline-block ml-2 px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-coral text-white">Domestik</span>
+        </div>
+      </button>
+
+      <!-- Navigasi Desktop -->
+      <nav class="hidden lg:flex items-center gap-1.5">
+        <button onclick="switchMainTab('search')" id="nav-search" class="nav-tab px-4 py-1.5 rounded-lg text-sm font-semibold flex items-center gap-2 transition bg-tealbrand text-white">
+          <i data-lucide="search" class="w-4 h-4"></i> Penerbangan
+        </button>
+        <button onclick="switchMainTab('promo')" id="nav-promo" class="nav-tab px-4 py-1.5 rounded-lg text-sm font-semibold flex items-center gap-2 text-slate-300 hover:text-white transition">
+          <i data-lucide="ticket-percent" class="w-4 h-4 text-coral"></i> Promo
+        </button>
+        <button onclick="switchMainTab('bookings')" id="nav-bookings" class="nav-tab px-4 py-1.5 rounded-lg text-sm font-semibold flex items-center gap-2 text-slate-300 hover:text-white transition">
+          <i data-lucide="briefcase" class="w-4 h-4"></i> Pesanan Saya (<span id="booking-badge" class="font-bold">0</span>)
+        </button>
+      </nav>
+
+      <!-- Tombol Kanan (Bantuan & Auth) -->
+      <div class="flex items-center gap-2.5">
+        <button onclick="openHelpModal()" class="px-3 py-2 rounded-xl bg-charcoal-800 hover:bg-charcoal-700 text-slate-200 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition border border-charcoal-700" title="Pusat Bantuan 24/7">
+          <i data-lucide="headset" class="w-4 h-4 text-tealbrand"></i>
+          <span class="hidden sm:inline">Bantuan</span>
+        </button>
+        <div id="auth-area">
+          <button onclick="openAuthModal('login')" class="px-3.5 py-2 rounded-xl bg-coral hover:bg-coral-dark text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-md shadow-coral/20 transition">
+            <i data-lucide="user-circle-2" class="w-4 h-4"></i>
+            <span>Daftar / Login</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Sub-Nav -->
+    <div class="flex lg:hidden border-t border-charcoal-800 bg-charcoal-900 px-3 py-2 justify-around text-xs">
+      <button onclick="switchMainTab('search')" id="m-nav-search" class="flex items-center gap-1.5 font-semibold text-tealbrand">
+        <i data-lucide="search" class="w-4 h-4"></i> Cari
+      </button>
+      <button onclick="switchMainTab('promo')" id="m-nav-promo" class="flex items-center gap-1.5 font-semibold text-slate-300">
+        <i data-lucide="ticket-percent" class="w-4 h-4 text-coral"></i> Promo
+      </button>
+      <button onclick="switchMainTab('bookings')" id="m-nav-bookings" class="flex items-center gap-1.5 font-semibold text-slate-300">
+        <i data-lucide="briefcase" class="w-4 h-4"></i> Pesanan (<span id="m-booking-badge">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <!-- KONTEN UTAMA -->
+  <main class="flex-1">
+
+    <!-- TAB 1: PENCARIAN & HASIL PENERBANGAN -->
+    <section id="view-search" class="animate-fade">
+      <!-- Hero Banner -->
+      <div class="hero-shell">
+        <div class="hero-sky" aria-hidden="true"></div>
+        <div class="hero-orbit" aria-hidden="true"></div>
+        <div class="hero-content max-w-7xl mx-auto">
+          <div class="hero-copy">
+            <p class="eyebrow"><span></span> SEJAUH MIMPI, SEDEKAT NUSANTARA</p>
+            <h1>Jelajahi Indonesia.<br>Mulai dari langit.</h1>
+            <p class="hero-description">Dari kota yang selalu bergerak hingga pulau yang membuat waktu melambat. Perjalanan berikutnya dimulai di sini.</p>
+            <a class="hero-link" href="#flight-search">Temukan perjalananmu <i data-lucide="arrow-down-right" aria-hidden="true"></i></a>
+          </div>
+          <img class="hero-plane" src="/assets/nusawing-plane.png" alt="Ilustrasi pesawat Estonian Air; bukan armada atau mitra NusaWing" fetchpriority="high" width="1200" height="700">
+          <div class="hero-caption"><span class="caption-line"></span><span>Ribuan pulau.<br>Satu keinginan untuk menjelajah.</span></div>
+        </div>
+      </div>
+
+      <!-- Widget Kartu Pencarian -->
+      <div id="flight-search" class="search-dock max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
+        <div class="search-shell bg-white rounded-3xl shadow-xl border border-slate-200/80 p-5 sm:p-7">
+          <!-- Tipe Perjalanan & Rute Cepat -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
+            <div class="flex items-center gap-2">
+              <button type="button" id="trip-oneway" aria-pressed="true" onclick="setTripType('oneway')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 bg-charcoal-900 text-white transition">
+                <i data-lucide="arrow-right" class="w-4 h-4 text-tealbrand"></i> Sekali Jalan
+              </button>
+              <button type="button" id="trip-roundtrip" aria-pressed="false" onclick="setTripType('roundtrip')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+                <i data-lucide="repeat" class="w-4 h-4 text-coral"></i> Pulang-Pergi
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="text-slate-400 font-medium flex items-center gap-1"><i data-lucide="flame" class="w-3.5 h-3.5 text-coral"></i> Rute Populer:</span>
+              <button type="button" onclick="applyQuickRoute('CGK','DPS')" class="px-2.5 py-1 rounded-lg bg-tealbrand-light text-tealbrand-dark font-semibold hover:bg-tealbrand hover:text-white transition">Jakarta → Bali</button>
+              <button type="button" onclick="applyQuickRoute('CGK','AMQ')" class="px-2.5 py-1 rounded-lg bg-tealbrand-light text-tealbrand-dark font-semibold hover:bg-tealbrand hover:text-white transition">Jakarta → Ambon</button>
+              <button type="button" onclick="applyQuickRoute('SUB','UPG')" class="px-2.5 py-1 rounded-lg bg-tealbrand-light text-tealbrand-dark font-semibold hover:bg-tealbrand hover:text-white transition">Surabaya → Makassar</button>
+            </div>
+          </div>
+
+          <!-- Grid Input Pencarian -->
+          <form onsubmit="handleSearchSubmit(event)" class="grid grid-cols-1 md:grid-cols-12 gap-3.5 items-end">
+            <!-- Asal -->
+            <div class="md:col-span-3 relative">
+              <label for="origin-select" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Kota Asal</label>
+              <div class="relative">
+                <i data-lucide="plane-takeoff" class="w-4 h-4 text-tealbrand absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <select id="origin-select" onchange="triggerFlightSearch()" class="w-full pl-10 pr-4 py-3 bg-surface border border-slate-200 rounded-xl text-sm font-bold text-charcoal-900 focus:outline-none focus:border-tealbrand focus:ring-2 focus:ring-tealbrand/20 appearance-none cursor-pointer"></select>
+              </div>
+            </div>
+
+            <!-- Tombol Tukar (Swap) -->
+            <div class="md:col-span-1 flex justify-center">
+              <button type="button" onclick="swapAirports()" title="Tukar Rute" class="w-11 h-11 rounded-xl bg-tealbrand-light hover:bg-tealbrand text-tealbrand-dark hover:text-white border border-tealbrand/20 flex items-center justify-center transition shadow-sm">
+                <i data-lucide="arrow-left-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <!-- Tujuan -->
+            <div class="md:col-span-3 relative">
+              <label for="dest-select" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Kota Tujuan</label>
+              <div class="relative">
+                <i data-lucide="plane-landing" class="w-4 h-4 text-coral absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <select id="dest-select" onchange="triggerFlightSearch()" class="w-full pl-10 pr-4 py-3 bg-surface border border-slate-200 rounded-xl text-sm font-bold text-charcoal-900 focus:outline-none focus:border-tealbrand focus:ring-2 focus:ring-tealbrand/20 appearance-none cursor-pointer"></select>
+              </div>
+            </div>
+
+            <!-- Tanggal -->
+            <div id="dates-container" class="md:col-span-3 grid grid-cols-1 gap-2">
+              <div>
+                <label for="depart-date" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Tanggal Pergi</label>
+              <div class="relative">
+                  <i data-lucide="calendar" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                  <input type="date" id="depart-date" onchange="triggerFlightSearch()" required class="w-full pl-9 pr-3 py-3 bg-surface border border-slate-200 rounded-xl text-xs sm:text-sm font-bold text-charcoal-900 focus:outline-none focus:border-tealbrand" />
+                </div>
+              </div>
+              <div id="return-date-wrap" class="hidden">
+                <label for="return-date" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Tanggal Pulang</label>
+              <div class="relative">
+                  <i data-lucide="calendar-check" class="w-4 h-4 text-coral absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                  <input type="date" id="return-date" onchange="triggerFlightSearch()" class="w-full pl-9 pr-3 py-3 bg-surface border border-slate-200 rounded-xl text-xs sm:text-sm font-bold text-charcoal-900 focus:outline-none focus:border-tealbrand" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Penumpang & Kelas Popover -->
+            <div class="md:col-span-2 relative">
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Penumpang & Kelas</label>
+              <button type="button" id="pax-toggle" aria-expanded="false" aria-controls="pax-popover" onclick="togglePaxPopover()" class="w-full px-3.5 py-3 bg-surface border border-slate-200 hover:border-tealbrand rounded-xl text-left flex items-center justify-between gap-2 transition">
+                <div class="truncate">
+                  <p id="pax-summary-text" class="text-xs sm:text-sm font-bold text-charcoal-900 truncate">1 Penumpang</p>
+                  <p id="cabin-summary-text" class="text-[11px] font-semibold text-tealbrand-dark truncate">Ekonomi</p>
+                </div>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 shrink-0"></i>
+              </button>
+
+              <!-- Popover Box -->
+              <div id="pax-popover" aria-label="Penumpang dan kelas kabin" class="hidden absolute right-0 mt-2 w-72 bg-white rounded-2xl shadow-2xl border border-slate-200 p-4 z-30">
+                <p class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3">Jumlah Penumpang</p>
+                <div class="space-y-3 mb-4">
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <p class="text-sm font-bold text-charcoal-900">Dewasa</p>
+                      <p class="text-[11px] text-slate-400">Usia 12+ tahun</p>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                      <button type="button" aria-label="Kurangi penumpang dewasa" onclick="updatePax('adult', -1)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold flex items-center justify-center"><i data-lucide="minus" class="w-3.5 h-3.5"></i></button>
+                      <span id="count-adult" class="w-5 text-center text-sm font-bold">1</span>
+                      <button type="button" aria-label="Tambah penumpang dewasa" onclick="updatePax('adult', 1)" class="w-7 h-7 rounded-lg bg-tealbrand-light text-tealbrand-dark hover:bg-tealbrand hover:text-white font-bold flex items-center justify-center"><i data-lucide="plus" class="w-3.5 h-3.5"></i></button>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <p class="text-sm font-bold text-charcoal-900">Anak</p>
+                      <p class="text-[11px] text-slate-400">Usia 2–11 tahun</p>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                      <button type="button" aria-label="Kurangi penumpang anak" onclick="updatePax('child', -1)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold flex items-center justify-center"><i data-lucide="minus" class="w-3.5 h-3.5"></i></button>
+                      <span id="count-child" class="w-5 text-center text-sm font-bold">0</span>
+                      <button type="button" aria-label="Tambah penumpang anak" onclick="updatePax('child', 1)" class="w-7 h-7 rounded-lg bg-tealbrand-light text-tealbrand-dark hover:bg-tealbrand hover:text-white font-bold flex items-center justify-center"><i data-lucide="plus" class="w-3.5 h-3.5"></i></button>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <p class="text-sm font-bold text-charcoal-900">Bayi</p>
+                      <p class="text-[11px] text-slate-400">Di bawah 2 tahun</p>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                      <button type="button" aria-label="Kurangi penumpang bayi" onclick="updatePax('infant', -1)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold flex items-center justify-center"><i data-lucide="minus" class="w-3.5 h-3.5"></i></button>
+                      <span id="count-infant" class="w-5 text-center text-sm font-bold">0</span>
+                      <button type="button" aria-label="Tambah penumpang bayi" onclick="updatePax('infant', 1)" class="w-7 h-7 rounded-lg bg-tealbrand-light text-tealbrand-dark hover:bg-tealbrand hover:text-white font-bold flex items-center justify-center"><i data-lucide="plus" class="w-3.5 h-3.5"></i></button>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2">Kelas Kabin</p>
+                <div class="grid grid-cols-3 gap-1.5 mb-3">
+                  <button type="button" onclick="setCabinClass('Ekonomi')" class="cabin-btn py-1.5 px-2 rounded-lg text-xs font-bold border border-tealbrand bg-tealbrand text-white" data-cabin="Ekonomi">Ekonomi</button>
+                  <button type="button" onclick="setCabinClass('Bisnis')" class="cabin-btn py-1.5 px-2 rounded-lg text-xs font-bold border border-slate-200 text-slate-600" data-cabin="Bisnis">Bisnis</button>
+                  <button type="button" onclick="setCabinClass('First Class')" class="cabin-btn py-1.5 px-2 rounded-lg text-xs font-bold border border-slate-200 text-slate-600" data-cabin="First Class">First</button>
+                </div>
+
+                <button type="button" onclick="togglePaxPopover(false)" class="w-full py-2 rounded-xl bg-charcoal-900 text-white text-xs font-bold hover:bg-charcoal-800 transition">Selesai</button>
+              </div>
+            </div>
+
+            <!-- Tombol Submit Cari -->
+            <div class="md:col-span-12 pt-2 flex justify-end">
+              <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-coral hover:bg-coral-dark text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg shadow-coral/25 transition">
+                <i data-lucide="search" class="w-4 h-4"></i> Cari penerbangan
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <section class="destinations max-w-7xl mx-auto" aria-labelledby="destination-heading">
+        <div class="editorial-heading">
+          <div><p class="eyebrow">CATATAN PERJALANAN</p><h2 id="destination-heading">Ke mana hatimu ingin pergi?</h2></div>
+          <p>Sedikit inspirasi untuk perjalanan<br>yang akan lama kamu ingat.</p>
+        </div>
+        <div class="destination-grid">
+          <button class="destination-card destination-bali" onclick="exploreDestination('DPS')" aria-label="Cari penerbangan Jakarta ke Bali">
+            <img src="/assets/bali.jpg" alt="Pemandangan alam Bali" loading="lazy" width="640" height="800">
+            <span class="destination-index">01 / BALI</span><span class="destination-copy"><small>LEBIH DARI SEKADAR PULAU</small><strong>Temukan ritmemu<br>di Bali.</strong><span>Jelajahi Bali <i data-lucide="arrow-up-right" aria-hidden="true"></i></span></span>
+          </button>
+          <button class="destination-card" onclick="exploreDestination('LBJ')" aria-label="Cari penerbangan Jakarta ke Labuan Bajo">
+            <img src="/assets/labuan-bajo.jpg" alt="Perbukitan dan laut di Labuan Bajo" loading="lazy" width="640" height="800">
+            <span class="destination-index">02 / LABUAN BAJO</span><span class="destination-copy"><small>DI UJUNG HARI, DI TEPI LAUT</small><strong>Keajaiban ada<br>di timur.</strong><span>Jelajahi Labuan Bajo <i data-lucide="arrow-up-right" aria-hidden="true"></i></span></span>
+          </button>
+          <button class="destination-card" onclick="exploreDestination('SOQ')" aria-label="Cari penerbangan Jakarta ke Sorong, gerbang Raja Ampat">
+            <img src="/assets/raja-ampat.jpg" alt="Gugusan pulau di Raja Ampat" loading="lazy" width="640" height="800">
+            <span class="destination-index">03 / RAJA AMPAT</span><span class="destination-copy"><small>JAUH DARI BIASA</small><strong>Seribu alasan<br>untuk terpukau.</strong><span>Terbang ke Sorong <i data-lucide="arrow-up-right" aria-hidden="true"></i></span></span>
+          </button>
+        </div>
+        <div class="travel-notes"><p><i data-lucide="scan-eye" aria-hidden="true"></i><span><strong>Harga yang terbuka.</strong> Rincian biaya sebelum kamu memesan.</span></p><p><i data-lucide="armchair" aria-hidden="true"></i><span><strong>Perjalanan versimu.</strong> Pilih kabin, kursi, dan bagasi.</span></p><p><i data-lucide="ticket-check" aria-hidden="true"></i><span><strong>Semua dalam genggaman.</strong> Kelola jadwal dan e-ticket di satu tempat.</span></p></div>
+      </section>
+
+      <!-- BAGIAN HASIL PENERBANGAN -->
+      <div id="flight-results" class="results-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8" tabindex="-1">
+        <div class="results-heading"><p class="eyebrow">PILIH PERJALANANMU</p><h2>Langit baru menantimu.</h2><p>Jadwal dan tarif simulasi. Pilih yang paling pas untukmu.</p></div>
+        <!-- Bar Ringkasan Rute & Urutan -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 mb-6 flex flex-wrap items-center justify-between gap-4 shadow-sm">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-charcoal-900 text-tealbrand flex items-center justify-center">
+              <i data-lucide="navigation" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h2 id="route-title" class="text-base sm:text-lg font-extrabold text-charcoal-900">Jakarta (CGK) → Denpasar Bali (DPS)</h2>
+                <span id="trip-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-tealbrand-light text-tealbrand-dark">Sekali Jalan</span>
+              </div>
+              <p id="route-subtitle" class="text-xs text-slate-500 mt-0.5">Memuat jadwal penerbangan terbaik...</p>
+            </div>
+          </div>
+
+          <!-- Pilihan Sortir -->
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-xs font-bold text-slate-400 flex items-center gap-1"><i data-lucide="arrow-up-down" class="w-3.5 h-3.5"></i> Urutkan:</span>
+            <button onclick="setSortBy('cheapest')" id="sort-cheapest" class="sort-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-charcoal-900 text-white transition">Termurah</button>
+            <button onclick="setSortBy('earliest')" id="sort-earliest" class="sort-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Paling Awal</button>
+            <button onclick="setSortBy('fastest')" id="sort-fastest" class="sort-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Tercepat</button>
+          </div>
+        </div>
+
+        <!-- Sidebar Filter + List Jadwal -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Filter Samping -->
+          <aside class="lg:col-span-3 space-y-4">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
+                <h3 class="text-sm font-extrabold text-charcoal-900 flex items-center gap-2">
+                  <i data-lucide="sliders-horizontal" class="w-4 h-4 text-tealbrand"></i> Filter Jadwal
+                </h3>
+                <button onclick="resetFilters()" class="text-xs font-bold text-coral hover:underline">Reset</button>
+              </div>
+
+              <!-- Filter Maskapai -->
+              <div class="mb-5">
+                <p class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2.5">Maskapai</p>
+                <div id="airline-filters" class="space-y-2"></div>
+              </div>
+
+              <!-- Filter Transit -->
+              <div class="mb-5">
+                <p class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2.5">Jumlah Transit</p>
+                <div class="space-y-2 text-xs font-semibold text-slate-700">
+                  <label class="flex items-center gap-2.5 cursor-pointer">
+                    <input type="checkbox" value="0" onchange="toggleTransitFilter(0)" checked class="transit-cb rounded text-tealbrand focus:ring-tealbrand" />
+                    <span>Langsung (Direct)</span>
+                  </label>
+                  <label class="flex items-center gap-2.5 cursor-pointer">
+                    <input type="checkbox" value="1" onchange="toggleTransitFilter(1)" checked class="transit-cb rounded text-tealbrand focus:ring-tealbrand" />
+                    <span>1 Transit</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Filter Waktu Keberangkatan -->
+              <div>
+                <p class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2.5">Waktu Keberangkatan</p>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" onclick="toggleTimeFilter('pagi')" id="time-pagi" class="time-btn p-2 rounded-xl border border-slate-200 text-left hover:border-tealbrand transition">
+                    <p class="text-xs font-bold text-charcoal-900">Pagi</p>
+                    <p class="text-[10px] text-slate-400">05:00 - 11:59</p>
+                  </button>
+                  <button type="button" onclick="toggleTimeFilter('siang')" id="time-siang" class="time-btn p-2 rounded-xl border border-slate-200 text-left hover:border-tealbrand transition">
+                    <p class="text-xs font-bold text-charcoal-900">Siang</p>
+                    <p class="text-[10px] text-slate-400">12:00 - 17:59</p>
+                  </button>
+                  <button type="button" onclick="toggleTimeFilter('malam')" id="time-malam" class="time-btn p-2 rounded-xl border border-slate-200 text-left hover:border-tealbrand transition col-span-2">
+                    <p class="text-xs font-bold text-charcoal-900">Malam</p>
+                    <p class="text-[10px] text-slate-400">18:00 - 23:59</p>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <!-- List Hasil Penerbangan -->
+          <div class="lg:col-span-9 space-y-4" id="flight-list-container" aria-live="polite" aria-label="Hasil pencarian penerbangan"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PROMO SPESIAL -->
+    <section id="view-promo" class="hidden animate-fade max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="mb-8">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-coral-light text-coral text-xs font-extrabold mb-2">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Penawaran Terbatas NusaWing
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-charcoal-900">Promo Tiket Pesawat & Kode Voucher</h2>
+        <p class="text-sm text-slate-500 mt-1">Salin kode promo di bawah ini dan gunakan saat proses pembayaran tiket Anda.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="promo-cards-grid"></div>
+    </section>
+
+    <!-- TAB 3: PESANAN SAYA -->
+    <section id="view-bookings" class="hidden animate-fade max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-charcoal-900">Pesanan & E-Ticket Saya</h2>
+          <p class="text-sm text-slate-500 mt-1">Kelola tiket aktif, lihat E-Ticket digital, ubah jadwal (Reschedule), atau batalkan pemesanan.</p>
+        </div>
+        <button onclick="switchMainTab('search')" class="px-4 py-2.5 rounded-xl bg-tealbrand hover:bg-tealbrand-dark text-white text-xs sm:text-sm font-bold flex items-center gap-2 transition">
+          <i data-lucide="plus-circle" class="w-4 h-4"></i> Pesan Tiket Baru
+        </button>
+      </div>
+
+      <div id="bookings-list-container" class="space-y-4"></div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-charcoal-900 text-slate-400 border-t border-charcoal-800 mt-16 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-tealbrand flex items-center justify-center text-white">
+          <i data-lucide="plane" class="w-4 h-4"></i>
+        </div>
+        <span class="text-white font-extrabold text-base">NusaWing</span>
+        <span>• Platform Pemesanan Tiket Pesawat Indonesia</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <button onclick="openHelpModal()" class="hover:text-tealbrand transition">Pusat Bantuan 24/7</button>
+        <button onclick="switchMainTab('promo')" class="hover:text-tealbrand transition">Syarat Promo</button>
+        <button onclick="openAuthModal('login')" class="hover:text-tealbrand transition">Akun Member</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: DETAIL PENERBANGAN -->
+  <div id="detail-modal" role="dialog" aria-modal="true" aria-label="Detail penerbangan" class="hidden fixed inset-0 z-50 bg-charcoal-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full shadow-2xl overflow-hidden animate-fade">
+      <div class="modal-heading bg-charcoal-900 text-white px-6 py-4 flex items-center justify-between">
+        <h3 class="font-extrabold text-base flex items-center gap-2">
+          <i data-lucide="info" class="w-4 h-4 text-tealbrand"></i> Detail Penerbangan & Fasilitas
+        </h3>
+        <button onclick="closeModal('detail-modal')" aria-label="Tutup dialog" class="p-1.5 rounded-lg hover:bg-charcoal-800 text-slate-300"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="detail-modal-body" class="p-6 max-h-[80vh] overflow-y-auto custom-scroll"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: ALUR PEMESANAN (DATA PENUMPANG, KURSI, PEMBAYARAN) -->
+  <div id="booking-modal" role="dialog" aria-modal="true" aria-label="Pemesanan tiket" class="hidden fixed inset-0 z-50 bg-charcoal-900/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-3xl max-w-4xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[92vh] animate-fade">
+      <div class="modal-heading bg-charcoal-900 text-white px-6 py-4 flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="font-extrabold text-base sm:text-lg flex items-center gap-2">
+            <i data-lucide="ticket" class="w-5 h-5 text-tealbrand"></i> Pemesanan Tiket Penerbangan
+          </h3>
+          <p id="booking-modal-route" class="text-xs text-slate-300 mt-0.5"></p>
+        </div>
+        <button onclick="closeModal('booking-modal')" aria-label="Tutup dialog" class="p-1.5 rounded-lg hover:bg-charcoal-800 text-slate-300"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <div class="bg-surface px-6 py-3 border-b border-slate-200 flex items-center justify-between text-xs font-bold shrink-0">
+        <div id="step-ind-1" class="flex items-center gap-2 text-tealbrand-dark">
+          <span class="w-6 h-6 rounded-full bg-tealbrand text-white flex items-center justify-center">1</span> Data Penumpang
+        </div>
+        <div class="h-px flex-1 bg-slate-300 mx-3"></div>
+        <div id="step-ind-2" class="flex items-center gap-2 text-slate-400">
+          <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center">2</span> Pilih Kursi & Add-on
+        </div>
+        <div class="h-px flex-1 bg-slate-300 mx-3"></div>
+        <div id="step-ind-3" class="flex items-center gap-2 text-slate-400">
+          <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center">3</span> Pembayaran
+        </div>
+      </div>
+
+      <div id="booking-modal-body" class="p-6 overflow-y-auto custom-scroll flex-1"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: E-TICKET DIGITAL -->
+  <div id="eticket-modal" role="dialog" aria-modal="true" aria-label="E-ticket simulasi" class="hidden fixed inset-0 z-50 bg-charcoal-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden animate-fade">
+      <div class="modal-heading bg-charcoal-900 text-white px-6 py-4 flex items-center justify-between no-print">
+        <h3 class="font-extrabold text-base flex items-center gap-2">
+          <i data-lucide="qr-code" class="w-5 h-5 text-tealbrand"></i> E-Ticket Simulasi NusaWing
+        </h3>
+        <div class="flex items-center gap-2">
+          <button onclick="window.print()" class="px-3 py-1.5 rounded-xl bg-tealbrand hover:bg-tealbrand-dark text-white text-xs font-bold flex items-center gap-1.5">
+            <i data-lucide="printer" class="w-3.5 h-3.5"></i> Cetak / PDF
+          </button>
+          <button onclick="closeModal('eticket-modal')" aria-label="Tutup dialog" class="p-1.5 rounded-lg hover:bg-charcoal-800 text-slate-300"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+      </div>
+      <div id="printable-ticket" class="p-6 max-h-[82vh] overflow-y-auto custom-scroll"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: AUTH (DAFTAR / LOGIN) -->
+  <div id="auth-modal" role="dialog" aria-modal="true" aria-label="Akun NusaWing" class="hidden fixed inset-0 z-50 bg-charcoal-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl overflow-hidden animate-fade">
+      <div class="modal-heading bg-charcoal-900 text-white px-6 py-5 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-tealbrand flex items-center justify-center">
+            <i data-lucide="user-check" class="w-5 h-5 text-white"></i>
+          </div>
+          <div>
+            <h3 id="auth-modal-title" class="font-extrabold text-base">Masuk ke Akun NusaWing</h3>
+            <p class="text-[11px] text-slate-400">Simpan riwayat tiket & nikmati promo member</p>
+          </div>
+        </div>
+        <button onclick="closeModal('auth-modal')" aria-label="Tutup dialog" class="p-1.5 rounded-lg hover:bg-charcoal-800 text-slate-300"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <div class="p-6">
+        <div class="grid grid-cols-2 gap-2 bg-surface p-1 rounded-xl mb-5">
+          <button type="button" id="tab-login-btn" onclick="switchAuthTab('login')" class="py-2 rounded-lg text-xs font-extrabold bg-white text-charcoal-900 shadow-sm transition">Login</button>
+          <button type="button" id="tab-register-btn" onclick="switchAuthTab('register')" class="py-2 rounded-lg text-xs font-extrabold text-slate-500 transition">Daftar Baru</button>
+        </div>
+
+        <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-4">
+          <div id="auth-name-field" class="hidden">
+            <label for="auth-name" class="block text-xs font-bold text-slate-600 mb-1">Nama Lengkap</label>
+            <input type="text" id="auth-name" placeholder="Contoh: Budi Santoso" class="w-full px-3.5 py-2.5 bg-surface border border-slate-200 rounded-xl text-sm font-semibold focus:outline-none focus:border-tealbrand" />
+          </div>
+          <div>
+            <label for="auth-email" class="block text-xs font-bold text-slate-600 mb-1">Alamat Email</label>
+            <input type="email" id="auth-email" required placeholder="nama@email.com" class="w-full px-3.5 py-2.5 bg-surface border border-slate-200 rounded-xl text-sm font-semibold focus:outline-none focus:border-tealbrand" />
+          </div>
+          <div id="auth-phone-field" class="hidden">
+            <label for="auth-phone" class="block text-xs font-bold text-slate-600 mb-1">Nomor WhatsApp</label>
+            <input type="tel" id="auth-phone" placeholder="081234567890" class="w-full px-3.5 py-2.5 bg-surface border border-slate-200 rounded-xl text-sm font-semibold focus:outline-none focus:border-tealbrand" />
+          </div>
+          <div>
+            <label for="auth-password" class="block text-xs font-bold text-slate-600 mb-1">Kata Sandi</label>
+            <input type="password" id="auth-password" required placeholder="Minimal 6 karakter" class="w-full px-3.5 py-2.5 bg-surface border border-slate-200 rounded-xl text-sm font-semibold focus:outline-none focus:border-tealbrand" />
+          </div>
+
+          <button type="submit" id="auth-submit-btn" class="w-full py-3 rounded-xl bg-coral hover:bg-coral-dark text-white font-extrabold text-sm shadow-lg shadow-coral/20 transition">
+            Masuk Sekarang
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: PUSAT BANTUAN -->
+  <div id="help-modal" role="dialog" aria-modal="true" aria-label="Pusat bantuan" class="hidden fixed inset-0 z-50 bg-charcoal-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full shadow-2xl overflow-hidden animate-fade">
+      <div class="modal-heading bg-charcoal-900 text-white px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-tealbrand/20 text-tealbrand flex items-center justify-center">
+            <i data-lucide="headset" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-base">Pusat Bantuan NusaWing 24/7</h3>
+            <p class="text-[11px] text-slate-400">Pertanyaan umum & layanan pelanggan langsung</p>
+          </div>
+        </div>
+        <button onclick="closeModal('help-modal')" aria-label="Tutup dialog" class="p-1.5 rounded-lg hover:bg-charcoal-800 text-slate-300"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <div class="p-6 max-h-[80vh] overflow-y-auto custom-scroll space-y-5">
+        <div class="space-y-2.5">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Pertanyaan Populer (FAQ)</p>
+          <details class="group bg-surface rounded-xl p-3.5 border border-slate-200" open>
+            <summary class="font-bold text-sm text-charcoal-900 cursor-pointer flex items-center justify-between">
+              Bagaimana cara melakukan Reschedule jadwal penerbangan?
+              <i data-lucide="chevron-down" class="w-4 h-4 text-tealbrand"></i>
+            </summary>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">Buka menu <b>Pesanan Saya</b> di navigasi atas, pilih tiket aktif Anda, lalu klik tombol <b>Reschedule</b> untuk mengganti tanggal keberangkatan secara instan.</p>
+          </details>
+          <details class="group bg-surface rounded-xl p-3.5 border border-slate-200">
+            <summary class="font-bold text-sm text-charcoal-900 cursor-pointer flex items-center justify-between">
+              Apakah harga tiket sudah termasuk bagasi kabin?
+              <i data-lucide="chevron-down" class="w-4 h-4 text-tealbrand"></i>
+            </summary>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">Ya! Seluruh maskapai di NusaWing sudah mencakup bagasi kabin 7 kg gratis. Maskapai full-service (Garuda Indonesia, Batik Air, Pelita Air) juga termasuk bagasi tercatat 20 kg.</p>
+          </details>
+          <details class="group bg-surface rounded-xl p-3.5 border border-slate-200">
+            <summary class="font-bold text-sm text-charcoal-900 cursor-pointer flex items-center justify-between">
+              Bagaimana cara memakai kode voucher promo?
+              <i data-lucide="chevron-down" class="w-4 h-4 text-tealbrand"></i>
+            </summary>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">Salin kode promo dari tab <b>Promo Spesial</b> (contoh: <code class="bg-white px-1.5 py-0.5 rounded border font-bold text-coral">NUSAWING50</code>), lalu tempelkan pada langkah ke-3 saat pembayaran.</p>
+          </details>
+        </div>
+
+        <div class="bg-tealbrand-light/60 border border-tealbrand/20 rounded-2xl p-4">
+          <p class="text-xs font-extrabold text-charcoal-900 mb-2 flex items-center gap-1.5">
+            <i data-lucide="message-square" class="w-4 h-4 text-tealbrand-dark"></i> Kirim Pesan ke Tim Support
+          </p>
+          <form onsubmit="handleHelpSubmit(event)" class="space-y-2.5">
+            <input type="text" id="help-booking-code" aria-label="Kode booking, opsional" placeholder="Kode Booking (Opsional, misal: NW-8821)" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-semibold focus:outline-none focus:border-tealbrand" />
+            <textarea id="help-message" aria-label="Pesan bantuan" required rows="2" placeholder="Tuliskan kendala atau pertanyaan Anda..." class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-semibold focus:outline-none focus:border-tealbrand"></textarea>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-charcoal-900 hover:bg-charcoal-800 text-white text-xs font-bold flex items-center gap-1.5 transition">
+              <i data-lucide="send" class="w-3.5 h-3.5 text-tealbrand"></i> Kirim Tiket Bantuan
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 6: RESCHEDULE -->
+  <div id="reschedule-modal" role="dialog" aria-modal="true" aria-label="Ubah jadwal" class="hidden fixed inset-0 z-50 bg-charcoal-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl overflow-hidden animate-fade">
+      <div class="modal-heading bg-charcoal-900 text-white px-6 py-4 flex items-center justify-between">
+        <h3 class="font-extrabold text-base flex items-center gap-2">
+          <i data-lucide="calendar-clock" class="w-5 h-5 text-coral"></i> Ubah Jadwal Penerbangan
+        </h3>
+        <button onclick="closeModal('reschedule-modal')" aria-label="Tutup dialog" class="p-1.5 rounded-lg hover:bg-charcoal-800 text-slate-300"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="reschedule-modal-body" class="p-6"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div role="status" aria-live="polite" id="toast-container" class="fixed bottom-5 right-5 z-50 space-y-2 pointer-events-none"></div>
+
+  <!-- Hubungkan ke File JavaScript Terpisah -->
+  <script src="project.js"></script>
+</body>
+</html>
