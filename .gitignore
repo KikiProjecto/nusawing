@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Local runtime data
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Logs and local reports
+*.log
+coverage/
+.nyc_output/
+
+# Browser tooling output
+.playwright-mcp/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Local environment files
+.env
+.env.*
+!.env.example
