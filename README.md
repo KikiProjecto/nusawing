@@ -1,4 +1,8 @@
-# NusaWing
+<h1 align="center">NusaWing</h1>
+
+<p align="center">
+  <img src="docs/nusawing-aircraft.png" alt="NusaWing red-and-white aircraft, rendered in 3D" width="880" />
+</p>
 
 ## Vercel deployment preparation — December 2, 2026
 
