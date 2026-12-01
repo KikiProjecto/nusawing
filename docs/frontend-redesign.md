@@ -1,5 +1,22 @@
 # NusaWing frontend redesign
 
+## English / Indonesian update — December 1, 2026
+
+The current app defaults to English, remembers an explicit EN/ID navbar choice, and localizes generated booking, account, help, validation and date copy. The aircraft has no visible rotation guide or helper toolbar; hold-drag, arrows and Home remain. The global academic notice is removed. Simulation context remains in payment/ticket flows. After scrolling, navigation uses a translucent20px backdrop blur with opaque accessibility fallbacks.
+
+The native file now contains208 linked states across EN/ID desktop/mobile pages, including four scrolled-header states. All208 rendered; all416 language buttons and2420 prototype interactions were structurally checked. Use `artifacts/design/FINAL-QA-20261201.json` for current source identities, browser evidence and limitations. Historical screenshots/notes below predate this update.
+
+## Current implementation — December 1, 2026
+
+This section supersedes the November 25 blue/photo-plane description below. The current app is the warm ivory editorial redesign with restrained vermilion accents, a real Nile-owned red-white WebGL aircraft mount at `#aircraft-viewer`, guarded local recent-route/favorite preferences, and an accessible max-two flight comparison drawer. The current verification preview is `http://127.0.0.1:4173/`. Native layout/state authority is `/home/kiki/Prototypes/NusaWing.figcraft`; this app owns only `/home/kiki/Projects/projectKelompok` source and docs.
+
+- `index.html`: current search, destination, aircraft, comparison, promo, booking, and modal shell.
+- `project.js`: current search/booking behavior plus resilient local preferences and comparison state.
+- `redesign.css`: current ivory/ink/vermilion tokens, responsive layout, 44px targets, and reduced-motion/hover guards.
+- `assets/aircraft-viewer.js`: Nile-owned 3D module; this app only provides the mount container and fallback surface.
+
+The November 25 notes that follow are retained as historical implementation context only; claims about the blue palette, old aircraft cutout, 88 native screens, and port 3097 are not the current delivery state.
+
 Implemented November 25, 2026. This remains an academic simulation.
 
 ## Design and structure
@@ -31,15 +48,15 @@ The browser's ordinary text typing did not correctly edit a native date field; t
 
 ## Preview and boundaries
 
-Preview: `http://localhost:3097`
+Preview: `http://127.0.0.1:4173` (current verification preview; the older 3097 process note is historical)
 
 The running preview was started with:
 
 ```sh
-PORT=3097 DATABASE_PATH=/tmp/nusawing-redesign-preview/preview.db node server.js
+PORT=4173 DATABASE_PATH=/tmp/nusawing-preview.db node server.js
 ```
 
-Preview logs: `/tmp/nusawing-redesign-preview/server.log`. This process is intentionally left running for Avery's visual review. It contains synthetic `example.test` data, no user data. The user's default database was not used for preview or browser verification. No commit, publication, or deployment was performed.
+Preview logs for the current verification run: `/tmp/nusawing-preview.log`. The preview process is intentionally left running for visual review. It uses an isolated database and no user data. The user's default database was not used. No commit, publication, or deployment was performed.
 
 ## Session recovery verification
 

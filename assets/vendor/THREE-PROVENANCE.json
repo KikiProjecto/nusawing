@@ -1,0 +1,12 @@
+{
+  "library": "Three.js",
+  "version": "0.169.0",
+  "release_tag": "r169",
+  "source": "https://raw.githubusercontent.com/mrdoob/three.js/r169/build/three.module.min.js",
+  "license_source": "https://raw.githubusercontent.com/mrdoob/three.js/r169/LICENSE",
+  "license": "MIT",
+  "sha256": "f7cee3c7533449a1505cc12cb5128b89e3d4fd3d7ea62b05f9f5464a217472ee",
+  "bytes": 687458,
+  "license_sha256": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454",
+  "use": "Locally vendored self-contained ES module; no runtime CDN, model or texture fetches."
+}

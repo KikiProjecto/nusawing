@@ -5,15 +5,22 @@
   "description": "NusaWing premium flight booking prototype",
   "type": "module",
   "engines": {
-    "node": ">=22.5.0"
+    "node": "26.x"
   },
   "scripts": {
-    "dev": "node --watch server.js",
-    "start": "node server.js",
-    "check": "node --check server.js && node --check project.js",
+    "dev": "npm run build && node --env-file-if-exists=.env --watch server.js",
+    "start": "node --env-file-if-exists=.env server.js",
+    "build": "node scripts/build.mjs",
+    "pretest": "npm run build",
+    "check": "node --check server.js && node --check project.js && node --check assets/locale.js && node --check assets/aircraft-viewer.js && node --check scripts/build.mjs",
     "test": "node --test tests/*.test.js"
   },
   "dependencies": {
+    "@libsql/client": "0.18.0",
     "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "lucide": "0.468.0",
+    "tailwindcss": "3.4.19"
   }
 }

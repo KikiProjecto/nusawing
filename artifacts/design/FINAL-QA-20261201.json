@@ -1,0 +1,152 @@
+{
+  "date": "2026-12-01",
+  "checkedAt": "2026-12-01T16:18:19.105976+00:00",
+  "stage": "local-bilingual-update-saved-and-checked",
+  "appSourceSha256": {
+    "index.html": "57d2420ca8cda26d4e849b1ce13faf102a772936a191fdc1451d0c039e5baeef",
+    "project.js": "70f793950af9b6180e9f91b45ed419c5c40f2fbb4a0dbd2892b37700218879d4",
+    "redesign.css": "322f1386c610496362e7ad884e52ed4040648fb3258a1753758bc289a45a4287",
+    "assets/locale.js": "75fbbbb7e6300ef0223502665b1f39c0fcf40755c1650b57525976f9b0c3379d",
+    "assets/aircraft-viewer.js": "a3adf7fddd7bf7e4d62fd6e56c4fd9cbb04ffed49e81607811f28f8f329f272f",
+    "tests/app-fixture.js": "50aed3b070dc505eff21491e3dfd8437e122229022ad0701a4450c59abc59fb9",
+    "tests/locale.test.js": "1d1985e22a0fd66a2c7b007f026ab5cbafecf50df68a6930ae102a28e82a5d9c",
+    "tests/aircraft-controls.test.js": "cfe0ddfa2d6ae84b4d2eebc1178529a55e36be8fdc2aafbed2b5f2188a60d717",
+    "tests/travel-tools.test.js": "0cae7e749007c32cd523a85b6d5c75aeabd09c90362a86dfb37d36acfaf2ddfc"
+  },
+  "nativeSha256": "060246a2d179c9d72a6f3da44bdc13315ce4e4020212b555bb0b2babb8feaaa7",
+  "requestedChanges": {
+    "aircraftRotationGuide": "removed visible text, status and helper toolbar; drag/arrows/Home remain",
+    "topAcademicNotice": "removed exact global notice; payment/ticket simulation context retained",
+    "defaultLanguage": "English on first visit without saved choice",
+    "languageSwitcher": "EN/ID in navbar; choice persists; document language and accessible labels follow",
+    "scrollHeader": "opaque at top; rgba(247,245,241,0.86) and blur(20px) after scroll"
+  },
+  "checks": {
+    "syntax": "npm run check plus node --check assets/locale.js and assets/aircraft-viewer.js passed",
+    "automatedTests": {
+      "passed": 27,
+      "failed": 0,
+      "scope": "controller behavior, generated translation, draft preservation, safe storage, renderer double and temporary-DB API integration; main independently reran"
+    },
+    "diffWhitespace": "git diff --check passed",
+    "browser": "actual OpenBot embedded Chromium",
+    "freshEnglish": "stored language removed; reload showed en, English title and English hero",
+    "persistence": "actual ID click followed reload retained id; switched back to en",
+    "localizedPopover": "passengers/cabin/accessible increment controls translated in place in both languages",
+    "authDraft": "qa@example.invalid retained across locale switch; close button44x44; no form submission",
+    "responsiveNavbar": {
+      "requestedWidths": [
+        320,
+        375,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "cases": 24,
+      "languages": [
+        "en",
+        "id"
+      ],
+      "authStates": [
+        "signed-out",
+        "synthetic signed-in page-memory fixture"
+      ],
+      "horizontalOverflow": false,
+      "outsideControls": 0,
+      "targetsBelow44px": 0,
+      "languageButtons": "44x44 in all cases",
+      "scrollbarNote": "rendered content width is requested width minus15px; narrowest client305px"
+    },
+    "aircraft": {
+      "liveWebGL": "ready",
+      "visibleGuideOrToolbar": false,
+      "trustedDrag": {
+        "beforeYaw": 0.42,
+        "afterYaw": 1.203289817232376,
+        "afterPitch": 0.13887728459530024
+      },
+      "ArrowRightTargetYaw": 1.363289817232376,
+      "HomeTarget": {
+        "yaw": 0.42,
+        "pitch": -0.07
+      },
+      "geometryPrefixSha256": "8ab1c26043680c0fbd48e7d60c92e950f72bda137afe86e4c4a3dc40e6c9cdd0"
+    },
+    "headerScroll": "desktop and mobile actual computed blur20px with alpha0.86; top opaque with no blur",
+    "reducedTransparency": "opaque reduced-transparency/increased-contrast/unsupported-filter fallback checked statically; OS preference emulation unavailable",
+    "native": {
+      "screens": 208,
+      "nodes": 10046,
+      "interactions": 2420,
+      "allRendered": true,
+      "languageButtonsChecked": 416,
+      "scrolledStates": 4,
+      "brokenLinks": 0,
+      "targetsBelow44px": 0,
+      "defaultPage": "English desktop",
+      "sansOnly": true
+    },
+    "cleanup": "signed-out, zero bookings, no active draft or visible dialogs; synthetic fixture removed; language English"
+  },
+  "correctionsDuringQA": [
+    "native grouped-brand header case recovered before applying failed batch",
+    "native Indonesian help action widened to prevent wrapping",
+    "native scrolled content height/clipping corrected",
+    "residual native aircraft guidance removed",
+    "320px navbar overflow corrected with narrower gutters",
+    "tablet logout target corrected to44px minimum"
+  ],
+  "limitations": [
+    "Native file uses linked captured aircraft orientations, not continuous WebGL.",
+    "No physical-device, screen-reader, broad browser-matrix or measured-performance certification.",
+    "Reduced-transparency fallback is source-verified rather than tested through an OS preference.",
+    "One navigation wait and one large fixture-evaluation response timed out; subsequent reads confirmed completion/cleanup; no unreturned fixture result is claimed as browser proof.",
+    "Expected signed-out auth/me401 and legacy Tailwind CDN production warning remain.",
+    "No installation, real account creation, booking/payment/support mutation, user database write, commit, publish or deploy."
+  ],
+  "http": [
+    {
+      "route": "/",
+      "status": 200,
+      "matchesDisk": true,
+      "sha256": "57d2420ca8cda26d4e849b1ce13faf102a772936a191fdc1451d0c039e5baeef"
+    },
+    {
+      "route": "/project.js",
+      "status": 200,
+      "matchesDisk": true,
+      "sha256": "70f793950af9b6180e9f91b45ed419c5c40f2fbb4a0dbd2892b37700218879d4"
+    },
+    {
+      "route": "/redesign.css",
+      "status": 200,
+      "matchesDisk": true,
+      "sha256": "322f1386c610496362e7ad884e52ed4040648fb3258a1753758bc289a45a4287"
+    },
+    {
+      "route": "/assets/locale.js",
+      "status": 200,
+      "matchesDisk": true,
+      "sha256": "75fbbbb7e6300ef0223502665b1f39c0fcf40755c1650b57525976f9b0c3379d"
+    },
+    {
+      "route": "/assets/aircraft-viewer.js",
+      "status": 200,
+      "matchesDisk": true,
+      "sha256": "a3adf7fddd7bf7e4d62fd6e56c4fd9cbb04ffed49e81607811f28f8f329f272f"
+    },
+    {
+      "route": "/assets/vendor/three-r169.module.min.js",
+      "status": 200,
+      "matchesDisk": true,
+      "sha256": "f7cee3c7533449a1505cc12cb5128b89e3d4fd3d7ea62b05f9f5464a217472ee"
+    }
+  ],
+  "screenshots": [
+    "app-desktop-hero.png",
+    "app-desktop-scrolled.png",
+    "app-mobile-hero.png",
+    "app-mobile-id-scrolled.png"
+  ]
+}

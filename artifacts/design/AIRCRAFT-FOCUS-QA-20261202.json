@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-02",
+  "checkedAt": "2026-12-01T18:43:33.773545+00:00",
+  "stage": "aircraft-pointer-focus-corrected-and-checked",
+  "cause": "Programmatic focus during pointerdown matched focus-visible and drew the global red 3px canvas outline.",
+  "fix": "Aircraft-only pointer modality suppresses the focus outline; keyboard entry restores the existing focus-visible indicator. Aircraft-only selection/tap highlights are disabled.",
+  "changedSourceFiles": [
+    "redesign.css",
+    "assets/aircraft-viewer.js",
+    "tests/aircraft-controls.test.js"
+  ],
+  "appSourceSha256": {
+    "index.html": "57d2420ca8cda26d4e849b1ce13faf102a772936a191fdc1451d0c039e5baeef",
+    "project.js": "70f793950af9b6180e9f91b45ed419c5c40f2fbb4a0dbd2892b37700218879d4",
+    "redesign.css": "16a2be00e314891379df659983c90b22c2b37366d4babbae8f7346c42f28afeb",
+    "assets/locale.js": "75fbbbb7e6300ef0223502665b1f39c0fcf40755c1650b57525976f9b0c3379d",
+    "assets/aircraft-viewer.js": "1d881be93745d7cca2d7b52bfae0065e4fdbb4bd1085107863c0fb1a9fa4e1cf",
+    "tests/app-fixture.js": "50aed3b070dc505eff21491e3dfd8437e122229022ad0701a4450c59abc59fb9",
+    "tests/locale.test.js": "1d1985e22a0fd66a2c7b007f026ab5cbafecf50df68a6930ae102a28e82a5d9c",
+    "tests/aircraft-controls.test.js": "d253f7559b82b052694373887dfb1496922d7b32ab9624698e97441a03863009",
+    "tests/travel-tools.test.js": "0cae7e749007c32cd523a85b6d5c75aeabd09c90362a86dfb37d36acfaf2ddfc"
+  },
+  "nativeSha256": "060246a2d179c9d72a6f3da44bdc13315ce4e4020212b555bb0b2babb8feaaa7",
+  "nativeChanged": false,
+  "baselineVerification": "FINAL-QA-20261201.json",
+  "baselineScope": "Prior responsive/bilingual/native QA retained; this task retests aircraft pointer/keyboard behavior only.",
+  "checks": {
+    "syntax": "npm run check and node --check assets/aircraft-viewer.js passed",
+    "automatedTests": {
+      "passed": 28,
+      "failed": 0
+    },
+    "cssParseErrors": 0,
+    "whitespace": "three changed files checked",
+    "independentReview": "No issues; main read the exact three-file diff.",
+    "geometryPrefixUnchanged": true,
+    "desktopBrowser": {
+      "viewportRequested": [
+        1440,
+        1000
+      ],
+      "beforeTrustedClickOutline": "rgb(189, 63, 56) solid 3px",
+      "afterTrustedClickOutlineStyle": "none",
+      "allHeldDragEventOutlines": "none",
+      "dragYawAfter": 1.0988511749347258,
+      "arrowRightTargetYaw": 1.2588511749347258,
+      "homeTarget": {
+        "yaw": 0.42,
+        "pitch": -0.07
+      },
+      "keyboardOutline": "rgb(189, 63, 56) solid 3px",
+      "tabAwayAndBackFocusVisible": true
+    },
+    "mobileViewportBrowser": {
+      "viewportRequested": [
+        375,
+        852
+      ],
+      "clientWidth": 360,
+      "documentScrollWidth": 360,
+      "reducedMotion": true,
+      "trustedHeldEvents": 11,
+      "allHeldDragEventOutlines": [
+        "none"
+      ],
+      "dragYawBefore": 0.4200837768905027,
+      "dragYawAfter": 1.4756393324460584
+    },
+    "fallbackBrowser": {
+      "method": "Real WEBGL_lose_context extension followed by trusted pointer click and ArrowRight",
+      "pointerOutlineStyle": "none",
+      "keyboardOutline": "rgb(189, 63, 56) solid 3px",
+      "arrowRightFallbackRotation": "-4deg",
+      "cleanup": "Reload restored ready WebGL renderer."
+    },
+    "http": [
+      {
+        "route": "/redesign.css",
+        "status": 200,
+        "sha256": "16a2be00e314891379df659983c90b22c2b37366d4babbae8f7346c42f28afeb",
+        "matchesDisk": true
+      },
+      {
+        "route": "/assets/aircraft-viewer.js",
+        "status": 200,
+        "sha256": "1d881be93745d7cca2d7b52bfae0065e4fdbb4bd1085107863c0fb1a9fa4e1cf",
+        "matchesDisk": true
+      }
+    ],
+    "screenshot": "aircraft-pointer-focus.png"
+  },
+  "limitations": [
+    "Mobile verification used a desktop Chromium viewport and trusted mouse input, not a physical touchscreen.",
+    "No new FigCraft render or full-page locale/auth sweep: native and all other source files are unchanged.",
+    "No install, account action, booking/payment/user database mutation, commit or deploy."
+  ],
+  "preview": "http://127.0.0.1:4173/",
+  "previewDatabase": "isolated in-memory SQLite; no user database file opened"
+}

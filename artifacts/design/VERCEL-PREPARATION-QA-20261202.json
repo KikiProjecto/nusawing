@@ -1,0 +1,469 @@
+{
+  "checkedAt": "2026-12-01T19:54:47.935644+00:00",
+  "localDate": "2026-12-02",
+  "timezone": "Asia/Jakarta",
+  "stage": "Vercel-compatible source prepared and checked locally; not cloud deployed or verified",
+  "changes": [
+    "Remote libSQL web adapter; local SQLite retained; missing/unsafe Vercel configuration fails closed.",
+    "Express asynchronous errors, proxy HTTPS cookies/origin boundary, transactional session rotation and cancellation race protection.",
+    "Pinned Node26, generated public-only assets, compiled Tailwind and local Lucide; development CDNs removed.",
+    "Database startup rejection is cleared for a later attempt; concurrent initial callers share one attempt; no local fallback on Vercel.",
+    "Vercel build/install settings, upload exclusions, empty environment template and deployment/database guides."
+  ],
+  "checks": {
+    "syntaxAndWhitespace": "npm run check, node --check lib/database.js, git diff --check: exit0",
+    "automatedTests": {
+      "passed": 46,
+      "failed": 0,
+      "skipped": 0,
+      "log": "final-tests.log"
+    },
+    "cleanInstallation": {
+      "passed": true,
+      "temporaryCopyRemoved": true,
+      "lifecycleScriptsDisabled": true,
+      "lockfileUsed": true,
+      "testsPassed": 46,
+      "publicMatchesMain": true,
+      "databaseCreated": false,
+      "note": "Offline first attempt lacked cached vary1.1.2; normal pinned-registry install succeeded. Log retained."
+    },
+    "runtimeAudit": {
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "dependencies": {
+        "prod": 82,
+        "dev": 70,
+        "optional": 10,
+        "peer": 0,
+        "peerOptional": 0,
+        "total": 160
+      }
+    },
+    "vercelConfigSchema": "Direct Draft7 validation against saved official schema passes. This does not claim the entire upstream schema passes meta-validation.",
+    "independentReview": "One initialization-recovery finding corrected; narrow follow-up found no issues. Main inspected changed lines.",
+    "regression": "With injected factory and old cached-rejection logic, next health request returned500 instead of200; fixed version passed. Repeated missing-config requests remain500 and create no file.",
+    "http": [
+      {
+        "route": "/",
+        "status": 200,
+        "contentType": "text/html; charset=UTF-8",
+        "matchesPublic": true,
+        "sha256": "c4058123b412aa798b7edc9df1c50a2b24e8119d8873017cb2e7e9152670a963"
+      },
+      {
+        "route": "/index.html",
+        "status": 200,
+        "contentType": "text/html; charset=UTF-8",
+        "matchesPublic": true,
+        "sha256": "c4058123b412aa798b7edc9df1c50a2b24e8119d8873017cb2e7e9152670a963"
+      },
+      {
+        "route": "/project.js",
+        "status": 200,
+        "contentType": "application/javascript; charset=UTF-8",
+        "matchesPublic": true,
+        "sha256": "70f793950af9b6180e9f91b45ed419c5c40f2fbb4a0dbd2892b37700218879d4"
+      },
+      {
+        "route": "/redesign.css",
+        "status": 200,
+        "contentType": "text/css; charset=UTF-8",
+        "matchesPublic": true,
+        "sha256": "16a2be00e314891379df659983c90b22c2b37366d4babbae8f7346c42f28afeb"
+      },
+      {
+        "route": "/assets/tailwind.css",
+        "status": 200,
+        "contentType": "text/css; charset=UTF-8",
+        "matchesPublic": true,
+        "sha256": "b60dedcbde904143dbe75c54769d88beebe40f08b334c0098b107a8eb114ac0f"
+      },
+      {
+        "route": "/assets/vendor/lucide-0.468.0.min.js",
+        "status": 200,
+        "contentType": "application/javascript; charset=UTF-8",
+        "matchesPublic": true,
+        "sha256": "3411692820cb8d47543f69496aa25fd603a358f4498046f41c508a5a3342210e"
+      },
+      {
+        "route": "/assets/vendor/three-r169.module.min.js",
+        "status": 200,
+        "contentType": "application/javascript; charset=UTF-8",
+        "matchesPublic": true,
+        "sha256": "f7cee3c7533449a1505cc12cb5128b89e3d4fd3d7ea62b05f9f5464a217472ee"
+      },
+      {
+        "route": "/assets/aircraft-viewer.js",
+        "status": 200,
+        "contentType": "application/javascript; charset=UTF-8",
+        "matchesPublic": true,
+        "sha256": "1d881be93745d7cca2d7b52bfae0065e4fdbb4bd1085107863c0fb1a9fa4e1cf"
+      },
+      {
+        "route": "/assets/locale.js",
+        "status": 200,
+        "contentType": "application/javascript; charset=UTF-8",
+        "matchesPublic": true,
+        "sha256": "75fbbbb7e6300ef0223502665b1f39c0fcf40755c1650b57525976f9b0c3379d"
+      },
+      {
+        "route": "/assets/bali.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "matchesPublic": true,
+        "sha256": "0f2c1ece2415782121488dfffb04a4bae09f3fd362cee91fdefc3fdeccd7bd18"
+      },
+      {
+        "route": "/assets/labuan-bajo.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "matchesPublic": true,
+        "sha256": "28f2d3b1a269522b446f69224a1da6a7c13c23d9a0162103c27cd2ea09f51d6b"
+      },
+      {
+        "route": "/assets/raja-ampat.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "matchesPublic": true,
+        "sha256": "bae05c4836056339875f5adf6d53e3cd456203797de1f665354603c44f3d4186"
+      },
+      {
+        "route": "/server.js",
+        "status": 404
+      },
+      {
+        "route": "/lib/database.js",
+        "status": 404
+      },
+      {
+        "route": "/nusawing.db",
+        "status": 404
+      },
+      {
+        "route": "/package.json",
+        "status": 404
+      },
+      {
+        "route": "/.env",
+        "status": 404
+      },
+      {
+        "route": "/.env.example",
+        "status": 404
+      },
+      {
+        "route": "/api/health",
+        "status": 200,
+        "cacheControl": "no-store",
+        "scope": "local in-memory initialization only"
+      }
+    ],
+    "browser": {
+      "engine": "OpenBot embedded Chromium",
+      "server": "Final production public output and new backend, isolated in-memory database at loopback4175; final clean preview4173 checked afterward.",
+      "desktop": {
+        "requestedWidth": 1366,
+        "clientWidth": 1351,
+        "documentWidth": 1351,
+        "renderedIcons": 89,
+        "unrenderedIcons": 0,
+        "externalAssetRequests": 0,
+        "aircraft": "liveWebGLready"
+      },
+      "mobile": {
+        "requestedWidth": 320,
+        "clientWidth": 305,
+        "documentWidth": 305,
+        "languages": [
+          "en",
+          "id"
+        ],
+        "outsideNavbarControls": 0,
+        "navbarTargetsBelow44px": 0,
+        "unrenderedIcons": 0,
+        "externalAssetRequests": 0,
+        "idPersistsAfterReload": true,
+        "restoredToEnglish": true,
+        "reducedMotion": true
+      },
+      "menus": "Desktop Offers/My bookings selection; mobile Offers/Bookings panels; Help and auth dialogs opened; Escape closed; no forms submitted.",
+      "header": {
+        "scrolled": true,
+        "background": "rgba(247,245,241,0.86)",
+        "backdropFilter": "blur(20px)"
+      },
+      "aircraft": {
+        "pointerOutline": "none",
+        "pointerMode": "pointer",
+        "keyboardOutline": "solid",
+        "ArrowRightTargetYawBefore": 0.4200000883427407,
+        "ArrowRightTargetYawAfter": 0.5800000883427407,
+        "HomeTarget": {
+          "yaw": 0.42,
+          "pitch": -0.07
+        },
+        "note": "Prior trusted hold-drag/fallback correction remains unchanged by source hash; this pass checks compiled-output pointer/keyboard presentation."
+      },
+      "testHarnessCorrections": "One invalid Help selector and one ambiguous Help target refused; corrected unique target succeeded. Scrolled header was reread after its actual animation frame/transition reached blur20px.",
+      "finalPreview": {
+        "url": "http://127.0.0.1:4173/",
+        "health": 200,
+        "cache": "no-store",
+        "signedOut": true,
+        "lang": "en",
+        "aircraft": "ready",
+        "externalAssets": 0,
+        "http": [
+          {
+            "route": "/",
+            "status": 200,
+            "matchesPublic": true
+          },
+          {
+            "route": "/redesign.css",
+            "status": 200,
+            "matchesPublic": true
+          },
+          {
+            "route": "/project.js",
+            "status": 200,
+            "matchesPublic": true
+          },
+          {
+            "route": "/assets/tailwind.css",
+            "status": 200,
+            "matchesPublic": true
+          },
+          {
+            "route": "/assets/aircraft-viewer.js",
+            "status": 200,
+            "matchesPublic": true
+          }
+        ]
+      }
+    }
+  },
+  "native": {
+    "path": "/home/kiki/Prototypes/NusaWing.figcraft",
+    "sha256": "060246a2d179c9d72a6f3da44bdc13315ce4e4020212b555bb0b2babb8feaaa7",
+    "changedForHosting": false,
+    "priorVerifiedScreens": 208,
+    "priorBilingualDesktopMobileQA": "FINAL-QA-20261201.json",
+    "interactionLimit": "Linked captured aircraft views; continuous WebGL belongs to the app."
+  },
+  "sourceManifest": {
+    ".env.example": {
+      "sha256": "f24aa8bd18a4ccf9de67a2fb1617443447a610915cd4c4dd1ad191ae631a5f8b",
+      "bytes": 475
+    },
+    ".gitignore": {
+      "sha256": "94e718f7c6d09c534a9b7c0d21411fb8dbf981e02f6e2a43a9b1abfe3119b0bf",
+      "bytes": 332
+    },
+    ".vercelignore": {
+      "sha256": "1ee66d2d37ddcec0d5545dd878bc6ce6f1cddb413468e89f318878eff8690fb3",
+      "bytes": 188
+    },
+    "README.md": {
+      "sha256": "e34e5dca880695bd102b9ecf1f7edf2fb2bb3f9d778dadb4d08f613fb796ec3f",
+      "bytes": 5685
+    },
+    "artifacts/design/AIRCRAFT-FOCUS-QA-20261202.json": {
+      "sha256": "9c567b25171a81dd6b56c03b52ccc988742c4479521fb527267d667a6531b4de",
+      "bytes": 4214
+    },
+    "artifacts/design/FINAL-QA-20261201.json": {
+      "sha256": "5749066d479931dd792f9e2485b5af9eaef68f9de67e97b7d90bc994746a3d10",
+      "bytes": 6532
+    },
+    "artifacts/design/NusaWing.figcraft": {
+      "sha256": "060246a2d179c9d72a6f3da44bdc13315ce4e4020212b555bb0b2babb8feaaa7",
+      "bytes": 2752094
+    },
+    "assets/ATTRIBUTION.md": {
+      "sha256": "fba9cb3a8b32e4804afa9a09e779f225853ab4481eb6efa5d74310c4670fa15d",
+      "bytes": 2186
+    },
+    "assets/aircraft-viewer.js": {
+      "sha256": "1d881be93745d7cca2d7b52bfae0065e4fdbb4bd1085107863c0fb1a9fa4e1cf",
+      "bytes": 17325
+    },
+    "assets/bali.jpg": {
+      "sha256": "0f2c1ece2415782121488dfffb04a4bae09f3fd362cee91fdefc3fdeccd7bd18",
+      "bytes": 215083
+    },
+    "assets/labuan-bajo.jpg": {
+      "sha256": "28f2d3b1a269522b446f69224a1da6a7c13c23d9a0162103c27cd2ea09f51d6b",
+      "bytes": 168304
+    },
+    "assets/locale.js": {
+      "sha256": "75fbbbb7e6300ef0223502665b1f39c0fcf40755c1650b57525976f9b0c3379d",
+      "bytes": 27415
+    },
+    "assets/nusawing-plane.png": {
+      "sha256": "8e230bdad059a28523620b8fdf96a8866322d4dfbd19af560fb48666d70ed443",
+      "bytes": 957120
+    },
+    "assets/nusawing-sky.jpg": {
+      "sha256": "b7be92ff7cb5bc19f8921d322bcdf2f76d75da16233dc2a16961a0dfb2203515",
+      "bytes": 148254
+    },
+    "assets/raja-ampat.jpg": {
+      "sha256": "bae05c4836056339875f5adf6d53e3cd456203797de1f665354603c44f3d4186",
+      "bytes": 140887
+    },
+    "assets/vendor/THREE-LICENSE.txt": {
+      "sha256": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454",
+      "bytes": 1081
+    },
+    "assets/vendor/THREE-PROVENANCE.json": {
+      "sha256": "28d614a543eec63fa40a004bf497270e07905801ccffd43a2e9b3a5395c03559",
+      "bytes": 563
+    },
+    "assets/vendor/three-r169.module.min.js": {
+      "sha256": "f7cee3c7533449a1505cc12cb5128b89e3d4fd3d7ea62b05f9f5464a217472ee",
+      "bytes": 687458
+    },
+    "docs/database-deployment.md": {
+      "sha256": "ae0af2bb0cf784fa1e9a7f731140a540a688e905db73336f3d018f4722c751f9",
+      "bytes": 7525
+    },
+    "docs/desktop-search.png": {
+      "sha256": "a36f34cb0e26778bdf3377e3b93fe22f69a4aedcecfed3c3022d0b9d6d6fbb2f",
+      "bytes": 423732
+    },
+    "docs/figcraft-prototype.md": {
+      "sha256": "668375ab68659d0e803982c0326d2b9599a084aab534ff3cfe88ba5e97d9c7e2",
+      "bytes": 11561
+    },
+    "docs/frontend-redesign.md": {
+      "sha256": "d66af12691582342a0a0286c86f9dc41e28a69f474ca8276e306ef446efb87fd",
+      "bytes": 9567
+    },
+    "docs/localization-update.md": {
+      "sha256": "56ccb6013da51a420d28a500c1f123bc8c4a6464fc2252473e3a904a0399d005",
+      "bytes": 1211
+    },
+    "docs/mobile-polish-verification.json": {
+      "sha256": "a4f98e30171a4454927494190e57ad05e31b8874d197515e4b6c3ebc3f95b456",
+      "bytes": 614
+    },
+    "docs/mobile-search.png": {
+      "sha256": "4e6975087665edbd1e5e9ccf5109149304de9a852b06bb91a844fa31b32ae034",
+      "bytes": 326726
+    },
+    "docs/mobile-viewport.png": {
+      "sha256": "a660f2fddf88d98f51730c58551c4be0cace98f110be1c821a8d446c2b68bea8",
+      "bytes": 114930
+    },
+    "docs/ui-preview.svg": {
+      "sha256": "e284fc85dc0ca7e9583cba4bd6e67ad23b9142dc90d28940df2623d99d0b373b",
+      "bytes": 7476
+    },
+    "docs/vercel-deployment.md": {
+      "sha256": "c42a8b89b44de84892e94b891c7a4ebd7da40c67fc2d83a6ed51ca4398f74a1e",
+      "bytes": 4961
+    },
+    "docs/verification.md": {
+      "sha256": "e45587e38cf370d5d9009cbfa2dc6dadd8b13ed6fb8c7e2cd81ff98e4808dd73",
+      "bytes": 2154
+    },
+    "index.html": {
+      "sha256": "c4058123b412aa798b7edc9df1c50a2b24e8119d8873017cb2e7e9152670a963",
+      "bytes": 46130
+    },
+    "lib/database.js": {
+      "sha256": "6c97a6e7d4552c43614d9f3ae7b48ee008f073c83b8eac1cfeff66b16999dfaf",
+      "bytes": 4222
+    },
+    "package-lock.json": {
+      "sha256": "9491ec29ba5a7032c76811c9bb1372e905798b5cbdfea4bc772d0c5d426dfdb7",
+      "bytes": 71833
+    },
+    "package.json": {
+      "sha256": "697c224a41bed983dbe5eb6da766ad5ffbf868e3b0530c3dd46d269185ea2402",
+      "bytes": 795
+    },
+    "project.js": {
+      "sha256": "70f793950af9b6180e9f91b45ed419c5c40f2fbb4a0dbd2892b37700218879d4",
+      "bytes": 87151
+    },
+    "redesign.css": {
+      "sha256": "16a2be00e314891379df659983c90b22c2b37366d4babbae8f7346c42f28afeb",
+      "bytes": 34770
+    },
+    "scripts/build.mjs": {
+      "sha256": "b52d51a6efda7f381e2759decb9bc4b9f16aca9d901d3fceffdcc8884a988c9c",
+      "bytes": 2277
+    },
+    "server.js": {
+      "sha256": "fffc4a04411241d35910e51d479854097a204e641e3f58c514ade826d9253869",
+      "bytes": 12324
+    },
+    "styles/tailwind.css": {
+      "sha256": "cc1a7ad0d019ddb1d32d0ecb588ba0ac26ce41d8625dd6c366348b25f83a28ec",
+      "bytes": 59
+    },
+    "tailwind.config.cjs": {
+      "sha256": "61d0914325edac8ca56544158ebf3c4ecfd1eb3a5c450a478787e56b018065a7",
+      "bytes": 530
+    },
+    "tests/aircraft-controls.test.js": {
+      "sha256": "d253f7559b82b052694373887dfb1496922d7b32ab9624698e97441a03863009",
+      "bytes": 7163
+    },
+    "tests/api.test.js": {
+      "sha256": "622d32f1a4ec8e6eeb76a64a2845128b8cc1965014d04c8a9aa7c69b80e31ecd",
+      "bytes": 17714
+    },
+    "tests/app-fixture.js": {
+      "sha256": "50aed3b070dc505eff21491e3dfd8437e122229022ad0701a4450c59abc59fb9",
+      "bytes": 2943
+    },
+    "tests/build.test.js": {
+      "sha256": "8ec18137f901d7e0508b0d3ab1a1102662ed0a60feb17eadd9e52a207ef86485",
+      "bytes": 2582
+    },
+    "tests/database.test.js": {
+      "sha256": "0b41c008caef3939b86cb0a61db554535be2521c2c8a3066549e46d49c5da93e",
+      "bytes": 6849
+    },
+    "tests/locale.test.js": {
+      "sha256": "1d1985e22a0fd66a2c7b007f026ab5cbafecf50df68a6930ae102a28e82a5d9c",
+      "bytes": 14121
+    },
+    "tests/travel-tools.test.js": {
+      "sha256": "0cae7e749007c32cd523a85b6d5c75aeabd09c90362a86dfb37d36acfaf2ddfc",
+      "bytes": 8843
+    },
+    "vercel.json": {
+      "sha256": "3ef75457b203e24653de250b13cc9989aa2b7a8e0a4e08d462a988ff36aa8b5c",
+      "bytes": 727
+    }
+  },
+  "cloudRequirements": {
+    "projectLink": "Not configured; earlier actual vercel build stopped project_settings_required; no link/pull/yes/login/deploy performed.",
+    "requiredServerVariables": [
+      "TURSO_DATABASE_URL",
+      "TURSO_AUTH_TOKEN"
+    ],
+    "database": "libSQL-compatible remote endpoint/token; no credentials provisioned or database contacted.",
+    "existingLocalData": "Not uploaded or migrated."
+  },
+  "limitations": [
+    "No actual Vercel build/invocation or live remote database authentication/persistence verified.",
+    "Local SQLite/API tests and injected remote SDK contract checks are not hosted-database proof.",
+    "Health confirms initial database setup, not continuous availability.",
+    "No load test, cold-start latency, hosted smoothness, physical-phone, screen-reader or broad-browser certification.",
+    "Flights, prices, payments, refunds and e-tickets remain simulations.",
+    "No account/resource creation, remote migration, commit, push, publication or deployment."
+  ],
+  "writes": "App/build/config/docs/test changes, generated public output, temporary clean installation and disposable test databases(cleaned), local evidence/screenshots, refreshed delivery ZIP/checksums, continuity notes. Final isolated in-memory preview4173 remains; temporary4174/4175 and old preview processes stopped."
+}

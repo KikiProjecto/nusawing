@@ -130,6 +130,33 @@ const PROMOS = [
 // ==========================================
 // 2. APPLICATION STATE
 // ==========================================
+function readStoredArray(key) {
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) return [];
+    const value = JSON.parse(window.localStorage.getItem(key) || '[]');
+    return Array.isArray(value) ? value : [];
+  } catch {
+    return [];
+  }
+}
+function removeStoredValue(key) {
+  try { window.localStorage?.removeItem(key); } catch { /* Optional legacy storage may be unavailable. */ }
+}
+
+const AIRPORT_CODES = new Set(AIRPORTS.map(airport => airport.code));
+const sanitizeRecentRoutes = value => {
+  const seen = new Set();
+  return value.flatMap(item => {
+    const origin = typeof item?.origin === 'string' ? item.origin.toUpperCase() : '';
+    const dest = typeof item?.dest === 'string' ? item.dest.toUpperCase() : '';
+    const key = `${origin}-${dest}`;
+    if (!AIRPORT_CODES.has(origin) || !AIRPORT_CODES.has(dest) || origin === dest || seen.has(key)) return [];
+    seen.add(key);
+    return [{ origin, dest }];
+  }).slice(0, 4);
+};
+const sanitizeFavoriteDestinations = value => [...new Set(value.filter(code => typeof code === 'string').map(code => code.toUpperCase()).filter(code => AIRPORT_CODES.has(code)))].slice(0, 4);
+
 let state = {
   tripType: 'oneway',
   origin: 'CGK',
@@ -145,8 +172,17 @@ let state = {
   generatedFlights: [],
   currentUser: null,
   bookings: [],
-  activeBookingDraft: null
+  activeBookingDraft: null,
+  compareFlights: [],
+  recentRoutes: sanitizeRecentRoutes(readStoredArray('nusawing_recent_routes')),
+  favoriteDestinations: sanitizeFavoriteDestinations(readStoredArray('nusawing_favorite_destinations'))
 };
+
+const DESTINATION_SHORTLIST = [
+  { code: 'DPS', name: 'Bali', note: 'Ritme pulau' },
+  { code: 'LBJ', name: 'Labuan Bajo', note: 'Timur yang tenang' },
+  { code: 'SOQ', name: 'Raja Ampat', note: 'Gerbang Sorong' }
+];
 
 async function apiRequest(path, options = {}) {
   const response = await fetch(path, {
@@ -168,8 +204,8 @@ async function hydrateFromApi() {
     state.currentUser = null;
     state.bookings = [];
   }
-  localStorage.removeItem('nusawing_user');
-  localStorage.removeItem('nusawing_bookings');
+  removeStoredValue('nusawing_user');
+  removeStoredValue('nusawing_bookings');
   updateAuthUI();
   updateBookingBadge();
   renderBookingsList();
@@ -193,6 +229,108 @@ function localDate(date = new Date()) {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 }
 
+const surfaceAnimations = new WeakMap();
+function animateSurface(element) {
+  if (!element?.animate) return;
+  surfaceAnimations.get(element)?.cancel();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const animation = element.animate(
+    [{ opacity: .35, transform: 'translateY(6px)' }, { opacity: 1, transform: 'translateY(0)' }],
+    { duration: 220, easing: 'cubic-bezier(.2,.8,.2,1)' }
+  );
+  surfaceAnimations.set(element, animation);
+}
+
+function persistTravelPrefs() {
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) return;
+    window.localStorage.setItem('nusawing_recent_routes', JSON.stringify(sanitizeRecentRoutes(state.recentRoutes)));
+    window.localStorage.setItem('nusawing_favorite_destinations', JSON.stringify(sanitizeFavoriteDestinations(state.favoriteDestinations)));
+  } catch {
+    // Preferences are optional; a blocked or full storage must not block search.
+  }
+}
+
+function routeKey(origin = state.origin, dest = state.dest) {
+  return `${origin}-${dest}`;
+}
+
+function rememberRoute(origin = state.origin, dest = state.dest) {
+  if (!AIRPORT_CODES.has(origin) || !AIRPORT_CODES.has(dest) || origin === dest) return;
+  state.recentRoutes = sanitizeRecentRoutes([{ origin, dest }, ...state.recentRoutes]);
+  persistTravelPrefs();
+  renderTravelTools();
+}
+
+function applyRecentRoute(origin, dest) {
+  if (!AIRPORT_CODES.has(origin) || !AIRPORT_CODES.has(dest) || origin === dest) return;
+  applyQuickRoute(origin, dest);
+}
+
+function toggleFavoriteDestination(code) {
+  if (!AIRPORT_CODES.has(code)) return;
+  if (state.favoriteDestinations.includes(code)) state.favoriteDestinations = state.favoriteDestinations.filter(item => item !== code);
+  else state.favoriteDestinations = [code, ...state.favoriteDestinations].slice(0, 4);
+  persistTravelPrefs();
+  renderTravelTools();
+  showToast(state.favoriteDestinations.includes(code) ? 'Destinasi disimpan ke daftar favorit.' : 'Destinasi dihapus dari daftar favorit.', 'info');
+}
+
+function renderTravelTools() {
+  const recent = document.getElementById('recent-routes');
+  const favorites = document.getElementById('favorite-destinations');
+  if (!recent || !favorites) return;
+  const activeFavorite = favorites.contains(document.activeElement) ? document.activeElement.getAttribute('onclick') : null;
+  recent.innerHTML = state.recentRoutes.length
+    ? state.recentRoutes.map(item => `<button type="button" class="route-chip" onclick="applyRecentRoute('${escapeHTML(item.origin)}','${escapeHTML(item.dest)}')"><i data-lucide="arrow-right-left" aria-hidden="true"></i>${escapeHTML(item.origin)} → ${escapeHTML(item.dest)}</button>`).join('')
+    : '<span class="route-chip-empty">Belum ada rute tersimpan. Cari penerbangan untuk memulainya.</span>';
+  favorites.innerHTML = DESTINATION_SHORTLIST.map(item => {
+    const active = state.favoriteDestinations.includes(item.code);
+    return `<button type="button" class="favorite-chip ${active ? 'is-favorite' : ''}" aria-pressed="${active}" onclick="toggleFavoriteDestination('${item.code}')"><i data-lucide="${active ? 'heart' : 'bookmark'}" aria-hidden="true"></i><span>${item.name}</span><small>${item.note}</small></button>`;
+  }).join('');
+  lucide.createIcons();
+  if (activeFavorite) {
+    [...favorites.querySelectorAll('button')].find(button => button.getAttribute('onclick') === activeFavorite)?.focus({ preventScroll: true });
+  }
+}
+
+function initAircraftFallback() {
+  const viewer = document.getElementById('aircraft-viewer');
+  const fallback = viewer?.querySelector('.aircraft-fallback');
+  if (!viewer || !fallback) return;
+  viewer.tabIndex = viewer.dataset.aircraftState === 'ready' ? -1 : 0;
+  viewer.setAttribute('role', 'img');
+  viewer.setAttribute('aria-keyshortcuts', 'ArrowLeft ArrowRight ArrowUp ArrowDown Home');
+  let startX = null;
+  let rotation = -8;
+  const moduleReady = () => viewer.dataset.aircraftState === 'ready';
+  const setRotation = value => {
+    rotation = Math.max(-28, Math.min(28, value));
+    fallback.style.setProperty('--fallback-rotation', `${rotation}deg`);
+  };
+  viewer.addEventListener('pointerdown', event => {
+    if (moduleReady() || event.target.closest?.('button, a, input, select, textarea, [role="button"]')) return;
+    startX = event.clientX;
+    viewer.setPointerCapture?.(event.pointerId);
+  });
+  viewer.addEventListener('pointermove', event => {
+    if (moduleReady() || startX === null) return;
+    const delta = (event.clientX - startX) * 0.18;
+    startX = event.clientX;
+    setRotation(rotation + delta);
+  });
+  viewer.addEventListener('pointerup', () => { startX = null; });
+  viewer.addEventListener('pointercancel', () => { startX = null; });
+  viewer.addEventListener('keydown', event => {
+    if (moduleReady() || event.target !== viewer || event.altKey || event.ctrlKey || event.metaKey) return;
+    const delta = { ArrowLeft: -4, ArrowRight: 4, ArrowUp: -4, ArrowDown: 4 }[event.key];
+    if (event.key === 'Home' || delta) {
+      event.preventDefault();
+      setRotation(event.key === 'Home' ? -8 : rotation + delta);
+    }
+  });
+}
+
 // ==========================================
 // 3. INITIALIZATION
 // ==========================================
@@ -213,6 +351,8 @@ document.addEventListener('DOMContentLoaded', () => {
   populateAirportSelects();
   renderAirlineFilters();
   renderPromoCards();
+  renderTravelTools();
+  initAircraftFallback();
   updateAuthUI();
   updateBookingBadge();
   triggerFlightSearch();
@@ -338,6 +478,7 @@ function togglePaxPopover(force) {
   }
   const open = !pop.classList.contains('hidden');
   document.getElementById('pax-toggle').setAttribute('aria-expanded', String(open));
+  if (open) animateSurface(pop);
   if (open) pop.querySelector('button')?.focus();
   else document.getElementById('pax-toggle').focus();
 }
@@ -470,19 +611,22 @@ function triggerFlightSearch() {
       seatsLeft: 4 + ((idx * 3) % 11)
     };
   });
+  const comparedIds = new Set(state.compareFlights.map(flight => flight.id));
+  state.compareFlights = state.generatedFlights.filter(flight => comparedIds.has(flight.id)).slice(0, 2);
 
   document.getElementById('route-title').textContent = `${origObj.city} (${origObj.code}) → ${destObj.city} (${destObj.code})`;
   document.getElementById('trip-badge').textContent = state.tripType === 'oneway' ? 'Sekali Jalan' : 'Pulang-Pergi';
   const totalPax = state.pax.adult + state.pax.child + state.pax.infant;
   document.getElementById('route-subtitle').textContent = `${formatDateIndo(state.departDate)} • ${totalPax} Penumpang • Kelas ${state.cabin}`;
 
+  rememberRoute(state.origin, state.dest);
   renderFlightsList();
 }
 
 function formatDateIndo(isoStr) {
   if (!isoStr) return '-';
   const d = new Date(isoStr + 'T00:00:00');
-  return d.toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+  return d.toLocaleDateString(window.NusaWingLocale?.locale || 'id-ID', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
 }
 
 function renderAirlineFilters() {
@@ -548,8 +692,71 @@ function resetFilters() {
   showToast('Filter jadwal direset', 'info');
 }
 
-function renderFlightsList() {
+function toggleCompareFlight(flightId) {
+  const flight = state.generatedFlights.find(item => item.id === flightId);
+  if (!flight) return;
+  const selected = state.compareFlights.some(item => item.id === flightId);
+  if (selected) {
+    state.compareFlights = state.compareFlights.filter(item => item.id !== flightId);
+  } else if (state.compareFlights.length >= 2) {
+    showToast('Bandingkan maksimal dua penerbangan.', 'info');
+    return;
+  } else {
+    state.compareFlights = [...state.compareFlights, flight];
+  }
+  renderFlightsList(true);
+}
+
+function clearCompareFlights() {
+  state.compareFlights = [];
+  renderFlightsList(true);
+}
+
+function renderCompareDrawer() {
+  const drawer = document.getElementById('compare-drawer');
+  if (!drawer) return;
+  if (!state.compareFlights.length) {
+    drawer.innerHTML = '';
+    return;
+  }
+  const cards = state.compareFlights.map(flight => `
+    <div class="compare-item">
+      <div>
+        <strong>${escapeHTML(flight.airline.name)}</strong>
+        <small>${escapeHTML(flight.flightNum)} · ${escapeHTML(flight.depTime)}–${escapeHTML(flight.arrTime)} · ${escapeHTML(flight.durationText)}</small>
+      </div>
+      <button type="button" class="compare-remove" aria-label="Hapus ${escapeHTML(flight.flightNum)} dari perbandingan" onclick="toggleCompareFlight('${escapeHTML(flight.id)}')"><i data-lucide="x" aria-hidden="true"></i></button>
+    </div>`).join('');
+  const table = state.compareFlights.length === 2 ? `
+    <table class="compare-table">
+      <caption class="sr-only">Perbandingan dua penerbangan simulasi</caption>
+      <thead><tr><th scope="col">Detail</th>${state.compareFlights.map(flight => `<th scope="col">${escapeHTML(flight.airline.name)}</th>`).join('')}</tr></thead>
+      <tbody>
+        <tr><th scope="row">Rute</th>${state.compareFlights.map(flight => `<td>${escapeHTML(flight.origin.code)} → ${escapeHTML(flight.dest.code)}</td>`).join('')}</tr>
+        <tr><th scope="row">Waktu</th>${state.compareFlights.map(flight => `<td>${escapeHTML(flight.depTime)}–${escapeHTML(flight.arrTime)}</td>`).join('')}</tr>
+        <tr><th scope="row">Durasi</th>${state.compareFlights.map(flight => `<td>${escapeHTML(flight.durationText)}</td>`).join('')}</tr>
+        <tr><th scope="row">Transit</th>${state.compareFlights.map(flight => `<td>${flight.transit === 0 ? 'Langsung' : '1 transit'}</td>`).join('')}</tr>
+        <tr><th scope="row">Harga simulasi</th>${state.compareFlights.map(flight => `<td><strong>${formatIDR(state.tripType === 'roundtrip' ? flight.pricePerAdult * 1.92 : flight.pricePerAdult)}</strong></td>`).join('')}</tr>
+      </tbody>
+    </table>` : '<p class="compare-hint">Pilih satu penerbangan lagi untuk melihat perbandingan berdampingan.</p>';
+  drawer.innerHTML = `
+    <section class="compare-drawer-panel" aria-labelledby="compare-heading">
+      <div>
+        <div class="journey-tool-heading"><span class="tool-kicker" id="compare-heading">BANDINGKAN PENERBANGAN · ${state.compareFlights.length}/2</span><i data-lucide="columns-2" aria-hidden="true"></i></div>
+        <div class="compare-drawer-list">${cards}</div>
+        ${table}
+      </div>
+      <div class="compare-actions">
+        <button type="button" onclick="clearCompareFlights()">Bersihkan</button>
+        <button type="button" class="primary" onclick="revealFlightResults()">Kembali ke jadwal</button>
+      </div>
+    </section>`;
+  lucide.createIcons();
+}
+
+function renderFlightsList(restoreComparisonFocus = false) {
   const container = document.getElementById('flight-list-container');
+  const activeAction = restoreComparisonFocus ? document.activeElement?.getAttribute('onclick') : null;
   let list = state.generatedFlights.filter(f => {
     const matchAirline = state.selectedAirlines.includes(f.airline.id);
     const matchTransit = state.selectedTransits.includes(f.transit);
@@ -573,6 +780,8 @@ function renderFlightsList() {
       </div>
     `;
     lucide.createIcons();
+    renderCompareDrawer();
+    restoreComparisonControl(activeAction);
     return;
   }
 
@@ -581,9 +790,9 @@ function renderFlightsList() {
     const displayPrice = state.tripType === 'roundtrip' ? f.pricePerAdult * 1.92 : f.pricePerAdult;
 
     return `
-      <div class="bg-white rounded-2xl border border-slate-200 hover:border-tealbrand/60 shadow-sm hover:shadow-md transition overflow-hidden">
-        <div class="p-4 sm:p-5 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
-          <div class="flex items-center gap-3.5 md:w-64 shrink-0">
+      <div class="flight-result bg-white rounded-2xl border border-slate-200 transition">
+        <div class="flight-row p-4 sm:p-5 items-stretch md:items-center">
+          <div class="flight-airline flex items-center gap-3.5 shrink-0">
             <div class="airline-mark w-14 h-14 rounded-xl bg-surface flex items-center justify-center shrink-0" aria-hidden="true">
               ${f.airline.logoSvg}
             </div>
@@ -594,7 +803,7 @@ function renderFlightsList() {
             </div>
           </div>
 
-          <div class="flex-1 flex items-center justify-between sm:justify-center gap-4 py-2 border-y md:border-y-0 border-slate-100">
+          <div class="flight-schedule flex-1 flex items-center justify-between sm:justify-center gap-4 py-2 border-y md:border-y-0 border-slate-100">
             <div class="text-center">
               <p class="text-lg sm:text-xl font-extrabold text-charcoal-900">${f.depTime}</p>
               <p class="text-xs font-bold text-slate-500">${f.origin.code} <span class="text-[10px] text-slate-400">${f.origin.tz}</span></p>
@@ -617,15 +826,16 @@ function renderFlightsList() {
             </div>
           </div>
 
-          <div class="flex md:flex-col items-center md:items-end justify-between gap-2 md:w-48 shrink-0">
+          <div class="flight-price flex md:flex-col items-center md:items-end justify-between gap-2 shrink-0">
             <div class="md:text-right">
               <p class="text-lg sm:text-xl font-extrabold text-coral">${formatIDR(displayPrice)}<span class="text-[11px] font-semibold text-slate-400">${roundTripNote}</span></p>
               <p class="text-[11px] text-emerald-600 font-bold flex items-center md:justify-end gap-1">
                 <i data-lucide="luggage" class="w-3 h-3"></i> ${f.airline.baggage}
               </p>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flight-actions flex items-center gap-2">
               <button onclick="openFlightDetail('${f.id}')" class="px-3 py-2 rounded-xl bg-surface hover:bg-slate-200 text-charcoal-900 text-xs font-bold transition">Detail</button>
+              <button type="button" onclick="toggleCompareFlight('${f.id}')" aria-controls="compare-drawer" aria-pressed="${state.compareFlights.some(item => item.id === f.id)}" class="compare-toggle ${state.compareFlights.some(item => item.id === f.id) ? 'is-selected' : ''}"><i data-lucide="${state.compareFlights.some(item => item.id === f.id) ? 'check' : 'columns-2'}" aria-hidden="true"></i>${state.compareFlights.some(item => item.id === f.id) ? 'Dipilih' : 'Bandingkan'}</button>
               <button onclick="startBookingFlow('${f.id}')" class="px-4 py-2 rounded-xl bg-tealbrand hover:bg-tealbrand-dark text-white text-xs font-extrabold shadow-sm transition">Pilih</button>
             </div>
           </div>
@@ -635,6 +845,15 @@ function renderFlightsList() {
   }).join('');
 
   lucide.createIcons();
+  renderCompareDrawer();
+  restoreComparisonControl(activeAction);
+}
+
+function restoreComparisonControl(action) {
+  if (!action) return;
+  const controls = [...document.querySelectorAll('#flight-list-container button[onclick], #compare-drawer button[onclick]')];
+  const nextControl = controls.find(button => button.getAttribute('onclick') === action) || controls.find(button => button.getAttribute('onclick')?.startsWith('toggleCompareFlight'));
+  nextControl?.focus({ preventScroll: true });
 }
 
 function openFlightDetail(flightId) {
@@ -947,6 +1166,7 @@ function renderBookingStep(step) {
     `;
   }
   lucide.createIcons();
+  if (!previousControl?.match(/^(toggleSeat|toggleAddon|selectPaymentMethod|applyBookingPromo)/)) animateSurface(body);
   const sameControl = previousControl && [...body.querySelectorAll('button[onclick]')].find(button => button.getAttribute('onclick') === previousControl);
   if (sameControl) sameControl.focus({ preventScroll: true });
   else {
@@ -1163,7 +1383,7 @@ function openETicketModal(bookingCode) {
             ${b.paxList.map((p, i) => `
               <div class="px-4 py-2.5 bg-white flex items-center justify-between text-xs">
                 <div>
-                  <span class="font-extrabold text-charcoal-900">${i + 1}. ${escapeHTML(p.title)} ${escapeHTML(p.name)}</span>
+                  <span class="font-extrabold text-charcoal-900">${i + 1}. <span>${escapeHTML(p.title)}</span> <span data-i18n-ignore>${escapeHTML(p.name)}</span></span>
                   <span class="text-slate-400 ml-2">(${escapeHTML(p.type)})</span>
                 </div>
                 <span class="px-2.5 py-1 rounded-lg bg-tealbrand-light text-tealbrand-dark font-extrabold">Kursi: ${escapeHTML(b.seats[i] || 'INF')}</span>
@@ -1346,12 +1566,15 @@ function switchAuthTab(mode) {
   document.getElementById('tab-register-btn').className = isReg
     ? 'py-2 rounded-lg text-xs font-extrabold bg-white text-charcoal-900 shadow-sm transition'
     : 'py-2 rounded-lg text-xs font-extrabold text-slate-500 transition';
+  document.getElementById('tab-login-btn').setAttribute('aria-pressed', String(!isReg));
+  document.getElementById('tab-register-btn').setAttribute('aria-pressed', String(isReg));
 
   document.getElementById('auth-name-field').classList.toggle('hidden', !isReg);
   document.getElementById('auth-phone-field').classList.toggle('hidden', !isReg);
   document.getElementById('auth-name').required = isReg;
   document.getElementById('auth-modal-title').textContent = isReg ? 'Daftar Member NusaWing' : 'Masuk ke Akun NusaWing';
   document.getElementById('auth-submit-btn').textContent = isReg ? 'Daftar & Masuk Sekarang' : 'Masuk Sekarang';
+  animateSurface(document.getElementById('auth-form'));
 }
 
 async function handleAuthSubmit(e) {
@@ -1383,7 +1606,7 @@ function updateAuthUI() {
   const area = document.getElementById('auth-area');
   if (!state.currentUser) {
     area.innerHTML = `
-      <button onclick="openAuthModal('login')" class="px-3.5 py-2 rounded-xl bg-coral hover:bg-coral-dark text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-md shadow-coral/20 transition">
+      <button onclick="openAuthModal('login')" aria-label="Daftar / Login" class="px-3.5 py-2 rounded-xl bg-coral hover:bg-coral-dark text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-md shadow-coral/20 transition">
         <i data-lucide="user-circle-2" class="w-4 h-4"></i>
         <span>Daftar / Login</span>
       </button>
@@ -1395,7 +1618,7 @@ function updateAuthUI() {
           <div class="w-6 h-6 rounded-full bg-tealbrand text-white font-extrabold text-xs flex items-center justify-center">
             ${escapeHTML(state.currentUser.name.charAt(0).toUpperCase())}
           </div>
-          <span class="text-xs font-bold text-white hidden sm:inline max-w-[110px] truncate">${escapeHTML(state.currentUser.name)}</span>
+          <span data-i18n-ignore class="text-xs font-bold text-white hidden sm:inline max-w-[110px] truncate">${escapeHTML(state.currentUser.name)}</span>
         </div>
         <button onclick="logoutUser()" title="Keluar Akun" class="p-2 rounded-xl bg-charcoal-800 hover:bg-rose-600 text-slate-300 hover:text-white transition">
           <i data-lucide="log-out" class="w-4 h-4"></i>
@@ -1416,8 +1639,8 @@ async function logoutUser() {
   state.currentUser = null;
   state.bookings = [];
   state.activeBookingDraft = null;
-  localStorage.removeItem('nusawing_user');
-  localStorage.removeItem('nusawing_bookings');
+  removeStoredValue('nusawing_user');
+  removeStoredValue('nusawing_bookings');
   ['booking-modal', 'eticket-modal', 'reschedule-modal'].forEach(closeModal);
   updateBookingBadge();
   renderBookingsList();
@@ -1507,6 +1730,7 @@ document.addEventListener('keydown', event => {
 
 function initializeFlightScroll() {
   const hero = document.querySelector('.hero-shell');
+  if (!hero) return;
   const plane = hero.querySelector('.hero-plane');
   const sky = hero.querySelector('.hero-sky');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -1556,4 +1780,48 @@ function initializeFlightScroll() {
   configureMotion();
 }
 
+function initializeHeroPointerMotion() {
+  const hero = document.querySelector('.hero-shell');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+  if (!hero || !finePointer.matches || reducedMotion.matches) return;
+  let frame = 0;
+  let shiftX = 0;
+  let shiftY = 0;
+  const apply = () => {
+    frame = 0;
+    hero.style.setProperty('--pointer-shift-x', `${shiftX.toFixed(1)}px`);
+    hero.style.setProperty('--pointer-shift-y', `${shiftY.toFixed(1)}px`);
+  };
+  const schedule = () => { if (!frame) frame = requestAnimationFrame(apply); };
+  hero.addEventListener('pointermove', event => {
+    if (reducedMotion.matches || !finePointer.matches || event.pointerType === 'touch') return;
+    const bounds = hero.getBoundingClientRect();
+    shiftX = ((event.clientX - bounds.left) / Math.max(1, bounds.width) - .5) * 24;
+    shiftY = ((event.clientY - bounds.top) / Math.max(1, bounds.height) - .5) * 18;
+    schedule();
+  }, { passive: true });
+  hero.addEventListener('pointerleave', () => { shiftX = 0; shiftY = 0; schedule(); });
+  reducedMotion.addEventListener('change', event => {
+    if (event.matches) { shiftX = 0; shiftY = 0; schedule(); }
+  });
+  finePointer.addEventListener('change', () => { shiftX = 0; shiftY = 0; schedule(); });
+}
+
 initializeFlightScroll();
+initializeHeroPointerMotion();
+
+function initializeHeaderScroll() {
+  const header = document.querySelector('.site-header');
+  if (!header) return;
+  let frame = 0;
+  const draw = () => {
+    frame = 0;
+    header.classList.toggle('is-scrolled', window.scrollY > 12);
+  };
+  window.addEventListener('scroll', () => {
+    if (!frame) frame = requestAnimationFrame(draw);
+  }, { passive: true });
+  draw();
+}
+initializeHeaderScroll();
