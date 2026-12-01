@@ -28,8 +28,6 @@ NusaWing is a local flight-booking prototype for domestic trips in Indonesia. It
 
 The current local app uses the warm ivory/editorial redesign, the red-white interactive aircraft mount, guarded local travel preferences, and an accessible two-flight comparison drawer. The running verification preview is [http://127.0.0.1:4173/](http://127.0.0.1:4173/). The native design authority is `/home/kiki/Prototypes/NusaWing.figcraft`; the older November 25 blue/photo-plane notes below are historical and are superseded by the December 1 implementation.
 
-![Animated NusaWing UI preview](docs/ui-preview.svg)
-
 The preview cycles through the design system, desktop search view, and mobile layout. The full screenshots are available in [`docs/`](docs/).
 
 ## Run locally
