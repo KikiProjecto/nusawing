@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NusaWing | Perjalanan Domestik Berkelas</title>
   <meta name="description" content="NusaWing adalah platform pemesanan penerbangan domestik dengan pengalaman premium dan harga transparan.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Crect width=%2748%27 height=%2748%27 rx=%2712%27 fill=%27%23BD3F38%27/%3E%3Cpath d=%27M10 25 38 12 25 39 22 28Z%27 fill=%27%23FFFFFF%27/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="/assets/nusawing-mark.svg">
   <meta name="theme-color" content="#F7F5F1">
   
   <link rel="stylesheet" href="/assets/tailwind.css">
@@ -26,9 +26,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
       <!-- Brand Logo -->
       <button type="button" aria-label="NusaWing, beranda" class="brand flex items-center gap-3" onclick="switchMainTab('search')">
-        <div class="w-10 h-10 rounded-xl bg-tealbrand flex items-center justify-center text-white shadow-lg shadow-tealbrand/30">
-          <i data-lucide="plane" class="w-5 h-5"></i>
-        </div>
+        <img class="brand-mark" src="/assets/nusawing-mark.svg" alt="" width="44" height="44">
         <div>
           <span class="text-white font-extrabold text-lg tracking-tight">Nusa<span class="text-tealbrand">Wing</span></span>
           <span class="hidden sm:inline-block ml-2 px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-coral text-white">Domestik</span>
@@ -49,7 +47,7 @@
       </nav>
 
       <!-- Tombol Kanan (Bantuan & Auth) -->
-      <div class="flex items-center gap-2.5">
+      <div class="header-actions flex items-center gap-2.5">
         <div class="language-switcher" role="group" aria-label="Bahasa">
           <button type="button" data-language="en" aria-label="Gunakan bahasa Inggris" aria-pressed="true" onclick="NusaWingLocale.setLanguage('en')">EN</button>
           <button type="button" data-language="id" aria-label="Gunakan bahasa Indonesia" aria-pressed="false" onclick="NusaWingLocale.setLanguage('id')">ID</button>
@@ -423,10 +421,8 @@
   <!-- FOOTER -->
   <footer class="bg-charcoal-900 text-slate-400 border-t border-charcoal-800 mt-16 no-print">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-      <div class="flex items-center gap-2.5">
-        <div class="w-8 h-8 rounded-lg bg-tealbrand flex items-center justify-center text-white">
-          <i data-lucide="plane" class="w-4 h-4"></i>
-        </div>
+      <div class="footer-brand flex items-center gap-2.5">
+        <img class="brand-mark brand-mark-small" src="/assets/nusawing-mark.svg" alt="" width="32" height="32">
         <span class="text-white font-extrabold text-base">NusaWing</span>
         <span>• Platform Pemesanan Tiket Pesawat Indonesia</span>
       </div>
@@ -505,9 +501,7 @@
     <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl overflow-hidden animate-fade">
       <div class="modal-heading bg-charcoal-900 text-white px-6 py-5 flex items-center justify-between">
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-tealbrand flex items-center justify-center">
-            <i data-lucide="user-check" class="w-5 h-5 text-white"></i>
-          </div>
+          <img class="brand-mark brand-mark-auth" src="/assets/nusawing-mark.svg" alt="" width="40" height="40">
           <div>
             <h3 id="auth-modal-title" class="font-extrabold text-base">Masuk ke Akun NusaWing</h3>
             <p class="text-[11px] text-slate-400">Simpan riwayat tiket & nikmati promo member</p>

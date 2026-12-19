@@ -127,6 +127,8 @@ const PROMOS = [
   }
 ];
 
+const NUSAWING_BRAND_MARK = '<img class="brand-mark brand-mark-inline" src="/assets/nusawing-mark.svg" alt="" width="40" height="40">';
+
 // ==========================================
 // 2. APPLICATION STATE
 // ==========================================
@@ -1342,9 +1344,9 @@ function openETicketModal(bookingCode) {
     <div class="border-2 border-charcoal-900 rounded-2xl overflow-hidden">
       <div class="bg-charcoal-900 text-white p-5 flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-3">
-          ${b.flight.airline.logoSvg}
+          ${NUSAWING_BRAND_MARK}
           <div>
-            <p class="text-[11px] uppercase tracking-widest text-tealbrand font-bold">Electronic Flight Ticket</p>
+            <p class="ticket-brandline text-[11px] uppercase tracking-widest text-tealbrand font-bold">NusaWing · Electronic Flight Ticket</p>
             <h4 class="text-lg font-extrabold">${b.flight.airline.name} • ${escapeHTML(b.flight.flightNum)}</h4>
           </div>
         </div>

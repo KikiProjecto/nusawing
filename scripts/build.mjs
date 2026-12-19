@@ -22,7 +22,7 @@ for (const file of ['index.html', 'project.js', 'redesign.css']) {
   await cp(path.join(root, file), path.join(output, file));
 }
 for (const file of [
-  'bali.jpg', 'labuan-bajo.jpg', 'raja-ampat.jpg', 'ATTRIBUTION.md',
+  'bali.jpg', 'labuan-bajo.jpg', 'raja-ampat.jpg', 'nusawing-mark.svg', 'ATTRIBUTION.md',
   'aircraft-viewer.js', 'locale.js', 'vendor/three-r169.module.min.js',
   'vendor/THREE-LICENSE.txt', 'vendor/THREE-PROVENANCE.json'
 ]) await cp(path.join(root, 'assets', file), path.join(output, 'assets', file));

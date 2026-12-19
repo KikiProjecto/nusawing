@@ -1,21 +1,31 @@
+# Dependencies and generated build output
 node_modules/
 public/
 .vercel/
+
+# Local databases
 *.db
 *.db-shm
 *.db-wal
 *.sqlite
 *.sqlite3
-*.log
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Test output and logs
 coverage/
 .nyc_output/
 .playwright-mcp/
+*.log
+npm-debug.log*
+
+# Operating system and editor files
 .DS_Store
 Thumbs.db
 .idea/
 .vscode/
 *.swp
 *.swo
-.env
-.env.*
-!.env.example
