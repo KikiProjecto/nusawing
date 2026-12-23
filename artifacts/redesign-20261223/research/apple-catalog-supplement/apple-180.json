@@ -1,0 +1,44 @@
+{
+  "id": "apple-180",
+  "url": "https://developer.apple.com/swiftui/",
+  "catalog_title": "SwiftUI",
+  "category": "official implementation",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://developer.apple.com/swiftui/",
+      "checked_at_utc": "2026-12-22T22:39:33.210202+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/documentation/swiftui",
+      "content_type": "text/html",
+      "redirect_count": 1,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 3.599,
+      "representation": "HTML text",
+      "title": "SwiftUI | Apple Developer Documentation",
+      "text_characters": 39,
+      "text_truncated": false,
+      "text": "SwiftUI | Apple Developer Documentation"
+    },
+    {
+      "access_url": "https://developer.apple.com/tutorials/data/documentation/swiftui.json",
+      "checked_at_utc": "2026-12-22T22:39:55.294815+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/tutorials/data/documentation/swiftui.json",
+      "content_type": "application/json",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.669,
+      "representation": "public DocC JSON",
+      "title": "SwiftUI",
+      "text_characters": 6106,
+      "text_truncated": false,
+      "text": "Declare the user interface and behavior for your app on every platform.\nOverview\nSwiftUI provides views, controls, and layout structures for declaring your app’s user interface. The framework provides event handlers for delivering taps, gestures, and other types of input to your app, and tools to manage the flow of data from your app’s models down to the views and controls that users see and interact with.\nDefine your app structure using the App protocol, and populate it with scenes that contain the views that make up your app’s user interface. Create your own custom views that conform to the View protocol, and compose them with SwiftUI views for displaying text, images, and custom shapes using stacks, lists, and more. Apply powerful modifiers to built-in views and your own views to customize their rendering and interactivity. Share code between apps on multiple platforms with views and controls that adapt to their context and presentation.\nYou can integrate SwiftUI views with objects from the UIKit, AppKit, and WatchKit frameworks to take further advantage of platform-specific functionality. You can also customize accessibility support in SwiftUI, and localize your app’s interface for different languages, countries, or cultural regions.\nTip\nIf you’re new to SwiftUI, visit the SwiftUI Pathway. It’s a collection of tutorials, articles, and sample projects that help you get started with SwiftUI.\nFeatured samples\nEssentials\nAdopting Liquid Glass: Find out how to bring the new material to your app.\nDevelop in Swift: Develop in Swift Tutorials introduce app development with Swift and Xcode to anyone learning to build apps for Apple platforms.\nSwiftUI updates: Learn about important changes to SwiftUI.\nLandmarks: Building an app with Liquid Glass: Enhance your app experience with system-provided and custom Liquid Glass.\nApp structure\nApp organization: Define the entry point and top-level structure of your app.\nScenes: Declare the user interface groupings that make up the parts of your app.\nWindows: Display user interface content in a window or a collection of windows.\nImmersive spaces: Display unbounded content in a person’s surroundings.\nDocuments: Enable people to open and manage documents.\nNavigation: Enable people to move between different parts of your app’s view hierarchy within a scene.\nModal presentations: Present content in a separate view that offers focused interaction.\nToolbars: Provide immediate access to frequently used commands and controls.\nSearch: Enable people to search for text or other content within your app.\nApp extensions: Extend your app’s basic functionality to other parts of the system, like by adding a Widget.\nData and storage\nModel data: Manage the data that your app uses to drive its interface.\nEnvironment values: Share data throughout a view hierarchy using the environment.\nPreferences: Indicate configuration preferences from views to their container views.\nPersistent storage: Store data for use across sessions of your app.\nViews\nView fundamentals: Define the visual elements of your app using a hierarchy of views.\nView configuration: Adjust the characteristics of views in a hierarchy.\nView styles: Apply built-in and custom appearances and behaviors to different types of views.\nAnimations: Create smooth visual updates in response to state changes.\nText input and output: Display formatted text and get text input from the user.\nImages: Add images and symbols to your app’s user interface.\nControls and indicators: Display values and get user selections.\nMenus and commands: Provide space-efficient, context-dependent access to commands and controls.\nShapes: Trace and fill built-in and custom shapes with a color, gradient, or other pattern.\nDrawing and graphics: Enhance your views with graphical effects and customized drawings.\nView layout\nLayout fundamentals: Arrange views inside built-in layout containers like stacks and grids.\nLayout adjustments: Make fine adjustments to alignment, spacing, padding, and other layout parameters.\nCustom layout: Place views in custom arrangements and create animated transitions between layout types.\nLists: Display a structured, scrollable column of information.\nTables: Display selectable, sortable data arranged in rows and columns.\nView groupings: Present views in different kinds of purpose-driven containers, like forms or control groups.\nScroll views: Enable people to scroll to content that doesn’t fit in the current display.\nEvent handling\nGestures: Define interactions from taps, clicks, and swipes to fine-grained gestures.\nInput events: Respond to input from a hardware device, like a keyboard or a Touch Bar.\nClipboard: Enable people to move or duplicate items by issuing Copy and Paste commands.\nDrag and drop: Enable people to move or duplicate items by dragging them from one location to another.\nFocus: Identify and control which visible object responds to user interaction.\nSystem events: React to system events, like opening a URL.\nAccessibility\nAccessibility fundamentals: Make your SwiftUI apps accessible to everyone, including people with disabilities.\nAccessible appearance: Enhance the legibility of content in your app’s interface.\nAccessible controls: Improve access to actions that your app can undertake.\nAccessible descriptions: Describe interface elements to help people understand what they represent.\nAccessible navigation: Enable users to navigate to specific user interface elements using rotors.\nFramework integration\nAppKit integration: Add AppKit views to your SwiftUI app, or use SwiftUI views in your AppKit app.\nUIKit integration: Add UIKit views to your SwiftUI app, or use SwiftUI views in your UIKit app.\nWatchKit integration: Add WatchKit views to your SwiftUI app, or use SwiftUI views in your WatchKit app.\nTechnology-specific views: Use SwiftUI views that other Apple frameworks provide.\nTool support\nPreviews in Xcode: Generate dynamic, interactive previews of your custom views.\nXcode library customization: Expose custom views and modifiers in the Xcode library.\nPerformance analysis: Measure and improve your app’s responsiveness.",
+      "shared_current_observation_from": "expanded-052",
+      "note": "Public representation already fetched in this supplement; no duplicate GET."
+    }
+  ]
+}

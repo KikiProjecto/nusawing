@@ -1,0 +1,26 @@
+{
+  "id": "expanded-019",
+  "url": "https://panic.com/nova/",
+  "catalog_title": "Panic - Nova",
+  "category": "app reference",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://panic.com/nova/",
+      "checked_at_utc": "2026-12-22T22:39:53.012480+00:00",
+      "http_status": 200,
+      "final_url": "https://nova.app/",
+      "content_type": "text/html",
+      "redirect_count": 1,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 1.691,
+      "representation": "HTML text",
+      "title": "Panic - Nova",
+      "text_characters": 2339,
+      "text_truncated": false,
+      "text": "Download Nova 14.1\nFree, 30-day trial • 75.8 MB .zip • Requires macOS 15.6+ • Release notes\nNew in Nova 14\nManage Language Servers\nIntegrate with any language server, and have Nova install servers for you.\nRust, Swift, and C/C++ Support\nWrite native code right in Nova, no extensions required.\nPer-Language Editor Settings\nUse different indentation or display settings for any syntax.\nEveryday Features\n100% Native\nHand-crafted with native Mac frameworks for speed, low memory use, and battery life.\nBeautiful UI\nNova is clean, thoughtfully designed, and fun, but not at the expense of power.\nAll-In-One Design\nAll of your tools, from editor to terminal to Git, coexist in a single optimized workspace.\nPowerful Editor\nAll the features you need, from minimap to multiple cursors and way more.\nFile Transfers\nBrowse, edit, manage, and publish files directly to remote servers, right in Nova.\nDebugging\nA debugging sidebar, console debugging, breakpoints, and more. Built-in.\nTasks\nBuild, run, and clean tasks can be triggered at any time by toolbar buttons or keyboard shortcuts.\nLive Previews\nSee your page change as you make changes, right inside Nova. W(eb)WYSIWYG.\nGit\nClone, initialize, fetch, pull, commit, push: you know, the usual. Sign into GitLab, GitHub, et al.\nExtensions\nNova also has a robust extensions API.\nA Nova extension can do lots of things, like add support for new\nlanguages, extend the sidebar, draw beautiful new themes and syntax\ncolors, validate different code, and much more.\nEven better, extensions are written in JavaScript, so anyone can\nwrite them. And Nova includes built-in extension templates for fast\ndevelopment.\nCheck out some of this week’s popular extensions…\nBeautify 1.8.2\nPatrick A. Vuarnoz\nFormat Javascript, Typescript, JSON, CSS, SCSS, LESS, HTML and XML using JS-Beau...\nRose Pine 1.0\nHoller\nA port of the Rose Pine theme\nPrettier⁺ 3.9.31\nToni Förster\nThe Swiss Army knife for formatting — fast, reliable, and built on Prettier.\nClaude Code Bridge 0.30.0\nokapi-ca\nNative Claude Code integration for Nova. The MCP bridge wires the Claude Code CL...\nText Tools 3.2.5\nbiati\nSort, Transform, Filter, Delete Duplicates, Encode, Decode, Expand and Shrink Se...\nPowerShell (Deprecated) 0.0.2\njah.io\n[Deprecated] Syntax Highlighting for the PowerShell Scripting Language (.ps1, .p...\nBrowse Extensions"
+    }
+  ]
+}

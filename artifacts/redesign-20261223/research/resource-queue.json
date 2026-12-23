@@ -1,0 +1,1192 @@
+[
+  {
+    "label": "Anthropic skills",
+    "url": "https://github.com/anthropics/skills",
+    "status": "rendered text read; navigation timeout",
+    "finding": "GitHub - anthropics/skills: Public repository for Agent Skills \u00b7 GitHub",
+    "application": "Reference only; no additional package needed for this vanilla stack",
+    "evidence": "artifacts/redesign-20261223/research/catalog-03.json",
+    "observedAt": "2026-12-22T19:42:27.921Z",
+    "navigationError": "page.goto: Timeout 15000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/anthropics/skills\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "Anatomy",
+    "url": "https://github.com/wheresryan22/anatomy",
+    "status": "rendered text read; navigation timeout",
+    "finding": "GitHub - wheresryan22/anatomy: An agent skill for creating detailed, interactive isometric illustrations of real-world machines and complex systems. Generates polished SV",
+    "application": "Reference only; no additional package needed for this vanilla stack",
+    "evidence": "artifacts/redesign-20261223/research/catalog-03.json",
+    "observedAt": "2026-12-22T19:42:22.943Z",
+    "navigationError": "page.goto: Timeout 15000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/wheresryan22/anatomy\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "Emil",
+    "url": "https://github.com/emilkowalski/skills",
+    "status": "rendered text read; navigation timeout",
+    "finding": "GitHub - emilkowalski/skills: Skills for Designers and Engineers. \u00b7 GitHub",
+    "application": "Reference only; no additional package needed for this vanilla stack",
+    "evidence": "artifacts/redesign-20261223/research/catalog-03.json",
+    "observedAt": "2026-12-22T19:42:28.412Z",
+    "navigationError": "page.goto: Timeout 15000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/emilkowalski/skills\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "Impeccable",
+    "url": "https://github.com/pbakaus/impeccable",
+    "status": "rendered text read; navigation timeout",
+    "finding": "GitHub - pbakaus/impeccable: The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships. \u00b7 G",
+    "application": "Reference only; no additional package needed for this vanilla stack",
+    "evidence": "artifacts/redesign-20261223/research/catalog-03.json",
+    "observedAt": "2026-12-22T19:42:26.385Z",
+    "navigationError": "page.goto: Timeout 15000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/pbakaus/impeccable\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "Interface Design",
+    "url": "https://github.com/Dammyjay93/interface-design",
+    "status": "rendered text read; navigation timeout",
+    "finding": "GitHub - Dammyjay93/interface-design: Design engineering for Claude Code. Craft, memory, and enforcement for consistent UI. \u00b7 GitHub",
+    "application": "Reference only; no additional package needed for this vanilla stack",
+    "evidence": "artifacts/redesign-20261223/research/catalog-03.json",
+    "observedAt": "2026-12-22T19:42:54.862Z",
+    "navigationError": "page.goto: Timeout 15000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/Dammyjay93/interface-design\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "Stitch",
+    "url": "https://github.com/google-labs-code/stitch-skills",
+    "status": "rendered text read; navigation timeout",
+    "finding": "GitHub - google-labs-code/stitch-skills: A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for com",
+    "application": "Reference only; no additional package needed for this vanilla stack",
+    "evidence": "artifacts/redesign-20261223/research/catalog-03.json",
+    "observedAt": "2026-12-22T19:42:52.141Z",
+    "navigationError": "page.goto: Timeout 15000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/google-labs-code/stitch-skills\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "Taste",
+    "url": "https://github.com/Leonxlnx/taste-skill",
+    "status": "rendered text read; navigation timeout",
+    "finding": "GitHub - Leonxlnx/taste-skill: Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages \u00b7 GitHub",
+    "application": "Reference only; no additional package needed for this vanilla stack",
+    "evidence": "artifacts/redesign-20261223/research/catalog-03.json",
+    "observedAt": "2026-12-22T19:42:56.703Z",
+    "navigationError": "page.goto: Timeout 15000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/Leonxlnx/taste-skill\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "UI Skills registry",
+    "url": "https://github.com/ibelick/ui-skills",
+    "status": "rendered text read; navigation timeout",
+    "finding": "GitHub - ibelick/ui-skills: Skills for Design Engineers \u00b7 GitHub",
+    "application": "Reference only; no additional package needed for this vanilla stack",
+    "evidence": "artifacts/redesign-20261223/research/catalog-03.json",
+    "observedAt": "2026-12-22T19:42:54.864Z",
+    "navigationError": "page.goto: Timeout 15000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/ibelick/ui-skills\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "Ibelick skills",
+    "url": "https://github.com/ibelick/skills",
+    "status": "rendered text read; navigation timeout",
+    "finding": "GitHub - ibelick/skills: Making things with agents. \u00b7 GitHub",
+    "application": "Reference only; no additional package needed for this vanilla stack",
+    "evidence": "artifacts/redesign-20261223/research/catalog-03.json",
+    "observedAt": "2026-12-22T19:43:17.367Z",
+    "navigationError": "page.goto: Timeout 15000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/ibelick/skills\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "UI UX Pro Max",
+    "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "status": "rendered text read; navigation timeout",
+    "finding": "GitHub - nextlevelbuilder/ui-ux-pro-max-skill: An AI skill that provides design intelligence for building professional UI/UX across multiple platforms. \u00b7 GitHub",
+    "application": "Reference only; no additional package needed for this vanilla stack",
+    "evidence": "artifacts/redesign-20261223/research/catalog-03.json",
+    "observedAt": "2026-12-22T19:43:18.787Z",
+    "navigationError": "page.goto: Timeout 15000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/nextlevelbuilder/ui-ux-pro-max-skill\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "shadcn/ui",
+    "url": "https://github.com/shadcn-ui/ui",
+    "status": "rendered text read; navigation timeout",
+    "finding": "GitHub - shadcn-ui/ui: Composable, accessible components with thoughtful defaults. Build your own component library with code you can customize, extend, and make your own",
+    "application": "Reference only; no additional package needed for this vanilla stack",
+    "evidence": "artifacts/redesign-20261223/research/catalog-03.json",
+    "observedAt": "2026-12-22T19:43:17.690Z",
+    "navigationError": "page.goto: Timeout 15000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/shadcn-ui/ui\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "Radix Primitives",
+    "url": "https://github.com/radix-ui/primitives",
+    "status": "limited / shell or navigation failure",
+    "finding": "GitHub - radix-ui/primitives: Radix Primitives is an open-source UI component library for building high-quality, accessible design systems and web apps. Maintained by @workos. \u00b7 Gi",
+    "application": "No substantive implementation or rights claim; not adopted",
+    "evidence": "artifacts/redesign-20261223/research/catalog-03.json",
+    "observedAt": "2026-12-22T19:43:15.317Z",
+    "navigationError": "page.goto: Timeout 15000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/radix-ui/primitives\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "cmdk",
+    "url": "https://github.com/pacocoursey/cmdk",
+    "status": "limited / shell or navigation failure",
+    "finding": "GitHub - dip/cmdk: Fast, unstyled command menu React component. \u00b7 GitHub",
+    "application": "No substantive implementation or rights claim; not adopted",
+    "evidence": "artifacts/redesign-20261223/research/catalog-04.json",
+    "observedAt": "2026-12-22T19:45:39.317Z",
+    "navigationError": "page.goto: Timeout 8000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/pacocoursey/cmdk\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "Magic UI",
+    "url": "https://github.com/magicuidesign/magicui",
+    "status": "limited / shell or navigation failure",
+    "finding": "GitHub - magicuidesign/magicui: UI Library for Design Engineers. Animated components and effects you can copy and paste into your apps. Free. Open Source. \u00b7 GitHub",
+    "application": "No substantive implementation or rights claim; not adopted",
+    "evidence": "artifacts/redesign-20261223/research/catalog-04.json",
+    "observedAt": "2026-12-22T19:45:47.278Z",
+    "navigationError": "page.goto: Timeout 8000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/magicuidesign/magicui\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "Sonner",
+    "url": "https://github.com/emilkowalski/sonner",
+    "status": "limited / shell or navigation failure",
+    "finding": "GitHub - emilkowalski/sonner: An opinionated toast component for React. \u00b7 GitHub",
+    "application": "No substantive implementation or rights claim; not adopted",
+    "evidence": "artifacts/redesign-20261223/research/catalog-04.json",
+    "observedAt": "2026-12-22T19:45:44.939Z",
+    "navigationError": "page.goto: Timeout 8000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/emilkowalski/sonner\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "Tailwind CSS",
+    "url": "https://github.com/tailwindlabs/tailwindcss",
+    "status": "limited / shell or navigation failure",
+    "finding": "GitHub - tailwindlabs/tailwindcss: A utility-first CSS framework for rapid UI development. \u00b7 GitHub",
+    "application": "No substantive implementation or rights claim; not adopted",
+    "evidence": "artifacts/redesign-20261223/research/catalog-04.json",
+    "observedAt": "2026-12-22T19:45:44.233Z",
+    "navigationError": "page.goto: Timeout 8000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/tailwindlabs/tailwindcss\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "Storybook",
+    "url": "https://github.com/storybookjs/storybook",
+    "status": "limited / shell or navigation failure",
+    "finding": "GitHub - storybookjs/storybook: Storybook is the industry standard workshop for building, documenting, and testing UI components in isolation \u00b7 GitHub",
+    "application": "No substantive implementation or rights claim; not adopted",
+    "evidence": "artifacts/redesign-20261223/research/catalog-04.json",
+    "observedAt": "2026-12-22T19:46:04.624Z",
+    "navigationError": "page.goto: Timeout 8000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/storybookjs/storybook\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "Vaul",
+    "url": "https://github.com/emilkowalski/vaul",
+    "status": "limited / shell or navigation failure",
+    "finding": "GitHub - emilkowalski/vaul: A drawer component for React. \u00b7 GitHub",
+    "application": "No substantive implementation or rights claim; not adopted",
+    "evidence": "artifacts/redesign-20261223/research/catalog-04.json",
+    "observedAt": "2026-12-22T19:46:03.771Z",
+    "navigationError": "page.goto: Timeout 8000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/emilkowalski/vaul\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "Tabler Icons",
+    "url": "https://github.com/tabler/tabler-icons",
+    "status": "limited / shell or navigation failure",
+    "finding": "GitHub - tabler/tabler-icons: A set of over 7000 free MIT-licensed high-quality SVG icons for you to use in your web projects. \u00b7 GitHub",
+    "application": "No substantive implementation or rights claim; not adopted",
+    "evidence": "artifacts/redesign-20261223/research/catalog-04.json",
+    "observedAt": "2026-12-22T19:46:03.835Z",
+    "navigationError": "page.goto: Timeout 8000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/tabler/tabler-icons\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "Tremor",
+    "url": "https://github.com/tremorlabs/tremor",
+    "status": "limited / shell or navigation failure",
+    "finding": "GitHub - tremorlabs/tremor: Copy & Paste React components to build modern web applications. \u00b7 GitHub",
+    "application": "No substantive implementation or rights claim; not adopted",
+    "evidence": "artifacts/redesign-20261223/research/catalog-04.json",
+    "observedAt": "2026-12-22T19:46:03.833Z",
+    "navigationError": "page.goto: Timeout 8000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/tremorlabs/tremor\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "Recharts",
+    "url": "https://github.com/recharts/recharts",
+    "status": "rendered text read; navigation timeout",
+    "finding": "GitHub - recharts/recharts: Redefined chart library built with React and D3 \u00b7 GitHub",
+    "application": "Reference only; no additional package needed for this vanilla stack",
+    "evidence": "artifacts/redesign-20261223/research/catalog-04.json",
+    "observedAt": "2026-12-22T19:46:35.537Z",
+    "navigationError": "page.goto: Timeout 8000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/recharts/recharts\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "Mantine",
+    "url": "https://github.com/mantinedev/mantine",
+    "status": "limited / shell or navigation failure",
+    "finding": "GitHub - mantinedev/mantine: A fully featured React components library \u00b7 GitHub",
+    "application": "No substantive implementation or rights claim; not adopted",
+    "evidence": "artifacts/redesign-20261223/research/catalog-04.json",
+    "observedAt": "2026-12-22T19:46:35.262Z",
+    "navigationError": "page.goto: Timeout 8000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/mantinedev/mantine\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "daisyUI",
+    "url": "https://github.com/saadeghi/daisyui",
+    "status": "limited / shell or navigation failure",
+    "finding": "GitHub - saadeghi/daisyui: \ud83c\udf3c \ud83c\udf3c \ud83c\udf3c \ud83c\udf3c \ud83c\udf3c \u2003The most popular, free and open-source Tailwind CSS component library \u00b7 GitHub",
+    "application": "No substantive implementation or rights claim; not adopted",
+    "evidence": "artifacts/redesign-20261223/research/catalog-04.json",
+    "observedAt": "2026-12-22T19:46:38.390Z",
+    "navigationError": "page.goto: Timeout 8000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/saadeghi/daisyui\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "Excalidraw",
+    "url": "https://github.com/excalidraw/excalidraw",
+    "status": "limited / shell or navigation failure",
+    "finding": "GitHub - excalidraw/excalidraw: Virtual whiteboard for sketching hand-drawn like diagrams \u00b7 GitHub",
+    "application": "No substantive implementation or rights claim; not adopted",
+    "evidence": "artifacts/redesign-20261223/research/catalog-04.json",
+    "observedAt": "2026-12-22T19:46:37.946Z",
+    "navigationError": "page.goto: Timeout 8000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/excalidraw/excalidraw\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "GrapesJS",
+    "url": "https://github.com/GrapesJS/grapesjs",
+    "status": "limited / shell or navigation failure",
+    "finding": "GitHub - GrapesJS/grapesjs: Free and Open source Web Builder Framework. Next generation tool for building templates without coding \u00b7 GitHub",
+    "application": "No substantive implementation or rights claim; not adopted",
+    "evidence": "artifacts/redesign-20261223/research/catalog-04.json",
+    "observedAt": "2026-12-22T19:47:02.522Z",
+    "navigationError": "page.goto: Timeout 8000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/GrapesJS/grapesjs\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "Style Dictionary",
+    "url": "https://github.com/style-dictionary/style-dictionary",
+    "status": "limited / shell or navigation failure",
+    "finding": "GitHub - style-dictionary/style-dictionary: A build system for creating cross-platform styles. \u00b7 GitHub",
+    "application": "No substantive implementation or rights claim; not adopted",
+    "evidence": "artifacts/redesign-20261223/research/catalog-04.json",
+    "observedAt": "2026-12-22T19:47:02.830Z",
+    "navigationError": "page.goto: Timeout 8000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/style-dictionary/style-dictionary\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "UnoCSS",
+    "url": "https://github.com/unocss/unocss",
+    "status": "limited / shell or navigation failure",
+    "finding": "GitHub - unocss/unocss: The instant on-demand atomic CSS engine. \u00b7 GitHub",
+    "application": "No substantive implementation or rights claim; not adopted",
+    "evidence": "artifacts/redesign-20261223/research/catalog-04.json",
+    "observedAt": "2026-12-22T19:46:58.604Z",
+    "navigationError": "page.goto: Timeout 8000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/unocss/unocss\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "Chakra UI",
+    "url": "https://github.com/chakra-ui/chakra-ui",
+    "status": "limited / shell or navigation failure",
+    "finding": "GitHub - chakra-ui/chakra-ui: Chakra UI is a component system for building SaaS products with speed \u26a1\ufe0f \u00b7 GitHub",
+    "application": "No substantive implementation or rights claim; not adopted",
+    "evidence": "artifacts/redesign-20261223/research/catalog-04.json",
+    "observedAt": "2026-12-22T19:47:00.148Z",
+    "navigationError": "page.goto: Timeout 8000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/chakra-ui/chakra-ui\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "React Aria",
+    "url": "https://github.com/adobe/react-spectrum",
+    "status": "rendered text read; navigation timeout",
+    "finding": "GitHub - adobe/react-spectrum: A collection of libraries and tools that help you build adaptive, accessible, and robust user experiences. \u00b7 GitHub",
+    "application": "Reference only; no additional package needed for this vanilla stack",
+    "evidence": "artifacts/redesign-20261223/research/catalog-05.json",
+    "observedAt": "2026-12-22T19:48:57.124Z",
+    "navigationError": "page.goto: Timeout 10000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/adobe/react-spectrum\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "Base UI",
+    "url": "https://github.com/mui/base-ui",
+    "status": "rendered text read; navigation timeout",
+    "finding": "GitHub - mui/base-ui: Unstyled UI components for building accessible web apps and design systems. From the creators of Radix, Floating UI, and Material UI. \u00b7 GitHub",
+    "application": "Reference only; no additional package needed for this vanilla stack",
+    "evidence": "artifacts/redesign-20261223/research/catalog-05.json",
+    "observedAt": "2026-12-22T19:49:02.359Z",
+    "navigationError": "page.goto: Timeout 10000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/mui/base-ui\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "React Hook Form",
+    "url": "https://github.com/react-hook-form/react-hook-form",
+    "status": "rendered text read; navigation timeout",
+    "finding": "GitHub - react-hook-form/react-hook-form: \ud83d\udccb React Hooks for form state management and validation (Web + React Native) \u00b7 GitHub",
+    "application": "Reference only; no additional package needed for this vanilla stack",
+    "evidence": "artifacts/redesign-20261223/research/catalog-05.json",
+    "observedAt": "2026-12-22T19:49:03.330Z",
+    "navigationError": "page.goto: Timeout 10000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/react-hook-form/react-hook-form\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "TanStack Table",
+    "url": "https://github.com/TanStack/table",
+    "status": "limited / shell or navigation failure",
+    "finding": "GitHub - TanStack/table: \ud83e\udd16 Headless UI for building powerful tables & datagrids for TS/JS - React-Table, Vue-Table, Solid-Table, Svelte-Table \u00b7 GitHub",
+    "application": "No substantive implementation or rights claim; not adopted",
+    "evidence": "artifacts/redesign-20261223/research/catalog-05.json",
+    "observedAt": "2026-12-22T19:48:52.794Z",
+    "navigationError": "page.goto: Timeout 10000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/TanStack/table\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "TanStack Virtual",
+    "url": "https://github.com/TanStack/virtual",
+    "status": "limited / shell or navigation failure",
+    "finding": "GitHub - TanStack/virtual: \ud83e\udd16 Headless UI for Virtualizing Large Element Lists in JS/TS, React, Solid, Vue and Svelte \u00b7 GitHub",
+    "application": "No substantive implementation or rights claim; not adopted",
+    "evidence": "artifacts/redesign-20261223/research/catalog-05.json",
+    "observedAt": "2026-12-22T19:49:25.374Z",
+    "navigationError": "page.goto: Timeout 10000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/TanStack/virtual\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "Uppy",
+    "url": "https://github.com/transloadit/uppy",
+    "status": "rendered text read; navigation timeout",
+    "finding": "GitHub - transloadit/uppy: The next open source file uploader for web browsers \u00b7 GitHub",
+    "application": "Reference only; no additional package needed for this vanilla stack",
+    "evidence": "artifacts/redesign-20261223/research/catalog-05.json",
+    "observedAt": "2026-12-22T19:49:25.350Z",
+    "navigationError": "page.goto: Timeout 10000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/transloadit/uppy\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "Swiper",
+    "url": "https://github.com/nolimits4web/swiper",
+    "status": "limited / shell or navigation failure",
+    "finding": "GitHub - nolimits4web/swiper: Most modern mobile touch slider with hardware accelerated transitions \u00b7 GitHub",
+    "application": "No substantive implementation or rights claim; not adopted",
+    "evidence": "artifacts/redesign-20261223/research/catalog-05.json",
+    "observedAt": "2026-12-22T19:49:21.798Z",
+    "navigationError": "page.goto: Timeout 10000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/nolimits4web/swiper\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "React Spring",
+    "url": "https://github.com/pmndrs/react-spring",
+    "status": "limited / shell or navigation failure",
+    "finding": "GitHub - pmndrs/react-spring: \u270c\ufe0f A spring physics based React animation library \u00b7 GitHub",
+    "application": "No substantive implementation or rights claim; not adopted",
+    "evidence": "artifacts/redesign-20261223/research/catalog-05.json",
+    "observedAt": "2026-12-22T19:49:26.115Z",
+    "navigationError": "page.goto: Timeout 10000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/pmndrs/react-spring\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "Phosphor",
+    "url": "https://github.com/phosphor-icons/react",
+    "status": "limited / shell or navigation failure",
+    "finding": "GitHub - phosphor-icons/react: A flexible icon family for React \u00b7 GitHub",
+    "application": "No substantive implementation or rights claim; not adopted",
+    "evidence": "artifacts/redesign-20261223/research/catalog-05.json",
+    "observedAt": "2026-12-22T19:49:43.763Z",
+    "navigationError": "page.goto: Timeout 10000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/phosphor-icons/react\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "Tiptap",
+    "url": "https://github.com/ueberdosis/tiptap",
+    "status": "limited / shell or navigation failure",
+    "finding": "GitHub - ueberdosis/tiptap: The headless rich text editor framework for web artisans. \u00b7 GitHub",
+    "application": "No substantive implementation or rights claim; not adopted",
+    "evidence": "artifacts/redesign-20261223/research/catalog-05.json",
+    "observedAt": "2026-12-22T19:49:43.340Z",
+    "navigationError": "page.goto: Timeout 10000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/ueberdosis/tiptap\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "React Flow",
+    "url": "https://github.com/xyflow/xyflow",
+    "status": "limited / shell or navigation failure",
+    "finding": "GitHub - xyflow/xyflow: React Flow |\u00a0Svelte Flow |\u00a0Vue Flow - Powerful open source libraries for building node-based UIs with React (https://reactflow.dev), Svelte (https://sveltef",
+    "application": "No substantive implementation or rights claim; not adopted",
+    "evidence": "artifacts/redesign-20261223/research/catalog-05.json",
+    "observedAt": "2026-12-22T19:49:44.984Z",
+    "navigationError": "page.goto: Timeout 10000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/xyflow/xyflow\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "Testing Library",
+    "url": "https://github.com/testing-library/react-testing-library",
+    "status": "limited / shell or navigation failure",
+    "finding": "GitHub - testing-library/react-testing-library: \ud83d\udc10 Simple and complete React DOM testing utilities that encourage good testing practices. \u00b7 GitHub",
+    "application": "No substantive implementation or rights claim; not adopted",
+    "evidence": "artifacts/redesign-20261223/research/catalog-05.json",
+    "observedAt": "2026-12-22T19:49:43.558Z",
+    "navigationError": "page.goto: Timeout 10000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/testing-library/react-testing-library\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "Lighthouse",
+    "url": "https://github.com/GoogleChrome/lighthouse",
+    "status": "rendered text read",
+    "finding": "GitHub - GoogleChrome/lighthouse: Automated auditing, performance metrics, and best practices for the web. \u00b7 GitHub",
+    "application": "Reference only; no additional package needed for this vanilla stack",
+    "evidence": "artifacts/redesign-20261223/research/catalog-05.json",
+    "observedAt": "2026-12-22T19:49:47.903Z",
+    "navigationError": null
+  },
+  {
+    "label": "landddding.com",
+    "url": "https://landddding.com",
+    "status": "limited / shell or navigation failure",
+    "finding": "Error: page.evaluate: Execution context was destroyed, most likely because of a navigation",
+    "application": "No substantive implementation or rights claim; not adopted",
+    "evidence": "artifacts/redesign-20261223/research/catalog-06.json",
+    "observedAt": "2026-12-22T19:50:49.303Z",
+    "navigationError": "Error: page.evaluate: Execution context was destroyed, most likely because of a navigation"
+  },
+  {
+    "label": "recent.design",
+    "url": "https://recent.design",
+    "status": "rendered text read",
+    "finding": "Recent \u2014 Design Inspiration",
+    "application": "Inspiration/knowledge only; no template, illustration or asset selected from this catalogue",
+    "evidence": "artifacts/redesign-20261223/research/catalog-06.json",
+    "observedAt": "2026-12-22T19:51:01.941Z",
+    "navigationError": null
+  },
+  {
+    "label": "modulify.ai/templates",
+    "url": "https://modulify.ai/templates",
+    "status": "rendered text read; navigation timeout",
+    "finding": "Free Templates to Clone \u2013 Built with Modulify",
+    "application": "Inspiration/knowledge only; no template, illustration or asset selected from this catalogue",
+    "evidence": "artifacts/redesign-20261223/research/catalog-06.json",
+    "observedAt": "2026-12-22T19:51:21.317Z",
+    "navigationError": "page.goto: Timeout 12000ms exceeded.\nCall log:\n  - navigating to \"https://modulify.ai/templates\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "wonderlist.design",
+    "url": "https://wonderlist.design",
+    "status": "rendered text read; navigation timeout",
+    "finding": "127 Premium Figma Website Designs | Wonderlist",
+    "application": "Inspiration/knowledge only; no template, illustration or asset selected from this catalogue",
+    "evidence": "artifacts/redesign-20261223/research/catalog-06.json",
+    "observedAt": "2026-12-22T19:51:18.297Z",
+    "navigationError": "page.goto: Timeout 12000ms exceeded.\nCall log:\n  - navigating to \"https://wonderlist.design/\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "motionin.design",
+    "url": "https://motionin.design",
+    "status": "rendered text read; navigation timeout",
+    "finding": "Motion \u2014 Premium Interactive Web Sections",
+    "application": "No motion runtime/effect imported; keep action feedback and reduced-motion behavior only",
+    "evidence": "artifacts/redesign-20261223/research/catalog-06.json",
+    "observedAt": "2026-12-22T19:51:51.162Z",
+    "navigationError": "page.goto: Timeout 12000ms exceeded.\nCall log:\n  - navigating to \"https://motionin.design/\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "iconly.design",
+    "url": "https://iconly.design",
+    "status": "rendered text read; navigation timeout",
+    "finding": "Browse app, game & web icons | Iconly",
+    "application": "Inspiration/knowledge only; no template, illustration or asset selected from this catalogue",
+    "evidence": "artifacts/redesign-20261223/research/catalog-06.json",
+    "observedAt": "2026-12-22T19:51:41.265Z",
+    "navigationError": "page.goto: Timeout 12000ms exceeded.\nCall log:\n  - navigating to \"https://iconly.design/\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "logotouse.com",
+    "url": "https://logotouse.com",
+    "status": "rendered text read; navigation timeout",
+    "finding": "Premium Logo Website - Company logos - Logo To Use",
+    "application": "Inspiration/knowledge only; no template, illustration or asset selected from this catalogue",
+    "evidence": "artifacts/redesign-20261223/research/catalog-06.json",
+    "observedAt": "2026-12-22T19:51:45.540Z",
+    "navigationError": "page.goto: Timeout 12000ms exceeded.\nCall log:\n  - navigating to \"https://logotouse.com/\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "fontinlogo.com",
+    "url": "https://fontinlogo.com",
+    "status": "rendered text read; navigation timeout",
+    "finding": "What Font Is This Logo? - Famous Brands Logo Fonts - Font In Logo",
+    "application": "Inspiration/knowledge only; no template, illustration or asset selected from this catalogue",
+    "evidence": "artifacts/redesign-20261223/research/catalog-06.json",
+    "observedAt": "2026-12-22T19:52:00.158Z",
+    "navigationError": "page.goto: Timeout 12000ms exceeded.\nCall log:\n  - navigating to \"https://fontinlogo.com/\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "on.design",
+    "url": "https://on.design",
+    "status": "rendered text read",
+    "finding": "Gallery | on.design",
+    "application": "Inspiration/knowledge only; no template, illustration or asset selected from this catalogue",
+    "evidence": "artifacts/redesign-20261223/research/catalog-06.json",
+    "observedAt": "2026-12-22T19:52:40.845Z",
+    "navigationError": null
+  },
+  {
+    "label": "60fps.design",
+    "url": "https://60fps.design",
+    "status": "rendered text read; navigation timeout",
+    "finding": "60fps: UI animations from the best iOS apps",
+    "application": "Inspiration/knowledge only; no template, illustration or asset selected from this catalogue",
+    "evidence": "artifacts/redesign-20261223/research/catalog-06.json",
+    "observedAt": "2026-12-22T19:52:26.571Z",
+    "navigationError": "page.goto: Timeout 12000ms exceeded.\nCall log:\n  - navigating to \"https://60fps.design/\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "footer.design",
+    "url": "https://footer.design",
+    "status": "limited / shell or navigation failure",
+    "finding": "Error: page.evaluate: Execution context was destroyed, most likely because of a navigation",
+    "application": "No substantive implementation or rights claim; not adopted",
+    "evidence": "artifacts/redesign-20261223/research/catalog-06.json",
+    "observedAt": "2026-12-22T19:52:17.081Z",
+    "navigationError": "Error: page.evaluate: Execution context was destroyed, most likely because of a navigation"
+  },
+  {
+    "label": "backgrounds.supply",
+    "url": "https://backgrounds.supply",
+    "status": "rendered text read; navigation timeout",
+    "finding": "Backgrounds Supply | Jaw-Dropping Backgrounds for Your Projects",
+    "application": "Inspiration/knowledge only; no template, illustration or asset selected from this catalogue",
+    "evidence": "artifacts/redesign-20261223/research/catalog-06.json",
+    "observedAt": "2026-12-22T19:52:40.500Z",
+    "navigationError": "page.goto: Timeout 12000ms exceeded.\nCall log:\n  - navigating to \"https://backgrounds.supply/\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "posts.design",
+    "url": "https://posts.design",
+    "status": "rendered text read; navigation timeout",
+    "finding": "Social media post design inspiration \u2014 posts.design",
+    "application": "Inspiration/knowledge only; no template, illustration or asset selected from this catalogue",
+    "evidence": "artifacts/redesign-20261223/research/catalog-06.json",
+    "observedAt": "2026-12-22T19:53:16.555Z",
+    "navigationError": "page.goto: Timeout 12000ms exceeded.\nCall log:\n  - navigating to \"https://posts.design/\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "beui.dev",
+    "url": "https://beui.dev",
+    "status": "rendered text read; navigation timeout",
+    "finding": "Animated Components for React, Next.js and React Native \u00b7 beUI",
+    "application": "No motion runtime/effect imported; keep action feedback and reduced-motion behavior only",
+    "evidence": "artifacts/redesign-20261223/research/catalog-06.json",
+    "observedAt": "2026-12-22T19:53:12.268Z",
+    "navigationError": "page.goto: Timeout 12000ms exceeded.\nCall log:\n  - navigating to \"https://beui.dev/\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "mobbin.com",
+    "url": "https://mobbin.com",
+    "status": "rendered text read; navigation timeout",
+    "finding": "Mobbin \u2014 UI & UX design inspiration for mobile & web apps",
+    "application": "Inspiration/knowledge only; no template, illustration or asset selected from this catalogue",
+    "evidence": "artifacts/redesign-20261223/research/catalog-06.json",
+    "observedAt": "2026-12-22T19:53:09.420Z",
+    "navigationError": "page.goto: Timeout 12000ms exceeded.\nCall log:\n  - navigating to \"https://mobbin.com/\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "paperanimation.ai",
+    "url": "https://paperanimation.ai",
+    "status": "rendered text read; navigation timeout",
+    "finding": "Paper Animation \u2014 One Image Away From Your Most Viral Clip",
+    "application": "Inspiration/knowledge only; no template, illustration or asset selected from this catalogue",
+    "evidence": "artifacts/redesign-20261223/research/catalog-06.json",
+    "observedAt": "2026-12-22T19:53:05.653Z",
+    "navigationError": "page.goto: Timeout 12000ms exceeded.\nCall log:\n  - navigating to \"https://paperanimation.ai/\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "Uiverse",
+    "url": "https://uiverse.io/",
+    "status": "access check / blocked",
+    "finding": "Only access-check text was available",
+    "application": "Unverified; no source or asset taken",
+    "evidence": "artifacts/redesign-20261223/research/catalog-01.json",
+    "observedAt": "2026-12-22T19:34:07.271Z",
+    "navigationError": null
+  },
+  {
+    "label": "HyperUI",
+    "url": "https://www.hyperui.dev/",
+    "status": "rendered text read",
+    "finding": "Free Tailwind CSS Components | HyperUI",
+    "application": "Inspiration/knowledge only; no template, illustration or asset selected from this catalogue",
+    "evidence": "artifacts/redesign-20261223/research/catalog-01.json",
+    "observedAt": "2026-12-22T19:34:07.579Z",
+    "navigationError": null
+  },
+  {
+    "label": "React Bits",
+    "url": "https://reactbits.dev/",
+    "status": "rendered text read",
+    "finding": "React Bits \u2014 Free Animated React Components",
+    "application": "No motion runtime/effect imported; keep action feedback and reduced-motion behavior only",
+    "evidence": "artifacts/redesign-20261223/research/catalog-07.json",
+    "observedAt": "2026-12-22T19:55:26.294Z",
+    "navigationError": null
+  },
+  {
+    "label": "MIT plus Commons Clause",
+    "url": "https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md",
+    "status": "rendered text read; navigation timeout",
+    "finding": "react-bits/LICENSE.md at main \u00b7 DavidHDev/react-bits \u00b7 GitHub",
+    "application": "Terms reviewed for boundaries only; no blanket clearance or code import",
+    "evidence": "artifacts/redesign-20261223/research/catalog-07.json",
+    "observedAt": "2026-12-22T19:55:42.444Z",
+    "navigationError": "page.goto: Timeout 12000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "Aceternity UI",
+    "url": "https://ui.aceternity.com/",
+    "status": "rendered text read; navigation timeout",
+    "finding": "Aceternity UI \u2014 React & Tailwind CSS Component Library",
+    "application": "No motion runtime/effect imported; keep action feedback and reduced-motion behavior only",
+    "evidence": "artifacts/redesign-20261223/research/catalog-07.json",
+    "observedAt": "2026-12-22T19:55:44.895Z",
+    "navigationError": "page.goto: Timeout 12000ms exceeded.\nCall log:\n  - navigating to \"https://ui.aceternity.com/\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "licence page",
+    "url": "https://ui.aceternity.com/licence",
+    "status": "rendered text read",
+    "finding": "Licence | Aceternity UI Pro",
+    "application": "Terms reviewed for boundaries only; no blanket clearance or code import",
+    "evidence": "artifacts/redesign-20261223/research/catalog-07.json",
+    "observedAt": "2026-12-22T19:55:31.018Z",
+    "navigationError": null
+  },
+  {
+    "label": "CodePen",
+    "url": "https://codepen.io/",
+    "status": "access check / blocked",
+    "finding": "Only access-check text was available",
+    "application": "Unverified; no source or asset taken",
+    "evidence": "artifacts/redesign-20261223/research/catalog-07.json",
+    "observedAt": "2026-12-22T19:56:00.915Z",
+    "navigationError": null
+  },
+  {
+    "label": "Public Pens are MIT licensed",
+    "url": "https://blog.codepen.io/documentation/licensing/",
+    "status": "rendered text read",
+    "finding": "Licensing \u2013 CodePen",
+    "application": "Terms reviewed for boundaries only; no blanket clearance or code import",
+    "evidence": "artifacts/redesign-20261223/research/catalog-07.json",
+    "observedAt": "2026-12-22T19:55:57.702Z",
+    "navigationError": null
+  },
+  {
+    "label": "Open Props",
+    "url": "https://open-props.style/",
+    "status": "rendered text read",
+    "finding": "Open Props: sub-atomic styles",
+    "application": "Inspiration/knowledge only; no template, illustration or asset selected from this catalogue",
+    "evidence": "artifacts/redesign-20261223/research/catalog-01.json",
+    "observedAt": "2026-12-22T19:34:17.641Z",
+    "navigationError": null
+  },
+  {
+    "label": "MIT",
+    "url": "https://github.com/argyleink/open-props/blob/main/LICENSE",
+    "status": "rendered text read; navigation timeout",
+    "finding": "open-props/LICENSE at main \u00b7 argyleink/open-props \u00b7 GitHub",
+    "application": "Terms reviewed for boundaries only; no blanket clearance or code import",
+    "evidence": "artifacts/redesign-20261223/research/catalog-07.json",
+    "observedAt": "2026-12-22T19:56:04.472Z",
+    "navigationError": "page.goto: Timeout 12000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/argyleink/open-props/blob/main/LICENSE\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "Radix Colors",
+    "url": "https://www.radix-ui.com/colors",
+    "status": "rendered text read",
+    "finding": "Radix Colors",
+    "application": "Inspiration/knowledge only; no template, illustration or asset selected from this catalogue",
+    "evidence": "artifacts/redesign-20261223/research/catalog-01.json",
+    "observedAt": "2026-12-22T19:34:08.297Z",
+    "navigationError": null
+  },
+  {
+    "label": "MIT",
+    "url": "https://github.com/radix-ui/colors/blob/main/LICENSE",
+    "status": "rendered text read; navigation timeout",
+    "finding": "colors/LICENSE at main \u00b7 radix-ui/colors \u00b7 GitHub",
+    "application": "Terms reviewed for boundaries only; no blanket clearance or code import",
+    "evidence": "artifacts/redesign-20261223/research/catalog-07.json",
+    "observedAt": "2026-12-22T19:56:01.413Z",
+    "navigationError": "page.goto: Timeout 12000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/radix-ui/colors/blob/main/LICENSE\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "Animista",
+    "url": "https://animista.net/",
+    "status": "rendered text read",
+    "finding": "Animista - On-Demand CSS Animations Library",
+    "application": "No motion runtime/effect imported; keep action feedback and reduced-motion behavior only",
+    "evidence": "artifacts/redesign-20261223/research/catalog-02.json",
+    "observedAt": "2026-12-22T19:36:57.047Z",
+    "navigationError": null
+  },
+  {
+    "label": "FreeBSD license",
+    "url": "https://animista.net/license",
+    "status": "rendered text read; navigation timeout",
+    "finding": "Animista - On-Demand CSS Animations Library",
+    "application": "Terms reviewed for boundaries only; no blanket clearance or code import",
+    "evidence": "artifacts/redesign-20261223/research/catalog-07.json",
+    "observedAt": "2026-12-22T19:56:23.521Z",
+    "navigationError": "page.goto: Timeout 12000ms exceeded.\nCall log:\n  - navigating to \"https://animista.net/license\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "Motion",
+    "url": "https://motion.dev/docs",
+    "status": "rendered text read",
+    "finding": "Motion docs: animation for React, JavaScript and Vue",
+    "application": "No motion runtime/effect imported; keep action feedback and reduced-motion behavior only",
+    "evidence": "artifacts/redesign-20261223/research/catalog-02.json",
+    "observedAt": "2026-12-22T19:36:55.773Z",
+    "navigationError": null
+  },
+  {
+    "label": "MDN CSS",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS",
+    "status": "rendered text read",
+    "finding": "CSS: Cascading Style Sheets | MDN",
+    "application": "Inspiration/knowledge only; no template, illustration or asset selected from this catalogue",
+    "evidence": "artifacts/redesign-20261223/research/catalog-02.json",
+    "observedAt": "2026-12-22T19:36:55.685Z",
+    "navigationError": null
+  },
+  {
+    "label": "web.dev Learn CSS",
+    "url": "https://web.dev/learn/css",
+    "status": "rendered text read",
+    "finding": "Learn CSS \u00a0|\u00a0 web.dev",
+    "application": "Inspiration/knowledge only; no template, illustration or asset selected from this catalogue",
+    "evidence": "artifacts/redesign-20261223/research/catalog-02.json",
+    "observedAt": "2026-12-22T19:36:56.058Z",
+    "navigationError": null
+  },
+  {
+    "label": "Every Layout",
+    "url": "https://every-layout.dev/",
+    "status": "rendered text read",
+    "finding": "Relearn CSS layout: Every Layout",
+    "application": "Inspiration/knowledge only; no template, illustration or asset selected from this catalogue",
+    "evidence": "artifacts/redesign-20261223/research/catalog-01.json",
+    "observedAt": "2026-12-22T19:34:26.238Z",
+    "navigationError": null
+  },
+  {
+    "label": "Utopia",
+    "url": "https://utopia.fyi/",
+    "status": "rendered text read",
+    "finding": "Fluid Responsive Design | Utopia",
+    "application": "Inspiration/knowledge only; no template, illustration or asset selected from this catalogue",
+    "evidence": "artifacts/redesign-20261223/research/catalog-01.json",
+    "observedAt": "2026-12-22T19:34:25.836Z",
+    "navigationError": null
+  },
+  {
+    "label": "Modern CSS",
+    "url": "https://moderncss.dev/",
+    "status": "rendered text read",
+    "finding": "Modern CSS Solutions",
+    "application": "Inspiration/knowledge only; no template, illustration or asset selected from this catalogue",
+    "evidence": "artifacts/redesign-20261223/research/catalog-01.json",
+    "observedAt": "2026-12-22T19:34:25.345Z",
+    "navigationError": null
+  },
+  {
+    "label": "CSS-Tricks Almanac",
+    "url": "https://css-tricks.com/almanac/",
+    "status": "rendered text read",
+    "finding": "CSS Almanac | CSS-Tricks",
+    "application": "Inspiration/knowledge only; no template, illustration or asset selected from this catalogue",
+    "evidence": "artifacts/redesign-20261223/research/catalog-01.json",
+    "observedAt": "2026-12-22T19:34:26.078Z",
+    "navigationError": null
+  },
+  {
+    "label": "Awwwards",
+    "url": "https://www.awwwards.com/",
+    "status": "rendered text read; navigation timeout",
+    "finding": "Awwwards - Website Awards - Best Web Design Trends",
+    "application": "Inspiration/knowledge only; no template, illustration or asset selected from this catalogue",
+    "evidence": "artifacts/redesign-20261223/research/catalog-09.json",
+    "observedAt": "2026-12-22T20:02:03.014Z",
+    "navigationError": "page.goto: Timeout 12000ms exceeded.\nCall log:\n  - navigating to \"https://www.awwwards.com/\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "Lapa Ninja",
+    "url": "https://www.lapa.ninja/",
+    "status": "access check / blocked",
+    "finding": "Only access-check text was available",
+    "application": "Unverified; no source or asset taken",
+    "evidence": "artifacts/redesign-20261223/research/catalog-09.json",
+    "observedAt": "2026-12-22T20:01:44.068Z",
+    "navigationError": null
+  },
+  {
+    "label": "Land-book",
+    "url": "https://land-book.com/",
+    "status": "access check / blocked",
+    "finding": "Only access-check text was available",
+    "application": "Unverified; no source or asset taken",
+    "evidence": "artifacts/redesign-20261223/research/catalog-09.json",
+    "observedAt": "2026-12-22T20:01:47.753Z",
+    "navigationError": null
+  },
+  {
+    "label": "Realtime Colors",
+    "url": "https://www.realtimecolors.com/",
+    "status": "rendered text read",
+    "finding": "Realtime Colors",
+    "application": "Inspiration/knowledge only; no template, illustration or asset selected from this catalogue",
+    "evidence": "artifacts/redesign-20261223/research/catalog-02.json",
+    "observedAt": "2026-12-22T19:36:58.585Z",
+    "navigationError": null
+  },
+  {
+    "label": "OKLCH",
+    "url": "https://oklch.com/",
+    "status": "rendered text read",
+    "finding": "OKLCH Color Picker & Converter",
+    "application": "Inspiration/knowledge only; no template, illustration or asset selected from this catalogue",
+    "evidence": "artifacts/redesign-20261223/research/catalog-02.json",
+    "observedAt": "2026-12-22T19:36:58.147Z",
+    "navigationError": null
+  },
+  {
+    "label": "Google Fonts",
+    "url": "https://fonts.google.com/",
+    "status": "rendered text read",
+    "finding": "Browse Fonts - Google Fonts",
+    "application": "Prefer local OFL files; verify actual family, weight, glyphs and packaged loading",
+    "evidence": "artifacts/redesign-20261223/research/catalog-02.json",
+    "observedAt": "2026-12-22T19:37:06.098Z",
+    "navigationError": null
+  },
+  {
+    "label": "FAQ and font-specific terms",
+    "url": "https://fonts.google.com/faq",
+    "status": "rendered text read; navigation timeout",
+    "finding": "Frequently Asked Questions - Google Fonts",
+    "application": "Prefer local OFL files; verify actual family, weight, glyphs and packaged loading",
+    "evidence": "artifacts/redesign-20261223/research/catalog-07.json",
+    "observedAt": "2026-12-22T19:56:29.908Z",
+    "navigationError": "page.goto: Timeout 12000ms exceeded.\nCall log:\n  - navigating to \"https://fonts.google.com/faq\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "Fontshare",
+    "url": "https://www.fontshare.com/",
+    "status": "limited / shell or navigation failure",
+    "finding": "Fontshare: Quality Fonts. Free.",
+    "application": "No substantive implementation or rights claim; not adopted",
+    "evidence": "artifacts/redesign-20261223/research/catalog-02.json",
+    "observedAt": "2026-12-22T19:36:59.017Z",
+    "navigationError": null
+  },
+  {
+    "label": "ITF Free Font License and open-source licenses",
+    "url": "https://www.fontshare.com/licenses/itf-ffl",
+    "status": "rendered text read",
+    "finding": "Closed Source License | Fontshare: Quality Fonts. Free.",
+    "application": "Terms reviewed for boundaries only; no blanket clearance or code import",
+    "evidence": "artifacts/redesign-20261223/research/catalog-07.json",
+    "observedAt": "2026-12-22T19:56:24.884Z",
+    "navigationError": null
+  },
+  {
+    "label": "Fontsource",
+    "url": "https://fontsource.org/",
+    "status": "rendered text read",
+    "finding": "Fontsource \u2014 Download & Self-Host Open-Source Fonts",
+    "application": "Prefer local OFL files; verify actual family, weight, glyphs and packaged loading",
+    "evidence": "artifacts/redesign-20261223/research/catalog-02.json",
+    "observedAt": "2026-12-22T19:37:18.399Z",
+    "navigationError": null
+  },
+  {
+    "label": "Lucide",
+    "url": "https://lucide.dev/",
+    "status": "rendered text read",
+    "finding": "Lucide",
+    "application": "Retain one existing icon family and its notice; no latest-version update",
+    "evidence": "artifacts/redesign-20261223/research/catalog-02.json",
+    "observedAt": "2026-12-22T19:37:19.735Z",
+    "navigationError": null
+  },
+  {
+    "label": "ISC license",
+    "url": "https://lucide.dev/license",
+    "status": "rendered text read; navigation timeout",
+    "finding": "License \u2013 Lucide",
+    "application": "Terms reviewed for boundaries only; no blanket clearance or code import",
+    "evidence": "artifacts/redesign-20261223/research/catalog-07.json",
+    "observedAt": "2026-12-22T19:56:27.675Z",
+    "navigationError": "page.goto: Timeout 12000ms exceeded.\nCall log:\n  - navigating to \"https://lucide.dev/license\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "Heroicons",
+    "url": "https://heroicons.com/",
+    "status": "rendered text read",
+    "finding": "Heroicons",
+    "application": "Inspiration/knowledge only; no template, illustration or asset selected from this catalogue",
+    "evidence": "artifacts/redesign-20261223/research/catalog-02.json",
+    "observedAt": "2026-12-22T19:37:19.734Z",
+    "navigationError": null
+  },
+  {
+    "label": "MIT",
+    "url": "https://github.com/tailwindlabs/heroicons/blob/master/LICENSE",
+    "status": "rendered text read",
+    "finding": "heroicons/LICENSE at master \u00b7 tailwindlabs/heroicons \u00b7 GitHub",
+    "application": "Terms reviewed for boundaries only; no blanket clearance or code import",
+    "evidence": "artifacts/redesign-20261223/research/catalog-07.json",
+    "observedAt": "2026-12-22T19:56:46.704Z",
+    "navigationError": null
+  },
+  {
+    "label": "Hero Patterns",
+    "url": "https://heropatterns.com/",
+    "status": "rendered text read",
+    "finding": "Hero Patterns | Free repeatable SVG background patterns for your web projects",
+    "application": "Inspiration/knowledge only; no template, illustration or asset selected from this catalogue",
+    "evidence": "artifacts/redesign-20261223/research/catalog-02.json",
+    "observedAt": "2026-12-22T19:37:19.798Z",
+    "navigationError": null
+  },
+  {
+    "label": "unDraw",
+    "url": "https://undraw.co/illustrations",
+    "status": "rendered text read; navigation timeout",
+    "finding": "Illustrations | unDraw",
+    "application": "Inspiration/knowledge only; no template, illustration or asset selected from this catalogue",
+    "evidence": "artifacts/redesign-20261223/research/catalog-09.json",
+    "observedAt": "2026-12-22T20:01:02.092Z",
+    "navigationError": "page.goto: Timeout 12000ms exceeded.\nCall log:\n  - navigating to \"https://undraw.co/illustrations\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "custom license",
+    "url": "https://undraw.co/license",
+    "status": "rendered text read; navigation timeout",
+    "finding": "License | unDraw",
+    "application": "Terms reviewed for boundaries only; no blanket clearance or code import",
+    "evidence": "artifacts/redesign-20261223/research/catalog-09.json",
+    "observedAt": "2026-12-22T20:01:00.849Z",
+    "navigationError": "page.goto: Timeout 12000ms exceeded.\nCall log:\n  - navigating to \"https://undraw.co/license\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "Open Doodles",
+    "url": "https://www.opendoodles.com/",
+    "status": "rendered text read; navigation timeout",
+    "finding": "Open Doodles",
+    "application": "Inspiration/knowledge only; no template, illustration or asset selected from this catalogue",
+    "evidence": "artifacts/redesign-20261223/research/catalog-09.json",
+    "observedAt": "2026-12-22T20:01:04.984Z",
+    "navigationError": "page.goto: Timeout 12000ms exceeded.\nCall log:\n  - navigating to \"https://www.opendoodles.com/\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "project's About page",
+    "url": "https://www.opendoodles.com/about",
+    "status": "rendered text read; navigation timeout",
+    "finding": "Open Doodles - About",
+    "application": "Inspiration/knowledge only; no template, illustration or asset selected from this catalogue",
+    "evidence": "artifacts/redesign-20261223/research/catalog-09.json",
+    "observedAt": "2026-12-22T20:01:02.106Z",
+    "navigationError": "page.goto: Timeout 12000ms exceeded.\nCall log:\n  - navigating to \"https://www.opendoodles.com/about\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "Open Peeps",
+    "url": "https://www.openpeeps.com/",
+    "status": "rendered text read; navigation timeout",
+    "finding": "Open Peeps, Hand-Drawn Illustration Library",
+    "application": "Inspiration/knowledge only; no template, illustration or asset selected from this catalogue",
+    "evidence": "artifacts/redesign-20261223/research/catalog-09.json",
+    "observedAt": "2026-12-22T20:01:34.639Z",
+    "navigationError": "page.goto: Timeout 12000ms exceeded.\nCall log:\n  - navigating to \"https://www.openpeeps.com/\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "Pexels",
+    "url": "https://www.pexels.com/",
+    "status": "access check / blocked",
+    "finding": "Only access-check text was available",
+    "application": "Unverified; no source or asset taken",
+    "evidence": "artifacts/redesign-20261223/research/catalog-09.json",
+    "observedAt": "2026-12-22T20:01:27.363Z",
+    "navigationError": null
+  },
+  {
+    "label": "license",
+    "url": "https://www.pexels.com/license/",
+    "status": "access check / blocked",
+    "finding": "Only access-check text was available",
+    "application": "Unverified; no source or asset taken",
+    "evidence": "artifacts/redesign-20261223/research/catalog-09.json",
+    "observedAt": "2026-12-22T20:01:27.502Z",
+    "navigationError": null
+  },
+  {
+    "label": "Unsplash",
+    "url": "https://unsplash.com/",
+    "status": "access check / blocked",
+    "finding": "Only access-check text was available",
+    "application": "Unverified; no source or asset taken",
+    "evidence": "artifacts/redesign-20261223/research/catalog-09.json",
+    "observedAt": "2026-12-22T20:01:14.814Z",
+    "navigationError": null
+  },
+  {
+    "label": "WAI ARIA Authoring Practices",
+    "url": "https://www.w3.org/WAI/ARIA/apg/",
+    "status": "rendered text read",
+    "finding": "ARIA Authoring Practices Guide | APG | WAI | W3C",
+    "application": "Inform manual/state acceptance; catalogue/checklist is not accessibility certification",
+    "evidence": "artifacts/redesign-20261223/research/catalog-08.json",
+    "observedAt": "2026-12-22T19:58:35.025Z",
+    "navigationError": null
+  },
+  {
+    "label": "WCAG Quick Reference",
+    "url": "https://www.w3.org/WAI/WCAG22/quickref/",
+    "status": "rendered text read; navigation timeout",
+    "finding": "How to Meet WCAG (Quickref Reference)",
+    "application": "Inform manual/state acceptance; catalogue/checklist is not accessibility certification",
+    "evidence": "artifacts/redesign-20261223/research/catalog-08.json",
+    "observedAt": "2026-12-22T19:58:39.187Z",
+    "navigationError": "page.goto: Timeout 14000ms exceeded.\nCall log:\n  - navigating to \"https://www.w3.org/WAI/WCAG22/quickref/\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "Inclusive Components",
+    "url": "https://inclusive-components.design/",
+    "status": "rendered text read",
+    "finding": "Inclusive Components",
+    "application": "Inspiration/knowledge only; no template, illustration or asset selected from this catalogue",
+    "evidence": "artifacts/redesign-20261223/research/catalog-08.json",
+    "observedAt": "2026-12-22T19:58:30.044Z",
+    "navigationError": null
+  },
+  {
+    "label": "The A11Y Project",
+    "url": "https://www.a11yproject.com/",
+    "status": "rendered text read",
+    "finding": "Home - The A11Y Project",
+    "application": "Inform manual/state acceptance; catalogue/checklist is not accessibility certification",
+    "evidence": "artifacts/redesign-20261223/research/catalog-08.json",
+    "observedAt": "2026-12-22T19:58:34.029Z",
+    "navigationError": null
+  },
+  {
+    "label": "WebAIM Contrast Checker",
+    "url": "https://webaim.org/resources/contrastchecker/",
+    "status": "rendered text read",
+    "finding": "WebAIM: Contrast Checker",
+    "application": "Inform manual/state acceptance; catalogue/checklist is not accessibility certification",
+    "evidence": "artifacts/redesign-20261223/research/catalog-09.json",
+    "observedAt": "2026-12-22T20:02:15.398Z",
+    "navigationError": null
+  },
+  {
+    "label": "axe-core",
+    "url": "https://github.com/dequelabs/axe-core",
+    "status": "rendered text read",
+    "finding": "GitHub - dequelabs/axe-core: Accessibility engine for automated Web UI testing \u00b7 GitHub",
+    "application": "Reference only; no additional package needed for this vanilla stack",
+    "evidence": "artifacts/redesign-20261223/research/catalog-05.json",
+    "observedAt": "2026-12-22T19:49:47.633Z",
+    "navigationError": null
+  },
+  {
+    "label": "Accessibility Insights",
+    "url": "https://accessibilityinsights.io/",
+    "status": "rendered text read; navigation timeout",
+    "finding": "Accessibility Insights",
+    "application": "Inform manual/state acceptance; catalogue/checklist is not accessibility certification",
+    "evidence": "artifacts/redesign-20261223/research/catalog-08.json",
+    "observedAt": "2026-12-22T19:58:56.374Z",
+    "navigationError": "page.goto: Timeout 14000ms exceeded.\nCall log:\n  - navigating to \"https://accessibilityinsights.io/\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "GOV.UK Design System",
+    "url": "https://design-system.service.gov.uk/",
+    "status": "rendered text read",
+    "finding": "Home \u2013 GOV.UK Design System",
+    "application": "Inform manual/state acceptance; catalogue/checklist is not accessibility certification",
+    "evidence": "artifacts/redesign-20261223/research/catalog-08.json",
+    "observedAt": "2026-12-22T19:58:58.594Z",
+    "navigationError": null
+  },
+  {
+    "label": "project license",
+    "url": "https://github.com/alphagov/govuk-frontend/blob/main/LICENSE.txt",
+    "status": "rendered text read; navigation timeout",
+    "finding": "govuk-frontend/LICENSE.txt at main \u00b7 alphagov/govuk-frontend \u00b7 GitHub",
+    "application": "Terms reviewed for boundaries only; no blanket clearance or code import",
+    "evidence": "artifacts/redesign-20261223/research/catalog-08.json",
+    "observedAt": "2026-12-22T19:59:03.935Z",
+    "navigationError": "page.goto: Timeout 14000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/alphagov/govuk-frontend/blob/main/LICENSE.txt\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "label": "USWDS",
+    "url": "https://designsystem.digital.gov/",
+    "status": "rendered text read",
+    "finding": "USWDS: The United States Web Design System | U.S. Web Design System (USWDS)",
+    "application": "Inform manual/state acceptance; catalogue/checklist is not accessibility certification",
+    "evidence": "artifacts/redesign-20261223/research/catalog-08.json",
+    "observedAt": "2026-12-22T19:59:13.598Z",
+    "navigationError": null
+  },
+  {
+    "label": "license",
+    "url": "https://github.com/uswds/uswds/blob/develop/LICENSE.md",
+    "status": "rendered text read",
+    "finding": "uswds/LICENSE.md at develop \u00b7 uswds/uswds \u00b7 GitHub",
+    "application": "Terms reviewed for boundaries only; no blanket clearance or code import",
+    "evidence": "artifacts/redesign-20261223/research/catalog-08.json",
+    "observedAt": "2026-12-22T19:59:11.710Z",
+    "navigationError": null
+  },
+  {
+    "label": "Can I use",
+    "url": "https://caniuse.com/",
+    "status": "rendered text read",
+    "finding": "Can I use... Support tables for HTML5, CSS3, etc",
+    "application": "Inspiration/knowledge only; no template, illustration or asset selected from this catalogue",
+    "evidence": "artifacts/redesign-20261223/research/catalog-08.json",
+    "observedAt": "2026-12-22T19:59:12.725Z",
+    "navigationError": null
+  },
+  {
+    "label": "web.dev Web Vitals",
+    "url": "https://web.dev/articles/vitals",
+    "status": "rendered text read",
+    "finding": "Web Vitals \u00a0|\u00a0 Articles \u00a0|\u00a0 web.dev",
+    "application": "Inspiration/knowledge only; no template, illustration or asset selected from this catalogue",
+    "evidence": "artifacts/redesign-20261223/research/catalog-08.json",
+    "observedAt": "2026-12-22T19:59:10.953Z",
+    "navigationError": null
+  },
+  {
+    "label": "PageSpeed Insights",
+    "url": "https://pagespeed.web.dev/",
+    "status": "rendered text read",
+    "finding": "PageSpeed Insights",
+    "application": "Inspiration/knowledge only; no template, illustration or asset selected from this catalogue",
+    "evidence": "artifacts/redesign-20261223/research/catalog-08.json",
+    "observedAt": "2026-12-22T19:59:19.650Z",
+    "navigationError": null
+  },
+  {
+    "label": "Squoosh",
+    "url": "https://squoosh.app/",
+    "status": "rendered text read",
+    "finding": "Squoosh",
+    "application": "Inform optimization and before/after comparison; no uploads or downloaded executable",
+    "evidence": "artifacts/redesign-20261223/research/catalog-08.json",
+    "observedAt": "2026-12-22T19:59:17.022Z",
+    "navigationError": null
+  },
+  {
+    "label": "README",
+    "url": "https://github.com/GoogleChromeLabs/squoosh",
+    "status": "rendered text read",
+    "finding": "GitHub - GoogleChromeLabs/squoosh: Make images smaller using best-in-class codecs, right in the browser. \u00b7 GitHub",
+    "application": "Reference only; no additional package needed for this vanilla stack",
+    "evidence": "artifacts/redesign-20261223/research/catalog-05.json",
+    "observedAt": "2026-12-22T19:49:47.756Z",
+    "navigationError": null
+  },
+  {
+    "label": "SVGOMG",
+    "url": "https://jakearchibald.github.io/svgomg/",
+    "status": "rendered text read",
+    "finding": "SVGOMG - SVGO's Missing GUI for minifying SVGs",
+    "application": "Inform optimization and before/after comparison; no uploads or downloaded executable",
+    "evidence": "artifacts/redesign-20261223/research/catalog-08.json",
+    "observedAt": "2026-12-22T19:59:16.774Z",
+    "navigationError": null
+  },
+  {
+    "label": "Medium article",
+    "url": "https://medium.com/@sahupriyanshu2006/top-5-websites-every-frontend-developer-must-know-2026-f5549f03cf05",
+    "status": "access check / blocked",
+    "finding": "Only access-check text was available",
+    "application": "Unverified; no source or asset taken",
+    "evidence": "artifacts/redesign-20261223/research/catalog-09.json",
+    "observedAt": "2026-12-22T20:01:44.671Z",
+    "navigationError": null
+  }
+]

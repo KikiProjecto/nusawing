@@ -1,0 +1,26 @@
+{
+  "id": "expanded-043",
+  "url": "https://www.donnywals.com/",
+  "catalog_title": "Donny Wals – Swift and iOS development tutorials, books, and workshops",
+  "category": "developer reference",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://www.donnywals.com/",
+      "checked_at_utc": "2026-12-22T22:39:54.810595+00:00",
+      "http_status": 200,
+      "final_url": "https://www.donnywals.com/",
+      "content_type": "text/html; charset=UTF-8",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.518,
+      "representation": "HTML text",
+      "title": "Donny Wals – Swift and iOS development tutorials, books, and workshops",
+      "text_characters": 4208,
+      "text_truncated": false,
+      "text": "Hi, my name is Donny\nMy goal is to help you learn Swift and iOS Development through practical tutorials and more.\nTwitter\nYouTube\nInstagram\nLinkedIn\nRecent articles\nSee all\nInstalling simulator runtimes from the command line\nJune 9, 2026\nXcode\nAfter installing the Xcode 27 beta, I tried to download all the simulator runtimes that I needed. The watchOS runtime installed flawlessly, but I had issues installing the iOS runtime. I kept seeing a dialog that said that Xcode was fetching download information and no matter how long I waited; that dialog would not go […]\nRead post\nHow I use FlowDeck to let my AI agent build and run my apps\nApril 17, 2026\nApp Development\nA while back, I posted on X about how folks manage the context windows for their AI agents. In response to that post, the person who built FlowDeck reached out and asked if I’d give it a try. My workflow was mostly fine as-is (build with Cursor, tell it to check builds with xcodebuild, and […]\nRead post\nSetting up a delivery pipeline for your agentic iOS projects\nFebruary 16, 2026\nApp Development\nA while back, my app crashed mid-workout at the gym. I uploaded the crash report, gave my AI agent some context, and went back to my set. By the time I finished, there was a pull request waiting for me. I reviewed it, merged it, and had a fixed TestFlight build on my device shortly […]\nRead post\nThe importance of human touch in AI-driven development\nFebruary 6, 2026\nApp Development\nAI is changing how we build apps. That’s not news. What might be less obvious is how this shift is forcing us to think differently about what actually matters in development. In this post, I want to share my balanced thoughts on AI-driven coding. I’d like to give you my perspective on why tons of […]\nRead post\nMigrating an iOS app from Paid up Front to Freemium\nJanuary 30, 2026\nApp Development\nPaid up front apps can be a tough sell on the App Store. You might be getting plenty of views on your product page, but if those views aren’t converting to downloads, something has to change. That’s exactly where I found myself with Maxine: decent traffic, almost no sales. So I made the switch to […]\nRead post\nA Deep Dive into SwiftData migrations\nJanuary 19, 2026\nSwiftData\nSwiftData migrations are one of those things that feel optional… right until you ship an update and real users upgrade with real data on disk. In this post we’ll dig into: How to implement schema versions with VersionedSchema When you should introduce new schema versions When SwiftData can migrate automatically and when you’ll have to […]\nRead post\nNewsletter\nSubscribe to my newsletter and never miss a post\nYes, I want to receive the weekly donnywals.com newsletter.\nHP\nPopular categories\nSwift Concurrency\nSwiftUI\nSwift\nApp Development\nTesting\nRecently updated\nHow I use FlowDeck to let my AI agent build and run my apps\nLast updated: April 19, 2026\nThe importance of human touch in AI-driven development\nLast updated: February 9, 2026\nMigrating an iOS app from Paid up Front to Freemium\nLast updated: February 2, 2026\nConfiguring projects with xcconfig\nLast updated: January 30, 2026\nUsing KeyPaths as functions in Swift\nLast updated: November 5, 2025\nMy books\nPractical Swift Concurrency\nLearn everything you need to know to make optimal use of Swift Concurrency in your applications. This book covers everything from awaiting asynchronous method calls to building your own highly concurrent systems. It’s a great introduction for those looking to familiarize themselves with everything Swift Concurrency has to offer.\nBuy on Gumroad\nPractical Combine\nPractical Combine is a book aimed at intermediate to advanced developers who want to learn more about Apple's Combine framework. This book takes you all the way from the basics to building custom Combine publishers using Practical, useful examples that you can start using immediately.\nBuy on Gumroad\nPractical Core Data\nPractical Core Data is for intermediate to advanced developers who want to learn more about Core Data. Whether you're new to Core Data, or tried using it years ago, you'll find that Practical Core Data introduces you to all the essentials to get you up and running with the framework.\nBuy on Gumroad"
+    }
+  ]
+}

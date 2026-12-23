@@ -1,0 +1,640 @@
+{
+  "source": "index.html",
+  "sha256": "f3424e795cd8e7daf40b12801b365913ec95210d28f7c49c87e1416b1c7d57ea",
+  "ids": [
+    {
+      "id": "nav-search",
+      "tag": "button",
+      "line": 29,
+      "class": "nav-tab px-4 py-2 text-sm font-semibold flex items-center gap-2 transition bg-tealbrand text-white",
+      "handler": {
+        "onclick": "switchMainTab('search')"
+      }
+    },
+    {
+      "id": "nav-promo",
+      "tag": "button",
+      "line": 32,
+      "class": "nav-tab px-4 py-2 text-sm font-semibold flex items-center gap-2 text-slate-300 hover:text-white transition",
+      "handler": {
+        "onclick": "switchMainTab('promo')"
+      }
+    },
+    {
+      "id": "nav-bookings",
+      "tag": "button",
+      "line": 35,
+      "class": "nav-tab px-4 py-2 text-sm font-semibold flex items-center gap-2 text-slate-300 hover:text-white transition",
+      "handler": {
+        "onclick": "switchMainTab('bookings')"
+      }
+    },
+    {
+      "id": "booking-badge",
+      "tag": "span",
+      "line": 36,
+      "class": "font-bold",
+      "handler": {}
+    },
+    {
+      "id": "auth-area",
+      "tag": "div",
+      "line": 49,
+      "class": "",
+      "handler": {}
+    },
+    {
+      "id": "view-search",
+      "tag": "section",
+      "line": 62,
+      "class": "animate-fade",
+      "handler": {}
+    },
+    {
+      "id": "hero-airport-count",
+      "tag": "strong",
+      "line": 85,
+      "class": "hero-fact-num font-display",
+      "handler": {}
+    },
+    {
+      "id": "hero-airline-meta",
+      "tag": "span",
+      "line": 86,
+      "class": "hero-fact-meta font-mono",
+      "handler": {}
+    },
+    {
+      "id": "hero-aircraft-img",
+      "tag": "img",
+      "line": 100,
+      "class": "hero-aircraft-img",
+      "handler": {}
+    },
+    {
+      "id": "hero-route-profile",
+      "tag": "div",
+      "line": 109,
+      "class": "hero-profile-card",
+      "handler": {}
+    },
+    {
+      "id": "profile-distance",
+      "tag": "span",
+      "line": 112,
+      "class": "profile-pill font-mono",
+      "handler": {}
+    },
+    {
+      "id": "profile-origin",
+      "tag": "span",
+      "line": 122,
+      "class": "",
+      "handler": {}
+    },
+    {
+      "id": "profile-duration",
+      "tag": "span",
+      "line": 123,
+      "class": "",
+      "handler": {}
+    },
+    {
+      "id": "profile-dest",
+      "tag": "span",
+      "line": 124,
+      "class": "",
+      "handler": {}
+    },
+    {
+      "id": "flight-search",
+      "tag": "div",
+      "line": 132,
+      "class": "search-dock max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20",
+      "handler": {}
+    },
+    {
+      "id": "trip-oneway",
+      "tag": "button",
+      "line": 153,
+      "class": "sub-tab bg-charcoal-900 text-white",
+      "handler": {
+        "onclick": "setTripType('oneway')"
+      }
+    },
+    {
+      "id": "trip-roundtrip",
+      "tag": "button",
+      "line": 156,
+      "class": "sub-tab bg-slate-100 text-slate-600",
+      "handler": {
+        "onclick": "setTripType('roundtrip')"
+      }
+    },
+    {
+      "id": "origin-select",
+      "tag": "select",
+      "line": 176,
+      "class": "field-control pl-10 pr-3",
+      "handler": {
+        "onchange": "triggerFlightSearch()"
+      }
+    },
+    {
+      "id": "dest-select",
+      "tag": "select",
+      "line": 190,
+      "class": "field-control pl-10 pr-3",
+      "handler": {
+        "onchange": "triggerFlightSearch()"
+      }
+    },
+    {
+      "id": "dates-container",
+      "tag": "div",
+      "line": 194,
+      "class": "sf-dates",
+      "handler": {}
+    },
+    {
+      "id": "depart-date",
+      "tag": "input",
+      "line": 199,
+      "class": "field-control pl-10 pr-2",
+      "handler": {
+        "onchange": "triggerFlightSearch()"
+      }
+    },
+    {
+      "id": "return-date-wrap",
+      "tag": "div",
+      "line": 202,
+      "class": "date-cell hidden",
+      "handler": {}
+    },
+    {
+      "id": "return-date",
+      "tag": "input",
+      "line": 206,
+      "class": "field-control pl-10 pr-2",
+      "handler": {
+        "onchange": "triggerFlightSearch()"
+      }
+    },
+    {
+      "id": "pax-toggle",
+      "tag": "button",
+      "line": 213,
+      "class": "field-control pax-toggle w-full px-3 text-left flex items-center justify-between gap-2",
+      "handler": {
+        "onclick": "togglePaxPopover()"
+      }
+    },
+    {
+      "id": "pax-summary-text",
+      "tag": "span",
+      "line": 215,
+      "class": "block text-sm font-bold text-charcoal-900 truncate",
+      "handler": {}
+    },
+    {
+      "id": "cabin-summary-text",
+      "tag": "span",
+      "line": 216,
+      "class": "block text-[11px] font-semibold text-tealbrand-dark truncate",
+      "handler": {}
+    },
+    {
+      "id": "pax-popover",
+      "tag": "div",
+      "line": 221,
+      "class": "hidden absolute right-0 mt-2 w-72 bg-white border border-slate-200 p-4 z-30",
+      "handler": {}
+    },
+    {
+      "id": "count-adult",
+      "tag": "span",
+      "line": 231,
+      "class": "w-5 text-center text-sm font-bold font-mono",
+      "handler": {}
+    },
+    {
+      "id": "count-child",
+      "tag": "span",
+      "line": 242,
+      "class": "w-5 text-center text-sm font-bold font-mono",
+      "handler": {}
+    },
+    {
+      "id": "count-infant",
+      "tag": "span",
+      "line": 253,
+      "class": "w-5 text-center text-sm font-bold font-mono",
+      "handler": {}
+    },
+    {
+      "id": "cabin-group-label",
+      "tag": "p",
+      "line": 259,
+      "class": "text-xs font-semibold uppercase tracking-wider text-slate-500 font-mono mb-2",
+      "handler": {}
+    },
+    {
+      "id": "recent-routes",
+      "tag": "div",
+      "line": 286,
+      "class": "route-chip-list",
+      "handler": {}
+    },
+    {
+      "id": "favorite-destinations",
+      "tag": "div",
+      "line": 291,
+      "class": "favorite-list",
+      "handler": {}
+    },
+    {
+      "id": "destination-heading",
+      "tag": "h2",
+      "line": 306,
+      "class": "font-display",
+      "handler": {}
+    },
+    {
+      "id": "flight-results",
+      "tag": "div",
+      "line": 350,
+      "class": "results-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8",
+      "handler": {}
+    },
+    {
+      "id": "route-title",
+      "tag": "h2",
+      "line": 364,
+      "class": "text-base sm:text-xl font-bold",
+      "handler": {}
+    },
+    {
+      "id": "trip-badge",
+      "tag": "span",
+      "line": 365,
+      "class": "trip-badge font-mono",
+      "handler": {}
+    },
+    {
+      "id": "route-subtitle",
+      "tag": "p",
+      "line": 367,
+      "class": "text-xs font-mono mt-0.5",
+      "handler": {}
+    },
+    {
+      "id": "sort-group-label",
+      "tag": "span",
+      "line": 372,
+      "class": "sort-label text-xs font-mono flex items-center gap-1",
+      "handler": {}
+    },
+    {
+      "id": "sort-cheapest",
+      "tag": "button",
+      "line": 373,
+      "class": "sort-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-charcoal-900 text-white transition",
+      "handler": {
+        "onclick": "setSortBy('cheapest')"
+      }
+    },
+    {
+      "id": "sort-earliest",
+      "tag": "button",
+      "line": 374,
+      "class": "sort-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition",
+      "handler": {
+        "onclick": "setSortBy('earliest')"
+      }
+    },
+    {
+      "id": "sort-fastest",
+      "tag": "button",
+      "line": 375,
+      "class": "sort-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition",
+      "handler": {
+        "onclick": "setSortBy('fastest')"
+      }
+    },
+    {
+      "id": "airline-filters",
+      "tag": "div",
+      "line": 391,
+      "class": "space-y-2",
+      "handler": {}
+    },
+    {
+      "id": "time-pagi",
+      "tag": "button",
+      "line": 411,
+      "class": "time-btn p-2.5 rounded border border-slate-200 text-left",
+      "handler": {
+        "onclick": "toggleTimeFilter('pagi')"
+      }
+    },
+    {
+      "id": "time-siang",
+      "tag": "button",
+      "line": 415,
+      "class": "time-btn p-2.5 rounded border border-slate-200 text-left",
+      "handler": {
+        "onclick": "toggleTimeFilter('siang')"
+      }
+    },
+    {
+      "id": "time-malam",
+      "tag": "button",
+      "line": 419,
+      "class": "time-btn p-2.5 rounded border border-slate-200 text-left col-span-2",
+      "handler": {
+        "onclick": "toggleTimeFilter('malam')"
+      }
+    },
+    {
+      "id": "flight-list-container",
+      "tag": "div",
+      "line": 428,
+      "class": "lg:col-span-9 space-y-4",
+      "handler": {}
+    },
+    {
+      "id": "compare-drawer",
+      "tag": "aside",
+      "line": 432,
+      "class": "compare-drawer max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+      "handler": {}
+    },
+    {
+      "id": "view-promo",
+      "tag": "section",
+      "line": 436,
+      "class": "hidden animate-fade max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10",
+      "handler": {}
+    },
+    {
+      "id": "promo-cards-grid",
+      "tag": "div",
+      "line": 442,
+      "class": "grid grid-cols-1 md:grid-cols-3 gap-6",
+      "handler": {}
+    },
+    {
+      "id": "view-bookings",
+      "tag": "section",
+      "line": 446,
+      "class": "hidden animate-fade max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10",
+      "handler": {}
+    },
+    {
+      "id": "bookings-list-container",
+      "tag": "div",
+      "line": 457,
+      "class": "space-y-4",
+      "handler": {}
+    },
+    {
+      "id": "m-nav-search",
+      "tag": "button",
+      "line": 480,
+      "class": "mobile-nav-item is-active",
+      "handler": {
+        "onclick": "focusFlightSearch()"
+      }
+    },
+    {
+      "id": "m-nav-promo",
+      "tag": "button",
+      "line": 484,
+      "class": "mobile-nav-item",
+      "handler": {
+        "onclick": "switchMainTab('promo')"
+      }
+    },
+    {
+      "id": "m-nav-bookings",
+      "tag": "button",
+      "line": 488,
+      "class": "mobile-nav-item",
+      "handler": {
+        "onclick": "switchMainTab('bookings')"
+      }
+    },
+    {
+      "id": "m-booking-badge",
+      "tag": "span",
+      "line": 490,
+      "class": "",
+      "handler": {}
+    },
+    {
+      "id": "detail-modal",
+      "tag": "div",
+      "line": 499,
+      "class": "hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop",
+      "handler": {}
+    },
+    {
+      "id": "detail-modal-body",
+      "tag": "div",
+      "line": 507,
+      "class": "p-6 max-h-[80vh] overflow-y-auto custom-scroll",
+      "handler": {}
+    },
+    {
+      "id": "booking-modal",
+      "tag": "div",
+      "line": 511,
+      "class": "hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 modal-backdrop",
+      "handler": {}
+    },
+    {
+      "id": "booking-modal-route",
+      "tag": "p",
+      "line": 518,
+      "class": "text-xs font-mono text-slate-500 mt-0.5",
+      "handler": {}
+    },
+    {
+      "id": "step-ind-1",
+      "tag": "div",
+      "line": 524,
+      "class": "flex items-center gap-2 text-tealbrand-dark",
+      "handler": {}
+    },
+    {
+      "id": "step-ind-2",
+      "tag": "div",
+      "line": 528,
+      "class": "flex items-center gap-2 text-slate-400",
+      "handler": {}
+    },
+    {
+      "id": "step-ind-3",
+      "tag": "div",
+      "line": 532,
+      "class": "flex items-center gap-2 text-slate-400",
+      "handler": {}
+    },
+    {
+      "id": "booking-modal-body",
+      "tag": "div",
+      "line": 537,
+      "class": "p-6 overflow-y-auto custom-scroll flex-1",
+      "handler": {}
+    },
+    {
+      "id": "eticket-modal",
+      "tag": "div",
+      "line": 541,
+      "class": "hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop",
+      "handler": {}
+    },
+    {
+      "id": "printable-ticket",
+      "tag": "div",
+      "line": 555,
+      "class": "p-6 max-h-[82vh] overflow-y-auto custom-scroll",
+      "handler": {}
+    },
+    {
+      "id": "auth-modal",
+      "tag": "div",
+      "line": 559,
+      "class": "hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop",
+      "handler": {}
+    },
+    {
+      "id": "auth-modal-title",
+      "tag": "h3",
+      "line": 565,
+      "class": "font-bold text-base",
+      "handler": {}
+    },
+    {
+      "id": "tab-login-btn",
+      "tag": "button",
+      "line": 574,
+      "class": "py-2 rounded text-xs font-bold bg-white text-charcoal-900",
+      "handler": {
+        "onclick": "switchAuthTab('login')"
+      }
+    },
+    {
+      "id": "tab-register-btn",
+      "tag": "button",
+      "line": 575,
+      "class": "py-2 rounded text-xs font-bold text-slate-500",
+      "handler": {
+        "onclick": "switchAuthTab('register')"
+      }
+    },
+    {
+      "id": "auth-form",
+      "tag": "form",
+      "line": 578,
+      "class": "space-y-4",
+      "handler": {
+        "onsubmit": "handleAuthSubmit(event)"
+      }
+    },
+    {
+      "id": "auth-name-field",
+      "tag": "div",
+      "line": 579,
+      "class": "hidden",
+      "handler": {}
+    },
+    {
+      "id": "auth-name",
+      "tag": "input",
+      "line": 581,
+      "class": "w-full px-3.5 py-2.5 bg-surface border border-slate-200 rounded text-sm font-semibold focus:outline-none focus:border-tealbrand",
+      "handler": {}
+    },
+    {
+      "id": "auth-email",
+      "tag": "input",
+      "line": 585,
+      "class": "w-full px-3.5 py-2.5 bg-surface border border-slate-200 rounded text-sm font-semibold focus:outline-none focus:border-tealbrand",
+      "handler": {}
+    },
+    {
+      "id": "auth-phone-field",
+      "tag": "div",
+      "line": 587,
+      "class": "hidden",
+      "handler": {}
+    },
+    {
+      "id": "auth-phone",
+      "tag": "input",
+      "line": 589,
+      "class": "w-full px-3.5 py-2.5 bg-surface border border-slate-200 rounded text-sm font-semibold focus:outline-none focus:border-tealbrand",
+      "handler": {}
+    },
+    {
+      "id": "auth-password",
+      "tag": "input",
+      "line": 593,
+      "class": "w-full px-3.5 py-2.5 bg-surface border border-slate-200 rounded text-sm font-semibold focus:outline-none focus:border-tealbrand",
+      "handler": {}
+    },
+    {
+      "id": "auth-submit-btn",
+      "tag": "button",
+      "line": 596,
+      "class": "w-full py-3 rounded bg-coral hover:bg-coral-dark text-white font-bold text-sm",
+      "handler": {}
+    },
+    {
+      "id": "help-modal",
+      "tag": "div",
+      "line": 604,
+      "class": "hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop",
+      "handler": {}
+    },
+    {
+      "id": "help-booking-code",
+      "tag": "input",
+      "line": 650,
+      "class": "w-full px-3 py-2 bg-white border border-slate-200 rounded text-xs font-semibold focus:outline-none focus:border-tealbrand",
+      "handler": {}
+    },
+    {
+      "id": "help-message",
+      "tag": "textarea",
+      "line": 651,
+      "class": "w-full px-3 py-2 bg-white border border-slate-200 rounded text-xs font-semibold focus:outline-none focus:border-tealbrand",
+      "handler": {}
+    },
+    {
+      "id": "reschedule-modal",
+      "tag": "div",
+      "line": 661,
+      "class": "hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop",
+      "handler": {}
+    },
+    {
+      "id": "reschedule-modal-body",
+      "tag": "div",
+      "line": 669,
+      "class": "p-6",
+      "handler": {}
+    },
+    {
+      "id": "toast-container",
+      "tag": "div",
+      "line": 673,
+      "class": "fixed bottom-5 right-5 z-50 space-y-2 pointer-events-none",
+      "handler": {}
+    }
+  ],
+  "idCount": 84,
+  "duplicateIds": []
+}

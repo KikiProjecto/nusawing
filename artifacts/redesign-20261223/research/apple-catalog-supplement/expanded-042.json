@@ -1,0 +1,26 @@
+{
+  "id": "expanded-042",
+  "url": "https://nilcoalescing.com/",
+  "catalog_title": "Nil Coalescing Geometric Shapes Geometric Shapes Geometric Shapes Geometric Shapes",
+  "category": "developer reference",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://nilcoalescing.com/",
+      "checked_at_utc": "2026-12-22T22:39:54.805096+00:00",
+      "http_status": 200,
+      "final_url": "https://nilcoalescing.com/",
+      "content_type": "text/html",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.313,
+      "representation": "HTML text",
+      "title": "Nil CoalescingGeometric ShapesGeometric ShapesGeometric ShapesGeometric Shapes",
+      "text_characters": 3034,
+      "text_truncated": false,
+      "text": "Nil Coalescing\nWe are a small, independent software development company based in New Zealand. We love building native apps for Apple platforms, creating tools for developers, and sharing what we learn through our technical books and articles.\nNil Coalescing\nWe are a small, independent software development company based in New Zealand. We love building native apps for Apple platforms, creating tools for developers, and sharing what we learn through our technical books and articles.\nTools for your coding agent\nSwiftFairy\nOur Swift expertise, on call for your agent\nSwiftFairy reviews your agent's code locally on your Mac for correctness, performance, and maintainability. Drawing on guidance for Swift, SwiftUI and other APIs and frameworks from our books and articles, it returns focused findings, explanations, and code examples relevant to the code your agent submits.\nProper SwiftUI\nSwiftUI Layout & Resizability\nPerformant Swift Charts\nModern Swift\nFind out more\nBooks on Swift and SwiftUI\nSwiftUI Fundamentals\nThe SwiftUI Way\nSwift Charts Beyond the Basics\nIntegrating SwiftUI into UIKit Apps\nSwift Gems\nShow all books\nApps for iPhone, iPad and Mac\nWhio\nEPUB and PDF reader for technical books\nWhio keeps code examples readable, with clear syntax highlighting, preserved indentation, and horizontal scrolling for long lines. It turns PDFs into reflowable books that adapt to the screen, on iPhone and iPad, including iPhone Duo, with a focus on readability and accessibility.\nFind out more\nBreveMake café-style drinks at home\nStrollyGenerated daily walks\nExstoConcept sketching for artists\nTintlyDesign and export mesh gradients\nShow all apps\nArticles and newsletter\nSubscribe to our monthly newsletter\nGet exclusive Swift and SwiftUI tips, project updates, behind-the-scenes insights, and special discounts on our books — all in a monthly email from us.\nSubscribe\nInvalid email address\nUnexpected server error\nSubscribed!\niOS\nNatalia Panferova17 December 2026\nThe evolution of Siri integration on iOS\nReview the evolution of Siri integration on iOS, from SiriKit and Siri Shortcuts to App Intents, app schemas and Siri AI, and understand the role of each set of APIs in exposing app functionality to Siri.\nSwiftUI\nNatalia Panferova7 December 2026\nPrevent layout overflow with a minimum frame width in SwiftUI\nUse a flexible frame with a minimum width of zero in SwiftUI to prevent views that exceed their proposed width from causing other content to overflow.\niOS\nSwiftUI\nNatalia Panferova3 December 2026\nSafe area and content margins in SwiftUI\nExplore how SwiftUI resolves the safe area, how safe area modifiers affect view sizing and positioning, and how the safe area relates to content margins in scroll views.\nSwiftUI\nCharts\nAccessibility\nMatthaus Woolard25 November 2026\nDistinctive patterns for categorical data in Swift Charts\nMake chart categories easier to distinguish with programmatically drawn image fills as custom shape styles that adapt to the user's Differentiate Without Color preference.\nShow all posts"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "apple-213",
+  "url": "https://developer.apple.com/apple-pay/",
+  "catalog_title": "Apple Pay",
+  "category": "specialist platform",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://developer.apple.com/apple-pay/",
+      "checked_at_utc": "2026-12-22T22:39:42.760418+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/apple-pay/",
+      "content_type": "text/html",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 3.09,
+      "representation": "HTML text",
+      "title": "Apple Pay Overview - Apple Developer",
+      "text_characters": 2062,
+      "text_truncated": false,
+      "text": "Watch the latest videos about Apple Pay\nAn easier way to pay within apps and websites\nApple Pay provides an easy and secure way to make payments in your iOS, iPadOS, and watchOS apps, and on websites in Safari. And now, Apple Pay can also be used in Messages for Business and in iMessage extensions. By using Face ID, Touch ID, or double-clicking Apple Watch, users can quickly and securely provide their payment, shipping, and contact information to check out. Customers love the simplicity of Apple Pay, and you’ll love the increased conversion rates and new user adoption that come with it.\nCheckout is simpler\nAccepting Apple Pay is faster than accepting traditional credit and debit cards and other payment methods. Customers no longer need to spend time searching for their wallet or finding the right card. Within apps or websites, your customers can check out with a single touch.\nExpress checkout\nCustomers can complete their purchase from a product page with a single tap, without the need to add to a cart or fill out a form.\nDefaulting\nMake checkout simple and fast by using Apple Pay as the default payment method. With Apple Pay as the default and prominent option, you can reduce cart abandonment and customer frustration, and increase conversion.\nOrder tracking\nProvide customers with detailed receipts and order tracking information for Apple Pay transactions directly in Wallet. You can notify customers about order changes and offer easy access to customer service and order management options.\nData is more secure\nAccepting Apple Pay is also more secure than accepting traditional credit, debit, and prepaid cards. Every transaction on your customer’s iPhone or iPad requires Face ID, Touch ID, or a passcode. And each time your customer takes their Apple Watch off their wrist, the passcode must be entered to access it. In addition, you don’t receive your customer’s actual credit or debit card numbers, so you aren’t handling sensitive data in your systems when customers pay with Apple Pay.\nLearn more about Apple Pay Security and privacy"
+    }
+  ]
+}

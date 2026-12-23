@@ -1,0 +1,42 @@
+{
+  "id": "apple-059",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/status",
+  "catalog_title": "Status",
+  "category": "Apple HIG / components",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://developer.apple.com/design/human-interface-guidelines/status",
+      "checked_at_utc": "2026-12-22T22:38:55.706051+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/design/human-interface-guidelines/status",
+      "content_type": "text/html",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 1.835,
+      "representation": "HTML text",
+      "title": "Status | Apple Developer Documentation",
+      "text_characters": 38,
+      "text_truncated": false,
+      "text": "Status | Apple Developer Documentation"
+    },
+    {
+      "access_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/status.json",
+      "checked_at_utc": "2026-12-22T22:38:57.541577+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/status.json",
+      "content_type": "application/json",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.836,
+      "representation": "public DocC JSON",
+      "title": "Status",
+      "text_characters": 473,
+      "text_truncated": false,
+      "text": "Activity rings: Activity rings show an individual’s daily progress toward Move, Exercise, and Stand goals.\nGauges: A gauge displays a specific numerical value within a range of values.\nProgress indicators: Progress indicators let people know that your app isn’t stalled while it loads content or performs lengthy operations.\nRating indicators: A rating indicator uses a series of horizontally arranged graphical symbols — by default, stars — to communicate a ranking level."
+    }
+  ]
+}

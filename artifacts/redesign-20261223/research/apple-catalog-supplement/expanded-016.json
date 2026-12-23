@@ -1,0 +1,26 @@
+{
+  "id": "expanded-016",
+  "url": "https://www.sketch.com/",
+  "catalog_title": "Sketch · Design, prototype, collaborate and handoff icon-close",
+  "category": "app reference",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://www.sketch.com/",
+      "checked_at_utc": "2026-12-22T22:39:52.759124+00:00",
+      "http_status": 200,
+      "final_url": "https://www.sketch.com/",
+      "content_type": "text/html; charset=UTF-8",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.137,
+      "representation": "HTML text",
+      "title": "Sketch · Design, prototype, collaborate and handofficon-close",
+      "text_characters": 4408,
+      "text_truncated": false,
+      "text": "Design\nPrototype\nCollaborate\nAbout Sketch\nGet started\nDesigners, welcome home.\nSketch is a toolkit made by designers, for designers, that puts the focus on you and your work.\nGet started for free\nRequires macOS Sequoia (15.0.0) or newer\nI owe a tremendous debt of gratitude to Sketch. It is easy and wonderful and graceful enough that I can use it easily in my workflow with Ben. Legitimately a really wonderful utility.\nSebastiaan de WithLux (Halide, Kino)\nApple Design Award 2022 Winner\nThe foundational features of Sketch have been indispensable. I also like using it while flying and traveling, and the fact it’s a native app makes designing more enjoyable overall.\nJasper HauserDarkroom\nApple Design Award 2020 Winner\nSketch allows me to design with little limitation. The plethora of features it offers and quality of life improvements in recent updates make working with it a delight.\nMatt EmminsForrest\nI’ve been a Sketch user since version 1.0. I love the simplicity of Sketch’s UI and its robustness. Making it our own makes designing a pleasure and saves tons of time.\nAndrej MiheličGentler Streak\nApple Design Award 2024 Winner\nSketch has been constantly improving since I started using it in 2012. Even though I’m using Sketch every day, it still brings me joy and continues to feel powerful and special.\nMark JardineTapbots\nAfter years of trying and failing to use Adobe Illustrator […] I finally tried Sketch. And… it just works. Like, works the way a normal human being would expect. I can make changes to stuff without it being a wall of pain.\nPaul HudsonHacking with Swift\nDesign\nDesign without distractions\nFocused tools, an intuitive interface, and an infinite canvas. Zero distractions. We made our macOS editor for you and your ideas. Not for PMs, developers or clients.\nDesigning in Sketch\nFlexible foundations\nPowerful stack layouts and nestable frames save you time, without locking you down.\nEvery point perfect\nCreate anything from icons to entire apps with a vector editor like no other.\nZero to done\nGet started fast with 100s of free templates, frame presets and component libraries.\nOffline? Any time\nDisconnect and design without compromises. Work locally, without internet, on your terms.\nLet AI do the busywork\nConnect Claude, Cursor or any MCP client to your designs. Keep the creative work for yourself.\nCreate with focus (or friends)\nDesign in private and by yourself. Or co-edit in real-time. The choice is always yours.\nPrototype\nTest your ideas faster\nNothing beats trying your ideas out to see if they work. So we made doing that as easy as possible. Create realistic prototypes in no time at all.\nPrototyping in Sketch\nReady, set, done.\nCreate a working prototype in less than 10 clicks. Seriously. We’ve counted.\nSmart Animate\nEasily add movement to your UI with full control over easing and timings.\nModals and more\nCreate modals, alerts, panels and menus in moments with overlays.\nClick, click… zzz\nIt’s not the only way to interact. You can hover, press, drag and swipe here, too.\nScroll free\nCreate horizontal, vertical, or multi-directional scroll areas — and combine them.\nTest it anywhere\nTake your prototypes for a test run on any web browser, iPhone or iPad.\nCollaborate\nTake your work further\nWhen it’s time to team up, our collaboration tools keep your designs at the heart of the process. Whether you’re pairing with a single developer, or part of a growing team.\nCollaboration in Sketch\nEasy sharing\nShare your entire document, or create a preview to share specific pages and prototypes with password protection.\nPain-free feedback\nPin comments on designs, reply in threads, then resolve them when you’re done.\nSpace for everyone\nSync up with a shared Workspace for all your team’s files, libraries and drafts.\nNo shady pricing\nInviting guest editors who pay for Sketch already won’t cost you extra.\nFrom design to code\nPoint your AI client at a frame and build it out in code, with 1:1 visual fidelity.\nFree handoff tools\nInvite developers to inspect files, download assets and export tokens for free.\nMade by a different kind of company\nWe’re an independent company making decisions for our customers and ourselves. From privacy to pricing, we’re proud to be taking our own path.\nWhat makes us different?\nDiscover a better way to design\nDownload Sketch today and join thousands of designers — from freelancers to the Fortune 500.\nGet started for free"
+    }
+  ]
+}

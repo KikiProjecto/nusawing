@@ -1,0 +1,26 @@
+{
+  "id": "apple-252",
+  "url": "https://polyhaven.com/",
+  "catalog_title": "Poly Haven",
+  "category": "open 3D assets",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://polyhaven.com/",
+      "checked_at_utc": "2026-12-22T22:39:49.507948+00:00",
+      "http_status": 200,
+      "final_url": "https://polyhaven.com/",
+      "content_type": "text/html; charset=utf-8",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.858,
+      "representation": "HTML text",
+      "title": "Poly Haven",
+      "text_characters": 2206,
+      "text_truncated": false,
+      "text": "by Rob Tuytel\nPoly Haven\nThe Public 3D Asset Library\nPoly Haven Roadmap\n0\nHDRIs\n16k+ resolution, and always unclipped for one-click realistic lighting.\nBrowse HDRIs\nTextures\nPhotoscanned seamless PBR materials, at least 8k resolution.\nBrowse Textures\nModels\nHyperreal 3D models, for visual effects and next-gen video games.\nBrowse Models\n100% Free\nNot just free, but CC0, meaning you can use them for absolutely any purpose without restrictions.\nNo paywalls or signup required, simply download what you want and use it immediately without worry.\nHand Crafted\nAll our assets are made by humans with love, avoiding generative AI and overreliance on procedural methods.\nWe don't want to pollute the web with more trash, so we focus on creating the best assets that you can actually use.\nOur target is to create content that will not just hold up to today's standards, but higher future standards too.\nSupported by you\nThanks to your donations, we can work sustainably on growing our library of assets and improving our standard of quality.\n🚀 Become a PatronFinance Reports\nNewest Patrons:\nTop Patrons:\nBrowse All Assets\nBrowse HDRIs\nBrowse Textures\nBrowse Models\nAbout Us\nPoly Haven is a small company based in South Africa, working with artists around the world.\nOur goal is to create a constantly growing community-funded resource of open content, for complete freedom and usability by professionals and hobbyists alike.\nPreviously we ran HDRI Haven, Texture Haven and 3D Model Haven as separate independent projects, but ultimately decided we could serve the community better by joining forces and creating a single new platform: Poly Haven.\nIf you like what we do and want to keep this site alive, consider supporting us on Patreon.\nGreg Zaal\nDirector, HDRIs\nRob Tuytel\nCo-founder, Textures\nRico Cilliers\nModels, Textures\nJames Ray Cock\nModels\nDario Barresi\nTextures\nJenelle van Heerden\nModels, Textures\nGarreth Botha\nGame Design\nHayden Botha\nTechnical Art\nDimitrios Savva\nTextures, HDRIs\nJarod Guest\nHDRIs\nAmal Kumar\nTextures\nCharlotte Baglioni\nTextures\nCommunity Renders:\nMore\nJoin the Community\nPoly Haven is your community project.\nEverything we do, we do with your help, for the greater 3D community."
+    }
+  ]
+}

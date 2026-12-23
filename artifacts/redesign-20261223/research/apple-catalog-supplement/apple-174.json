@@ -1,0 +1,26 @@
+{
+  "id": "apple-174",
+  "url": "https://developer.apple.com/reality-composer-pro/",
+  "catalog_title": "Reality Composer Pro",
+  "category": "official tooling",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://developer.apple.com/reality-composer-pro/",
+      "checked_at_utc": "2026-12-22T22:39:32.404580+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/reality-composer-pro/",
+      "content_type": "text/html; charset=UTF-8",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 1.688,
+      "representation": "HTML text",
+      "title": "Reality Composer Pro - Apple Developer",
+      "text_characters": 1325,
+      "text_truncated": false,
+      "text": "Reality Composer Pro\nReality Composer Pro 3 makes it easy to rapidly iterate, preview, and prepare 3D content for your visionOS apps, iOS apps, and more — right on your Mac. Build stunning scenes and animate characters with cinematic precision. And you can preview your changes live on Apple Vision Pro.\nGet to know Reality Composer Pro\nWith deep Xcode integration, powerful visual scripting, generative intelligence to help with asset creation, and workflows tailored for designers, artists, and engineers alike, Reality Composer Pro closes the gap between idea and experience. Change a material, tweak an animation, adjust a layout — and see the result on device in seconds, not minutes.\nDesign no-code games with Reality Composer Pro 3\nIterate your spatial scenes faster with Reality Composer Pro 3\nExtend Reality Composer Pro 3 functionality with Xcode\nSupercharge your spatial workflows with Reality Composer Pro 3\nDownload Reality Composer Pro\nReality Composer Pro 3 requires macOS 26.5 or later. After installing Reality Composer Pro on your Mac, you can also download Reality Composer Pro Preview on your Apple Vision Pro, to preview your changes live. To download, sign in with your Apple Account. If prompted, complete the free registration and accept the Apple Developer Agreement.\nView download\nView documentation"
+    }
+  ]
+}

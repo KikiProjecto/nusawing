@@ -1,0 +1,42 @@
+{
+  "id": "apple-110",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/disclosure-controls",
+  "catalog_title": "Disclosure controls",
+  "category": "Apple HIG / component detail",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://developer.apple.com/design/human-interface-guidelines/disclosure-controls",
+      "checked_at_utc": "2026-12-22T22:39:12.668490+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/design/human-interface-guidelines/disclosure-controls",
+      "content_type": "text/html",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 3.386,
+      "representation": "HTML text",
+      "title": "Disclosure controls | Apple Developer Documentation",
+      "text_characters": 51,
+      "text_truncated": false,
+      "text": "Disclosure controls | Apple Developer Documentation"
+    },
+    {
+      "access_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/disclosure-controls.json",
+      "checked_at_utc": "2026-12-22T22:39:16.054468+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/disclosure-controls.json",
+      "content_type": "application/json",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.782,
+      "representation": "public DocC JSON",
+      "title": "Disclosure controls",
+      "text_characters": 2723,
+      "text_truncated": false,
+      "text": "Disclosure controls reveal and hide information and functionality related to specific controls or views.\nBest practices\nUse a disclosure control to hide details until they’re relevant. Place controls that people are most likely to use at the top of the disclosure hierarchy so they’re always visible, with more advanced functionality hidden by default. This organization helps people quickly find the most essential information without overwhelming them with too many detailed options.\nDisclosure triangles\nA disclosure triangle shows and hides information and functionality associated with a view or a list of items. For example, Keynote uses a disclosure triangle to show advanced options when exporting a presentation, and the Finder uses disclosure triangles to progressively reveal hierarchy when navigating a folder structure in list view.\nA disclosure triangle points inward from the leading edge when its content is hidden and down when its content is visible. Clicking or tapping the disclosure triangle switches between these two states, and the view expands or collapses accordingly to accommodate the content.\nProvide a descriptive label when using a disclosure triangle. Make sure your labels indicate what is disclosed or hidden, like “Advanced Options.”\nFor developer guidance, see NSButton.BezelStyle.disclosure.\nDisclosure buttons\nA disclosure button shows and hides functionality associated with a specific control. For example, the macOS Save sheet shows a disclosure button next to the Save As text field. When people click or tap this button, the Save dialog expands to give advanced navigation options for selecting an output location for their document.\nA disclosure button points down when its content is hidden and up when its content is visible. Clicking or tapping the disclosure button switches between these two states, and the view expands or collapses accordingly to accommodate the content.\nPlace a disclosure button near the content that it shows and hides. Establish a clear relationship between the control and the expanded choices that appear when a person clicks or taps a button.\nUse no more than one disclosure button in a single view. Multiple disclosure buttons add complexity and can be confusing.\nFor developer guidance, see NSButton.BezelStyle.pushDisclosure.\nPlatform considerations\nNo additional considerations for macOS. Not supported in tvOS or watchOS.\niOS, iPadOS, visionOS\nDisclosure controls are available in iOS, iPadOS, and visionOS with the SwiftUI DisclosureGroup view.\nResources\nRelated\nOutline views\nLists and tables\nButtons\nDeveloper documentation\nDisclosureGroup — SwiftUI\nNSButton.BezelStyle.disclosure — AppKit\nNSButton.BezelStyle.pushDisclosure — AppKit\nVideos"
+    }
+  ]
+}

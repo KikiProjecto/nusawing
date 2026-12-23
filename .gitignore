@@ -29,3 +29,12 @@ Thumbs.db
 .vscode/
 *.swp
 *.swo
+
+# Temporary design and local runtime files
+.tmp/
+*.tmp
+*.sqlite-journal
+/nusawing-*.png
+
+# Headless FigCraft staging and intermediate render/round-trip output
+/.figcraft-mcp-output/

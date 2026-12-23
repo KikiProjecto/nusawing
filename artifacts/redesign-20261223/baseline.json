@@ -1,0 +1,25 @@
+{
+  "startedAt": "2026-12-23T01:34:44.063093+07:00",
+  "requestedResearchMinutes": 120,
+  "actualResearchMinutes": null,
+  "sourceRoot": "/home/kiki/Projects/projectKelompok",
+  "sourceSHA256": {
+    "index.html": "f3424e795cd8e7daf40b12801b365913ec95210d28f7c49c87e1416b1c7d57ea",
+    "redesign.css": "191852613a5ef8f25ecd28100804d2a8073b7fc5d698b1c76c27236c8a8a2fd9",
+    "project.js": "d64ef7e8ede2864097502e4922bc06ec31d6839ecfaa78ab27eb1a7ca0278c08",
+    "assets/locale.js": "aeca266eed6b7ddeb50b86b6d3945f1541406ca6d3eb40f5d75e74ce21bb605e",
+    "assets/nusawing-mark.svg": "acc33f92d4db45596674609b0034fd78a8537cd2bab3e2741c8a060171dd4307",
+    "assets/nusawing-mark-badge.svg": "2b68ee380e6e1941c6457c18e97ed014986dcb4b7794b410075740bad31483ba",
+    "assets/nusawing-mark-ink.svg": "493d1f96d0015f291a0d69ad2f3363d3f005aca4cc07aa1c1a825cb45b8bf23a",
+    "assets/nusawing-mark-inverse.svg": "493d1f96d0015f291a0d69ad2f3363d3f005aca4cc07aa1c1a825cb45b8bf23a",
+    "scripts/build.mjs": "efce94f4a6f008dcdb4a608f8eced36bd528794626ed395b2dd85a5e759fcb65",
+    "package.json": "87121d4b60b181c2e5a0b3f01ceeeb7abc8c63a52e84c0f2705a6a24257a84bc",
+    "package-lock.json": "9491ec29ba5a7032c76811c9bb1372e905798b5cbdfea4bc772d0c5d426dfdb7",
+    "tailwind.config.cjs": "0bbc3df986b42edad89933f4b89fb274e02c182da73b850a846f84388e06a010",
+    "NusaWing.figcraft": "7ca7924bf7ca251be315ef0d1fde123ab668f9ae5a70f764da5b5825cf375a85",
+    "tests/fixtures/atlas-tokens.json": "9962f41966629d81829fbc9a38d9e7bcdd3b429c22171732c9e2a530f04f6a35"
+  },
+  "nativeBaseline": "7ca7924bf7ca251be315ef0d1fde123ab668f9ae5a70f764da5b5825cf375a85",
+  "existingChanges": "extensive dirty tree; preserved",
+  "referenceImage": "/home/kiki/.t3/userdata/attachments/8f13d7f9-d9e9-4a93-9551-48964670be3a-5122da4d-e508-4bb8-891c-6e3c359689f9.png"
+}

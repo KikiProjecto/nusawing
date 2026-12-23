@@ -1,0 +1,26 @@
+{
+  "id": "apple-218",
+  "url": "https://swiftwithmajid.com/",
+  "catalog_title": "Swift with Majid",
+  "category": "community learning",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://swiftwithmajid.com/",
+      "checked_at_utc": "2026-12-22T22:39:43.629164+00:00",
+      "http_status": 200,
+      "final_url": "https://swiftwithmajid.com/",
+      "content_type": "text/html; charset=utf-8",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.762,
+      "representation": "HTML text",
+      "title": "Home | Swift with Majid",
+      "text_characters": 3519,
+      "text_truncated": false,
+      "text": "Supervised agentic coding in Xcode\n09 Dec 2026\nAgentic coding has become a part of our daily work. Agents are fast, but letting them build a whole feature alone rarely gives me the result I want. This week, we will talk about supervised agentic coding, where the developer reviews every step the agent takes.\nThe many faces of localizable strings in Swift\n07 Nov 2026\nLocalization looks simple until your app grows into a bunch of Swift packages. Swift provides a few types for localizable strings, like String, LocalizedStringKey, and LocalizedStringResource, and every one of them behaves differently in a modular codebase. This week, we will talk about the many faces of localizable strings in Swift and why I switched to LocalizedStringResource in my apps.\nAdapting your app for iPhone Duo\n14 Oct 2026\niPhone Duo became the first folding iPhone providing us with two displays of different sizes and aspect ratios. This week, we will talk about adapting our apps to different screen sizes using simple techniques that Apple UI frameworks provide us.\nIterative data loading in Swift\n29 Sep 2026\nHow to deal with complex features that might need 40–50 async requests to populate the screen? How might we arrange these requests to prevent overwhelming the Cooperative Thread Pool, or how could we refine concurrent tasks? This week, we will talk about the iterative data loading approach that I use in my CardioBot app.\nBackporting SwiftUI APIs\n22 Sep 2026\nUsually, we don’t see many new APIs in intermediate releases like 27.1, but this time is different. Apple introduced several new iPhone Duo-related APIs in the 27.1 release. This week, we will learn how to use all of these new APIs without bumping your project’s target version.\nBuilding AI features using Foundation Models. Multimodal input.\n01 Sep 2026\nOne of the most eagerly anticipated additions to Foundation Models was the ability to input images. I was almost certain that we would receive this feature during this WWDC, and fortunately, we did. This week, we will learn how to utilize the multimodal input capability in Foundation Models.\nTaking control of toolbar items in SwiftUI\n23 Jun 2026\nI already wrote about Toolbar APIs a few times because it is one of the most important and widely used APIs in SwiftUI. Toolbars play a crucial role, especially with the recent update to the design language where we have a content layer and the UI controls layer above it. This week, we will talk about new APIs allowing us to control toolbar appearance even more.\nSwipe actions outside of List in SwiftUI\n16 Jun 2026\nSwipe actions were a primary reason for using List in SwiftUI. As you may recall, I’ve mentioned several times that a scroll view paired with lazy stacks is the preferred approach in most scenarios, except when swipe actions are required.\nWhat is new in SwiftUI after WWDC26\n08 Jun 2026\nPlatforms State of the Union has just been published, and we have a lot of new APIs to learn, explore, and use to build new features and apps. Let’s start with the most important framework for our apps. This week, we will look at what WWDC26 brings to the new iteration of SwiftUI.\nWWDC26 wishes\n02 Jun 2026\nWWDC26 is just around the corner, and as always, it is the most exciting time of the year for Apple developers. Next week, Apple will show the future of its platforms, frameworks, and developer tools. Some announcements will probably be completely new, while others may finally address the gaps we have been feeling in our daily work.\nOlder\nNewer"
+    }
+  ]
+}

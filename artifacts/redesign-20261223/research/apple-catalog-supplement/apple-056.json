@@ -1,0 +1,42 @@
+{
+  "id": "apple-056",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/navigation-and-search",
+  "catalog_title": "Navigation and search",
+  "category": "Apple HIG / components",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://developer.apple.com/design/human-interface-guidelines/navigation-and-search",
+      "checked_at_utc": "2026-12-22T22:38:55.241957+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/design/human-interface-guidelines/navigation-and-search",
+      "content_type": "text/html",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 4.136,
+      "representation": "HTML text",
+      "title": "Navigation and search | Apple Developer Documentation",
+      "text_characters": 53,
+      "text_truncated": false,
+      "text": "Navigation and search | Apple Developer Documentation"
+    },
+    {
+      "access_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/navigation-and-search.json",
+      "checked_at_utc": "2026-12-22T22:38:59.377963+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/navigation-and-search.json",
+      "content_type": "application/json",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.986,
+      "representation": "public DocC JSON",
+      "title": "Navigation and search",
+      "text_characters": 571,
+      "text_truncated": false,
+      "text": "Path controls: A path control shows the file system path of a selected file or folder.\nSearch fields: A search field lets people search a collection of content for specific terms they enter.\nSidebars: A sidebar appears on the leading side of a view and lets people navigate between areas of your app or top-level collections of content, like folders and playlists.\nTab bars: A tab bar lets people navigate between top-level sections of your app.\nToken fields: A token field is a type of text field that can convert text into tokens that are easy to select and manipulate."
+    }
+  ]
+}

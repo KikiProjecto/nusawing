@@ -1,0 +1,42 @@
+{
+  "id": "apple-189",
+  "url": "https://developer.apple.com/documentation/appkit/",
+  "catalog_title": "AppKit",
+  "category": "official implementation",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://developer.apple.com/documentation/appkit/",
+      "checked_at_utc": "2026-12-22T22:39:35.441769+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/documentation/appkit/",
+      "content_type": "text/html",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 8.4,
+      "representation": "HTML text",
+      "title": "AppKit | Apple Developer Documentation",
+      "text_characters": 38,
+      "text_truncated": false,
+      "text": "AppKit | Apple Developer Documentation"
+    },
+    {
+      "access_url": "https://developer.apple.com/tutorials/data/documentation/appkit.json",
+      "checked_at_utc": "2026-12-22T22:39:43.841969+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/tutorials/data/documentation/appkit.json",
+      "content_type": "application/json",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.634,
+      "representation": "public DocC JSON",
+      "title": "AppKit",
+      "text_characters": 4767,
+      "text_truncated": false,
+      "text": "Construct and manage a graphical, event-driven user interface for your macOS app.\nOverview\nAppKit contains the objects you need to build the user interface for a macOS app. In addition to drawing windows, buttons, panels, and text fields, it handles all the event management and interaction between your app, people, and macOS.\nAside from drawing and managing interactions, AppKit handles printing, animating, as well as creating documents with large amounts of data efficiently. The framework also contains built-in support for localization and accessibility to ensure that your app reaches as many people as possible.\nAppKit also works with SwiftUI, so you can implement parts of your AppKit app in SwiftUI or mix interface elements between the two frameworks. For example, you can place AppKit views and view controllers inside SwiftUI views, and vice versa.\nNote\nFor information about bringing your iPad app to Mac, see Mac Catalyst. To build an iOS app, you can use SwiftUI to create an app that works across all of Apple’s platforms, or use UIKit to create an app for iOS only.\nEssentials\nAdopting Liquid Glass: Find out how to bring the new material to your app.\nAdopting gesture recognizers in your app: Replace mouse-event overrides and tracking loops with gesture recognizers to support both existing mouse behavior and touch input on a Mac with a touch display.\nAppKit updates: Learn about important changes to AppKit.\nProtecting the User’s Privacy: Secure personal data, and respect user preferences for how data is used.\nPorting your macOS apps to Apple silicon: Create a version of your macOS app that runs on both Apple silicon and Intel-based Mac computers.\nApp Structure\nApp and Environment: Learn about the objects that you use to interact with the system.\nDocuments, Data, and Pasteboard: Organize your app’s data and preferences, and share that data on the pasteboard or in iCloud.\nCocoa Bindings: Automatically synchronize your data model with your app’s interface using Cocoa Bindings.\nResource Management: Manage the storyboards and nib files containing your app’s user interface, and learn how to load data that is stored in resource files.\nApp Extensions: Extend your app’s basic functionality to other parts of the system.\nUser Interface\nViews and Controls: Present your content onscreen and handle user input and events.\nView Management: Manage your user interface, including the size and position of views in a window.\nView Layout: Position and size views using a stack view or Auto Layout constraints.\nAppearance Customization: Add Dark Mode support to your app, and use appearance proxies to modify your UI.\nAnimation: Animate your views and other content to create a more engaging experience for users.\nWindows, Panels, and Screens: Organize your view hierarchies and facilitate their display onscreen.\nSound, Speech, and Haptics: Play sounds and haptic feedback, and incorporate speech recognition and synthesis into your interface.\nSupporting Continuity Camera in Your Mac App: Incorporate scanned documents and pictures from a user’s iPhone, iPad, or iPod touch into your Mac app using Continuity Camera.\nUser Interactions\nMouse, Keyboard, and Trackpad: Handle events related to mouse, keyboard, and trackpad input.\nMenus, Cursors, and the Dock: Implement menus and cursors to facilitate interactions with your app, and use your app’s Dock tile to convey updated information.\nGestures: Encapsulate your app’s event-handling logic in gesture recognizers so that you can reuse that code throughout your app.\nTouch Bar: Display interactive content and controls in the Touch Bar.\nDrag and Drop: Support the direct manipulation of your app’s content using drag and drop.\nAccessibility for AppKit: Make your AppKit apps accessible to everyone who uses macOS.\nGraphics, Drawing, Color, and Printing\nImages and PDF: Create and manage images, in bitmap, PDF, and other formats.\nDrawing: Draw shapes, images, and other content on the screen.\nColor: Represent colors using built-in or custom formats, and give users options for selecting and applying colors.\nPrinting: Display the system print panels and manage the printing process.\nText\nText Display: Display text and check spelling.\nTextKit: Manage text storage and perform custom layout of text-based content in your app’s views.\nFonts: Manage the fonts used to display text.\nWriting Tools: Add support for Writing Tools to your app’s text views.\nReference\nEnumerations: Enumerations for use with multiple classes.\nConstants: Constants for use with multiple classes.\nData Types: Data types for use with multiple classes.\nMacros: Macros for use with multiple classes.\nDeprecated\nDeprecated symbols: Review symbols that are no longer in active development, and their recommended replacements."
+    }
+  ]
+}

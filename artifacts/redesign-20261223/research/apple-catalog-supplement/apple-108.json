@@ -1,0 +1,42 @@
+{
+  "id": "apple-108",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/collections",
+  "catalog_title": "Collections",
+  "category": "Apple HIG / component detail",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://developer.apple.com/design/human-interface-guidelines/collections",
+      "checked_at_utc": "2026-12-22T22:39:11.794103+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/design/human-interface-guidelines/collections",
+      "content_type": "text/html",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 1.936,
+      "representation": "HTML text",
+      "title": "Collections | Apple Developer Documentation",
+      "text_characters": 43,
+      "text_truncated": false,
+      "text": "Collections | Apple Developer Documentation"
+    },
+    {
+      "access_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/collections.json",
+      "checked_at_utc": "2026-12-22T22:39:13.730501+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/collections.json",
+      "content_type": "application/json",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.937,
+      "representation": "public DocC JSON",
+      "title": "Collections",
+      "text_characters": 1887,
+      "text_truncated": false,
+      "text": "A collection manages an ordered set of content and presents it in a customizable and highly visual layout.\nGenerally speaking, collections are ideal for showing image-based content.\nBest practices\nUse the standard row or grid layout whenever possible. Collections display content by default in a horizontal row or a grid, which are simple, effective appearances that people expect. Avoid creating a custom layout that might confuse people or draw undue attention to itself.\nConsider using a table instead of a collection for text. It’s generally simpler and more efficient to view and digest textual information when it’s displayed in a scrollable list.\nMake it easy to choose an item. If it’s too difficult to get to an item in your collection, people will get frustrated and lose interest before reaching the content they want. Use adequate padding around images to keep focus or hover effects easy to see and prevent content from overlapping.\nAdd custom interactions when necessary. By default, people can tap to select, touch and hold to edit, and swipe to scroll. If your app requires it, you can add more gestures for performing custom actions.\nConsider using animations to provide feedback when people insert, delete, or reorder items. Collections support standard animations for these actions, and you can also use custom animations.\nPlatform considerations\nNo additional considerations for macOS, tvOS, or visionOS. Not supported in watchOS.\niOS, iPadOS\nUse caution when making dynamic layout changes. The layout of a collection can change dynamically. Be sure any changes make sense and are easy to track. If possible, try to avoid changing the layout while people are viewing and interacting with it, unless it’s in response to an explicit action.\nResources\nRelated\nLists and tables\nImage views\nLayout\nDeveloper documentation\nUICollectionView — UIKit\nNSCollectionView — AppKit"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "apple-210",
+  "url": "https://www.sketch.com/libraries/apple/",
+  "catalog_title": "Apple Sketch libraries",
+  "category": "official kit publisher",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://www.sketch.com/libraries/apple/",
+      "checked_at_utc": "2026-12-22T22:39:42.054072+00:00",
+      "http_status": 404,
+      "final_url": "https://www.sketch.com/libraries/apple/",
+      "content_type": "text/html; charset=utf-8",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 1.067,
+      "representation": "HTML text",
+      "title": "Page not found · Sketchicon-close",
+      "text_characters": 1685,
+      "text_truncated": false,
+      "text": "Page not found · Sketch\nSkip Navigation\nMenu\nSketch\nSign In\nProduct\nDesign\nCreate with precision\nCollaboration\nWork better, together\nPrototyping\nBring ideas to life\nDeveloper Handoff\nFrom design to code\nAI\nConnect your AI client\nAll Features\nEverything in one place\nNew\nComponent variants, sections, and more\n17 Nov\nExplore\nChangelog\nRoadmap\nBlog\nDesign Resources\nPlugins & Integrations\nPricing\nSupport\nHelp Center\nDocumentation\nRequest a Feature\nContact Us\nCommunity Discord\nSign In\nGet started\nDownload\nSign In\nProduct\nDesign\nCollaboration\nPrototyping\nDeveloper Handoff\nAI\nAll Features\nPricing\nExplore\nChangelog\nRoadmap\nBlog\nDesign Resources\nPlugins & Integrations\nSupport\nHelp Center\nDocumentation\nRequest a Feature\nContact Us\nCommunity Discord\nExtra Surprises 🎁\nLayout overlay\n404\n404\n404\n404\n404\nVariable Font Options\nWeight\nSlant\nThis page doesn’t exist.\nYou can check out your options below… or just play with this font’s options.\nHome\nGet Support\nNever miss an update\nGet the latest news, blog posts, and product updates from Sketch. We rarely send more than one email a month, and\nyou can unsubscribe at any time.\nEmail\nSign up\nBy signing up, you agree to receive marketing emails from Sketch. See our\nPrivacy Statement for details.\nProduct\nChangelog\nDesign\nCollaboration\nPrototyping\nDeveloper Handoff\nAI\nAll Features\nView & Mirror on iOS\nBeta\nExplore\nPricing\nRoadmap\nBlog\nDesign Resources\nPlugins & Integrations\nFigma to Sketch\nFree for Education\nSupport\nHelp Center\nDocumentation\nRequest a Feature\nCommunity Discord\nDeveloper Platform\nService Status\nManage License\nContact Us\nCompany\nAbout Us\nCareers\nPartners\nSecurity\nPrivacy Policy\nTerms & Policies\nHome\n© 2026 Sketch B.V."
+    }
+  ]
+}

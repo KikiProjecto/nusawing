@@ -1,0 +1,42 @@
+{
+  "id": "apple-154",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/gauges",
+  "catalog_title": "Gauges",
+  "category": "Apple HIG / component detail",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://developer.apple.com/design/human-interface-guidelines/gauges",
+      "checked_at_utc": "2026-12-22T22:39:25.953227+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/design/human-interface-guidelines/gauges",
+      "content_type": "text/html",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 3.053,
+      "representation": "HTML text",
+      "title": "Gauges | Apple Developer Documentation",
+      "text_characters": 38,
+      "text_truncated": false,
+      "text": "Gauges | Apple Developer Documentation"
+    },
+    {
+      "access_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/gauges.json",
+      "checked_at_utc": "2026-12-22T22:39:29.006325+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/gauges.json",
+      "content_type": "application/json",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.925,
+      "representation": "public DocC JSON",
+      "title": "Gauges",
+      "text_characters": 3467,
+      "text_truncated": false,
+      "text": "A gauge displays a specific numerical value within a range of values.\nIn addition to indicating the current value in a range, a gauge can provide more context about the range itself. For example, a temperature gauge can use text to identify the highest and lowest temperatures in the range and display a spectrum of colors that visually reinforce the changing values.\nAnatomy\nA gauge uses a circular or linear path to represent a range of values, mapping the current value to a specific point on the path. A standard gauge displays an indicator that shows the current value’s location; a gauge that uses the capacity style displays a fill that stops at the value’s location on the path.\nCircular and linear gauges in both standard and capacity styles are also available in a variant that’s visually similar to watchOS complications. This variant — called accessory — works well in iOS Lock Screen widgets and anywhere you want to echo the appearance of complications.\nNote\nIn addition to gauges, macOS also supports level indicators, some of which have visual styles that are similar to gauges. For guidance, see macOS.\nBest practices\nWrite succinct labels that describe the current value and both endpoints of the range. Although not every gauge style displays all labels, VoiceOver reads the visible labels to help people understand the gauge without seeing the screen.\nConsider filling the path with a gradient to help communicate the purpose of the gauge. For example, a temperature gauge might use colors that range from red to blue to represent temperatures that range from hot to cold.\nPlatform considerations\nNo additional considerations for iOS, iPadOS, visionOS, or watchOS. Not supported in tvOS.\nmacOS\nIn addition to supporting gauges, macOS also defines a level indicator that displays a specific numerical value within a range. You can configure a level indicator to convey capacity, rating, or — rarely — relevance.\nThe capacity style can depict discrete or continuous values.\nContinuous. A horizontal translucent track that fills with a solid bar to indicate the current value.\nDiscrete. A horizontal row of separate, equally sized, rectangular segments. The number of segments matches the total capacity, and the segments fill completely — never partially — with color to indicate the current value.\nConsider using the continuous style for large ranges. A large value range can make the segments of a discrete capacity indicator too small to be useful.\nConsider changing the fill color to inform people about significant parts of the range. By default, the fill color for both capacity indicator styles is green. If it makes sense in your app, you can change the fill color when the current value reaches certain levels, such as very low, very high, or just past the middle. You can change the fill color of the entire indicator or you can use the tiered state to show a sequence of several colors in one indicator, as shown below.\nFor guidance using the rating style to help people rank something, see Rating indicators.\nAlthough rarely used, the relevance style can communicate relevancy using a shaded horizontal bar. For example, a relevance indicator might appear in a list of search results, helping people visualize the relevancy of the results when sorting or comparing multiple items.\nResources\nRelated\nRatings and reviews\nDeveloper documentation\nGauge — SwiftUI\nNSLevelIndicator — AppKit\nChange log\nDate\nChanges\nSeptember 23, 2022\nNew page."
+    }
+  ]
+}

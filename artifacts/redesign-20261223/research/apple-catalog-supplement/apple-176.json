@@ -1,0 +1,26 @@
+{
+  "id": "apple-176",
+  "url": "https://developer.apple.com/augmented-reality/quick-look/",
+  "catalog_title": "AR Quick Look and sample models",
+  "category": "official assets",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://developer.apple.com/augmented-reality/quick-look/",
+      "checked_at_utc": "2026-12-22T22:39:32.681171+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/quick-look-gallery/",
+      "content_type": "text/html",
+      "redirect_count": 2,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 3.108,
+      "representation": "HTML text",
+      "title": "Quick Look Gallery - Apple Developer",
+      "text_characters": 1862,
+      "text_truncated": false,
+      "text": "AR Quick Look gallery\nBuilt-in apps, such as Safari, Messages, Mail, News, and Notes, use Quick Look to display USDZ files of virtual objects in 3D on iPhone, iPad, and Apple Vision Pro. You can embed Quick Look views in your apps and websites to let users see incredibly detailed object renderings in a real-world surrounding with support for audio playback.\nExamples with animations\nQuick Look supports built-in behaviors and animations in the AR experiences you create. Experience the interactivity of Quick Look* in the For All Mankind: Explorable Objects examples below.\nThe Hab\nCosmonaut\nLunar Rover\n3D models\nTap any of the 3D models below on a iPhone or iPad to view the object and place it in AR.* Or click a model on Mac to download the USDZ file.\nMade with Variants\nMade with Variants\nMade with Variants\nMade with Object Capture\nExamples with banners\nQuick Look enables you to add Apple Pay integration or custom actions to engage your users. Experience the power of custom actions in Quick Look* in our models below.\nApple Pay\nCustom Action\nCustom Banner\nExamples with inline models\nYou can view 3D models directly on webpages by using the new HTML <model> element, available in Safari in visionOS 26. To view it with Quick Look, drag and drop the model to an empty location in your space.\nExamples on the web\nSee the incredibly detailed rendered objects that developers have created for their websites using the USDZ file format. Simply tap an object below in Safari on iPhone or iPad to visit the website, then tap the AR icon to experience the object in AR.*\nThe Metropolitan Museum of Art has produced an AR model in USDZ format of a wooden deity figure (zemí) from the Caribbean. This model leverages the new ability of Quick Look to be able to play an audio track while viewing the model.\nZemí Cohoba Stand\nHuracán EVO RWD Spyder\nBang & Olufsen"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "expanded-041",
+  "url": "https://www.fivestars.blog/",
+  "catalog_title": "FIVE STARS",
+  "category": "developer reference",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://www.fivestars.blog/",
+      "checked_at_utc": "2026-12-22T22:39:54.778609+00:00",
+      "http_status": 200,
+      "final_url": "https://www.fivestars.blog/",
+      "content_type": "text/html; charset=utf-8",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.876,
+      "representation": "HTML text",
+      "title": "FIVE STARS",
+      "text_characters": 1391,
+      "text_truncated": false,
+      "text": "FIVE STARS\nFIVE STARS\nHome\nAbout\nWhat’s new\nFind me on archive.org\nArticles\nSwiftUI Lessons\nTalks\nSwiftUI\nNew SwiftUI documentation in Xcode 13.3 beta 1\nSwiftUI\nWhat's new in Xcode 13.2 beta 2\nSwiftUI\nCustom SwiftUI Environment Values Cheatsheet\nSwiftUI\nWhat's new in Xcode 13.2 beta 1\nSwiftUI\nHow to define custom SwiftUI environment values\nSwiftUI\nSwiftUI\nBrowse all\nEnvironmentValues\nSwiftUI\nUIKit/AppKit and SwiftUI's Environment propagation\nSwiftUI\nUIKit\nAdvanced Environment propagation\nSwiftUI\niOS\nUIKit\nThe SwiftUI Environment\nSwiftUI\niOS\nUIKit\nSwiftUI blend modes\nSwiftUI\nHow to apply a reverse mask in SwiftUI\nSwiftUI\nSwift\nBrowse all\nBackporting new features with @_alwaysEmitIntoClient\nSwift\nSwiftUI\nWhat's new in Swift Package Manager in Swift 5.4\nSwift\nScripting\nEncoding and decoding Swift dictionaries with custom key types\nSwift\nFunction builder attribute 'ViewBuilder' can only be applied to a property if it defines a getter\nSwift\nSwiftUI\nWhat is @_disfavoredOverload in Swift?\nSwift\nSwiftUI\n@warn_unqualified_access\nSwift\nSwiftUI\niOS\nBrowse all\nMy WWDC21 Wishlist\niOS\nSwiftUI\nHow To Adopt Dark Mode In Your iOS App 🌙\niOS\nUIKit\nMy WWDC19 Wishlist 🧞‍♂️\niOS\nUIKit\nScripting\nBrowse all\nSwift CLI Tools User Preferences\nScripting\nSwift\nHow To Add Extra Commands To CLI Tools\nScripting\nSwift\nSwift Executables Progress State ⏳\nScripting\nSwift\nCopyright © FIVE STARS\nTwitter\nRSS"
+    }
+  ]
+}

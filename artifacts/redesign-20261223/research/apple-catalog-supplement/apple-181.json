@@ -1,0 +1,51 @@
+{
+  "id": "apple-181",
+  "url": "https://developer.apple.com/tutorials/swiftui/",
+  "catalog_title": "SwiftUI tutorials",
+  "category": "official implementation",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://developer.apple.com/tutorials/swiftui/",
+      "checked_at_utc": "2026-12-22T22:39:33.673371+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/tutorials/swiftui/",
+      "content_type": "text/html",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 3.108,
+      "representation": "HTML text",
+      "title": "Introducing SwiftUI | Apple Developer Documentation",
+      "text_characters": 51,
+      "text_truncated": false,
+      "text": "Introducing SwiftUI | Apple Developer Documentation"
+    },
+    {
+      "access_url": "https://developer.apple.com/tutorials/data/tutorials/swiftui.json",
+      "checked_at_utc": "2026-12-22T22:45:32.822654+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/tutorials/data/tutorials/swiftui.json",
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.696,
+      "representation": "public DocC JSON",
+      "title": "Introducing SwiftUI",
+      "text_characters": 1217,
+      "text": "This tutorial no longer demonstrates current SwiftUI or Xcode practices. For tutorials supporting the latest OS and tools releases, see Develop in Swift.\nLearn how to use SwiftUI to compose rich views out of simple ones, set up data flow, and build the navigation while watching it unfold in Xcode’s preview.\nDiscover how to draw shapes and paths to create a badge that you’ll animate, while also creating seamless transitions between views.\nExplore the structure and layout of more complex interfaces built with SwiftUI.\nUse SwiftUI views together with the views and view controllers from platform-specific UI frameworks.\nExplore more resources for learning about creating amazing apps with SwiftUI.\nBrowse and search detailed API documentation.\nView fundamentals\nApp organization\nModel data\nWatch WWDC sessions about SwiftUI.\nIntroduction to SwiftUI\nWhat’s New in SwiftUI\nApp Essentials in SwiftUI\nDiscuss SwiftUI with Apple engineers and other developers.\nDownload and explore sample code projects to get to know SwiftUI.\nHello World\nBackyard Birds: Building an app with SwiftData and widgets\nAdd rich graphics to your SwiftUI app\nCreating accessible views\nDownload Xcode 15 or later for the latest tools and SDKs.",
+      "top_level_keys": [
+        "hierarchy",
+        "identifier",
+        "kind",
+        "legalNotices",
+        "metadata",
+        "schemaVersion",
+        "sections",
+        "variants",
+        "references"
+      ],
+      "note": "Follow-up through a public documentation representation or explicit redirect; original observation retained."
+    }
+  ]
+}

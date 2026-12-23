@@ -1,0 +1,42 @@
+{
+  "id": "apple-188",
+  "url": "https://developer.apple.com/documentation/uikit/",
+  "catalog_title": "UIKit",
+  "category": "official implementation",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://developer.apple.com/documentation/uikit/",
+      "checked_at_utc": "2026-12-22T22:39:35.267345+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/documentation/uikit/",
+      "content_type": "text/html",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 5.421,
+      "representation": "HTML text",
+      "title": "UIKit | Apple Developer Documentation",
+      "text_characters": 37,
+      "text_truncated": false,
+      "text": "UIKit | Apple Developer Documentation"
+    },
+    {
+      "access_url": "https://developer.apple.com/tutorials/data/documentation/uikit.json",
+      "checked_at_utc": "2026-12-22T22:39:40.688616+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/tutorials/data/documentation/uikit.json",
+      "content_type": "application/json",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.347,
+      "representation": "public DocC JSON",
+      "title": "UIKit",
+      "text_characters": 5664,
+      "text_truncated": false,
+      "text": "Construct and manage a graphical, event-driven user interface for your iOS, iPadOS, or tvOS app.\nOverview\nUIKit provides a variety of features for building apps, including components you can use to construct the core infrastructure of your iOS, iPadOS, or tvOS apps. The framework provides the window and view architecture for implementing your UI, the event-handling infrastructure for delivering Multi-Touch and other types of input to your app, and the main run loop for managing interactions between the user, the system, and your app.\nUIKit also includes support for animations, documents, drawing and printing, text management and display, search, app extensions, resource management, and getting information about the current device. You can also customize accessibility support, and localize your app’s interface for different languages, countries, or cultural regions.\nUIKit works seamlessly with the SwiftUI framework, so you can implement parts of your UIKit app in SwiftUI or mix interface elements between the two frameworks. For example, you can place UIKit views and view controllers inside SwiftUI views, and vice versa.\nTo build a macOS app, you can use SwiftUI to create an app that works across all of Apple’s platforms, or use AppKit to create an app for Mac only. Alternatively, you can bring your UIKit iPad app to the Mac with Mac Catalyst.\nImportant\nUse UIKit classes only from your app’s main thread or main dispatch queue, unless otherwise indicated in the documentation for those classes. This restriction particularly applies to classes that derive from UIResponder or that involve manipulating your app’s user interface in any way.\nEssentials\nAdopting Liquid Glass: Find out how to bring the new material to your app.\nUIKit updates: Learn about important changes to UIKit.\nAbout app development with UIKit: Learn about the basic support that UIKit and Xcode provide for your iOS and tvOS apps.\nProtecting the User’s Privacy: Secure personal data, and respect user preferences for how data is used.\nApp structure\nApp and environment: Manage life-cycle events and your app’s UI scenes, and get information about traits and the environment in which your app runs.\nDocuments, data, and pasteboard: Organize your app’s data and share that data on the pasteboard.\nResource management: Manage the images, strings, storyboards, and nib files that you use to implement your app’s interface.\nApp extensions: Extend your app’s basic functionality to other parts of the system.\nInterprocess communication: Display activity-based services to people.\nMac Catalyst: Create a version of your iPad app that users can run on a Mac device.\nUser interface\nViews and controls: Present your content onscreen and define the interactions allowed with that content.\nView controllers: Manage your interface using view controllers and facilitate navigation around your app’s content.\nView layout: Use stack views to lay out the views of your interface automatically. Use Auto Layout when you require precise placement of your views.\nAppearance customization: Apply Liquid Glass to views, support Dark Mode in your app, customize the appearance of bars, and use appearance proxies to modify your UI.\nAnimation and haptics: Provide feedback to users using view-based animations and haptics.\nWindows and screens: Provide a container for your view hierarchies and other content.\nUser interactions\nTouches, presses, and gestures: Encapsulate your app’s event-handling logic in gesture recognizers so that you can reuse that code throughout your app.\nMenus and shortcuts: Simplify interactions with your app using menu systems, contextual menus, Home Screen quick actions, and keyboard shortcuts.\nDrag and drop: Bring drag and drop to your app by using interaction APIs with your views.\nPointer interactions: Support pointer interactions in your custom controls and views.\nApple Pencil interactions: Handle user interactions like double tap and squeeze on Apple Pencil.\nFocus-based navigation: Navigate the interface of your UIKit app using a remote, game controller, or keyboard.\nAccessibility for UIKit: Make your UIKit apps accessible to everyone who uses iOS and tvOS.\nGraphics, drawing, and printing\nImages and PDF: Create and manage images, including those that use bitmap and PDF formats.\nDrawing: Configure your app’s drawing environment using colors, renderers, draw paths, strings, and shadows.\nPrinting: Display the system print panels and manage the printing process.\nText\nText display and fonts: Display text, manage fonts, and check spelling.\nTextKit: Manage text storage and perform custom layout of text-based content in your app’s views.\nKeyboards and input: Configure the system keyboard, create your own keyboards to handle input, or detect key presses on a physical keyboard.\nWriting Tools: Add support for Writing Tools to your app’s text views.\nHandwriting recognition: Configure text fields and custom views that accept text to handle input from Apple Pencil.\nReference\nUIKit Constants: This document describes constants that are used throughout the UIKit framework.\nUIKit Data Types: The UIKit framework defines data types that are used in multiple places throughout the framework.\nUIKit Functions: The UIKit framework defines a number of functions, many of them used in graphics and drawing operations.\nDeprecated\nDeprecated symbols: Review symbols that are no longer in active development, and their recommended replacements.\nEnumerations\nUIBarContainerBehavior: Whether this navigation controller acts as a bar container, reading the bar content of its child view controller and rendering that content in the navigation controller’s own bar."
+    }
+  ]
+}

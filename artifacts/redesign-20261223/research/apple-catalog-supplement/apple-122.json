@@ -1,0 +1,42 @@
+{
+  "id": "apple-122",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/home-screen-quick-actions",
+  "catalog_title": "Home Screen quick actions",
+  "category": "Apple HIG / component detail",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://developer.apple.com/design/human-interface-guidelines/home-screen-quick-actions",
+      "checked_at_utc": "2026-12-22T22:39:16.681959+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/design/human-interface-guidelines/home-screen-quick-actions",
+      "content_type": "text/html",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 1.748,
+      "representation": "HTML text",
+      "title": "Home Screen quick actions | Apple Developer Documentation",
+      "text_characters": 57,
+      "text_truncated": false,
+      "text": "Home Screen quick actions | Apple Developer Documentation"
+    },
+    {
+      "access_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/home-screen-quick-actions.json",
+      "checked_at_utc": "2026-12-22T22:39:18.430098+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/home-screen-quick-actions.json",
+      "content_type": "application/json",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.492,
+      "representation": "public DocC JSON",
+      "title": "Home Screen quick actions",
+      "text_characters": 2937,
+      "text_truncated": false,
+      "text": "Home Screen quick actions give people a way to perform app-specific actions from the Home Screen.\nPeople can get a menu of available quick actions when they touch and hold an app icon (on a 3D Touch device, people can press on the icon with increased pressure to see the menu). For example, Mail includes quick actions that open the Inbox or the VIP mailbox, initiate a search, and create a new message. In addition to app-specific actions, a Home Screen quick action menu also lists items for removing the app and editing the Home Screen.\nEach Home Screen quick action includes a title, an interface icon on the left or right (depending on your app’s position on the Home Screen), and an optional subtitle. The title and subtitle are always left-aligned in left-to-right languages. Your app can even dynamically update its quick actions when new information is available. For example, Messages provides quick actions for opening your most recent conversations.\nBest practices\nCreate quick actions for compelling, high-value tasks. For example, Maps lets people search near their current location or get directions home without first opening the Maps app. People tend to expect every app to provide at least one useful quick action; you can provide a total of four.\nAvoid making unpredictable changes to quick actions. Dynamic quick actions are a great way to keep actions relevant. For example, it may make sense to update quick actions based on the current location or recent activities in your app, time of day, or changes in settings. Make sure that actions change in ways that people can predict.\nFor each quick action, provide a succinct title that instantly communicates the results of the action. For example, titles like “Directions Home,” “Create New Contact,” and “New Message” can help people understand what happens when they choose the action. If you need to give more context, provide a subtitle too. Mail uses subtitles to indicate whether there are unread messages in the Inbox and VIP folder. Don’t include your app name or any extraneous information in the title or subtitle, keep the text short to avoid truncation, and take localization into account as you write the text.\nProvide a familiar interface icon for each quick action. Prefer using SF Symbols to represent actions. For a list of icons that represent common actions, see Standard icons; for additional guidance, see Menus.\nIf you design your own interface icon, use the Quick Action Icon Template that’s included with Apple Design Resources for iOS and iPadOS.\nDon’t use an emoji in place of a symbol or interface icon. Emojis are full color, whereas quick action symbols are monochromatic and change appearance in Dark Mode to maintain contrast.\nPlatform considerations\nNo additional considerations for iOS or iPadOS. Not supported in macOS, tvOS, visionOS, or watchOS.\nResources\nRelated\nMenus\nDeveloper documentation\nAdd Home Screen quick actions — UIKit"
+    }
+  ]
+}

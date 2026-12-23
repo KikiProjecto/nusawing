@@ -1,0 +1,26 @@
+{
+  "id": "apple-216",
+  "url": "https://www.hackingwithswift.com/quick-start/swiftui/introduction-to-accessibility-with-swiftui",
+  "catalog_title": "SwiftUI accessibility introduction",
+  "category": "community accessibility",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://www.hackingwithswift.com/quick-start/swiftui/introduction-to-accessibility-with-swiftui",
+      "checked_at_utc": "2026-12-22T22:39:43.166845+00:00",
+      "http_status": 200,
+      "final_url": "https://www.hackingwithswift.com/quick-start/swiftui/introduction-to-accessibility-with-swiftui",
+      "content_type": "text/html; charset=UTF-8",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 1.029,
+      "representation": "HTML text",
+      "title": "Introduction to accessibility with SwiftUI - a free SwiftUI by Example tutorial",
+      "text_characters": 3919,
+      "text_truncated": false,
+      "text": "Introduction to accessibility with SwiftUI - a free SwiftUI by Example tutorial\nForums\nLearn\nStart Here\nLatest Articles\nWhat's new in Swift?\n100 Days of SwiftUI\n100 Days of Swift\nSwift Knowledge Base\nSwiftUI by Example\nSwift in Sixty Seconds\nHacking with Swift\nYouTube videos\nSwift Playgrounds\nGet the iOS App\nCareers\nStart Here\nSwift Career Accelerator\nInterview Questions\nInteractive Review\nTest your Swift\nStore\nSubscribe to Hacking with Swift+\nBrowse Swift Courses\nBook bundles\nFrequently Asked Questions\nLifetime Update Policy\nFrequent Flyer Club\nReader Reviews\nRefund Policy\nAbout\nAbout Hacking with Swift\nSwift Community Awards\nHacking with Swift Live\nConference Talks\nNewsletter\nSponsor the site\nSUBSCRIBE\nBLACK FRIDAY SALE: Save 50% on my books and bundles! >>\n< How to read user contacts with ContactAccessButton\nHow to set custom accessibility labels and hints >\nIntroduction to accessibility with SwiftUI\nPaul Hudson @twostraws May 30th 2025\nUpdated for Xcode 16.4\nBy default SwiftUI apps come with a remarkably high level of accessibility, which is no accident – it was planned into the framework from the earliest days, and unless you actively choose to work around the defaults you’ll find your apps do a good job of being accessible without much extra work from you.\nThe key to this behavior is the stack-based approach of SwiftUI’s layouts: everything has a natural order because we place things inside HStack and VStack, so the system can understand roughly how our layout should flow. In comparison, UIKit and Auto Layout let us place things anywhere, so the system effectively had to make a best guess as to how things should be ordered.\nSwiftUI also strongly encourages us to add labels to all our interactive controls, explicitly saying what everything is for. Yes, we can hide those labels, but even when they are hidden they are still used by the system as audio prompts for the screen reader and more.\nSo, SwiftUI gives us a lot of accessibility for free. However, it still gives us extra tools to provide a more enhanced experience: how should things be read by the screen reader? Does everything need to be read? What if the user prefers not to have fancy animations?\nIn this collection of chapters we’re going to look at these more advanced pieces of functionality, hopefully helping you build user interfaces that provide users with a comfortable experience regardless of their system preferences.\nSPONSORED Your AI can write Swift. Now what? Come to try! Swift Tokyo to compare notes with Swift developers from around the world. Find out what’s new in Swift, where AI actually helps (and where it gets in the way), and which skills are worth sharpening next. Bring your laptop for the workshops and your toughest questions for the hallway.\nTickets & event details\nSimilar solutions…\nHow to set custom accessibility labels and hints\nHow to detect the Reduce Motion accessibility setting\nAnswering the big question: should you learn SwiftUI, UIKit, or both?\nFrequently asked questions about SwiftUI\nIntroduction to using Core Data with SwiftUI\n< How to read user contacts with ContactAccessButton\nHow to set custom accessibility labels and hints >\nBUY OUR BOOKS\nWas this page useful? Let us know!\n1\n2\n3\n4\n5\nAverage rating: 4.6/5\nThank you!\nClick here to visit the Hacking with Swift store >>\nThanks for your support, Manny C.!\nTwitter\nMastodon\nEmail\nSponsor the site\nAbout\nGlossary\nCode License\nPrivacy Policy\nRefund Policy\nUpdate Policy\nCode of Conduct\nSwift, SwiftUI, the Swift logo, Swift Playgrounds, Xcode, Instruments, Cocoa Touch, Touch ID, AirDrop, iBeacon, iPhone, iPad, Safari, App Store, watchOS, tvOS, visionOS, Mac and macOS are trademarks of Apple Inc., registered in the U.S. and other countries. Pulp Fiction is copyright © 1994 Miramax Films.\nHacking with Swift is ©2026 Hudson Heavy Industries.\nYou are not logged in\nLog in or create account\nLink copied to your pasteboard."
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "apple-057",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/presentation",
+  "catalog_title": "Presentation",
+  "category": "Apple HIG / components",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://developer.apple.com/design/human-interface-guidelines/presentation",
+      "checked_at_utc": "2026-12-22T22:38:55.282828+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/design/human-interface-guidelines/presentation",
+      "content_type": "text/html",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 3.918,
+      "representation": "HTML text",
+      "title": "Presentation | Apple Developer Documentation",
+      "text_characters": 44,
+      "text_truncated": false,
+      "text": "Presentation | Apple Developer Documentation"
+    },
+    {
+      "access_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/presentation.json",
+      "checked_at_utc": "2026-12-22T22:38:59.200728+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/presentation.json",
+      "content_type": "application/json",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.692,
+      "representation": "public DocC JSON",
+      "title": "Presentation",
+      "text_characters": 921,
+      "text_truncated": false,
+      "text": "Action sheets: An action sheet is a modal view that presents choices related to an action people initiate.\nAlerts: An alert gives people critical information they need right away.\nPage controls: A page control displays a row of indicator images, each of which represents a page in a flat list.\nPanels: In a macOS app, a panel typically floats above other open windows providing supplementary controls, options, or information related to the active window or current selection.\nPopovers: A popover is a transient view that appears above other content when people click or tap a control or interactive area.\nScroll views: A scroll view lets people view content that’s larger than the view’s boundaries by moving the content vertically or horizontally.\nSheets: A sheet helps people perform a scoped task that’s closely related to their current context.\nWindows: A window presents UI views and components in your app or game."
+    }
+  ]
+}

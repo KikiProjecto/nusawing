@@ -1,0 +1,26 @@
+{
+  "id": "expanded-049",
+  "url": "https://www.revenuecat.com/blog/",
+  "catalog_title": "Blog | RevenueCat",
+  "category": "developer reference",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://www.revenuecat.com/blog/",
+      "checked_at_utc": "2026-12-22T22:39:55.074634+00:00",
+      "http_status": 200,
+      "final_url": "https://www.revenuecat.com/blog",
+      "content_type": "text/html; charset=utf-8",
+      "redirect_count": 1,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.348,
+      "representation": "HTML text",
+      "title": "Blog | RevenueCat",
+      "text_characters": 3793,
+      "text_truncated": false,
+      "text": "Blog\nFeatured Post\nThe new cost of bad ideas: prioritization when AI makes building cheap\nBuilding the wrong thing has never been easier\nEthan Garr\nDecember 10, 2026\nAll articles\nCompany\nEngineering\nGrowth\nFollow for updates:\nSearch\nAll articlesCompanyEngineeringGrowth\nCustomer Center meets Play's in-app cancel\nEngineering\nCustomer Center meets Play's in-app cancel\nIn this article, you'll explore how Customer Center decides which options an Android subscriber sees, the cancel path from survey to Play and back, and how a retention discount is built and purchased on Google Play.\nJaewoong Eum\nDecember 22, 2026\nWhat's New in Play Billing Library 9.2.1\nEngineering\nWhat's New in Play Billing Library 9.2.1\nIn this article, you'll explore each change in Play Billing Library 9.2.1.\nJaewoong Eum\nDecember 18, 2026\nRico, RevenueCat's AI agent, can now send you reports on a schedule\nCompany\nRico, RevenueCat's AI agent, can now send you reports on a schedule\nTell Rico what you want to know, and it sends you a report every day, week, or month.\nNiklas Winkels\nDecember 17, 2026\nConnect GitHub to RevenueCat and get advice based on your code\nCompany\nConnect GitHub to RevenueCat and get advice based on your code\nConnect your GitHub repositories to Rico, RevenueCat's AI agent. Rico reads your app's code next to your RevenueCat data, so when something looks off, it can tell if the problem is in your setup or your code.\nNiklas Winkels\nDecember 16, 2026\nHow to take advantage of Apple’s new multiseat purchases with RevenueCat\nEngineering\nHow to take advantage of Apple’s new multiseat purchases with RevenueCat\nHow Apple’s seat-based pricing works, what you need to know, and how RevenueCat makes it easy\nCharlie Chapman\nDecember 16, 2026\nThe Sub Club Podcast\nInterviews and deep dives with the experts behind the biggest apps in the world.\nListen now\nGrowth\nEngin Kurutepe's boss told him he'd be fired for committing code, so he built SolarWatch at night\nNine years on, SolarWatch is Engin Kurutepe's full-time job, while the call recorder he researched properly went nowhere.\nCharlie Chapman\nDecember 16, 2026\nThe web-to-app handoff: why 1 in 3 web buyers never make it into your app\nGrowth\nThe web-to-app handoff: why 1 in 3 web buyers never make it into your app\nFour reasons paying customers go missing (and how to fix them)\nDaphne Tideman\nDecember 16, 2026\nThe Meta Ads handbook for subscription apps\nGrowth\nThe Meta Ads handbook for subscription apps\nHow to set up, structure, and scale Meta campaigns for a trial-based app, from conversion events to creative testing\nMarcus Burke\nDecember 15, 2026\nEffortless optimization: Introducing Flows & Checkpoints\nCompany\nEffortless optimization: Introducing Flows & Checkpoints\nShow each customer the right offer at the moments that matter\nDan Pannasch\nDecember 11, 2026\nSubscribe to our newsletter\nSubscribe\nAdd RevenueCat to your Amazon Vega app\nEngineering\nAdd RevenueCat to your Amazon Vega app\nMonetize your Fire TV Stick apps with RevenueCat\nPerttu Lähteenlahti\nDecember 10, 2026\nSubscribe to our newsletter\nSubscribe\nMinutes sent more than 20,000 emails to creators, and fewer than 200 ever joined its UGC program\nGrowth\nMinutes sent more than 20,000 emails to creators, and fewer than 200 ever joined its UGC program\nPhillip Fernandez still offers creators the same deal: $20 a video, plus about $1 per thousand views.\nDavid Barnard\nDecember 9, 2026\nWhat winning App of the Year actually did for Tiimo’s growth\nGrowth\nWhat winning App of the Year actually did for Tiimo’s growth\nThe App of the Year effect: a 68x jump in downloads, quality tax, and a 66% leap in ARR\nDaphne Tideman\nDecember 9, 2026\n·\n1\n2\n3\n…\n61\nNext\nReady to grow?\nOur entire suite of features comes standard and it's free to get started.\nStart for freeTalk to sales"
+    }
+  ]
+}

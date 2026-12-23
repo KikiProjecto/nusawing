@@ -1,0 +1,42 @@
+{
+  "id": "apple-004",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/designing-for-macos",
+  "catalog_title": "Designing for macOS",
+  "category": "Apple HIG / getting-started",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://developer.apple.com/design/human-interface-guidelines/designing-for-macos",
+      "checked_at_utc": "2026-12-22T22:38:42.315635+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/design/human-interface-guidelines/designing-for-macos",
+      "content_type": "text/html",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.951,
+      "representation": "HTML text",
+      "title": "Designing for macOS | Apple Developer Documentation",
+      "text_characters": 51,
+      "text_truncated": false,
+      "text": "Designing for macOS | Apple Developer Documentation"
+    },
+    {
+      "access_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/designing-for-macos.json",
+      "checked_at_utc": "2026-12-22T22:38:43.266432+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/designing-for-macos.json",
+      "content_type": "application/json",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.826,
+      "representation": "public DocC JSON",
+      "title": "Designing for macOS",
+      "text_characters": 3226,
+      "text_truncated": false,
+      "text": "People rely on the power, spaciousness, and flexibility of a Mac as they perform in-depth productivity tasks, view media or content, and play games, often using several apps at once.\nAs you begin designing your app or game for macOS, start by understanding the fundamental device characteristics and patterns that distinguish the macOS experience. Using these characteristics and patterns to inform your design decisions can help you provide an app or game that Mac users appreciate.\nDisplay. A Mac typically has a large, high-resolution display, and people can extend their workspace by connecting additional displays, including their iPad with Sidecar.\nErgonomics. People generally use a Mac while they’re stationary, often placing the device on a desk or table. On a Mac with a touch display, people reach forward to touch the screen, so they tend to use touch for brief, intentional interactions rather than sustained work.\nInputs. People primarily interact with macOS using a keyboard and a pointing device. They also enter data and control the interface using other inputs, like gestures on a trackpad or a Mac with a touch display, Siri, Voice Control, or a connected game controller.\nApp interactions. Interactions can last anywhere from a few minutes of performing some quick tasks to several hours of deep concentration. People frequently have multiple apps open at the same time, and they expect smooth transitions between active and inactive states as they switch from one app to another.\nSystem features. macOS provides several features that help people interact with the system and their apps in familiar, consistent ways.\nThe menu bar\nFile management\nGoing full screen\nDock menus\nBest practices\nGreat Mac experiences integrate the platform and device capabilities that people value most. To help your design feel at home in macOS, prioritize the following ways to incorporate these features and capabilities.\nLeverage large displays to present more content in fewer nested levels and with less need for modality, while maintaining a comfortable information density that doesn’t make people strain to view the content they want.\nLet people resize, hide, show, and move your windows to fit their work style and device configuration, and support full-screen mode to offer a distraction-free context.\nUse the menu bar to give people easy access to all the commands they need to do things in your app.\nHandle keyboard shortcuts to help people accelerate actions and use keyboard-only work styles.\nHelp people take advantage of high-precision input modes to perform pixel-perfect selections and edits.\nSupport standard gestures on trackpads and Mac devices with a touch display. Use larger tap targets and controls that expand on touch to make touch interaction easier, while keeping control size and density the same to stay optimized for keyboard and pointing device input.\nAllow for personalization, letting people customize toolbars, configure windows to display the views they use most, and choose the colors and fonts they want to see in the interface.\nResources\nRelated\nApple Design Resources\nDeveloper documentation\nmacOS Pathway\nVideos\nChange log\nDate\nChanges\nOctober 28, 2026\nAdded guidance for touch input."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "apple-236",
+  "url": "https://www.figma.com/community/plugin/819335598581469537/clay-mockups-3d",
+  "catalog_title": "Clay mockups",
+  "category": "asset discovery",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://www.figma.com/community/plugin/819335598581469537/clay-mockups-3d",
+      "checked_at_utc": "2026-12-22T22:39:46.909801+00:00",
+      "http_status": 200,
+      "final_url": "https://www.figma.com/community/plugin/819335598581469537/clay-mockups-3d",
+      "content_type": "text/html;charset=utf-8",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 2.112,
+      "representation": "HTML text",
+      "title": "Clay Mockups 3D | Figma",
+      "text_characters": 23,
+      "text_truncated": false,
+      "text": "Clay Mockups 3D | Figma"
+    }
+  ]
+}

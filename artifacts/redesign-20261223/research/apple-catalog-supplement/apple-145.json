@@ -1,0 +1,42 @@
+{
+  "id": "apple-145",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/image-wells",
+  "catalog_title": "Image wells",
+  "category": "Apple HIG / component detail",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://developer.apple.com/design/human-interface-guidelines/image-wells",
+      "checked_at_utc": "2026-12-22T22:39:23.496967+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/design/human-interface-guidelines/image-wells",
+      "content_type": "text/html",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 8.302,
+      "representation": "HTML text",
+      "title": "Image wells | Apple Developer Documentation",
+      "text_characters": 43,
+      "text_truncated": false,
+      "text": "Image wells | Apple Developer Documentation"
+    },
+    {
+      "access_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/image-wells.json",
+      "checked_at_utc": "2026-12-22T22:39:31.799441+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/image-wells.json",
+      "content_type": "application/json",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.881,
+      "representation": "public DocC JSON",
+      "title": "Image wells",
+      "text_characters": 848,
+      "text_truncated": false,
+      "text": "An image well is an editable version of an image view.\nAfter selecting an image well, people can copy and paste its image or delete it. People can also drag a new image into an image well without selecting it first.\nBest practices\nRevert to a default image when necessary. If your image well requires an image, display the default image again if people clear the content of the image well.\nIf your image well supports copy and paste, make sure the standard copy and paste menu items are available. People generally expect to choose these menu items — or use the standard keyboard shortcuts — to interact with an image well. For guidance, see Edit menu.\nFor related guidance, see Image views.\nPlatform considerations\nNot supported in iOS, iPadOS, tvOS, visionOS, or watchOS.\nResources\nRelated\nImage views\nDeveloper documentation\nNSImageView — AppKit"
+    }
+  ]
+}

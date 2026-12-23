@@ -1,0 +1,42 @@
+{
+  "id": "expanded-054",
+  "url": "https://developer.apple.com/documentation/swiftui/accessibility-fundamentals",
+  "catalog_title": "Accessibility fundamentals | Apple Developer Documentation",
+  "category": "official implementation expansion",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://developer.apple.com/documentation/swiftui/accessibility-fundamentals",
+      "checked_at_utc": "2026-12-22T22:39:55.329201+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/documentation/swiftui/accessibility-fundamentals",
+      "content_type": "text/html",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.83,
+      "representation": "HTML text",
+      "title": "Accessibility fundamentals | Apple Developer Documentation",
+      "text_characters": 58,
+      "text_truncated": false,
+      "text": "Accessibility fundamentals | Apple Developer Documentation"
+    },
+    {
+      "access_url": "https://developer.apple.com/tutorials/data/documentation/swiftui/accessibility-fundamentals.json",
+      "checked_at_utc": "2026-12-22T22:39:56.159631+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/tutorials/data/documentation/swiftui/accessibility-fundamentals.json",
+      "content_type": "application/json",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.671,
+      "representation": "public DocC JSON",
+      "title": "Accessibility fundamentals",
+      "text_characters": 2850,
+      "text_truncated": false,
+      "text": "Make your SwiftUI apps accessible to everyone, including people with disabilities.\nOverview\nLike all Apple UI frameworks, SwiftUI comes with built-in accessibility support. The framework introspects common elements like navigation views, lists, text fields, sliders, buttons, and so on, and provides basic accessibility labels and values by default. You don’t have to do any extra work to enable these standard accessibility features.\nSwiftUI also provides tools to help you enhance the accessibility of your app. To find out what enhancements you need, try using your app with accessibility features like VoiceOver, Voice Control, and Switch Control, or get feedback from users of your app that regularly use these features. Then use the accessibility view modifiers that SwiftUI provides to improve the experience. For example, you can explicitly add accessibility labels to elements in your UI using the accessibilityLabel(_:) or the accessibilityValue(_:) view modifier.\nCustomize your use of accessibility modifiers for all the platforms that your app runs on. For example, you may need to adjust the accessibility elements for a companion Apple Watch app that shares a common code base with an iOS app. If you integrate AppKit or UIKit controls in SwiftUI, expose any accessibility labels and make them accessible from your NSViewRepresentable or UIViewRepresentable views, or provide custom accessibility information if the underlying accessibility labels aren’t available.\nFor design guidance, see Accessibility in the Human Interface Guidelines.\nEssentials\nCreating accessible views: Make your app accessible to everyone by applying accessibility modifiers to your SwiftUI views.\nCreating accessible elements\naccessibilityElement(children:): Creates a new accessibility element, or modifies the AccessibilityChildBehavior of the existing accessibility element.\naccessibilityChildren(children:): Replaces the existing accessibility element’s children with one or more new synthetic accessibility elements.\naccessibilityRepresentation(representation:): Replaces one or more accessibility elements for this view with new accessibility elements.\nAccessibilityChildBehavior: Defines the behavior for the child elements of the new parent element.\nIdentifying elements\naccessibilityIdentifier(_:): Uses the string you specify to identify the view.\naccessibilityIdentifier(_:isEnabled:): Uses the string you specify to identify the view.\nHiding elements\naccessibilityHidden(_:): Specifies whether to hide this view from system accessibility features.\naccessibilityHidden(_:isEnabled:): Specifies whether to hide this view from system accessibility features.\nSupporting types\nAccessibilityTechnologies: Accessibility technologies available to the system.\nAccessibilityAttachmentModifier: A view modifier that adds accessibility properties to the view"
+    }
+  ]
+}

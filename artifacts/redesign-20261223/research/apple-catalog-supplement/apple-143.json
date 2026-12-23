@@ -1,0 +1,42 @@
+{
+  "id": "apple-143",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/combo-boxes",
+  "catalog_title": "Combo boxes",
+  "category": "Apple HIG / component detail",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://developer.apple.com/design/human-interface-guidelines/combo-boxes",
+      "checked_at_utc": "2026-12-22T22:39:22.580504+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/design/human-interface-guidelines/combo-boxes",
+      "content_type": "text/html",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 1.743,
+      "representation": "HTML text",
+      "title": "Combo boxes | Apple Developer Documentation",
+      "text_characters": 43,
+      "text_truncated": false,
+      "text": "Combo boxes | Apple Developer Documentation"
+    },
+    {
+      "access_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/combo-boxes.json",
+      "checked_at_utc": "2026-12-22T22:39:24.323585+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/combo-boxes.json",
+      "content_type": "application/json",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.397,
+      "representation": "public DocC JSON",
+      "title": "Combo boxes",
+      "text_characters": 1239,
+      "text_truncated": false,
+      "text": "A combo box combines a text field with a pull-down button in a single control.\nPeople can enter a custom value into the field or click the button to choose from a list of predefined values. When people enter a custom value, it’s not added to the list of choices.\nBest practices\nPopulate the field with a meaningful default value from the list. Although the field can be empty by default, it’s best when the default value refers to the hidden choices. The default value doesn’t have to be the first item in the list.\nUse an introductory label to let people know what types of items to expect. Generally, use title-style capitalization for labels and end them with a colon. For related guidance, see Labels.\nProvide relevant choices. People appreciate the ability to enter a custom value, as well as the convenience of choosing from a list of the most likely choices.\nMake sure list items aren’t wider than the text field. If an item is too wide, the text field might truncate it, which is hard for people to read.\nFor guidance, see Text fields and Pull-down buttons.\nPlatform considerations\nNot supported in iOS, iPadOS, tvOS, visionOS, or watchOS.\nResources\nRelated\nText fields\nPull-down buttons\nDeveloper documentation\nNSComboBox — AppKit"
+    }
+  ]
+}

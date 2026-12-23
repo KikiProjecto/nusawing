@@ -1,0 +1,42 @@
+{
+  "id": "apple-097",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/shazamkit",
+  "catalog_title": "ShazamKit",
+  "category": "Apple HIG / technologies",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://developer.apple.com/design/human-interface-guidelines/shazamkit",
+      "checked_at_utc": "2026-12-22T22:39:08.477656+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/design/human-interface-guidelines/shazamkit",
+      "content_type": "text/html",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 1.683,
+      "representation": "HTML text",
+      "title": "ShazamKit | Apple Developer Documentation",
+      "text_characters": 41,
+      "text_truncated": false,
+      "text": "ShazamKit | Apple Developer Documentation"
+    },
+    {
+      "access_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/shazamkit.json",
+      "checked_at_utc": "2026-12-22T22:39:10.161129+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/shazamkit.json",
+      "content_type": "application/json",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.743,
+      "representation": "public DocC JSON",
+      "title": "ShazamKit",
+      "text_characters": 1651,
+      "text_truncated": false,
+      "text": "ShazamKit supports audio recognition by matching an audio sample against the ShazamKit catalog or a custom audio catalog.\nYou can use ShazamKit to provide features like:\nEnhancing experiences with graphics that correspond with the genre of currently playing music\nMaking media content accessible to people with hearing disabilities by providing closed captions or sign language that syncs with the audio\nSynchronizing in-app experiences with virtual content in contexts like online learning and retail\nIf you need the device microphone to get audio samples for your app to recognize, you must request access to it. As with all types of permission requests, it’s important to help people understand why you’re asking for access. For guidance, see Privacy.\nBest practices\nAfter you receive permission to access the microphone for features that use ShazamKit, follow these guidelines.\nStop recording as soon as possible. When people allow your app to record audio for recognition, they don’t expect the microphone to stay on. To help preserve privacy, only record for as long as it takes to get the sample you need.\nLet people opt in to storing your app’s recognized songs to their iCloud library. If your app can store recognized songs to iCloud, give people a way to first approve this action. Even though both the Music Recognition control and the Shazam app show your app as the source of the recognized song, people appreciate having control over which apps can store content in their library.\nPlatform considerations\nNo additional considerations for iOS, iPadOS, macOS, tvOS, visionOS, or watchOS.\nResources\nDeveloper documentation\nShazamKit\nVideos"
+    }
+  ]
+}

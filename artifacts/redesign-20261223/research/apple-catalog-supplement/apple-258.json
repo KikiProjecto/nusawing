@@ -1,0 +1,26 @@
+{
+  "id": "apple-258",
+  "url": "https://www.sharetextures.com/",
+  "catalog_title": "ShareTextures",
+  "category": "open material discovery",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://www.sharetextures.com/",
+      "checked_at_utc": "2026-12-22T22:39:50.601202+00:00",
+      "http_status": 200,
+      "final_url": "https://www.sharetextures.com/",
+      "content_type": "text/html; charset=utf-8",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 1.98,
+      "representation": "HTML text",
+      "title": "CC0 Textures & Models | Share Textures",
+      "text_characters": 1106,
+      "text_truncated": false,
+      "text": "Free Textures and 3D Models\nby\nsharetextures\nfor more, please scroll down.\nArtwork by: Olga Antonenko\nHigh\nQuality & Quantity\n“We provide high-quality 3D models and 1700+ textures that you can use on your projects.“\nCompletely\nFree\n“All of our content is copyright-free. It means, you can use them anywhere you want which includes commercial projects too.”\n0\npatrons\n0\nassets\n$0\nper month\n2 days agoKoloredKaboose\n3 days agoMarz G\n4 days agoTed Ace 22\n5 days agoCode Raven\n5 days agoGastón Viza\n5 days agoWyrmHead\n6 days agoAreej Sha\n7 days agojeff schott\n8 days agoAdham Taha\n8 days agoAnthony Warden\n8 days agoOliver Hotz\n8 days agoDavid Williams\n8 days agoPoly Haven\n8 days agoambientCG\n8 days agoA. Stan Konowitz\n8 days agoJust Gollor\n8 days agoElizaveta Zyuzina\n8 days agoRiccardo Giovanetti\n8 days agoPhyl\n8 days agoMark Lopatka\n8 days agoJoshua Albers\n8 days ago大貴 北田\n12 days agoSia Ørskov Jensen\n12 days agoAlex\n12 days agogonwik. sad\nBecome a Patron\nSupported By\nCreated With\nofPatrons\nKeep in touch:)\nHome\nAssets\nTextures\n3D Models\nBlog\nTags\nPlugins\nBlender\nUnreal Engine\nLicense\nTerms of Service"
+    }
+  ]
+}

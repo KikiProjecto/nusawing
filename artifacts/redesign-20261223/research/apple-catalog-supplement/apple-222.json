@@ -1,0 +1,26 @@
+{
+  "id": "apple-222",
+  "url": "https://www.swift.org/documentation/",
+  "catalog_title": "Swift documentation",
+  "category": "implementation guidance",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://www.swift.org/documentation/",
+      "checked_at_utc": "2026-12-22T22:39:44.460950+00:00",
+      "http_status": 200,
+      "final_url": "https://www.swift.org/documentation/",
+      "content_type": "text/html; charset=UTF-8",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 1.003,
+      "representation": "HTML text",
+      "title": "Redirecting…",
+      "text_characters": 63,
+      "text_truncated": false,
+      "text": "Redirecting…\nRedirecting…\nClick here if you are not redirected."
+    }
+  ]
+}

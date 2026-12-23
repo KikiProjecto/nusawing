@@ -1,0 +1,42 @@
+{
+  "id": "apple-144",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/digit-entry-views",
+  "catalog_title": "Digit entry views",
+  "category": "Apple HIG / component detail",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://developer.apple.com/design/human-interface-guidelines/digit-entry-views",
+      "checked_at_utc": "2026-12-22T22:39:23.296857+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/design/human-interface-guidelines/digit-entry-views",
+      "content_type": "text/html",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 3.865,
+      "representation": "HTML text",
+      "title": "Digit entry views | Apple Developer Documentation",
+      "text_characters": 49,
+      "text_truncated": false,
+      "text": "Digit entry views | Apple Developer Documentation"
+    },
+    {
+      "access_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/digit-entry-views.json",
+      "checked_at_utc": "2026-12-22T22:39:27.161918+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/digit-entry-views.json",
+      "content_type": "application/json",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.958,
+      "representation": "public DocC JSON",
+      "title": "Digit entry views",
+      "text_characters": 693,
+      "text_truncated": false,
+      "text": "A digit entry view fills the entire screen and prompts people to enter a series of digits, like a PIN, using a digit-specific keyboard.\nYou can add an optional title and prompt above the line of digits.\nBest practices\nUse secure digit fields. Secure digit fields display asterisks instead of the entered digit onscreen. Always use a secure digit field when your app asks for sensitive data.\nClearly state the purpose of the digit entry view. Use a title and prompt that explains why someone needs to enter digits.\nPlatform considerations\nNot supported in iOS, iPadOS, macOS, visionOS, or watchOS.\nResources\nRelated\nVirtual keyboards\nDeveloper documentation\nTVDigitEntryViewController — TVUIKit"
+    }
+  ]
+}

@@ -1,0 +1,331 @@
+{
+  "date": "2026-12-23",
+  "timezone": "Asia/Jakarta",
+  "status": "delivered-locally; no deployment",
+  "native": {
+    "revision": "11-liquid-glass-menus",
+    "path": "NusaWing.figcraft",
+    "sha256": "d1c658fab3871f49e4c770bf36f24fa4b7273c8f9a72ab68a5c8996cd98cf2f9",
+    "pages": 13,
+    "nodes": 26334,
+    "variables": 37,
+    "textStyles": 18,
+    "images": 13,
+    "originalNodesPreserved": 10991,
+    "reopenedViaFigCraftMCP": true,
+    "nativeFontsEmbedded": false
+  },
+  "checks": {
+    "syntax": {
+      "command": "npm run check",
+      "result": "pass",
+      "log": ".figcraft-mcp-output/cinematic/menu-finish/production-syntax.log"
+    },
+    "productionBuild": {
+      "command": "npm run build (also run by npm test pretest)",
+      "result": "pass",
+      "generatedOutputChecksExercised": true,
+      "warning": "Existing non-fatal Browserslist caniuse-lite age warning"
+    },
+    "fullRootTests": {
+      "command": "env -u NUSAWING_STAGED npm test",
+      "result": "pass",
+      "tests": 200,
+      "pass": 200,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 77170.707688,
+      "log": ".figcraft-mcp-output/cinematic/menu-finish/production-test-final.log"
+    },
+    "whitespace": {
+      "command": "git diff --check",
+      "result": "pass"
+    },
+    "nativeRootFixture": {
+      "command": "python3 scripts/measure-cinematic-tokens.py --archive NusaWing.figcraft --staged-file .figcraft-mcp-output/cinematic/11-liquid-glass-menus.figcraft",
+      "result": "exact JSON equality with tests/fixtures/cinematic-tokens.json"
+    }
+  },
+  "files": {
+    "NusaWing.figcraft": {
+      "sha256": "d1c658fab3871f49e4c770bf36f24fa4b7273c8f9a72ab68a5c8996cd98cf2f9",
+      "bytes": 5507487
+    },
+    "index.html": {
+      "sha256": "35de9ec3746fd48c77c292d5390a3a5d64aee45a818799c951f2901d3eb0a992",
+      "bytes": 41009
+    },
+    "project.js": {
+      "sha256": "07db6f785a30ab2a5a864dff5a9b5f4c6a4548e6d8a66ddde698e9fc5c85c963",
+      "bytes": 109087
+    },
+    "redesign.css": {
+      "sha256": "2c97e2f0521fa9c1acc5b0364bebb27ac0a05147806aa1f1e4247e954632ae86",
+      "bytes": 122246
+    },
+    "assets/locale.js": {
+      "sha256": "a5a37466f31c1c2fe7e05abe0dddb13db40180362f2f21c6bdcd8fcecd6873ca",
+      "bytes": 48983
+    },
+    "assets/discovery.js": {
+      "sha256": "e4992e684c9565bd67d861a44b3f6ecd8f309bf295479298578f284206f4c410",
+      "bytes": 2443
+    },
+    "assets/profile.js": {
+      "sha256": "6067b97195b738d1dbfd0902e0bfddf77758f05e4a431a4f4c3a22a1b7d05caa",
+      "bytes": 8220
+    },
+    "assets/nusawing-mark.svg": {
+      "sha256": "91fdaa784f08408d08bccd080aa495cc6eb7067a3f0eef12acf574b0c78f29b5",
+      "bytes": 495
+    },
+    "assets/nusawing-mark-ink.svg": {
+      "sha256": "964ea78314696b3a2306571fa5b7ed32f11a8b3f3393b752df8acd65d2603844",
+      "bytes": 495
+    },
+    "assets/nusawing-mark-inverse.svg": {
+      "sha256": "e7a7747fe5378334488ab1ab5adc41dc644e33c5d6cf576d81a32e3cab7d75c4",
+      "bytes": 495
+    },
+    "assets/nusawing-mark-badge.svg": {
+      "sha256": "506fdb09b39dff929f8a6a862c0287a878ca650198e559731e6f6b9f50e73e0a",
+      "bytes": 697
+    },
+    "assets/padar-landscape.webp": {
+      "sha256": "8bf5d7931a0ca44489240f2094dfc7598cd7669cc4544cd88512c5d7a3f6ac91",
+      "bytes": 494854
+    },
+    "assets/padar-portrait.webp": {
+      "sha256": "0f2369026055140242edd06bc195c97b58a480328813400730322a5121735c7a",
+      "bytes": 437766
+    },
+    "scripts/build.mjs": {
+      "sha256": "5b52b2d19333d03e9bc42e46dd27c89cc7bcd9ce57cc30dd87e166c0a27b1b50",
+      "bytes": 2596
+    },
+    "tailwind.config.cjs": {
+      "sha256": "acf4ba068ca43cc403ceaec628984af6b83c5db283c54a8d48638c6613355756",
+      "bytes": 1003
+    },
+    "package.json": {
+      "sha256": "b2ac528209391b5bd97bcd74f11487f2d4b3e52e5b846e2783009d9ef1160add",
+      "bytes": 823
+    },
+    "assets/ATTRIBUTION.md": {
+      "sha256": "3cdfabe5ec44d56c7c563e80b470753aeeccc74b0d27b9160d6158bb8b2ca898",
+      "bytes": 5296
+    },
+    "tests/cinematic-controller.test.js": {
+      "sha256": "1597ae4668207be3dfa8b3daf631bbff1d45f335b5ab24d88f54ad5c13ed64f9",
+      "bytes": 98826
+    },
+    "tests/cinematic-locale.test.js": {
+      "sha256": "095630a53a03b3d58e01482278830ca3c81eeb383685f2521903bfb36dd9018d",
+      "bytes": 122378
+    },
+    "tests/locale.test.js": {
+      "sha256": "ad52757e3a4cb973e7b6b679ce2a0286766357b63b729500b713aec5d0420a72",
+      "bytes": 15659
+    },
+    "tests/design-tokens.test.js": {
+      "sha256": "f0649aa00e1dd9c4075e7c131cab6bb8704b14467623f46eb51e8c7652358a77",
+      "bytes": 48482
+    },
+    "tests/build.test.js": {
+      "sha256": "251c663c93a8757b12feb3cdce1d86d923d91eed23a08d57a50f67e110f5ba01",
+      "bytes": 40778
+    },
+    "tests/travel-tools.test.js": {
+      "sha256": "6b870b85e1792f707acd793fa67c1d730c1c221abcbc6399ec43380002766a8c",
+      "bytes": 33623
+    },
+    "tests/app-fixture.js": {
+      "sha256": "dae61394be33566119417ee34db3354b008285f330fd784b02e4ad268ade17e8",
+      "bytes": 9088
+    },
+    "tests/fixtures/cinematic-tokens.json": {
+      "sha256": "3c840662a558ffcccdfd803629de8e22a41847a95f169634091cd898f02ea935",
+      "bytes": 30011
+    },
+    "scripts/measure-cinematic-tokens.py": {
+      "sha256": "229ec5e7a06af6e363c598830d2db29e7e51697ba03240c3ec650815965db0e2",
+      "bytes": 9361
+    },
+    "README.md": {
+      "sha256": "8cee6639ff55d49dec8409e35a55b03af7a3576ecec35dd2d8eb61f9510a7438",
+      "bytes": 2419
+    },
+    "docs/figcraft-prototype.md": {
+      "sha256": "06db07a56f48c604c7fd1e51d6dcf00df374b6b1ad12dbbd7648bb0d5db15c2b",
+      "bytes": 8610
+    },
+    "docs/frontend-redesign.md": {
+      "sha256": "03f1d8d59137d3295f26dc3d4442d096d93a82f56491e26089976f14b6672dc6",
+      "bytes": 6308
+    },
+    "docs/verification.md": {
+      "sha256": "d93915096b4c0da49f73830c7983f7d95200083a0d01770998565a3234771be2",
+      "bytes": 6126
+    },
+    "docs/localization-update.md": {
+      "sha256": "141ec093410e9e49abda1018d66899bbbd6d05d84d6ed2580afaa32940c61217",
+      "bytes": 3093
+    },
+    "docs/vercel-deployment.md": {
+      "sha256": "07d03868aebc03e2c0d882e11623a7d7e926a2823bdcaffd3617d1cb50edb782",
+      "bytes": 5065
+    },
+    "docs/redesign-20261223/liquid-glass-delivery.md": {
+      "sha256": "43caaca6449914ae5f1aaaa7beb2b783cac1f92f2e5cb5e3583b27a105083796",
+      "bytes": 10526
+    },
+    "docs/redesign-20261223/liquid-glass-discovery.png": {
+      "sha256": "9962f61ca14a97fa2cb20a416b852dc5dc59aeffdc5e7919e2d28b7426717d83",
+      "bytes": 1139818
+    },
+    "docs/redesign-20261223/liquid-glass-travelers.png": {
+      "sha256": "c31fb07b368bb88f25a129fd7d656a6d1cd48d75b6dd4667b261335f9d564e6e",
+      "bytes": 62370
+    }
+  },
+  "generatedFiles": {
+    "public/.nusawing-generated": {
+      "sha256": "d23a4cc543fe4e6e636631b79c5649681dcec7304626ffc14bd4db2a68549d8d",
+      "bytes": 68
+    },
+    "public/assets/ATTRIBUTION.md": {
+      "sha256": "3cdfabe5ec44d56c7c563e80b470753aeeccc74b0d27b9160d6158bb8b2ca898",
+      "bytes": 5296
+    },
+    "public/assets/bali.jpg": {
+      "sha256": "0f2c1ece2415782121488dfffb04a4bae09f3fd362cee91fdefc3fdeccd7bd18",
+      "bytes": 215083
+    },
+    "public/assets/discovery.js": {
+      "sha256": "e4992e684c9565bd67d861a44b3f6ecd8f309bf295479298578f284206f4c410",
+      "bytes": 2443
+    },
+    "public/assets/fonts/IBMPlexMono-Regular.ttf": {
+      "sha256": "6a3412f058c7d8dfd9170c41e85ade48e5156ecb89356110ca57a0a27734af46",
+      "bytes": 135580
+    },
+    "public/assets/fonts/PlusJakartaSans-VF.ttf": {
+      "sha256": "89b3fb38aa0d275d7a731d0d817a4f1622b316b4d7fbdedcf02ee9099ff68bc8",
+      "bytes": 176288
+    },
+    "public/assets/fonts/ibmplexmono-OFL.txt": {
+      "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da",
+      "bytes": 4456
+    },
+    "public/assets/fonts/plusjakartasans-OFL.txt": {
+      "sha256": "995c7199cab65954f545996326755daee7b63cc6b42b06c13da1f9502ab08a99",
+      "bytes": 4402
+    },
+    "public/assets/labuan-bajo.jpg": {
+      "sha256": "28f2d3b1a269522b446f69224a1da6a7c13c23d9a0162103c27cd2ea09f51d6b",
+      "bytes": 168304
+    },
+    "public/assets/locale.js": {
+      "sha256": "a5a37466f31c1c2fe7e05abe0dddb13db40180362f2f21c6bdcd8fcecd6873ca",
+      "bytes": 48983
+    },
+    "public/assets/nusawing-mark-badge.svg": {
+      "sha256": "506fdb09b39dff929f8a6a862c0287a878ca650198e559731e6f6b9f50e73e0a",
+      "bytes": 697
+    },
+    "public/assets/nusawing-mark-ink.svg": {
+      "sha256": "964ea78314696b3a2306571fa5b7ed32f11a8b3f3393b752df8acd65d2603844",
+      "bytes": 495
+    },
+    "public/assets/nusawing-mark-inverse.svg": {
+      "sha256": "e7a7747fe5378334488ab1ab5adc41dc644e33c5d6cf576d81a32e3cab7d75c4",
+      "bytes": 495
+    },
+    "public/assets/nusawing-mark.svg": {
+      "sha256": "91fdaa784f08408d08bccd080aa495cc6eb7067a3f0eef12acf574b0c78f29b5",
+      "bytes": 495
+    },
+    "public/assets/padar-landscape.webp": {
+      "sha256": "8bf5d7931a0ca44489240f2094dfc7598cd7669cc4544cd88512c5d7a3f6ac91",
+      "bytes": 494854
+    },
+    "public/assets/padar-portrait.webp": {
+      "sha256": "0f2369026055140242edd06bc195c97b58a480328813400730322a5121735c7a",
+      "bytes": 437766
+    },
+    "public/assets/profile.js": {
+      "sha256": "6067b97195b738d1dbfd0902e0bfddf77758f05e4a431a4f4c3a22a1b7d05caa",
+      "bytes": 8220
+    },
+    "public/assets/raja-ampat.jpg": {
+      "sha256": "bae05c4836056339875f5adf6d53e3cd456203797de1f665354603c44f3d4186",
+      "bytes": 140887
+    },
+    "public/assets/tailwind.css": {
+      "sha256": "1cc228bbcac4f2f55884f822ecd3d9e7023acf6edb7a967980599676baf33608",
+      "bytes": 15001
+    },
+    "public/assets/vendor/lucide-0.468.0.min.js": {
+      "sha256": "3411692820cb8d47543f69496aa25fd603a358f4498046f41c508a5a3342210e",
+      "bytes": 357796
+    },
+    "public/assets/vendor/lucide-LICENSE": {
+      "sha256": "1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc",
+      "bytes": 880
+    },
+    "public/index.html": {
+      "sha256": "35de9ec3746fd48c77c292d5390a3a5d64aee45a818799c951f2901d3eb0a992",
+      "bytes": 41009
+    },
+    "public/project.js": {
+      "sha256": "07db6f785a30ab2a5a864dff5a9b5f4c6a4548e6d8a66ddde698e9fc5c85c963",
+      "bytes": 109087
+    },
+    "public/redesign.css": {
+      "sha256": "2c97e2f0521fa9c1acc5b0364bebb27ac0a05147806aa1f1e4247e954632ae86",
+      "bytes": 122246
+    }
+  },
+  "evidence": {
+    ".figcraft-mcp-output/cinematic/menu-finish/promotion-manifest.json": {
+      "sha256": "361ea847e09824fbbb4833e398ef8aed592e176039cb674ce34aac987635860c",
+      "bytes": 3699
+    },
+    ".figcraft-mcp-output/cinematic/menu-finish/production-before-manifest.json": {
+      "sha256": "4af1c970ee54fd8825f432c8a3945558dc4a3b895979cdae7e99228edf6f5f27",
+      "bytes": 3378
+    },
+    ".figcraft-mcp-output/cinematic/menu-finish/delivered-integrity.json": {
+      "sha256": "ece195a98e67fd00e34373be59f4baedbb692e06cca0ada1a01b7cf2a1769393",
+      "bytes": 1320
+    },
+    ".figcraft-mcp-output/cinematic/menu-finish/native-preservation.json": {
+      "sha256": "412e8a23bd1f8124cf60b54d42b72568255d5eef0d41104220c911cc75215dd6",
+      "bytes": 628
+    },
+    ".figcraft-mcp-output/cinematic/menu-finish/production-test-final.log": {
+      "sha256": "50d71b4d931123b7532ba55be170a47eb8dcb37ae1983d44a1db142b214f53bc",
+      "bytes": 22951
+    },
+    ".figcraft-mcp-output/cinematic/menu-finish/production-syntax.log": {
+      "sha256": "73e6545308d2b7e5919f89af6741bd66db2e8ca4e2128a6afa172fcaaf6dd531",
+      "bytes": 238
+    }
+  },
+  "visualEvidenceType": "Representative native FigCraft renders from freshly reopened delivered root; not HTML/browser screenshots",
+  "runtimeEvidenceType": "Actual declared frontend scripts in parsed-DOM/VM tests plus isolated local API/database tests",
+  "limits": [
+    "No current browser or OS/device matrix",
+    "No native presenter playback",
+    "No screen-reader/physical-device/printer verification",
+    "Source analytical contrast/fallbacks are not computed CSS or optics proof",
+    "No deployment or live account/payment/remote database operations"
+  ],
+  "providerUsage": {
+    "tokens": null,
+    "actualBilling": null,
+    "reason": "Provider-event totals unavailable; not estimated"
+  }
+}

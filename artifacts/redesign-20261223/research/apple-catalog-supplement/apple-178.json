@@ -1,0 +1,56 @@
+{
+  "id": "apple-178",
+  "url": "https://developer.apple.com/accessibility/iphone/",
+  "catalog_title": "iOS accessibility",
+  "category": "official accessibility",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://developer.apple.com/accessibility/iphone/",
+      "checked_at_utc": "2026-12-22T22:39:32.985005+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/documentation/accessibility",
+      "content_type": "text/html",
+      "redirect_count": 1,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 2.231,
+      "representation": "HTML text",
+      "title": "Accessibility | Apple Developer Documentation",
+      "text_characters": 45,
+      "text_truncated": false,
+      "text": "Accessibility | Apple Developer Documentation"
+    },
+    {
+      "access_url": "https://developer.apple.com/tutorials/data/documentation/accessibility.json",
+      "checked_at_utc": "2026-12-22T22:45:32.826715+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/tutorials/data/documentation/accessibility.json",
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.701,
+      "representation": "public DocC JSON",
+      "title": "Accessibility",
+      "text_characters": 1680,
+      "text": "Make your apps accessible to everyone who uses Apple devices.\nOverview\nAccessibility features help a wide range of people interact with their devices. By creating your app with accessibility in mind, you make it possible for everyone to enjoy your app. Whether you’re developing a new app, or updating an existing one, consider the needs of all the people who might use your app.\nFor many, accessibility is a necessity. For others, it’s a practicality. For example, closed captions can be necessary for someone who is deaf or hard of hearing, but also useful for someone watching a video in a noisy environment. Learn more about how to support different types of accessibility needs in your app using Apple’s wide range of accessibility APIs.\nDive into featured sample apps\nExplore how sample apps leverage accessible design principles and accessibility APIs to create a great user experience for everyone.\nExplore assistive technologies\nPeople can personalize their devices by choosing the accessibility features and assistive technologies that give them the best user experience. Make sure your app provides a great experience for people who use assistive technologies by testing your app with them.\nAdd Accessibility Nutrition Labels to your product page\nYou can add Accessibility Nutrition Labels to your App Store product page to indicate which accessibility features your app supports on each platform. For example, a person who is blind or has low vision might seek apps that support VoiceOver or Larger Text.\nFor more information on adding Accessibility Nutrition Labels to your app, see Overview of Accessibility Nutrition Labels in App Store Connect Help.\nRelated videos",
+      "top_level_keys": [
+        "abstract",
+        "hierarchy",
+        "identifier",
+        "kind",
+        "legalNotices",
+        "metadata",
+        "primaryContentSections",
+        "schemaVersion",
+        "sections",
+        "topicSections",
+        "variants",
+        "references",
+        "variantOverrides"
+      ],
+      "note": "Public representation already fetched in this supplement; no duplicate GET.",
+      "shared_current_observation_from": "apple-177"
+    }
+  ]
+}

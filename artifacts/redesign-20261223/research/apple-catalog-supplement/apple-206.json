@@ -1,0 +1,26 @@
+{
+  "id": "apple-206",
+  "url": "https://www.apple.com/legal/sla/",
+  "catalog_title": "Apple software licenses",
+  "category": "official terms",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://www.apple.com/legal/sla/",
+      "checked_at_utc": "2026-12-22T22:39:41.075148+00:00",
+      "http_status": 200,
+      "final_url": "https://www.apple.com/legal/sla/",
+      "content_type": "text/html; charset=utf-8",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.955,
+      "representation": "HTML text",
+      "title": "Legal - Software License Agreements - Apple",
+      "text_characters": 727,
+      "text_truncated": false,
+      "text": "Software License Agreements\nReview the software license agreements for currently shipping Apple products by selecting the appropriate product below.\nLicense Information\nYour use of Apple software or hardware products is based on the software license and other terms and conditions in effect for the product at the time of purchase. Your agreement to these terms is required to install or use the product. Please be aware that the software license that accompanies the product at the time of purchase may differ from the version of the license you can review here. Be certain to read the applicable terms carefully before you install the software or use the product.\nView the most current Apple Pay & Wallet Terms and Conditions"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "apple-225",
+  "url": "https://developer.apple.com/tutorials/sample-apps",
+  "catalog_title": "Apple sample apps",
+  "category": "official implementation",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://developer.apple.com/tutorials/sample-apps",
+      "checked_at_utc": "2026-12-22T22:39:44.599948+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/tutorials/sample-apps",
+      "content_type": "text/html",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 1.867,
+      "representation": "HTML text",
+      "title": "Exploring SwiftUI Sample Apps | Apple Developer Documentation",
+      "text_characters": 61,
+      "text_truncated": false,
+      "text": "Exploring SwiftUI Sample Apps | Apple Developer Documentation"
+    },
+    {
+      "access_url": "https://developer.apple.com/tutorials/data/tutorials/sample-apps.json",
+      "checked_at_utc": "2026-12-22T22:39:46.467243+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/tutorials/data/tutorials/sample-apps.json",
+      "content_type": "application/json",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 1.344,
+      "representation": "JSON",
+      "title": "Exploring SwiftUI Sample Apps",
+      "text_characters": 0,
+      "text_truncated": false,
+      "text": ""
+    },
+    {
+      "access_url": "https://developer.apple.com/tutorials/data/tutorials/sample-apps.json",
+      "checked_at_utc": "2026-12-22T22:45:33.528215+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/tutorials/data/tutorials/sample-apps.json",
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.705,
+      "representation": "public DocC JSON",
+      "title": "Exploring SwiftUI Sample Apps",
+      "text_characters": 880,
+      "text": "This tutorial no longer demonstrates current SwiftUI or Xcode practices. For tutorials supporting the latest OS and tools releases, see Develop in Swift.\nExplore these SwiftUI samples using Swift Playgrounds on iPad or in Xcode to learn about defining user interfaces, responding to user interactions, and managing data flow.\nLearn SwiftUI fundamentals, such as navigating between views and providing data to those views.\nOrganize your visual content in a resizable grid layout, from arranging rectangles to managing a dynamic collection of images from a photo library.\nKeep your app responsive while fetching and displaying data from a server.\nTap into device capabilities, such as motion sensors and Multi-Touch gestures, to bring your app to life.\nTake photos with the camera, add them to your photo library, and display them.\nWalk through the fundamentals of machine learning.",
+      "top_level_keys": [
+        "hierarchy",
+        "identifier",
+        "kind",
+        "legalNotices",
+        "metadata",
+        "schemaVersion",
+        "sections",
+        "variants",
+        "references"
+      ],
+      "note": "Follow-up through a public documentation representation or explicit redirect; original observation retained."
+    }
+  ]
+}

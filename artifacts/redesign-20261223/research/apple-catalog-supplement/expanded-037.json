@@ -1,0 +1,26 @@
+{
+  "id": "expanded-037",
+  "url": "https://anybox.app/",
+  "catalog_title": "Anybox – Bookmarking App for Mac & iPhone",
+  "category": "app reference",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://anybox.app/",
+      "checked_at_utc": "2026-12-22T22:39:54.497286+00:00",
+      "http_status": 200,
+      "final_url": "https://anybox.app/",
+      "content_type": "text/html; charset=utf-8",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.404,
+      "representation": "HTML text",
+      "title": "Anybox – Bookmarking App for Mac & iPhone",
+      "text_characters": 2307,
+      "text_truncated": false,
+      "text": "Automation & MCP Ready\nManage bookmarks like a pro.\nA perfect replacement for your browser’s bookmark manager.\nGetting Started\nGet your bookmarks on iPhone, iPad, and Mac.\nBuilt with Swift and AppKit/UIKit, uncompromising native apps!\nSearch your bookmarks anywhere.\nFast offline search. Open or share links with Quick Find.\nFloating bookmarks bar on your desktop.\nAlso a menu bar icon version to save your desktop space.\nSave links with ease.\nQuick Save automatically retrieves current tab’s info.\nMigration Assistant\nMigrate from browsers with two clicks.\nPricing\nFree\nMost features like Quick Find and Quick Save.\nSave 50 links in total.\nPut as many as 12 links on Anydock.\nExport bookmarks effortlessly.\nPro\nSave unlimited links.\nPut as many as 30 links on Anydock.\nMonthly:$1.99\nYearly:$14.99\nLifetime:$39.99\nPrices in USD. Actual prices may vary according to App Store pricing.\nMore Features\nPrivacy\nSync via iCloud. No personal data collected.\nNested Tags & Folders\nCategorize bookmarks with nested tags and folders.\nSmart Lists\nAutomatically organize bookmarks with attributes like URL and added date.\nKeyboard Extension\nUse Anybox keyboard to quickly input your frequently used links and notes on iPhone and iPad.\nArchives\nArchive bookmark as PDF, Web Archive, or screenshot. Never lose important webpages.\nAutomation\nBuild your own actions with Siri Shortcuts and Apple Script.\nDeeplinks\nOpen your Things URL or Obsidian URL with Anybox. Built-in support for Hook.\nView Styles\nCards view, List view, Icons view…\nMore Data Types\nAlso save images, files, and notes. Easily retrieve frequently used images and notes.\nShare Menu and Share Extension\nSave links with system-wide extensions on the Mac and iPhone. Just native experience.\nWidgets\nTrack your reading list with Widgets. Or save clipboard with specified tags.\nSpotlight\nSearch your links with Spotlight on iPhone.\nWhat Users Are Saying\nA fantastic app\nin.fi (ES)\nA fantastic app to collect and get your bookmarks and read later items organized. With the availability for iOS, iPadOS and macOS a no-brainer. I use it daily.\nGreat Bookmarking App\nipomac (HK)\nPerfect, for bookmarking, allow to caputre webarchive.\nLightweight, with a proper Mac interface.\nWith one of the best support I've seen from any developper.\nMore Reviews from Our Users"
+    }
+  ]
+}

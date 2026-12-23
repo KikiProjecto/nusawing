@@ -122,6 +122,7 @@ test('generated seat counts, payment labels and whitespace fragments translate c
   const pairs = [
     [' / org', ' / person'], [' / org (PP)', ' / person (return)'],
     ['1 kursi', '1 seat'], ['2 kursi', '2 seats'],
+    ['Alur pemesanan', 'Booking progress'],
     ['Denah kursi, dapat digeser', 'Scrollable seat map'],
     ['Status Simulasi (QRIS Instan)', 'Simulation status (Instant QRIS)'],
     ['Status Simulasi (Kartu Kredit / Debit)', 'Simulation status (Credit / debit card)'],
@@ -208,10 +209,27 @@ test('actual generated flight, comparison, booking, ticket and account views loc
   app.run('toggleCompareFlight(state.generatedFlights[0].id); toggleCompareFlight(state.generatedFlights[1].id)');
   assert.match(copy('compare-drawer'), /Comparison of two simulated flights/);
   assert.match(copy('compare-drawer'), /Remove GA-310 from comparison/);
-  app.run("state.currentUser = {name:'Nama',email:'name@example.test',phone:'081234567890'}; startBookingFlow(state.generatedFlights[0].id)");
+  app.run("adoptSession({name:'Nama',email:'name@example.test',phone:'081234567890'}); startBookingFlow(state.generatedFlights[0].id)");
   assert.match(copy('booking-modal-body'), /Contact details/);
   assert.match(copy('booking-modal-body'), /Passenger details \(1 person\)/);
   const draft = app.data('state.activeBookingDraft');
+  // This legacy unit fixture stores generated HTML as a string; it does not
+  // mount input/select defaults. Hydrate the actual emitted values before the
+  // real renderer captures them on step change. Keep the draft invariants below;
+  // the separate cinematic-locale suite uses a parsed DOM and needs no such setup.
+  const rendered = app.node('booking-modal-body').innerHTML;
+  const decodeValue = value => value.replace(/&(amp|lt|gt|quot|#39);/g, (_, entity) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" }[entity]));
+  for (const [tag] of rendered.matchAll(/<input\b[^>]*>/g)) {
+    const id = tag.match(/\bid="([^"]+)"/)?.[1];
+    const value = tag.match(/\bvalue="([^"]*)"/)?.[1];
+    if (id && value !== undefined) app.node(id).value = decodeValue(value);
+  }
+  for (const [, id, options] of rendered.matchAll(/<select\b[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/select>/g)) {
+    const selected = [...options.matchAll(/<option\b([^>]*)>/g)].map(([, attributes]) => attributes);
+    const attributes = selected.find(attributes => /\bselected\b/.test(attributes)) || selected[0];
+    if (attributes) app.node(id).value = decodeValue(attributes.match(/\bvalue="([^"]*)"/)?.[1] || '');
+  }
+  assert.equal(app.node('contact-email').value, draft.contact.email);
   api.setLanguage('id');
   assert.match(copy('booking-modal-body'), /Data Pemesan/);
   api.setLanguage('en');
@@ -221,14 +239,16 @@ test('actual generated flight, comparison, booking, ticket and account views loc
   app.run('renderBookingStep(3)');
   assert.match(copy('booking-modal-body'), /Choose a payment method/);
   assert.match(copy('booking-modal-body'), /Instant QRIS/);
+  assert.match(app.node('booking-modal-body').innerHTML, /aria-pressed="true"/);
   assert.equal(app.data('state.activeBookingDraft.cabin'), draft.cabin);
   assert.deepEqual(app.data('state.activeBookingDraft.contact'), draft.contact);
   assert.deepEqual(app.data('state.activeBookingDraft.paxList'), draft.paxList);
   assert.equal(app.data('state.activeBookingDraft.paymentMethod'), 'QRIS Instan');
-  app.run("state.bookings = [{...state.activeBookingDraft,bookingCode:'NW-123456',pnr:'ABC123',seats:['2A'],totalPaid:1000000,status:'CONFIRMED'}]; openETicketModal('NW-123456'); renderBookingsList()");
+  app.run("acceptBookingsSnapshot([{...state.activeBookingDraft,bookingCode:'NW-123456',pnr:'ABC123',seats:['2A'],totalPaid:1000000,status:'CONFIRMED'}]); openETicketModal('NW-123456'); renderBookingsList()");
   assert.match(copy('printable-ticket'), /Passengers & seats/);
   assert.match(copy('printable-ticket'), /Simulation status/);
-  assert.match(copy('bookings-list-container'), /ACTIVE • E-TICKET ISSUED/);
+  assert.match(copy('bookings-list-container'), /ACTIVE · SIMULATION SAVED/);
+  assert.doesNotMatch(copy('bookings-list-container'), /E-TICKET ISSUED/, 'the generated history must retain honest simulation wording');
   app.run("openRescheduleModal('NW-123456')");
   assert.match(copy('reschedule-modal-body'), /Choose a new departure date/);
   app.run('renderPromoCards(); state.currentUser=null; updateAuthUI()');

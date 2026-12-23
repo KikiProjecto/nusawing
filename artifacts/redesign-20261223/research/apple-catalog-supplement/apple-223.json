@@ -1,0 +1,26 @@
+{
+  "id": "apple-223",
+  "url": "https://www.objc.io/",
+  "catalog_title": "objc.io",
+  "category": "community learning",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://www.objc.io/",
+      "checked_at_utc": "2026-12-22T22:39:44.488107+00:00",
+      "http_status": 200,
+      "final_url": "https://www.objc.io/",
+      "content_type": "text/html",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 1.357,
+      "representation": "HTML text",
+      "title": "objc.io\nicon-blog",
+      "text_characters": 1546,
+      "text_truncated": false,
+      "text": "Swift Talk\nArchive Mode\nA video series on Swift programming.\nHigh-quality videos with\nlive coding\nand discussion.\nRead\nfull transcripts\nand download source code.\nWatch some for free\n, subscribe to watch everything.\nBrowse Episodes\n→\nLast Episode\n#373\n·\nCubic Bezier Keyframes (Part 5)\nBooks\nIn-depth guides on iOS and macOS development.\nBundles\nSave by buying one of our ebook bundles.\nBundle\nThe Complete Collection\nSave $55\n$299\nThinking in SwiftUI\nApp Architecture\n(+ Videos)\nAdvanced Swift\n(+ Videos)\nFunctional Swift\nCore Data\nOptimizing Collections\nBundle\nApp Development\nSave $27\n$249\nThinking in SwiftUI\nAdvanced Swift\n(+ Videos)\nApp Architecture\n(+ Videos)\nCore Data\nBundle\nEverything Swift\nSave $28\n$149\nAdvanced Swift\n(+ Videos)\nFunctional Swift\nOptimizing Collections\nBundle\nSwift Essentials\nSave $19\n$119\nAdvanced Swift\n(+ Videos)\nFunctional Swift\nIndividual Books\nAvailable in multiple formats and team options.\nThinking in SwiftUI\nby\nChris Eidhof and Florian Kugler\nUpdated for iOS 17\n$39\nAdvanced Swift\nby\nChris Eidhof, Ole Begemann, Florian Kugler, and Ben Cohen\nUpdated for Swift 5.6\n$49\nApp Architecture\nby\nChris Eidhof, Matt Gallagher, and Florian Kugler\n$49\nFunctional Swift\nby\nChris Eidhof, Florian Kugler, and Wouter Swierstra\nUpdated for Swift 5\n$39\nOptimizing Collections\nby\nKároly Lőrentey\nUpdated for Swift 4\n$39\nCore Data\nby\nFlorian Kugler and Daniel Eggert\nUpdated for Swift 4\n$39\nGet updates on new stuff\n→\nLatest Blog Post\nThe End of Swift Talk\nAfter ten years and 500 episodes, we’re ending our weekly video series"
+    }
+  ]
+}

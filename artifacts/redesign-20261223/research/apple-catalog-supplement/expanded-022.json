@@ -1,0 +1,26 @@
+{
+  "id": "expanded-022",
+  "url": "https://eggerapps.at/postico2/",
+  "catalog_title": "Postico 2",
+  "category": "app reference",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://eggerapps.at/postico2/",
+      "checked_at_utc": "2026-12-22T22:39:53.089023+00:00",
+      "http_status": 200,
+      "final_url": "https://eggerapps.at/postico2/",
+      "content_type": "text/html",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.814,
+      "representation": "HTML text",
+      "title": "Postico 2",
+      "text_characters": 4382,
+      "text_truncated": false,
+      "text": "Postico 2\nFeatures\nPricing\nDownloads\nDocumentation\nSupport\nEgger Apps\nPostico 2\nFeatures\nPostico 2\nThe native Mac app\nfor PostgreSQL\nall new again\nDownload\nBuy Postico 2\nPostico 2 is compatible with PostgreSQL, Amazon Redshift, CockroachDB, Greenplum, and others.\nPostico 2 requires macOS 14 or later. If you have an older Mac, you can download older versions of Postico.\nA database app for users\nPostico 2 is a database app with a very strong focus on its core audience: people who use databases. Our customers range from researchers and analysts to app developers and students. Whether you want to enter data, search data, or perform SQL queries, Postico has you covered.\nNew: Multi-File Query Editor\nThe new SQL query editor makes working with a lot of queries easier than ever:\nCreate multiple SQL files and organize them into folders\nOpen the same file in multiple tabs or windows\nPostico autosaves changes so you never lose your work\nDrag any SQL file into the sidebar to add it to Postico\nEdit SQL files with other text editors like VS Code, Atom, Sublime, Textmate, …\nAuto-format SQL queries with Ctrl-F: pgFormatter is now built in!\nData Entry, Editing, and Search\nClick a table in the sidebar, and see the data instantly.\nAdd rows, edit them, or filter them.\nPowerful features like the foreign key picker or the row detail sidebar make editing all kinds of tables a breeze.\nTable Structure Editor\nPostico has a powerful graphical structure editor for creating and altering tables.\nAdd a column, edit data types, set a default value.\nColumns, indexes and constraints are unified in a single editor, so you see everything at once.\nAnd the more technically inclined can view the structure as raw SQL (DDL view).\nNew: Function Editor\nYou can now edit functions and stored procedures.\nNew: Distraction-free Updates\nPostico now updates silently in the background.\nWe know that you have more important things on your mind than dealing with software updates.\nPostico will never interrupt you with an update notification again.\nYou can choose whether you want stable releases\nor development builds straight from our continuous integration system.\nImproved: Connection Settings\nThe streamlined interface means that your servers are never more than two clicks away.\nConnection management in Postico 2 has been optimized for everyone, whether you use a single server, or hundreds of them:\nFilter servers\nOrganize servers into nested groups\nSupport for syncing server settings with iCloud or Drop Box\nStartup Queries allow customising server settings (eg. read-only connections)\nRedshift, Greenplum, CockroachDB\nPostico tries to support all PostgreSQL-compatible databases.\nIn addition to PostgreSQL, we have first class support for Amazon Redshift, Greenplum, and CockroachDB.\nSome databases like Vertica are supported only in a limited way: executing SQL is possible, but other features do not work.\nNew: Support & Feedback built in\nPostico now has a dedicated \"Feedback\" button in the toolbar to send feedback or to request support.\nPostico will include relevant version numbers automatically, and optionally even include a screenshot of the current window.\nYou can send feedback anonymously, or you can include your email address if you want us to get back to you.\nAlternatively, you can continue to contact us via email (postico@eggerapps.at) or via our Github Issues page.\nQ&A\nIs Postico available on the Mac App Store?\nYes, Postico is available on the Mac App Store! There are a few minor differences between the Mac App Store version and the direct download version, but for most customers the Mac App Store version is probably the easiest way to get Postico!\nIs this a paid upgrade from Postico 1.x?\nYes, Postico 2 is a paid upgrade.\nHowever, if you have purchased a license for Postico 1.x, you can use all functions of Postico 2 if you download a development build.\nI bought a preorder license. How do I get my license key?\nPlease use the order number as license key.\nAre there any limits in the evaluation version?\nThere is no time limit, but some features are disabled in the evaluation version.\nIf you like my app, please buy a license for Postico 2.\nEgger Apps\nAll Products\nAbout the company\nPrivacy Policy\nMDB Viewer\nInfo\nDownload\nBuy\nDocumentation\nPostico\nInfo\nDownload\nBuy\nDocumentation\nSupport\nSupport\nLost License\nReseller Information\nEmail us: support@eggerapps.at"
+    }
+  ]
+}

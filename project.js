@@ -118,8 +118,8 @@ const PROMOS = [
   },
   {
     code: 'HEMATWEEKEND',
-    title: 'Cashback Potongan Rp 85.000',
-    desc: 'Tanpa minimum pembelian khusus pemesanan penerbangan kelas Ekonomi & Bisnis.',
+    title: 'Potongan Simulasi Rp 85.000',
+    desc: 'Potongan simulasi tanpa minimum transaksi. Kode tidak membatasi hari atau kelas kabin.',
     discountType: 'flat',
     value: 85000,
     minTx: 0,
@@ -160,6 +160,15 @@ const sanitizeRecentRoutes = value => {
 const sanitizeFavoriteDestinations = value => [...new Set(value.filter(code => typeof code === 'string').map(code => code.toUpperCase()).filter(code => AIRPORT_CODES.has(code)))].slice(0, 4);
 
 let state = {
+  currentView: 'search',
+  workspace: 'discovery',
+  sessionStatus: 'loading',
+  sessionError: '',
+  bookingsStatus: 'idle',
+  bookingsError: '',
+  bookingChanges: {},
+  cancelConfirmation: null,
+  identityEpoch: 0,
   tripType: 'oneway',
   origin: 'CGK',
   dest: 'DPS',
@@ -188,39 +197,132 @@ const DESTINATION_SHORTLIST = [
 
 async function apiRequest(path, options = {}) {
   const response = await fetch(path, {
-    headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
-    ...options
+    ...options,
+    headers: { 'Content-Type': 'application/json', ...(options.headers || {}) }
   });
   const payload = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(payload.error || 'Server tidak dapat memproses permintaan.');
+  if (!response.ok) {
+    const error = new Error(payload.error || 'Server tidak dapat memproses permintaan.');
+    error.status = response.status;
+    throw error;
+  }
   return payload;
 }
 
+let hydrationRequest = 0;
+let bookingsRequest = 0;
+function userIdentity(user = state.currentUser) {
+  return typeof user?.email === 'string' ? user.email.trim().toLowerCase() : '';
+}
+function adoptSession(user) {
+  const changedIdentity = userIdentity(user) !== userIdentity();
+  if (changedIdentity) {
+    state.identityEpoch += 1;
+    bookingsRequest += 1;
+    state.bookings = [];
+    state.bookingsStatus = 'idle';
+    state.bookingsError = '';
+    state.activeBookingDraft = null;
+    state.bookingChanges = {};
+    state.cancelConfirmation = null;
+    state.rescheduleCode = null;
+    // An identity boundary discards private controls, never commits their old
+    // values through the ordinary modal-close capture/resume path.
+    for (const id of ['booking-modal-body', 'booking-modal-route', 'printable-ticket', 'reschedule-modal-body', 'bookings-list-container', 'profile-avatar', 'profile-name', 'profile-email', 'profile-phone', 'profile-booking-count', 'profile-status']) {
+      const element = document.getElementById(id);
+      if (element) element.textContent = '';
+    }
+    for (const id of ['booking-modal', 'eticket-modal', 'reschedule-modal', 'profile-modal']) {
+      const dialog = document.getElementById(id);
+      if (dialog) { dialogTriggers.delete(dialog); dialogTriggerIdentity.delete(dialog); }
+      closeModal(id, false);
+    }
+  }
+  state.currentUser = user;
+  state.sessionStatus = user ? 'authenticated' : 'signed-out';
+  state.sessionError = '';
+  // Publish the new identity only after every previous account's private surface
+  // has been discarded, including a profile opened from the Explore sheet.
+  if (changedIdentity) updateBookingBadge();
+  updateAuthUI();
+}
+function validSessionUser(user) {
+  return user && typeof user.name === 'string' && typeof user.email === 'string';
+}
 async function hydrateFromApi() {
+  const request = ++hydrationRequest;
+  const epoch = state.identityEpoch;
+  state.sessionStatus = 'loading';
+  window.renderProfileMenu?.();
+  renderBookingsList();
   try {
     const session = await apiRequest('/api/auth/me');
-    state.currentUser = session.user;
-    const result = await apiRequest('/api/bookings');
-    state.bookings = result.bookings.map(safeBooking).filter(Boolean);
+    if (request !== hydrationRequest || epoch !== state.identityEpoch) return;
+    if (!validSessionUser(session.user)) throw new Error('Respons akun tidak valid.');
+    adoptSession(session.user);
   } catch (error) {
-    state.currentUser = null;
-    state.bookings = [];
+    if (request !== hydrationRequest || epoch !== state.identityEpoch) return;
+    if (error.status === 401) adoptSession(null);
+    else {
+      state.sessionStatus = 'error';
+      state.sessionError = error.message;
+    }
   }
   removeStoredValue('nusawing_user');
   removeStoredValue('nusawing_bookings');
   updateAuthUI();
   updateBookingBadge();
   renderBookingsList();
+  if (state.sessionStatus === 'authenticated') await loadBookings();
 }
-
+async function loadBookings() {
+  if (!state.currentUser) return;
+  const request = ++bookingsRequest;
+  const epoch = state.identityEpoch;
+  state.bookingsStatus = 'loading';
+  state.bookingsError = '';
+  window.renderProfileMenu?.();
+  renderBookingsList();
+  try {
+    const result = await apiRequest('/api/bookings');
+    if (request !== bookingsRequest || epoch !== state.identityEpoch) return;
+    if (!Array.isArray(result.bookings)) throw new Error('Respons pesanan tidak valid.');
+    state.bookings = result.bookings.map(safeBooking).filter(Boolean);
+    state.bookingsStatus = 'ready';
+  } catch (error) {
+    if (request !== bookingsRequest || epoch !== state.identityEpoch) return;
+    // A history failure is not a logout; keep the known identity and any last snapshot.
+    state.bookingsStatus = 'error';
+    state.bookingsError = error.message;
+  }
+  updateBookingBadge();
+  renderBookingsList();
+}
+function acceptBookingsSnapshot(bookings) {
+  // An acknowledged write/reconciliation is newer than every history read
+  // already in flight. Loads started after publication still get a fresh token.
+  bookingsRequest += 1;
+  state.bookings = bookings;
+  state.bookingsStatus = 'ready';
+  state.bookingsError = '';
+}
+function retryBookingsLoad() {
+  return state.sessionStatus === 'authenticated' ? loadBookings() : hydrateFromApi();
+}
 function safeBooking(booking) {
   const flight = booking?.flight;
   const airline = AIRLINES.find(item => item.id === flight?.airline?.id);
   const origin = AIRPORTS.find(item => item.code === flight?.origin?.code);
   const dest = AIRPORTS.find(item => item.code === flight?.dest?.code);
   if (!airline || !origin || !dest || !/^NW-[A-Z0-9]+$/.test(booking.bookingCode)) return null;
-  booking.flight = { ...flight, airline, origin, dest };
-  return booking;
+  if (!Array.isArray(booking.paxList) || booking.paxList.some(person => typeof person?.name !== 'string')) return null;
+  return {
+    ...booking,
+    flight: { ...flight, airline, origin, dest },
+    contact: booking.contact || {},
+    seats: Array.isArray(booking.seats) ? booking.seats : [],
+    totalPaid: Number.isFinite(booking.totalPaid) ? booking.totalPaid : 0
+  };
 }
 
 function escapeHTML(value) {
@@ -296,47 +398,45 @@ function renderTravelTools() {
   }
 }
 
-function initAircraftFallback() {
-  const viewer = document.getElementById('aircraft-viewer');
-  const fallback = viewer?.querySelector('.aircraft-fallback');
-  if (!viewer || !fallback) return;
-  viewer.tabIndex = viewer.dataset.aircraftState === 'ready' ? -1 : 0;
-  viewer.setAttribute('role', 'img');
-  viewer.setAttribute('aria-keyshortcuts', 'ArrowLeft ArrowRight ArrowUp ArrowDown Home');
-  let startX = null;
-  let rotation = -8;
-  const moduleReady = () => viewer.dataset.aircraftState === 'ready';
-  const setRotation = value => {
-    rotation = Math.max(-28, Math.min(28, value));
-    fallback.style.setProperty('--fallback-rotation', `${rotation}deg`);
-  };
-  viewer.addEventListener('pointerdown', event => {
-    if (moduleReady() || event.target.closest?.('button, a, input, select, textarea, [role="button"]')) return;
-    startX = event.clientX;
-    viewer.setPointerCapture?.(event.pointerId);
-  });
-  viewer.addEventListener('pointermove', event => {
-    if (moduleReady() || startX === null) return;
-    const delta = (event.clientX - startX) * 0.18;
-    startX = event.clientX;
-    setRotation(rotation + delta);
-  });
-  viewer.addEventListener('pointerup', () => { startX = null; });
-  viewer.addEventListener('pointercancel', () => { startX = null; });
-  viewer.addEventListener('keydown', event => {
-    if (moduleReady() || event.target !== viewer || event.altKey || event.ctrlKey || event.metaKey) return;
-    const delta = { ArrowLeft: -4, ArrowRight: 4, ArrowUp: -4, ArrowDown: 4 }[event.key];
-    if (event.key === 'Home' || delta) {
-      event.preventDefault();
-      setRotation(event.key === 'Home' ? -8 : rotation + delta);
-    }
-  });
+function setWorkspace(workspace) {
+  if (!['discovery', 'results', 'task'].includes(workspace)) return;
+  state.workspace = workspace;
+  document.body.dataset.workspace = workspace;
+}
+function readSolidSurfaces() {
+  try { return window.localStorage?.getItem('nusawing_solid_surfaces') === 'true'; }
+  catch { return false; }
+}
+function applySolidSurfaces(solid) {
+  document.documentElement.dataset.solidSurfaces = String(solid);
+  const button = document.getElementById('material-toggle');
+  button?.setAttribute('aria-pressed', String(solid));
+  button?.classList.toggle('is-active', solid);
+  window.renderProfileMenu?.();
+}
+function toggleSolidSurfaces() {
+  const solid = document.documentElement.dataset.solidSurfaces !== 'true';
+  applySolidSurfaces(solid);
+  try { window.localStorage?.setItem('nusawing_solid_surfaces', String(solid)); }
+  catch { /* The display preference is optional, never a form-data dependency. */ }
+}
+function syncChoice(button, active, radio = false) {
+  if (!button) return;
+  button.classList.toggle('is-active', active);
+  if (!radio) button.setAttribute('aria-pressed', String(active));
+  if (radio) {
+    button.removeAttribute('aria-pressed');
+    button.setAttribute('role', 'radio');
+    button.setAttribute('aria-checked', String(active));
+    button.tabIndex = active ? 0 : -1;
+    button.parentElement?.setAttribute('role', 'radiogroup');
+  }
 }
 
 // ==========================================
 // 3. INITIALIZATION
 // ==========================================
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
   const tomorrow = new Date();
   tomorrow.setDate(tomorrow.getDate() + 1);
   const nextWeek = new Date();
@@ -350,16 +450,21 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('return-date').value = state.returnDate;
   document.getElementById('return-date').min = state.departDate;
 
+  setWorkspace('discovery');
+  applySolidSurfaces(readSolidSurfaces());
+  syncChoice(document.getElementById('trip-oneway'), true, true);
+  syncChoice(document.getElementById('trip-roundtrip'), false, true);
+  document.querySelectorAll('.cabin-btn').forEach(button => syncChoice(button, button.dataset.cabin === state.cabin, true));
+  ['pagi', 'siang', 'malam'].forEach(slot => syncChoice(document.getElementById(`time-${slot}`), false));
   populateAirportSelects();
   renderAirlineFilters();
   renderPromoCards();
   renderTravelTools();
-  initAircraftFallback();
   updateAuthUI();
   updateBookingBadge();
   triggerFlightSearch();
   lucide.createIcons();
-  hydrateFromApi();
+  await hydrateFromApi();
 });
 
 function formatIDR(num) {
@@ -388,25 +493,27 @@ function showToast(message, type = 'success') {
 // 4. NAVIGATION & SEARCH CONTROLS
 // ==========================================
 function switchMainTab(tab) {
-  ['search', 'promo', 'bookings'].forEach(t => {
-    document.getElementById(`view-${t}`).classList.add('hidden');
-    const mobileNav = document.getElementById(`m-nav-${t}`);
-    if (mobileNav) {
-      mobileNav.classList.toggle('text-tealbrand', t === tab);
-      mobileNav.classList.toggle('text-slate-300', t !== tab);
-      mobileNav.setAttribute('aria-current', t === tab ? 'page' : 'false');
-    }
-    const navBtn = document.getElementById(`nav-${t}`);
-    if (navBtn) {
-      navBtn.className = t === tab
-        ? 'nav-tab px-4 py-1.5 rounded-lg text-sm font-semibold flex items-center gap-2 transition bg-tealbrand text-white'
-        : 'nav-tab px-4 py-1.5 rounded-lg text-sm font-semibold flex items-center gap-2 text-slate-300 hover:text-white transition';
+  if (!['search', 'promo', 'bookings'].includes(tab)) return;
+  state.currentView = tab;
+  ['search', 'promo', 'bookings'].forEach(view => {
+    document.getElementById(`view-${view}`)?.classList.toggle('hidden', view !== tab);
+    for (const prefix of ['nav-', 'm-nav-']) {
+      const button = document.getElementById(`${prefix}${view}`);
+      button?.classList.toggle('is-active', view === tab);
+      button?.setAttribute('aria-current', view === tab ? 'page' : 'false');
     }
   });
-  document.getElementById(`view-${tab}`).classList.remove('hidden');
-  document.querySelectorAll('.nav-tab').forEach(button => button.setAttribute('aria-current', button.id === `nav-${tab}` ? 'page' : 'false'));
+  document.querySelectorAll('.dock-tab').forEach(button => syncChoice(button, button.dataset.view === tab));
+  setWorkspace(tab === 'search' ? 'discovery' : 'task');
   if (tab === 'bookings') renderBookingsList();
   lucide.createIcons();
+}
+function focusFlightSearch() {
+  switchMainTab('search');
+  document.getElementById('flight-search')?.scrollIntoView({
+    behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'
+  });
+  document.getElementById('origin-select')?.focus({ preventScroll: true });
 }
 
 function populateAirportSelects() {
@@ -422,67 +529,102 @@ function populateAirportSelects() {
 }
 
 function setTripType(type) {
+  if (!['oneway', 'roundtrip'].includes(type)) return;
   state.tripType = type;
-  document.getElementById('trip-oneway').setAttribute('aria-pressed', String(type === 'oneway'));
-  document.getElementById('trip-roundtrip').setAttribute('aria-pressed', String(type === 'roundtrip'));
-  const onewayBtn = document.getElementById('trip-oneway');
-  const roundBtn = document.getElementById('trip-roundtrip');
-  const datesCont = document.getElementById('dates-container');
-  const retWrap = document.getElementById('return-date-wrap');
-
-  if (type === 'oneway') {
-    onewayBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 bg-charcoal-900 text-white transition';
-    roundBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
-    datesCont.classList.remove('grid-cols-2');
-    datesCont.classList.add('grid-cols-1');
-    retWrap.classList.add('hidden');
-  } else {
-    roundBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 bg-charcoal-900 text-white transition';
-    onewayBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
-    datesCont.classList.remove('grid-cols-1');
-    datesCont.classList.add('grid-cols-2');
-    retWrap.classList.remove('hidden');
-  }
+  syncChoice(document.getElementById('trip-oneway'), type === 'oneway', true);
+  syncChoice(document.getElementById('trip-roundtrip'), type === 'roundtrip', true);
+  document.getElementById('return-date-wrap')?.classList.toggle('hidden', type !== 'roundtrip');
+  document.getElementById('return-date').required = type === 'roundtrip';
   triggerFlightSearch();
 }
-
 function swapAirports() {
-  const temp = document.getElementById('origin-select').value;
-  document.getElementById('origin-select').value = document.getElementById('dest-select').value;
-  document.getElementById('dest-select').value = temp;
+  const origin = document.getElementById('origin-select');
+  const dest = document.getElementById('dest-select');
+  [origin.value, dest.value] = [dest.value, origin.value];
   triggerFlightSearch();
 }
-
-function applyQuickRoute(orig, dest) {
-  document.getElementById('origin-select').value = orig;
+function applyQuickRoute(origin, dest) {
+  if (!AIRPORT_CODES.has(origin) || !AIRPORT_CODES.has(dest) || origin === dest) return;
+  document.getElementById('origin-select').value = origin;
   document.getElementById('dest-select').value = dest;
   triggerFlightSearch();
-  showToast(`Rute diperbarui: ${orig} → ${dest}`, 'info');
+  revealFlightResults();
+  showToast(`Rute diperbarui: ${origin} → ${dest}`, 'info');
 }
-
 function exploreDestination(destination) {
   applyQuickRoute('CGK', destination);
-  revealFlightResults();
 }
-
 function revealFlightResults() {
+  if (state.currentView !== 'search') switchMainTab('search');
+  setWorkspace('results');
+  rememberRoute();
   const results = document.getElementById('flight-results');
-  results.focus({ preventScroll: true });
-  results.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
+  results?.focus({ preventScroll: true });
+  results?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
 }
 
-function togglePaxPopover(force) {
-  const pop = document.getElementById('pax-popover');
-  if (typeof force === 'boolean') {
-    pop.classList.toggle('hidden', !force);
-  } else {
-    pop.classList.toggle('hidden');
+let paxHome = null;
+let paxOriginalStyle = null;
+function restorePaxHome(popover) {
+  if (!paxHome) return;
+  if (paxOriginalStyle === null) popover.removeAttribute('style');
+  else popover.setAttribute('style', paxOriginalStyle);
+  popover.removeAttribute('data-pax-floating');
+  if (paxHome.next?.parentElement === paxHome.parent) paxHome.parent.insertBefore(popover, paxHome.next);
+  else paxHome.parent.appendChild(popover);
+  paxHome = null;
+}
+function togglePaxPopover(force, restoreFocus = true) {
+  const popover = document.getElementById('pax-popover');
+  if (!popover) return;
+  const open = typeof force === 'boolean' ? force : popover.classList.contains('hidden');
+  const sheet = document.getElementById('pax-sheet-modal');
+  if (!open && sheet && !sheet.classList.contains('hidden')) {
+    closeModal('pax-sheet-modal');
+    return;
   }
-  const open = !pop.classList.contains('hidden');
-  document.getElementById('pax-toggle').setAttribute('aria-expanded', String(open));
-  if (open) animateSurface(pop);
-  if (open) pop.querySelector('button')?.focus();
-  else document.getElementById('pax-toggle').focus();
+  if (open && matchMedia('(max-width: 767px)').matches) {
+    let modal = sheet;
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'pax-sheet-modal';
+      modal.className = 'hidden modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4';
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.setAttribute('aria-label', 'Penumpang dan kelas kabin');
+      document.body.appendChild(modal);
+    }
+    if (!paxHome) {
+      paxHome = { parent: popover.parentElement, next: popover.nextSibling };
+      paxOriginalStyle = popover.getAttribute('style');
+    }
+    modal.appendChild(popover);
+    popover.classList.add('modal-sheet');
+    popover.style.position = 'relative';
+    popover.style.inset = 'auto';
+    popover.style.width = 'min(100%, 440px)';
+    popover.style.maxHeight = 'calc(100dvh - 48px)';
+    popover.style.overflowY = 'auto';
+    popover.classList.remove('hidden');
+    document.getElementById('pax-toggle')?.setAttribute('aria-expanded', 'true');
+    openModal('pax-sheet-modal');
+    return;
+  }
+  const wasOpen = !popover.classList.contains('hidden');
+  if (open) {
+    if (!paxHome) {
+      paxHome = { parent: popover.parentElement, next: popover.nextSibling };
+      paxOriginalStyle = popover.getAttribute('style');
+    }
+    // A nonmodal desktop popover needs its own scenic backdrop, not the
+    // already-frosted search surface. Keep the very same live controls.
+    document.body.appendChild(popover);
+    popover.setAttribute('data-pax-floating', 'true');
+  } else restorePaxHome(popover);
+  popover.classList.toggle('hidden', !open);
+  document.getElementById('pax-toggle')?.setAttribute('aria-expanded', String(open));
+  if (open) { animateSurface(popover); focusableControls(popover)[0]?.focus({ preventScroll: true }); }
+  else if (wasOpen && restoreFocus) document.getElementById('pax-toggle')?.focus({ preventScroll: true });
 }
 
 function updatePax(type, delta) {
@@ -504,14 +646,9 @@ function updatePax(type, delta) {
 }
 
 function setCabinClass(cabin) {
+  if (!['Ekonomi', 'Bisnis', 'First Class'].includes(cabin)) return;
   state.cabin = cabin;
-  document.querySelectorAll('.cabin-btn').forEach(btn => {
-    const active = btn.dataset.cabin === cabin;
-    btn.setAttribute('aria-pressed', String(active));
-    btn.className = active
-      ? 'cabin-btn py-1.5 px-2 rounded-lg text-xs font-bold border border-tealbrand bg-tealbrand text-white'
-      : 'cabin-btn py-1.5 px-2 rounded-lg text-xs font-bold border border-slate-200 text-slate-600';
-  });
+  document.querySelectorAll('.cabin-btn').forEach(button => syncChoice(button, button.dataset.cabin === cabin, true));
   updatePaxSummaryText();
   triggerFlightSearch();
 }
@@ -546,6 +683,8 @@ function triggerFlightSearch() {
   if (!departInput.value || departInput.value < localDate()) departInput.value = localDate();
   returnInput.min = departInput.value;
   if (!returnInput.value || returnInput.value < departInput.value) returnInput.value = departInput.value;
+  if (!AIRPORT_CODES.has(document.getElementById('origin-select').value)) document.getElementById('origin-select').value = state.origin;
+  if (!AIRPORT_CODES.has(document.getElementById('dest-select').value)) document.getElementById('dest-select').value = state.dest;
   const origCode = document.getElementById('origin-select').value;
   const destCode = document.getElementById('dest-select').value;
   state.departDate = document.getElementById('depart-date').value;
@@ -558,6 +697,7 @@ function triggerFlightSearch() {
 
   state.origin = document.getElementById('origin-select').value;
   state.dest = document.getElementById('dest-select').value;
+
 
   const origObj = AIRPORTS.find(a => a.code === state.origin);
   const destObj = AIRPORTS.find(a => a.code === state.dest);
@@ -603,6 +743,7 @@ function triggerFlightSearch() {
       dest: destObj,
       depTime: depStr,
       arrTime: arrStr,
+      arrivalDayOffset: Math.floor((depTotalMins + totalDuration + tzDiffMins) / 1440),
       depHour: slot.h,
       timeCategory,
       durationMins: totalDuration,
@@ -621,7 +762,6 @@ function triggerFlightSearch() {
   const totalPax = state.pax.adult + state.pax.child + state.pax.infant;
   document.getElementById('route-subtitle').textContent = `${formatDateIndo(state.departDate)} • ${totalPax} Penumpang • Kelas ${state.cabin}`;
 
-  rememberRoute(state.origin, state.dest);
   renderFlightsList();
 }
 
@@ -636,7 +776,7 @@ function renderAirlineFilters() {
   container.innerHTML = AIRLINES.map(a => `
     <label class="flex items-center justify-between gap-2 text-xs font-semibold text-slate-700 cursor-pointer py-1">
       <span class="flex items-center gap-2">
-        <input type="checkbox" checked onchange="toggleAirlineFilter('${a.id}')" class="airline-cb rounded text-tealbrand focus:ring-tealbrand" value="${a.id}" />
+        <input type="checkbox" ${state.selectedAirlines.includes(a.id) ? 'checked' : ''} onchange="toggleAirlineFilter('${a.id}')" class="airline-cb rounded text-tealbrand focus:ring-tealbrand" value="${a.id}" />
         <span>${a.name}</span>
       </span>
       <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500">${a.id}</span>
@@ -663,33 +803,24 @@ function toggleTransitFilter(val) {
 }
 
 function toggleTimeFilter(slot) {
-  const btn = document.getElementById(`time-${slot}`);
-  if (state.selectedTimes.includes(slot)) {
-    state.selectedTimes = state.selectedTimes.filter(x => x !== slot);
-    btn.classList.remove('border-tealbrand', 'bg-tealbrand-light');
-  } else {
-    state.selectedTimes.push(slot);
-    btn.classList.add('border-tealbrand', 'bg-tealbrand-light');
-  }
+  if (!['pagi', 'siang', 'malam'].includes(slot)) return;
+  if (state.selectedTimes.includes(slot)) state.selectedTimes = state.selectedTimes.filter(item => item !== slot);
+  else state.selectedTimes.push(slot);
+  syncChoice(document.getElementById(`time-${slot}`), state.selectedTimes.includes(slot));
   renderFlightsList();
 }
-
 function setSortBy(sort) {
+  if (!['cheapest', 'earliest', 'fastest'].includes(sort)) return;
   state.sortBy = sort;
-  ['cheapest', 'earliest', 'fastest'].forEach(s => {
-    document.getElementById(`sort-${s}`).className = s === sort
-      ? 'sort-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-charcoal-900 text-white transition'
-      : 'sort-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
-  });
+  ['cheapest', 'earliest', 'fastest'].forEach(value => syncChoice(document.getElementById(`sort-${value}`), value === sort));
   renderFlightsList();
 }
-
 function resetFilters() {
-  state.selectedAirlines = AIRLINES.map(a => a.id);
+  state.selectedAirlines = AIRLINES.map(airline => airline.id);
   state.selectedTransits = [0, 1];
   state.selectedTimes = [];
-  document.querySelectorAll('.airline-cb, .transit-cb').forEach(cb => cb.checked = true);
-  document.querySelectorAll('.time-btn').forEach(btn => btn.classList.remove('border-tealbrand', 'bg-tealbrand-light'));
+  document.querySelectorAll('.airline-cb, .transit-cb').forEach(checkbox => { checkbox.checked = true; });
+  ['pagi', 'siang', 'malam'].forEach(slot => syncChoice(document.getElementById(`time-${slot}`), false));
   renderFlightsList();
   showToast('Filter jadwal direset', 'info');
 }
@@ -771,16 +902,7 @@ function renderFlightsList(restoreComparisonFocus = false) {
   if (state.sortBy === 'fastest') list.sort((a, b) => a.durationMins - b.durationMins);
 
   if (list.length === 0) {
-    container.innerHTML = `
-      <div class="bg-white rounded-3xl border border-slate-200 p-12 text-center">
-        <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
-          <i data-lucide="plane-off" class="w-7 h-7"></i>
-        </div>
-        <h3 class="text-base font-extrabold text-charcoal-900">Tidak Ada Jadwal yang Cocok</h3>
-        <p class="text-xs text-slate-500 mt-1 mb-4">Coba ubah filter maskapai, waktu terbang, atau jumlah transit.</p>
-        <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-tealbrand text-white text-xs font-bold">Reset Semua Filter</button>
-      </div>
-    `;
+    container.innerHTML = `<div class="state-panel"><h3>Tidak Ada Jadwal yang Cocok</h3><p>Coba ubah filter maskapai, waktu terbang, atau jumlah transit.</p><div class="booking-actions"><button type="button" class="primary" onclick="resetFilters()">Reset Semua Filter</button></div></div>`;
     lucide.createIcons();
     renderCompareDrawer();
     restoreComparisonControl(activeAction);
@@ -859,48 +981,22 @@ function restoreComparisonControl(action) {
 }
 
 function openFlightDetail(flightId) {
-  const f = state.generatedFlights.find(x => x.id === flightId);
-  if (!f) return;
-
+  const flight = state.generatedFlights.find(item => item.id === flightId);
+  if (!flight) return;
   document.getElementById('detail-modal-body').innerHTML = `
-    <div class="flight-detail-heading bg-surface rounded-2xl border border-slate-200 p-5 mb-4 flex items-center gap-4">
-      <div aria-hidden="true">${f.airline.logoSvg}</div>
-      <div>
-        <h4 class="font-extrabold text-base text-charcoal-900">${f.airline.name} (${f.flightNum})</h4>
-        <p class="text-xs text-slate-500">Armada: ${f.airline.aircraft} • Kelas ${state.cabin}</p>
-      </div>
-    </div>
-
-    <div class="bg-surface rounded-2xl p-4 mb-4 space-y-3 border border-slate-200">
-      <div class="flex items-center justify-between text-sm">
-        <div>
-          <p class="font-extrabold text-charcoal-900">${f.depTime} ${f.origin.tz}</p>
-          <p class="text-xs text-slate-500">${f.origin.city} (${f.origin.code}) - ${f.origin.name}</p>
-        </div>
-        <span class="px-2.5 py-1 rounded-lg bg-white text-xs font-bold text-tealbrand-dark border">${f.durationText}</span>
-        <div class="text-right">
-          <p class="font-extrabold text-charcoal-900">${f.arrTime} ${f.dest.tz}</p>
-          <p class="text-xs text-slate-500">${f.dest.city} (${f.dest.code}) - ${f.dest.name}</p>
-        </div>
-      </div>
-      ${f.transit === 1 ? `<p class="text-xs text-coral font-bold bg-coral-light px-3 py-1.5 rounded-lg">Transit 1x di ${f.transitCity} (durasi transit ±1 jam 15 menit)</p>` : ''}
-    </div>
-
-    <div class="grid grid-cols-2 gap-3 text-xs mb-5">
-      <div class="p-3 rounded-xl border border-slate-200 flex items-center gap-2.5">
-        <i data-lucide="luggage" class="w-4 h-4 text-tealbrand"></i>
-        <div><p class="font-bold">Bagasi</p><p class="text-slate-500">${f.airline.baggage}</p></div>
-      </div>
-      <div class="p-3 rounded-xl border border-slate-200 flex items-center gap-2.5">
-        <i data-lucide="utensils" class="w-4 h-4 text-coral"></i>
-        <div><p class="font-bold">Hidangan</p><p class="text-slate-500">${f.airline.meal ? 'Termasuk Makanan' : 'Tersedia Dibeli'}</p></div>
-      </div>
-    </div>
-
-    <button onclick="closeModal('detail-modal'); startBookingFlow('${f.id}')" class="w-full py-3 rounded-xl bg-coral hover:bg-coral-dark text-white font-extrabold text-sm transition">
-      Lanjut Pesan Tiket Ini
-    </button>
-  `;
+    <div class="booking-main">
+      <section class="booking-section flight-detail-heading flex items-start gap-4">
+        <div aria-hidden="true">${flight.airline.logoSvg}</div>
+        <div><h4>${escapeHTML(flight.airline.name)} · ${escapeHTML(flight.flightNum)}</h4><p>${escapeHTML(flight.airline.aircraft)} · <span>Kelas ${escapeHTML(state.cabin)}</span></p></div>
+      </section>
+      ${renderItineraryReview({ flight, tripType: state.tripType, departDate: state.departDate, returnDate: state.returnDate, cabin: state.cabin })}
+      <section class="booking-review"><h4>Fasilitas simulasi</h4><dl>
+        <div><dt>Bagasi</dt><dd>${escapeHTML(flight.airline.baggage)}</dd></div>
+        <div><dt>Hidangan</dt><dd>${flight.airline.meal ? 'Termasuk Makanan' : 'Tersedia Dibeli'}</dd></div>
+      </dl></section>
+      <p class="feedback-banner">Jadwal, tarif, kursi, dan fasilitas adalah simulasi. Tidak ada reservasi maskapai atau pembayaran nyata.</p>
+      <div class="booking-actions"><button type="button" class="primary" onclick="closeModal('detail-modal'); startBookingFlow('${escapeHTML(flight.id)}')">Lanjut Pesan Tiket Ini</button></div>
+    </div>`;
   openModal('detail-modal');
   lucide.createIcons();
 }
@@ -908,613 +1004,612 @@ function openFlightDetail(flightId) {
 // ==========================================
 // 6. MULTI-STEP BOOKING & SEAT SELECTION
 // ==========================================
+const PAYMENT_METHODS = ['QRIS Instan', 'Virtual Account Mandiri', 'Virtual Account BCA', 'Kartu Kredit / Debit', 'GoPay / E-Wallet'];
+const SEAT_CODES = Array.from({ length: 12 }, (_, row) => ['A', 'B', 'C', 'D', 'E', 'F'].map(letter => `${row + 1}${letter}`)).flat();
 function startBookingFlow(flightId) {
-  if (!state.currentUser) {
+  if (state.savingBooking || ['uncertain', 'checking', 'not-found', 'ambiguous'].includes(state.activeBookingDraft?.saveState)) {
+    showToast('Periksa status pemesanan sebelumnya sebelum membuat pesanan baru.', 'info');
+    openModal('booking-modal');
+    renderBookingStep(state.activeBookingDraft?.step || 3);
+    return;
+  }
+  if (!state.currentUser || state.sessionStatus === 'signed-out') {
     showToast('Silakan masuk sebelum melanjutkan pemesanan.', 'info');
     openAuthModal('login');
     return;
   }
-  const f = state.generatedFlights.find(x => x.id === flightId);
-  if (!f) return;
-
+  const flight = state.generatedFlights.find(item => item.id === flightId);
+  if (!flight) return;
+  const existing = state.activeBookingDraft;
+  const samePassengers = existing && ['Dewasa', 'Anak', 'Bayi'].every((type, index) => existing.paxList.filter(person => person.type === type).length === state.pax[['adult', 'child', 'infant'][index]]);
+  if (existing && currentDraftOwner(existing) && existing.saveState !== 'saved' && existing.flight.id === flightId && existing.departDate === state.departDate && existing.tripType === state.tripType && existing.cabin === state.cabin && (state.tripType !== 'roundtrip' || existing.returnDate === state.returnDate) && samePassengers) {
+    openModal('booking-modal');
+    renderBookingStep(existing.step);
+    return;
+  }
   const paxList = [];
-  for (let i = 0; i < state.pax.adult; i++) paxList.push({ type: 'Dewasa', title: 'Tuan', name: i === 0 && state.currentUser ? state.currentUser.name : '', idNum: '' });
+  for (let i = 0; i < state.pax.adult; i++) paxList.push({ type: 'Dewasa', title: 'Tuan', name: i === 0 ? state.currentUser.name : '', idNum: '' });
   for (let i = 0; i < state.pax.child; i++) paxList.push({ type: 'Anak', title: 'Ananda', name: '', idNum: '' });
   for (let i = 0; i < state.pax.infant; i++) paxList.push({ type: 'Bayi', title: 'Bayi', name: '', idNum: '' });
-
-  const occupiedSeats = ['1A', '1F', '2C', '3D', '4B', '5E', '6A', '7F', '8C', '9D'];
-  const seatCountNeeded = state.pax.adult + state.pax.child;
-
   state.activeBookingDraft = {
-    flight: f,
-    tripType: state.tripType,
-    departDate: state.departDate,
-    returnDate: state.returnDate,
-    cabin: state.cabin,
-    paxList,
-    contact: {
-      name: state.currentUser ? state.currentUser.name : '',
-      email: state.currentUser ? state.currentUser.email : '',
-      phone: state.currentUser ? state.currentUser.phone || '' : ''
-    },
-    occupiedSeats,
-    selectedSeats: [],
-    seatCountNeeded,
-    addons: { extraBaggage: false, travelInsurance: true },
-    promoCode: '',
-    discountAmount: 0,
-    paymentMethod: 'QRIS Instan'
+    flight, tripType: state.tripType, departDate: state.departDate, returnDate: state.returnDate, cabin: state.cabin,
+    owner: userIdentity(), epoch: state.identityEpoch, paxList,
+    contact: { name: state.currentUser.name, email: state.currentUser.email, phone: state.currentUser.phone || '' },
+    occupiedSeats: ['1A', '1F', '2C', '3D', '4B', '5E', '6A', '7F', '8C', '9D'],
+    selectedSeats: [], seatCountNeeded: state.pax.adult + state.pax.child,
+    addons: { extraBaggage: false, travelInsurance: false },
+    promoCode: '', promoInput: '', promoError: '', promoNotice: '', discountAmount: 0,
+    paymentMethod: 'QRIS Instan', step: 1, saveState: 'idle', feedback: null, saveAttempt: null
   };
-
-  document.getElementById('booking-modal-route').textContent = `${f.airline.name} (${f.flightNum}) • ${f.origin.code} → ${f.dest.code} • ${formatDateIndo(state.departDate)}`;
+  document.getElementById('booking-modal-route').textContent = `${flight.airline.name} (${flight.flightNum}) • ${flight.origin.code} → ${flight.dest.code} • ${formatDateIndo(state.departDate)}`;
   openModal('booking-modal');
-  renderBookingStep(1);
+  renderBookingStep(1, false);
 }
-
 function setStepIndicator(step) {
-  [1, 2, 3].forEach(s => {
-    const el = document.getElementById(`step-ind-${s}`);
-    const badge = el.querySelector('span');
-    el.setAttribute('aria-current', s === step ? 'step' : 'false');
-    if (s <= step) {
-      el.className = 'flex items-center gap-2 text-tealbrand-dark';
-      badge.className = 'w-6 h-6 rounded-full bg-tealbrand text-white flex items-center justify-center';
-    } else {
-      el.className = 'flex items-center gap-2 text-slate-400';
-      badge.className = 'w-6 h-6 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center';
-    }
+  [1, 2, 3].forEach(value => {
+    const indicator = document.getElementById(`step-ind-${value}`);
+    indicator?.setAttribute('aria-current', value === step ? 'step' : 'false');
+    indicator?.classList.toggle('is-complete', value < step);
+    indicator?.classList.toggle('is-active', value === step);
   });
 }
-
-function renderBookingStep(step) {
-  const previousControl = document.activeElement?.getAttribute('onclick');
-  setStepIndicator(step);
+function isDraftLocked(draft = state.activeBookingDraft) {
+  return !draft || ['pending', 'checking', 'uncertain', 'not-found', 'ambiguous', 'saved'].includes(draft.saveState);
+}
+function captureBookingInputs() {
+  const draft = state.activeBookingDraft;
+  if (!draft || isDraftLocked(draft)) return;
+  if (draft.step === 1) {
+    for (const key of ['name', 'email', 'phone']) {
+      const input = document.getElementById(`contact-${key}`);
+      if (input) draft.contact[key] = input.value;
+    }
+    draft.paxList.forEach((person, index) => {
+      for (const [field, key] of [['title', 'title'], ['name', 'name'], ['id', 'idNum']]) {
+        const input = document.getElementById(`pax-${field}-${index}`);
+        if (input) person[key] = input.value;
+      }
+    });
+  }
+  const promo = document.getElementById('promo-input');
+  if (draft.step === 3 && promo) draft.promoInput = promo.value;
+}
+function draftValidationError(draft) {
+  if (!draft || !['name', 'email', 'phone'].every(key => String(draft.contact[key] || '').trim()) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(draft.contact.email)) return 'Lengkapi nama, email, dan nomor telepon pemesan.';
+  if (draft.paxList.some(person => !person.name.trim() || !person.idNum.trim())) return 'Lengkapi nama dan identitas setiap penumpang.';
+  return '';
+}
+function arrivalDateFor(draft) {
+  const flight = draft.flight;
+  const departureMinutes = /^(\d{2}):(\d{2})$/.exec(flight.depTime || '');
+  const offset = Number.isInteger(flight.arrivalDayOffset) ? flight.arrivalDayOffset
+    : departureMinutes && Number.isFinite(flight.durationMins)
+      ? Math.floor((Number(departureMinutes[1]) * 60 + Number(departureMinutes[2]) + flight.durationMins + (flight.dest.offset - flight.origin.offset) * 60) / 1440) : 0;
+  const date = new Date(draft.departDate + 'T12:00:00');
+  if (!Number.isFinite(date.getTime())) return draft.departDate;
+  date.setDate(date.getDate() + offset);
+  return localDate(date);
+}
+function renderItineraryReview(draft) {
+  const flight = draft.flight;
+  return `<section class="booking-review"><h4>Rincian perjalanan</h4><dl>
+    <div><dt>Maskapai & penerbangan</dt><dd>${escapeHTML(flight.airline.name)} · ${escapeHTML(flight.flightNum)}</dd></div>
+    <div><dt>Kelas Kabin</dt><dd>${escapeHTML(draft.cabin)}</dd></div>
+    <div><dt>Berangkat</dt><dd>${escapeHTML(flight.origin.city)} (${escapeHTML(flight.origin.code)}) · ${escapeHTML(flight.origin.name)}<br>${formatDateIndo(draft.departDate)} · ${escapeHTML(flight.depTime)} ${escapeHTML(flight.origin.tz)}</dd></div>
+    <div><dt>Tiba</dt><dd>${escapeHTML(flight.dest.city)} (${escapeHTML(flight.dest.code)}) · ${escapeHTML(flight.dest.name)}<br>${formatDateIndo(arrivalDateFor(draft))} · ${escapeHTML(flight.arrTime)} ${escapeHTML(flight.dest.tz)}</dd></div>
+    <div><dt>Durasi</dt><dd>${escapeHTML(flight.durationText)}</dd></div>
+    <div><dt>Transit</dt><dd>${flight.transit === 0 ? 'Langsung' : `1 Transit (${escapeHTML(flight.transitCity)})`}</dd></div>
+    ${draft.tripType === 'roundtrip' ? `<div><dt>Tanggal Pulang</dt><dd>${formatDateIndo(draft.returnDate)}</dd></div>` : ''}
+  </dl>${draft.tripType === 'roundtrip' ? '<p class="simulation-note">Pulang-pergi menggunakan estimasi tarif, tanpa pemilihan penerbangan pulang terpisah.</p>' : ''}</section>`;
+}
+function renderBookingFeedback(draft) {
+  if (!draft.feedback) return '';
+  const busy = ['pending', 'checking'].includes(draft.saveState);
+  return `<div id="booking-feedback" class="${draft.feedback.type === 'error' ? 'inline-error' : 'feedback-banner'}" role="${draft.feedback.type === 'error' ? 'alert' : 'status'}" ${busy ? 'aria-busy="true"' : ''}>
+    <p>${escapeHTML(draft.feedback.message)}</p>
+    ${draft.saveState === 'uncertain' ? '<div class="booking-actions"><button type="button" class="primary" onclick="reconcilePendingBooking()">Periksa status tersimpan</button></div>' : ''}
+    ${draft.saveState === 'not-found' ? '<p>Daftar terbaru belum memuat pesanan ini. Permintaan awal masih mungkin selesai; mencoba lagi dapat membuat pesanan ganda.</p><div class="booking-actions"><button type="button" onclick="reconcilePendingBooking()">Periksa lagi</button><button type="button" class="primary" onclick="retryBookingAfterCheck()">Coba lagi dengan risiko duplikat</button></div>' : ''}
+    ${draft.saveState === 'ambiguous' ? `<div class="booking-actions"><button type="button" onclick="closeModal('booking-modal'); switchMainTab('bookings')">Lihat pesanan tersimpan</button></div>` : ''}
+  </div>`;
+}
+function renderBookingSummary(draft, totals, final = false) {
+  return `<aside class="booking-summary" aria-label="Ringkasan simulasi">
+    <h4>Ringkasan Pembayaran</h4><dl>
+      <div><dt>Tiket Dasar (${draft.paxList.length} Penumpang)</dt><dd>${formatIDR(totals.baseFare)}</dd></div>
+      <div><dt>Pajak & Biaya Layanan Bandara</dt><dd>${formatIDR(totals.tax)}</dd></div>
+      ${draft.addons.extraBaggage ? '<div><dt>Bagasi ekstra simulasi</dt><dd>Rp 120.000</dd></div>' : ''}
+      ${draft.addons.travelInsurance ? '<div><dt>NusaSafe simulasi</dt><dd>Rp 45.000</dd></div>' : ''}
+      ${totals.discount ? `<div><dt>Diskon Promo <code data-i18n-ignore>${escapeHTML(draft.promoCode)}</code></dt><dd>−${formatIDR(totals.discount)}</dd></div>` : ''}
+      <div><dt>Total simulasi</dt><dd class="booking-total">${formatIDR(totals.grandTotal)}</dd></div>
+    </dl>
+    <p class="simulation-note">Simulasi akademik. Tidak ada pembayaran, asuransi, atau reservasi maskapai yang diproses.</p>
+    ${final ? `<div class="booking-actions"><button type="button" id="finalize-booking" class="primary" onclick="finalizeBooking()" ${isDraftLocked(draft) ? 'disabled' : ''} aria-busy="${['pending', 'checking'].includes(draft.saveState)}">${draft.saveState === 'pending' ? 'Menyimpan simulasi…' : draft.saveState === 'checking' ? 'Memeriksa status…' : draft.saveState === 'saved' ? 'Simulasi tersimpan' : 'Simulasikan & Terbitkan E-Ticket'}</button></div>` : ''}
+  </aside>`;
+}
+function renderBookingStep(step, capture = true) {
   const draft = state.activeBookingDraft;
   const body = document.getElementById('booking-modal-body');
-
+  if (!draft || !body || ![1, 2, 3].includes(step)) return;
+  const active = body.contains(document.activeElement) ? document.activeElement : null;
+  const previous = active && { id: active.id, key: active.dataset.control, action: active.getAttribute('onclick') };
+  const oldStep = draft.step;
+  const map = body.querySelector('.seat-map');
+  const mapScroll = map && { top: map.scrollTop, left: map.scrollLeft };
+  if (capture) captureBookingInputs();
+  draft.step = step;
+  if (step === 3) autoAssignDraftSeats(draft);
+  const totals = calculateBookingTotals();
+  const locked = isDraftLocked(draft);
+  const disabled = locked ? 'disabled' : '';
+  const feedback = renderBookingFeedback(draft);
+  setStepIndicator(step);
   if (step === 1) {
-    body.innerHTML = `
-      <form onsubmit="submitStep1(event)" class="space-y-5">
-        <div class="bg-surface p-4 rounded-2xl border border-slate-200">
-          <h4 class="text-sm font-extrabold text-charcoal-900 mb-3 flex items-center gap-2">
-            <i data-lucide="contact" class="w-4 h-4 text-tealbrand"></i> Data Pemesan
-          </h4>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div>
-              <label for="contact-name" class="block text-xs font-bold text-slate-500 mb-1">Nama Pemesan</label>
-              <input type="text" id="contact-name" required value="${escapeHTML(draft.contact.name)}" placeholder="Nama Lengkap" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm font-semibold" />
-            </div>
-            <div>
-              <label for="contact-email" class="block text-xs font-bold text-slate-500 mb-1">Email Aktif</label>
-              <input type="email" id="contact-email" required value="${escapeHTML(draft.contact.email)}" placeholder="email@domain.com" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm font-semibold" />
-            </div>
-            <div>
-              <label for="contact-phone" class="block text-xs font-bold text-slate-500 mb-1">Nomor HP / WA</label>
-              <input type="tel" id="contact-phone" required value="${escapeHTML(draft.contact.phone)}" placeholder="0812xxxxxxxx" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm font-semibold" />
-            </div>
-          </div>
-        </div>
-
-        <div class="space-y-3">
-          <h4 class="text-sm font-extrabold text-charcoal-900 flex items-center gap-2">
-            <i data-lucide="users" class="w-4 h-4 text-coral"></i> Rincian Penumpang (${draft.paxList.length} Orang)
-          </h4>
-          ${draft.paxList.map((p, idx) => `
-            <div class="p-4 rounded-2xl border border-slate-200 bg-white grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
-              <div class="sm:col-span-3">
-                <label for="pax-title-${idx}" class="block text-[11px] font-bold text-slate-400 mb-1">Penumpang ${idx + 1} (${escapeHTML(p.type)})</label>
-                <select id="pax-title-${idx}" class="w-full px-3 py-2 bg-surface border border-slate-200 rounded-xl text-xs font-bold">
-                  <option value="Tuan" ${p.title === 'Tuan' ? 'selected' : ''}>Tuan (Mr.)</option>
-                  <option value="Nyonya" ${p.title === 'Nyonya' ? 'selected' : ''}>Nyonya (Mrs.)</option>
-                  <option value="Nona" ${p.title === 'Nona' ? 'selected' : ''}>Nona (Ms.)</option>
-                  <option value="Ananda" ${p.title === 'Ananda' ? 'selected' : ''}>Ananda</option>
-                </select>
-              </div>
-              <div class="sm:col-span-5">
-                <label for="pax-name-${idx}" class="block text-[11px] font-bold text-slate-400 mb-1">Nama Sesuai KTP / Paspor</label>
-                <input type="text" id="pax-name-${idx}" required value="${escapeHTML(p.name)}" placeholder="Nama Lengkap Tanpa Gelar" class="w-full px-3 py-2 bg-surface border border-slate-200 rounded-xl text-xs sm:text-sm font-semibold" />
-              </div>
-              <div class="sm:col-span-4">
-                <label for="pax-id-${idx}" class="block text-[11px] font-bold text-slate-400 mb-1">NIK / Nomor Identitas</label>
-                <input type="text" id="pax-id-${idx}" required value="${escapeHTML(p.idNum)}" placeholder="16 Digit NIK / Paspor" class="w-full px-3 py-2 bg-surface border border-slate-200 rounded-xl text-xs sm:text-sm font-semibold" />
-              </div>
-            </div>
-          `).join('')}
-        </div>
-
-        <div class="flex justify-end pt-2">
-          <button type="submit" class="px-6 py-3 rounded-xl bg-tealbrand hover:bg-tealbrand-dark text-white font-extrabold text-sm flex items-center gap-2 transition">
-            Lanjut Pilih Kursi <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          </button>
-        </div>
-      </form>
-    `;
+    body.innerHTML = `<form id="passenger-form" onsubmit="submitStep1(event)" class="booking-layout">
+      <div class="booking-main">${feedback}
+        <section class="booking-section"><h4>Data Pemesan</h4><div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div><label for="contact-name">Nama Pemesan</label><input class="w-full" id="contact-name" name="name" autocomplete="name" required ${disabled} value="${escapeHTML(draft.contact.name)}"></div>
+          <div><label for="contact-email">Email Aktif</label><input class="w-full" type="email" id="contact-email" name="email" autocomplete="email" required ${disabled} value="${escapeHTML(draft.contact.email)}"></div>
+          <div><label for="contact-phone">Nomor HP / WA</label><input class="w-full" type="tel" id="contact-phone" name="tel" autocomplete="tel" required ${disabled} value="${escapeHTML(draft.contact.phone)}"></div>
+        </div></section>
+        <section class="booking-section"><h4>Rincian Penumpang (${draft.paxList.length} Orang)</h4><div class="space-y-5">
+          ${draft.paxList.map((person, index) => `<div class="passenger-row grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div><label for="pax-title-${index}">Penumpang ${index + 1} (${escapeHTML(person.type)})</label><select class="w-full" id="pax-title-${index}" ${disabled}>
+              ${[['Tuan', 'Tuan (Mr.)'], ['Nyonya', 'Nyonya (Mrs.)'], ['Nona', 'Nona (Ms.)'], ['Ananda', 'Ananda'], ['Bayi', 'Bayi']].map(([value, text]) => `<option value="${value}" ${person.title === value ? 'selected' : ''}>${text}</option>`).join('')}
+            </select></div>
+            <div><label for="pax-name-${index}">Nama Sesuai KTP / Paspor</label><input class="w-full" id="pax-name-${index}" required ${disabled} value="${escapeHTML(person.name)}" placeholder="Nama Lengkap Tanpa Gelar"></div>
+            <div><label for="pax-id-${index}">NIK / Nomor Identitas</label><input class="w-full" id="pax-id-${index}" required ${disabled} value="${escapeHTML(person.idNum)}" placeholder="16 Digit NIK / Paspor"></div>
+          </div>`).join('')}
+        </div></section>
+        <div class="booking-actions"><button type="submit" class="primary" ${disabled}>Lanjut Pilih Kursi</button></div>
+      </div>${renderBookingSummary(draft, totals)}</form>`;
   } else if (step === 2) {
-    const rows = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
-    const colsLeft = ['A', 'B', 'C'];
-    const colsRight = ['D', 'E', 'F'];
-
-    body.innerHTML = `
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-7 bg-surface rounded-2xl p-4 border border-slate-200">
-          <div class="flex items-center justify-between mb-3">
-            <div>
-              <h4 class="text-sm font-extrabold text-charcoal-900">Denah Kursi Kabin (${draft.flight.airline.aircraft})</h4>
-              <p class="text-xs text-slate-500">Pilih <b>${draft.seatCountNeeded} kursi</b> (${draft.selectedSeats.length}/${draft.seatCountNeeded} terpilih)</p>
-            </div>
-            <div class="flex items-center gap-3 text-[11px] font-bold">
-              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-white border border-slate-300 inline-block"></span> Tersedia</span>
-              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-tealbrand inline-block"></span> Dipilih</span>
-              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-300 inline-block"></span> Terisi</span>
-            </div>
-          </div>
-
-          <p class="seat-map-hint text-xs text-slate-500">Geser denah untuk melihat seluruh kursi.</p>
-          <div class="seat-map bg-white rounded-2xl p-4 border border-slate-200 max-h-80 overflow-y-auto custom-scroll" role="region" aria-label="Denah kursi, dapat digeser" tabindex="0">
-            <div class="text-center text-[10px] font-extrabold uppercase tracking-widest text-slate-400 pb-2 mb-2 border-b">Kokpit / Depan Pesawat</div>
-            <div class="space-y-2">
-              ${rows.map(r => `
-                <div class="flex items-center justify-center gap-2">
-                  <div class="flex gap-1.5">
-                    ${colsLeft.map(c => renderSeatBtn(`${r}${c}`)).join('')}
-                  </div>
-                  <span class="w-7 text-center text-[11px] font-extrabold text-slate-400">${r}</span>
-                  <div class="flex gap-1.5">
-                    ${colsRight.map(c => renderSeatBtn(`${r}${c}`)).join('')}
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        </div>
-
-        <div class="lg:col-span-5 flex flex-col justify-between space-y-4">
-          <div class="space-y-3">
-            <h4 class="text-sm font-extrabold text-charcoal-900">Layanan Tambahan (Add-On)</h4>
-
-            <label class="block p-3.5 rounded-2xl border ${draft.addons.extraBaggage ? 'border-tealbrand bg-tealbrand-light/40' : 'border-slate-200 bg-white'} cursor-pointer transition">
-              <div class="flex items-start justify-between gap-2">
-                <div class="flex items-start gap-2.5">
-                  <input type="checkbox" ${draft.addons.extraBaggage ? 'checked' : ''} onchange="toggleAddon('extraBaggage')" class="mt-1 rounded text-tealbrand" />
-                  <div>
-                    <p class="text-xs font-extrabold text-charcoal-900">Bagasi Ekstra +15 kg</p>
-                    <p class="text-[11px] text-slate-500">Tambahan kapasitas bagasi tercatat pulang/pergi.</p>
-                  </div>
-                </div>
-                <span class="text-xs font-extrabold text-tealbrand-dark shrink-0">+Rp 120.000</span>
-              </div>
-            </label>
-
-            <label class="block p-3.5 rounded-2xl border ${draft.addons.travelInsurance ? 'border-tealbrand bg-tealbrand-light/40' : 'border-slate-200 bg-white'} cursor-pointer transition">
-              <div class="flex items-start justify-between gap-2">
-                <div class="flex items-start gap-2.5">
-                  <input type="checkbox" ${draft.addons.travelInsurance ? 'checked' : ''} onchange="toggleAddon('travelInsurance')" class="mt-1 rounded text-tealbrand" />
-                  <div>
-                    <p class="text-xs font-extrabold text-charcoal-900">Asuransi Perjalanan NusaSafe</p>
-                    <p class="text-[11px] text-slate-500">Perlindungan keterlambatan pesawat & bagasi hilang.</p>
-                  </div>
-                </div>
-                <span class="text-xs font-extrabold text-tealbrand-dark shrink-0">+Rp 45.000</span>
-              </div>
-            </label>
-
-            <div class="p-3.5 rounded-2xl bg-charcoal-900 text-white text-xs space-y-1">
-              <p class="text-slate-400">Kursi Terpilih:</p>
-              <p class="font-extrabold text-tealbrand text-sm">${draft.selectedSeats.length > 0 ? draft.selectedSeats.join(', ') : 'Belum dipilih (Otomatis saat check-in)'}</p>
-            </div>
-          </div>
-
-          <div class="flex items-center justify-between gap-2 pt-3 border-t">
-            <button type="button" onclick="renderBookingStep(1)" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-charcoal-900 text-xs font-bold">Kembali</button>
-            <button type="button" onclick="renderBookingStep(3)" class="px-6 py-2.5 rounded-xl bg-tealbrand hover:bg-tealbrand-dark text-white text-xs font-extrabold flex items-center gap-1.5">
-              Lanjut Pembayaran <i data-lucide="arrow-right" class="w-4 h-4"></i>
-            </button>
-          </div>
-        </div>
-      </div>
-    `;
-  } else if (step === 3) {
-    const totals = calculateBookingTotals();
-    const methods = ['QRIS Instan', 'Virtual Account Mandiri', 'Virtual Account BCA', 'Kartu Kredit / Debit', 'GoPay / E-Wallet'];
-
-    body.innerHTML = `
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-7 space-y-4">
-          <div>
-            <h4 class="text-sm font-extrabold text-charcoal-900 mb-2.5">Pilih Metode Pembayaran</h4>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              ${methods.map(m => `
-                <button type="button" onclick="selectPaymentMethod('${m}')" class="p-3 rounded-xl border text-left text-xs font-bold flex items-center justify-between transition ${draft.paymentMethod === m ? 'border-tealbrand bg-tealbrand-light/50 text-charcoal-900' : 'border-slate-200 text-slate-600 hover:border-slate-300'}">
-                  <span>${m}</span>
-                  <i data-lucide="${draft.paymentMethod === m ? 'check-circle-2' : 'circle'}" class="w-4 h-4 ${draft.paymentMethod === m ? 'text-tealbrand' : 'text-slate-300'}"></i>
-                </button>
-              `).join('')}
-            </div>
-          </div>
-
-          <div class="bg-surface p-4 rounded-2xl border border-slate-200">
-            <label for="promo-input" class="block text-xs font-extrabold text-charcoal-900 mb-1.5">Punya Kode Voucher Promo?</label>
-            <div class="flex gap-2">
-              <input type="text" id="promo-input" value="${draft.promoCode}" placeholder="Masukkan kode (misal: NUSAWING50)" class="flex-1 px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold uppercase" />
-              <button type="button" onclick="applyBookingPromo()" class="px-4 py-2 rounded-xl bg-charcoal-900 hover:bg-charcoal-800 text-white text-xs font-bold">Terapkan</button>
-            </div>
-            ${draft.discountAmount > 0 ? `<p class="text-xs text-emerald-600 font-bold mt-1.5">Promo berhasil! Hemat ${formatIDR(draft.discountAmount)}</p>` : ''}
-          </div>
-        </div>
-
-        <div class="lg:col-span-5 bg-surface rounded-2xl p-5 border border-slate-200 flex flex-col justify-between">
-          <div>
-            <h4 class="text-sm font-extrabold text-charcoal-900 pb-3 mb-3 border-b border-slate-200">Ringkasan Pembayaran</h4>
-            <div class="space-y-2 text-xs">
-              <div class="flex justify-between"><span class="text-slate-500">Tiket Dasar (${draft.paxList.length} Penumpang)</span><span class="font-bold">${formatIDR(totals.baseFare)}</span></div>
-              <div class="flex justify-between"><span class="text-slate-500">Pajak & Biaya Layanan Bandara</span><span class="font-bold">${formatIDR(totals.tax)}</span></div>
-              ${totals.addonsTotal > 0 ? `<div class="flex justify-between"><span class="text-slate-500">Add-on Bagasi / Asuransi</span><span class="font-bold">${formatIDR(totals.addonsTotal)}</span></div>` : ''}
-              ${totals.discount > 0 ? `<div class="flex justify-between text-emerald-600 font-bold"><span>Diskon Promo (${draft.promoCode})</span><span>-${formatIDR(totals.discount)}</span></div>` : ''}
-              <div class="pt-3 mt-2 border-t border-slate-200 flex justify-between items-center">
-                <span class="font-extrabold text-charcoal-900 text-sm">Total Bayar</span>
-                <span class="font-extrabold text-coral text-lg">${formatIDR(totals.grandTotal)}</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="mt-5 space-y-2">
-            <button type="button" onclick="finalizeBooking()" class="w-full py-3.5 rounded-xl bg-coral hover:bg-coral-dark text-white font-extrabold text-sm shadow-lg shadow-coral/25 flex items-center justify-center gap-2 transition">
-              <i data-lucide="lock" class="w-4 h-4"></i> Simulasikan & Terbitkan E-Ticket
-            </button>
-            <button type="button" onclick="renderBookingStep(2)" class="w-full py-2 text-xs font-bold text-slate-500 hover:text-charcoal-900">← Kembali ke Pemilihan Kursi</button>
-          </div>
-        </div>
-      </div>
-    `;
+    body.innerHTML = `<div class="booking-layout"><div class="booking-main">${feedback}
+      <section class="booking-section"><h4 id="seat-map-title">Denah Kursi Kabin (${escapeHTML(draft.flight.airline.aircraft)})</h4>
+        <p role="status">${draft.selectedSeats.filter(Boolean).length}/${draft.seatCountNeeded} kursi terpilih</p>
+        <p class="seat-map-hint" id="seat-map-help">Denah simulasi. Geser denah atau gunakan daftar pilihan kursi di bawahnya. Kursi yang belum dipilih akan diisi otomatis sebelum tinjauan.</p>
+        <div class="seat-legend"><span>○ Tersedia</span><span>✓ Dipilih</span><span>× Terisi</span></div>
+        <div class="seat-map" role="region" aria-labelledby="seat-map-title" aria-describedby="seat-map-help" tabindex="0"><div class="seat-map-inner">
+          <p class="text-center mb-4">Kokpit / Depan Pesawat</p>
+          <div class="seat-row" aria-hidden="true"><span class="seat-label">A</span><span class="seat-label">B</span><span class="seat-label">C</span><span></span><span class="seat-label">D</span><span class="seat-label">E</span><span class="seat-label">F</span></div>
+          <div class="seat-grid">${Array.from({ length: 12 }, (_, row) => `<div class="seat-row">${['A', 'B', 'C'].map(letter => renderSeatBtn(`${row + 1}${letter}`)).join('')}<span class="seat-label" aria-hidden="true">${row + 1}</span>${['D', 'E', 'F'].map(letter => renderSeatBtn(`${row + 1}${letter}`)).join('')}</div>`).join('')}</div>
+        </div></div>
+        <div class="seat-list-alternative"><h4>Pilih kursi melalui daftar</h4><div class="space-y-3">${Array.from({ length: draft.seatCountNeeded }, (_, index) => `<div><label for="seat-choice-${index}">Kursi penumpang ${index + 1}</label><select class="w-full" id="seat-choice-${index}" data-control="seat-choice-${index}" onchange="selectSeatForPassenger(${index}, this.value)" ${disabled}>
+          <option value="">Otomatis sebelum tinjauan</option>${SEAT_CODES.filter(code => !draft.occupiedSeats.includes(code)).map(code => `<option value="${code}" ${draft.selectedSeats[index] === code ? 'selected' : ''} ${draft.selectedSeats.some((selected, other) => selected === code && other !== index) ? 'disabled' : ''}>${code}</option>`).join('')}
+        </select></div>`).join('')}</div></div>
+      </section>
+      <section class="booking-section"><h4>Layanan Tambahan (Add-On)</h4><div class="space-y-4">
+        <label class="flex items-start gap-3"><input type="checkbox" data-control="extraBaggage" ${draft.addons.extraBaggage ? 'checked' : ''} ${disabled} onchange="toggleAddon('extraBaggage')"><span><strong>Bagasi Ekstra +15 kg</strong><br>+Rp 120.000 · <span>Tambahan simulasi per pemesanan, bukan pembelian bagasi.</span></span></label>
+        <label class="flex items-start gap-3"><input type="checkbox" data-control="travelInsurance" ${draft.addons.travelInsurance ? 'checked' : ''} ${disabled} onchange="toggleAddon('travelInsurance')"><span><strong>NusaSafe simulasi</strong><br>+Rp 45.000 · <span>Opsi demonstrasi saja. Tidak menerbitkan polis atau perlindungan asuransi.</span></span></label>
+      </div></section>
+      <div class="booking-actions"><button type="button" onclick="renderBookingStep(1)">Kembali</button><button type="button" class="primary" onclick="renderBookingStep(3)">Tinjau pemesanan</button></div>
+    </div>${renderBookingSummary(draft, totals)}</div>`;
+  } else {
+    body.innerHTML = `<div class="booking-layout"><div class="booking-main">${feedback}
+      <section class="booking-review"><h4>Tinjau Data Pemesan</h4><dl>
+        <div><dt>Nama Pemesan</dt><dd data-i18n-ignore>${escapeHTML(draft.contact.name)}</dd></div>
+        <div><dt>Email Aktif</dt><dd data-i18n-ignore>${escapeHTML(draft.contact.email)}</dd></div>
+        <div><dt>Nomor HP / WA</dt><dd data-i18n-ignore>${escapeHTML(draft.contact.phone)}</dd></div>
+      </dl></section>
+      <section class="booking-review"><h4>Daftar Penumpang & Nomor Kursi</h4><div class="space-y-4">${draft.paxList.map((person, index) => `<div class="passenger-row"><p><span>${escapeHTML(person.title)}</span> <strong data-i18n-ignore>${escapeHTML(person.name)}</strong> · <span>${escapeHTML(person.type)}</span></p><dl><div><dt>NIK / Nomor Identitas</dt><dd data-i18n-ignore>${escapeHTML(person.idNum)}</dd></div><div><dt>Kursi</dt><dd>${person.type === 'Bayi' ? 'Bayi tanpa kursi terpisah' : escapeHTML(draft.selectedSeats[draft.paxList.slice(0, index).filter(item => item.type !== 'Bayi').length] || '—')}</dd></div></dl></div>`).join('')}</div></section>
+      ${renderItineraryReview(draft)}
+      <section class="booking-section"><h4>Pilih Metode Pembayaran</h4><p class="mb-4">Pilihan metode hanya dicatat untuk simulasi. Jangan masukkan data pembayaran.</p>
+        <div class="payment-grid">${PAYMENT_METHODS.map(method => `<button type="button" data-control="payment-${escapeHTML(method)}" onclick="selectPaymentMethod('${method}')" aria-pressed="${draft.paymentMethod === method}" class="payment-method flex items-center justify-between" ${disabled}><span>${method}</span><i data-lucide="${draft.paymentMethod === method ? 'check-circle-2' : 'circle'}" aria-hidden="true"></i></button>`).join('')}</div>
+      </section>
+      <section class="booking-section"><label for="promo-input">Punya Kode Voucher Promo?</label><div class="payment-promo mt-2"><input id="promo-input" value="${escapeHTML(draft.promoInput)}" placeholder="Masukkan kode (misal: NUSAWING50)" ${disabled} ${draft.promoError ? 'aria-invalid="true" aria-describedby="promo-error"' : ''}><button type="button" onclick="applyBookingPromo()" ${disabled}>Terapkan</button></div>
+        ${draft.promoError ? `<p id="promo-error" class="inline-error mt-3" role="alert">${escapeHTML(draft.promoError)}</p>` : ''}
+        ${draft.promoCode ? `<div id="promo-applied" class="feedback-banner mt-3" role="status"><p>Promo yang diterapkan: <code data-i18n-ignore>${escapeHTML(draft.promoCode)}</code></p><p>${totals.discount ? `Potongan saat ini: ${formatIDR(totals.discount)}` : 'Tidak memenuhi syarat untuk total saat ini; potongan Rp 0.'}</p>${draft.promoNotice ? `<p>${escapeHTML(draft.promoNotice)}</p>` : ''}</div>` : ''}
+      </section>
+      <div class="booking-actions"><button type="button" onclick="renderBookingStep(2)">← Kembali ke Pemilihan Kursi</button></div>
+    </div>${renderBookingSummary(draft, totals, true)}</div>`;
   }
   lucide.createIcons();
-  if (!previousControl?.match(/^(toggleSeat|toggleAddon|selectPaymentMethod|applyBookingPromo)/)) animateSurface(body);
-  const sameControl = previousControl && [...body.querySelectorAll('button[onclick]')].find(button => button.getAttribute('onclick') === previousControl);
-  if (sameControl) sameControl.focus({ preventScroll: true });
-  else {
+  if (oldStep !== step) animateSurface(body);
+  const nextMap = body.querySelector('.seat-map');
+  if (oldStep === step && nextMap && mapScroll) { nextMap.scrollTop = mapScroll.top; nextMap.scrollLeft = mapScroll.left; }
+  const controls = [...body.querySelectorAll('button, input, select, textarea')];
+  const replacement = previous && controls.find(control => (previous.id && control.id === previous.id) || (previous.key && control.dataset.control === previous.key) || (previous.action && control.getAttribute('onclick') === previous.action));
+  if (replacement && !replacement.disabled) replacement.focus({ preventScroll: true });
+  else if (getTopDialog()?.id === 'booking-modal') {
     body.tabIndex = -1;
     body.focus({ preventScroll: true });
-    body.scrollTop = 0;
+    if (oldStep !== step) body.scrollTop = 0;
   }
 }
-
-function submitStep1(e) {
-  e.preventDefault();
+function submitStep1(event) {
+  event.preventDefault();
+  if (isDraftLocked()) return;
+  captureBookingInputs();
   const draft = state.activeBookingDraft;
-  draft.contact.name = document.getElementById('contact-name').value.trim();
-  draft.contact.email = document.getElementById('contact-email').value.trim();
-  draft.contact.phone = document.getElementById('contact-phone').value.trim();
-
-  draft.paxList.forEach((p, idx) => {
-    p.title = document.getElementById(`pax-title-${idx}`).value;
-    p.name = document.getElementById(`pax-name-${idx}`).value.trim();
-    p.idNum = document.getElementById(`pax-id-${idx}`).value.trim();
-  });
-
-  renderBookingStep(2);
+  for (const key of ['name', 'email', 'phone']) draft.contact[key] = draft.contact[key].trim();
+  draft.paxList.forEach(person => { person.name = person.name.trim(); person.idNum = person.idNum.trim(); });
+  const error = draftValidationError(draft);
+  if (error) { draft.feedback = { type: 'error', message: error }; renderBookingStep(1); return; }
+  draft.feedback = null;
+  renderBookingStep(2, false);
 }
-
 function renderSeatBtn(seatCode) {
   const draft = state.activeBookingDraft;
-  const isOccupied = draft.occupiedSeats.includes(seatCode);
-  const isSelected = draft.selectedSeats.includes(seatCode);
-
-  if (isOccupied) {
-    return `<button type="button" disabled aria-label="Kursi ${seatCode}, terisi" class="w-8 h-8 rounded-lg bg-slate-200 text-slate-400 text-[10px] font-bold cursor-not-allowed">${seatCode}</button>`;
-  }
-  if (isSelected) {
-    return `<button type="button" onclick="toggleSeat('${seatCode}')" aria-label="Kursi ${seatCode}" aria-pressed="true" class="w-8 h-8 rounded-lg bg-tealbrand text-white text-[10px] font-extrabold shadow-sm">${seatCode}</button>`;
-  }
-  return `<button type="button" onclick="toggleSeat('${seatCode}')" aria-label="Kursi ${seatCode}" aria-pressed="false" class="w-8 h-8 rounded-lg bg-white hover:bg-tealbrand-light border border-slate-300 text-charcoal-900 text-[10px] font-bold transition">${seatCode}</button>`;
+  const occupied = draft.occupiedSeats.includes(seatCode);
+  const selected = draft.selectedSeats.includes(seatCode);
+  return `<button type="button" class="seat-btn" data-control="seat-${seatCode}" aria-label="Kursi ${seatCode}${occupied ? ', terisi' : ''}" aria-pressed="${selected}" ${occupied || isDraftLocked(draft) ? 'disabled' : ''} onclick="toggleSeat('${seatCode}')"><span>${selected ? '✓ ' : occupied ? '× ' : ''}${seatCode}</span></button>`;
 }
-
 function toggleSeat(seatCode) {
   const draft = state.activeBookingDraft;
-  if (draft.selectedSeats.includes(seatCode)) {
-    draft.selectedSeats = draft.selectedSeats.filter(s => s !== seatCode);
-  } else {
-    if (draft.selectedSeats.length >= draft.seatCountNeeded) {
-      draft.selectedSeats.shift();
-    }
+  if (isDraftLocked(draft) || !SEAT_CODES.includes(seatCode) || draft.occupiedSeats.includes(seatCode)) return;
+  draft.selectedSeats = draft.selectedSeats.filter(Boolean);
+  if (draft.selectedSeats.includes(seatCode)) draft.selectedSeats = draft.selectedSeats.filter(code => code !== seatCode);
+  else {
+    if (draft.selectedSeats.length >= draft.seatCountNeeded) draft.selectedSeats.shift();
     draft.selectedSeats.push(seatCode);
   }
   renderBookingStep(2);
 }
-
-function toggleAddon(key) {
-  state.activeBookingDraft.addons[key] = !state.activeBookingDraft.addons[key];
+function selectSeatForPassenger(index, code) {
+  const draft = state.activeBookingDraft;
+  if (isDraftLocked(draft) || !Number.isInteger(index) || index < 0 || index >= draft.seatCountNeeded) return;
+  if (code && (!SEAT_CODES.includes(code) || draft.occupiedSeats.includes(code) || draft.selectedSeats.some((seat, other) => seat === code && other !== index))) return;
+  draft.selectedSeats[index] = code;
   renderBookingStep(2);
 }
-
-function selectPaymentMethod(m) {
-  state.activeBookingDraft.paymentMethod = m;
-  renderBookingStep(3);
-}
-
-function applyBookingPromo() {
-  const code = document.getElementById('promo-input').value.trim().toUpperCase();
-  const promo = PROMOS.find(p => p.code === code);
-  if (!promo) {
-    showToast('Kode promo tidak valid atau sudah kedaluwarsa', 'error');
-    return;
+function autoAssignDraftSeats(draft) {
+  if (isDraftLocked(draft)) return;
+  for (let index = 0; index < draft.seatCountNeeded; index++) {
+    if (!draft.selectedSeats[index]) draft.selectedSeats[index] = SEAT_CODES.find(code => !draft.occupiedSeats.includes(code) && !draft.selectedSeats.includes(code));
   }
+}
+function toggleAddon(key) {
   const draft = state.activeBookingDraft;
-  if (code === 'TERBANG12' && !['AMQ', 'UPG', 'DJJ'].includes(draft.flight.dest.code)) {
-    showToast('Promo ini hanya berlaku ke Ambon, Makassar, atau Jayapura.', 'error');
-    return;
-  }
-  const totals = calculateBookingTotals(true);
-  if (totals.subtotal < promo.minTx) {
-    showToast(`Minimal transaksi ${formatIDR(promo.minTx)} untuk kode ini`, 'error');
-    return;
-  }
-  let disc = promo.discountType === 'flat' ? promo.value : Math.min(promo.maxDiscount, totals.subtotal * promo.value);
-  draft.promoCode = code;
-  draft.discountAmount = Math.round(disc);
-  showToast(`Kode ${code} berhasil diterapkan!`);
+  if (isDraftLocked(draft) || !['extraBaggage', 'travelInsurance'].includes(key)) return;
+  draft.addons[key] = !draft.addons[key];
+  refreshAppliedPromo();
+  renderBookingStep(2);
+}
+function selectPaymentMethod(method) {
+  if (isDraftLocked() || !PAYMENT_METHODS.includes(method)) return;
+  captureBookingInputs();
+  state.activeBookingDraft.paymentMethod = method;
   renderBookingStep(3);
 }
-
+function evaluatePromo(code, subtotal, draft) {
+  const promo = PROMOS.find(item => item.code === code);
+  if (!promo) return { discount: 0, error: 'Kode promo tidak valid.' };
+  if (code === 'TERBANG12' && !['AMQ', 'UPG', 'DJJ'].includes(draft.flight.dest.code)) return { discount: 0, error: 'Promo ini hanya berlaku ke Ambon, Makassar, atau Jayapura.' };
+  if (subtotal < promo.minTx) return { discount: 0, error: `Minimal transaksi ${formatIDR(promo.minTx)} untuk kode ini` };
+  return { discount: Math.min(subtotal, Math.round(promo.discountType === 'flat' ? promo.value : Math.min(promo.maxDiscount, subtotal * promo.value))), error: '' };
+}
+function refreshAppliedPromo() {
+  const draft = state.activeBookingDraft;
+  if (!draft) return;
+  const evaluation = draft.promoCode ? evaluatePromo(draft.promoCode, calculateBookingTotals(true).subtotal, draft) : { discount: 0, error: '' };
+  draft.discountAmount = evaluation.discount;
+  draft.promoNotice = evaluation.error;
+}
+function applyBookingPromo() {
+  const draft = state.activeBookingDraft;
+  if (isDraftLocked(draft)) return;
+  captureBookingInputs();
+  const code = draft.promoInput.trim().toUpperCase();
+  draft.promoInput = code;
+  const evaluation = evaluatePromo(code, calculateBookingTotals(true).subtotal, draft);
+  draft.promoError = evaluation.error;
+  if (!evaluation.error) {
+    draft.promoCode = code;
+    draft.discountAmount = evaluation.discount;
+    draft.promoNotice = '';
+    showToast(`Kode ${code} berhasil diterapkan!`);
+  }
+  renderBookingStep(3, false);
+}
 function calculateBookingTotals(ignoreDiscount = false) {
   const draft = state.activeBookingDraft;
-  const rtMult = draft.tripType === 'roundtrip' ? 1.92 : 1;
-  const adultFare = draft.flight.pricePerAdult * rtMult * state.pax.adult;
-  const childFare = draft.flight.pricePerAdult * 0.85 * rtMult * state.pax.child;
-  const infantFare = draft.flight.pricePerAdult * 0.15 * rtMult * state.pax.infant;
-
-  const baseFare = Math.round(adultFare + childFare + infantFare);
-  const tax = Math.round(baseFare * 0.11);
+  const multiplier = draft.tripType === 'roundtrip' ? 1.92 : 1;
+  const baseFare = Math.round(draft.paxList.reduce((sum, person) => sum + draft.flight.pricePerAdult * multiplier * (person.type === 'Bayi' ? .15 : person.type === 'Anak' ? .85 : 1), 0));
+  const tax = Math.round(baseFare * .11);
   const addonsTotal = (draft.addons.extraBaggage ? 120000 : 0) + (draft.addons.travelInsurance ? 45000 : 0);
   const subtotal = baseFare + tax + addonsTotal;
-  const discount = ignoreDiscount ? 0 : draft.discountAmount;
-  const grandTotal = Math.max(0, subtotal - discount);
-
-  return { baseFare, tax, addonsTotal, subtotal, discount, grandTotal };
+  const evaluation = !ignoreDiscount && draft.promoCode ? evaluatePromo(draft.promoCode, subtotal, draft) : { discount: 0 };
+  const discount = evaluation.discount;
+  if (!ignoreDiscount) draft.discountAmount = discount;
+  return { baseFare, tax, addonsTotal, subtotal, discount, grandTotal: Math.max(0, subtotal - discount) };
 }
-
-async function finalizeBooking() {
-  if (state.savingBooking) return;
+function currentDraftOwner(draft) {
+  return draft.epoch === state.identityEpoch && draft.owner === userIdentity();
+}
+function bookingFingerprint(booking) {
+  return JSON.stringify({
+    flight: [booking.flight?.airline?.id, booking.flight?.flightNum, booking.flight?.origin?.code, booking.flight?.dest?.code],
+    tripType: booking.tripType, departDate: booking.departDate,
+    returnDate: booking.tripType === 'roundtrip' ? booking.returnDate : '', cabin: booking.cabin,
+    contact: ['name', 'email', 'phone'].map(key => booking.contact?.[key] || ''),
+    passengers: booking.paxList.map(person => [person.type, person.title, person.name, person.idNum]),
+    seats: booking.seats, method: booking.paymentMethod, total: booking.totalPaid
+  });
+}
+function matchingSavedBookings(attempt, bookings) {
+  return bookings.filter(booking => !attempt.baselineCodes.includes(booking.bookingCode) && bookingFingerprint(booking) === bookingFingerprint(attempt.snapshot));
+}
+function acceptSavedBooking(draft, booking) {
+  if (!currentDraftOwner(draft)) return;
+  draft.saveState = 'saved';
+  draft.savedBookingCode = booking.bookingCode;
+  draft.feedback = { type: 'success', message: `Simulasi pemesanan tersimpan. Kode: ${booking.bookingCode}` };
+  acceptBookingsSnapshot([booking, ...state.bookings.filter(item => item.bookingCode !== booking.bookingCode)]);
+  updateBookingBadge();
+  renderBookingsList();
+  if (state.activeBookingDraft === draft) renderBookingStep(draft.step);
+  showToast(`Simulasi pemesanan berhasil. Kode: ${booking.bookingCode}`);
+  // A late response must not reopen a task the person has already dismissed.
+  if (state.activeBookingDraft === draft && getTopDialog()?.id === 'booking-modal') {
+    closeModal('booking-modal');
+    openETicketModal(booking.bookingCode);
+  }
+}
+async function finalizeBooking(retryAfterCheck = false) {
   const draft = state.activeBookingDraft;
-  const totals = calculateBookingTotals();
-
-  if (draft.selectedSeats.length < draft.seatCountNeeded) {
-    const fallbackSeats = Array.from({ length: 12 }, (_, row) => ['A', 'B', 'C', 'D', 'E', 'F'].map(letter => `${row + 1}${letter}`)).flat();
-    for (const s of fallbackSeats) {
-      if (draft.selectedSeats.length >= draft.seatCountNeeded) break;
-      if (!draft.occupiedSeats.includes(s) && !draft.selectedSeats.includes(s)) {
-        draft.selectedSeats.push(s);
+  if (!draft || state.savingBooking || !currentDraftOwner(draft)) return;
+  if (isDraftLocked(draft) && !(retryAfterCheck && draft.saveState === 'not-found')) return;
+  if (draft.step !== 3) { renderBookingStep(3); return; }
+  const validation = draftValidationError(draft);
+  if (validation) { draft.feedback = { type: 'error', message: validation }; renderBookingStep(1); return; }
+  captureBookingInputs();
+  autoAssignDraftSeats(draft);
+  const snapshot = JSON.parse(JSON.stringify({
+    flight: draft.flight, tripType: draft.tripType, departDate: draft.departDate, returnDate: draft.returnDate,
+    cabin: draft.cabin, paxList: draft.paxList, contact: draft.contact, seats: draft.selectedSeats,
+    paymentMethod: draft.paymentMethod, totalPaid: calculateBookingTotals().grandTotal,
+    addons: draft.addons, promoCode: draft.promoCode, pricing: calculateBookingTotals(), simulation: true
+  }));
+  state.savingBooking = true;
+  draft.saveState = 'pending';
+  draft.feedback = { type: 'info', message: 'Menyimpan simulasi. Jangan kirim ulang; status akan diperiksa bila respons terputus.' };
+  renderBookingStep(3);
+  const priorUncertainAttempt = Boolean(draft.saveAttempt && retryAfterCheck);
+  let writeStarted = false;
+  let uncertain = false;
+  try {
+    const session = await apiRequest('/api/auth/me');
+    if (!currentDraftOwner(draft)) return;
+    if (userIdentity(session.user) !== draft.owner) throw new Error('Akun berubah. Masuk kembali sebelum menyimpan.');
+    const baseline = await apiRequest('/api/bookings');
+    if (!currentDraftOwner(draft)) return;
+    if (!Array.isArray(baseline.bookings)) throw new Error('Respons pesanan tidak valid.');
+    const bookings = baseline.bookings.map(safeBooking).filter(Boolean);
+    // Before an acknowledged risky retry, check the previous attempt again against fresh data.
+    if (draft.saveAttempt) {
+      const previousMatches = matchingSavedBookings(draft.saveAttempt, bookings);
+      if (previousMatches.length === 1) { acceptSavedBooking(draft, previousMatches[0]); return; }
+      if (previousMatches.length > 1) {
+        draft.saveState = 'ambiguous';
+        draft.feedback = { type: 'error', message: 'Beberapa pesanan cocok dengan percobaan ini. Periksa riwayat; penyimpanan ulang diblokir.' };
+        return;
       }
     }
-  }
-
-  const bookingCode = 'NW-' + Math.floor(100000 + Math.random() * 900000);
-  const newBooking = {
-    bookingCode,
-    pnr: Math.random().toString(36).substring(2, 8).toUpperCase(),
-    status: 'CONFIRMED',
-    createdAt: new Date().toISOString(),
-    flight: draft.flight,
-    tripType: draft.tripType,
-    departDate: draft.departDate,
-    returnDate: draft.returnDate,
-    cabin: draft.cabin,
-    paxList: draft.paxList,
-    contact: draft.contact,
-    seats: draft.selectedSeats,
-    paymentMethod: draft.paymentMethod,
-    totalPaid: totals.grandTotal
-  };
-
-  const paymentButton = document.querySelector('[onclick="finalizeBooking()"]');
-  paymentButton.disabled = true;
-  paymentButton.setAttribute('aria-busy', 'true');
-  state.savingBooking = true;
-  try {
-    const result = await apiRequest('/api/bookings', { method: 'POST', body: JSON.stringify(newBooking) });
-    Object.assign(newBooking, result.booking);
+    draft.saveAttempt = { snapshot, baselineCodes: bookings.map(booking => booking.bookingCode) };
+    writeStarted = true;
+    const result = await apiRequest('/api/bookings', { method: 'POST', body: JSON.stringify(snapshot) });
+    const saved = safeBooking(result.booking);
+    if (!saved) throw new Error('Respons simpan tidak valid.');
+    acceptSavedBooking(draft, saved);
   } catch (error) {
-    showToast(`Booking belum tersimpan: ${error.message}`, 'error');
-    return;
+    if (!currentDraftOwner(draft)) return;
+    uncertain = priorUncertainAttempt || (writeStarted && !(error.status >= 400 && error.status < 500));
+    draft.saveState = uncertain ? 'uncertain' : 'idle';
+    draft.feedback = { type: 'error', message: uncertain
+      ? 'Respons penyimpanan terputus. Pesanan mungkin sudah tersimpan; status akan diperiksa sebelum mencoba lagi.'
+      : `Penyimpanan belum dimulai atau ditolak: ${error.message}` };
   } finally {
     state.savingBooking = false;
-    paymentButton.disabled = false;
-    paymentButton.removeAttribute('aria-busy');
+    if (state.activeBookingDraft === draft && currentDraftOwner(draft)) renderBookingStep(draft.step);
   }
-  state.bookings.unshift(newBooking);
-  updateBookingBadge();
-  closeModal('booking-modal');
-  showToast(`Simulasi pemesanan berhasil. Kode: ${newBooking.bookingCode}`);
-  openETicketModal(newBooking.bookingCode);
+  if (uncertain) await reconcilePendingBooking();
+}
+async function reconcilePendingBooking() {
+  const draft = state.activeBookingDraft;
+  if (!draft?.saveAttempt || !currentDraftOwner(draft) || draft.reconciling || state.savingBooking || draft.saveState === 'saved') return;
+  draft.reconciling = true;
+  draft.saveState = 'checking';
+  draft.feedback = { type: 'info', message: 'Memeriksa pesanan tersimpan. Tidak mengirim pemesanan baru.' };
+  renderBookingStep(draft.step);
+  try {
+    const session = await apiRequest('/api/auth/me');
+    if (!currentDraftOwner(draft)) return;
+    if (userIdentity(session.user) !== draft.owner) throw new Error('Akun berubah. Masuk kembali untuk memeriksa pesanan.');
+    const result = await apiRequest('/api/bookings');
+    if (!currentDraftOwner(draft)) return;
+    if (!Array.isArray(result.bookings)) throw new Error('Respons pesanan tidak valid.');
+    const bookings = result.bookings.map(safeBooking).filter(Boolean);
+    const matches = matchingSavedBookings(draft.saveAttempt, bookings);
+    acceptBookingsSnapshot(bookings);
+    updateBookingBadge();
+    renderBookingsList();
+    if (matches.length === 1) acceptSavedBooking(draft, matches[0]);
+    else {
+      draft.saveState = matches.length ? 'ambiguous' : 'not-found';
+      draft.feedback = { type: matches.length ? 'error' : 'info', message: matches.length
+        ? 'Beberapa pesanan cocok dengan percobaan ini. Periksa riwayat; penyimpanan ulang diblokir.'
+        : 'Pemeriksaan selesai: belum ada pesanan baru yang cocok.' };
+    }
+  } catch (error) {
+    if (!currentDraftOwner(draft)) return;
+    draft.saveState = 'uncertain';
+    draft.feedback = { type: 'error', message: `Status belum dapat dipastikan: ${error.message}` };
+  } finally {
+    draft.reconciling = false;
+    if (state.activeBookingDraft === draft && currentDraftOwner(draft)) renderBookingStep(draft.step);
+  }
+}
+function retryBookingAfterCheck() {
+  if (state.activeBookingDraft?.saveState !== 'not-found') return;
+  return finalizeBooking(true);
 }
 
 // ==========================================
 // 7. E-TICKET, RESCHEDULE, & CANCEL
 // ==========================================
 function updateBookingBadge() {
-  const activeCount = state.bookings.filter(b => b.status === 'CONFIRMED').length;
-  document.getElementById('booking-badge').textContent = activeCount;
-  document.getElementById('m-booking-badge').textContent = activeCount;
+  const count = state.bookings.filter(booking => booking.status === 'CONFIRMED').length;
+  for (const id of ['booking-badge', 'm-booking-badge']) {
+    const badge = document.getElementById(id);
+    if (badge) badge.textContent = String(count);
+  }
+  window.renderProfileMenu?.();
 }
-
 function openETicketModal(bookingCode) {
-  const b = state.bookings.find(x => x.bookingCode === bookingCode);
-  if (!b) return;
-
+  const booking = state.bookings.find(item => item.bookingCode === bookingCode);
+  if (!booking || booking.status === 'CANCELLED') {
+    showToast('E-Ticket tidak tersedia untuk pesanan ini.', 'info');
+    return;
+  }
+  let seatIndex = 0;
   document.getElementById('printable-ticket').innerHTML = `
-    <div class="border-2 border-charcoal-900 rounded-2xl overflow-hidden">
-      <div class="bg-charcoal-900 text-white p-5 flex flex-wrap items-center justify-between gap-4">
-        <div class="flex items-center gap-3">
-          ${NUSAWING_BRAND_MARK}
-          <div>
-            <p class="ticket-brandline text-[11px] uppercase tracking-widest text-tealbrand font-bold">NusaWing · Electronic Flight Ticket</p>
-            <h4 class="text-lg font-extrabold">${b.flight.airline.name} • ${escapeHTML(b.flight.flightNum)}</h4>
-          </div>
-        </div>
-        <div class="text-right">
-          <p class="text-[11px] text-slate-400">Kode Booking / PNR</p>
-          <p class="text-xl font-extrabold text-coral tracking-wider">${escapeHTML(b.bookingCode)} <span class="text-white text-sm">(${escapeHTML(b.pnr)})</span></p>
-        </div>
-      </div>
-
-      <div class="p-5 bg-surface border-b border-dashed border-slate-300 grid grid-cols-3 items-center text-center">
-        <div class="text-left">
-          <p class="text-2xl font-extrabold text-charcoal-900">${b.flight.origin.code}</p>
-          <p class="text-xs font-bold text-slate-600">${b.flight.origin.city}</p>
-          <p class="text-xs text-tealbrand-dark font-bold mt-1">${escapeHTML(b.flight.depTime)} ${b.flight.origin.tz}</p>
-        </div>
-        <div>
-          <p class="text-xs font-bold text-slate-500">${formatDateIndo(b.departDate)}</p>
-          <div class="my-1.5 flex items-center justify-center gap-2 text-tealbrand">
-            <span class="h-px w-10 bg-slate-300"></span>
-            <i data-lucide="plane" class="w-4 h-4"></i>
-            <span class="h-px w-10 bg-slate-300"></span>
-          </div>
-          <p class="text-[11px] font-bold text-slate-500">Kelas ${escapeHTML(b.cabin)}</p>
-        </div>
-        <div class="text-right">
-          <p class="text-2xl font-extrabold text-charcoal-900">${b.flight.dest.code}</p>
-          <p class="text-xs font-bold text-slate-600">${b.flight.dest.city}</p>
-          <p class="text-xs text-tealbrand-dark font-bold mt-1">${escapeHTML(b.flight.arrTime)} ${b.flight.dest.tz}</p>
-        </div>
-      </div>
-
-      <div class="p-5 space-y-4">
-        <div>
-          <p class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2">Daftar Penumpang & Nomor Kursi</p>
-          <div class="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden">
-            ${b.paxList.map((p, i) => `
-              <div class="px-4 py-2.5 bg-white flex items-center justify-between text-xs">
-                <div>
-                  <span class="font-extrabold text-charcoal-900">${i + 1}. <span>${escapeHTML(p.title)}</span> <span data-i18n-ignore>${escapeHTML(p.name)}</span></span>
-                  <span class="text-slate-400 ml-2">(${escapeHTML(p.type)})</span>
-                </div>
-                <span class="px-2.5 py-1 rounded-lg bg-tealbrand-light text-tealbrand-dark font-extrabold">Kursi: ${escapeHTML(b.seats[i] || 'INF')}</span>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-slate-200 text-xs">
-          <div>
-            <p class="text-slate-400">Status Simulasi (${escapeHTML(b.paymentMethod)})</p>
-            <p class="font-extrabold text-emerald-600 flex items-center gap-1 mt-0.5"><i data-lucide="badge-check" class="w-4 h-4"></i> SIMULASI • ${formatIDR(b.totalPaid)}</p>
-          </div>
-          <div class="flex items-center gap-1 bg-white px-3 py-1.5 border rounded-lg">
-            ${Array.from({ length: 24 }).map((_, i) => `<span class="inline-block bg-charcoal-900 h-8" style="width:${(i % 3) + 1}px"></span>`).join('')}
-          </div>
-        </div>
-      </div>
-    </div>
-  `;
+    <div class="booking-main">
+      <section class="booking-section"><div class="flex items-start justify-between gap-4 flex-wrap">
+        <div>${NUSAWING_BRAND_MARK}<p class="eyebrow">NusaWing · E-Ticket Simulasi</p><h4>${escapeHTML(booking.flight.airline.name)} · ${escapeHTML(booking.flight.flightNum)}</h4></div>
+        <div><p>Kode Booking / PNR</p><strong data-i18n-ignore>${escapeHTML(booking.bookingCode)} / ${escapeHTML(booking.pnr)}</strong></div>
+      </div></section>
+      <p class="feedback-banner"><strong>SIMULASI AKADEMIK — BUKAN DOKUMEN PERJALANAN</strong><br>Tidak berlaku untuk check-in atau naik pesawat. Tidak ada pembayaran nyata.</p>
+      ${renderItineraryReview(booking)}
+      <section class="booking-section"><h4>Daftar Penumpang & Nomor Kursi</h4><div class="space-y-4">
+        ${booking.paxList.map((person, index) => `<div class="ticket-passenger"><div><p>${index + 1}. <span>${escapeHTML(person.title)}</span> <strong data-i18n-ignore>${escapeHTML(person.name)}</strong></p><p>${escapeHTML(person.type)}</p></div><span>${person.type === 'Bayi' ? 'Bayi tanpa kursi terpisah' : `Kursi: ${escapeHTML(booking.seats[seatIndex++] || '—')}`}</span></div>`).join('')}
+      </div></section>
+      <section class="booking-review"><h4>Data Pemesan</h4><dl><div><dt>Nama Pemesan</dt><dd data-i18n-ignore>${escapeHTML(booking.contact.name)}</dd></div><div><dt>Email Aktif</dt><dd data-i18n-ignore>${escapeHTML(booking.contact.email)}</dd></div><div><dt>Nomor HP / WA</dt><dd data-i18n-ignore>${escapeHTML(booking.contact.phone)}</dd></div></dl></section>
+      <section class="booking-summary"><h4>Status Simulasi (${escapeHTML(booking.paymentMethod)})</h4><dl><div><dt>Total simulasi tersimpan</dt><dd class="booking-total">${formatIDR(booking.totalPaid)}</dd></div></dl><p class="simulation-note">Pilihan metode hanya dicatat. Tidak ada pembayaran atau polis asuransi yang diterbitkan.</p></section>
+    </div>`;
   openModal('eticket-modal');
   lucide.createIcons();
 }
-
-function renderBookingsList() {
+function bookingsStatePanel(title, message, action = '', actionText = '', busy = false) {
+  return `<div class="state-panel" ${busy ? 'role="status" aria-busy="true"' : ''}><h3>${escapeHTML(title)}</h3><p>${escapeHTML(message)}</p>${action ? `<div class="booking-actions"><button type="button" class="primary" onclick="${action}">${escapeHTML(actionText)}</button></div>` : ''}</div>`;
+}
+function renderBookingsList(restoreFocus = false) {
   const container = document.getElementById('bookings-list-container');
-  if (state.bookings.length === 0) {
-    container.innerHTML = `
-      <div class="bg-white rounded-3xl border border-slate-200 p-12 text-center">
-        <div class="w-16 h-16 rounded-2xl bg-tealbrand-light text-tealbrand-dark flex items-center justify-center mx-auto mb-3">
-          <i data-lucide="ticket" class="w-8 h-8"></i>
-        </div>
-        <h3 class="text-lg font-extrabold text-charcoal-900">Belum Ada Riwayat Pemesanan</h3>
-        <p class="text-xs sm:text-sm text-slate-500 mt-1 mb-5">Mulai cari jadwal penerbangan dan terbitkan E-Ticket pertama Anda.</p>
-        <button onclick="switchMainTab('search')" class="px-6 py-3 rounded-xl bg-coral text-white text-xs sm:text-sm font-extrabold">Cari Tiket Sekarang</button>
-      </div>
-    `;
-    lucide.createIcons();
+  if (!container) return;
+  const action = restoreFocus && container.contains(document.activeElement) ? document.activeElement.getAttribute('onclick') : '';
+  let status = '';
+  if (state.sessionStatus === 'loading') status = bookingsStatePanel('Memeriksa akun…', 'Riwayat akan dimuat setelah sesi akun diperiksa.', '', '', true);
+  else if (state.sessionStatus === 'error') status = bookingsStatePanel('Akun belum dapat diperiksa', state.sessionError, 'retryBookingsLoad()', 'Coba lagi');
+  else if (!state.currentUser) status = bookingsStatePanel('Masuk untuk melihat pesanan', 'Riwayat pemesanan tersimpan di akun, bukan di perangkat ini.', "openAuthModal('login')", 'Daftar / Login');
+  else if (state.bookingsStatus === 'loading') status = bookingsStatePanel('Memuat pesanan…', 'Mengambil riwayat pesanan dari akun Anda.', '', '', true);
+  else if (state.bookingsStatus === 'error') status = bookingsStatePanel('Pesanan belum dapat dimuat', state.bookingsError, 'retryBookingsLoad()', 'Muat ulang pesanan');
+  else if (state.bookingsStatus === 'idle') status = bookingsStatePanel('Riwayat belum dimuat', 'Muat riwayat untuk memeriksa pesanan tersimpan.', 'retryBookingsLoad()', 'Muat pesanan');
+  else if (!state.bookings.length) status = bookingsStatePanel('Belum Ada Riwayat Pemesanan', 'Mulai cari jadwal simulasi dan simpan pemesanan pertama Anda.', "switchMainTab('search')", 'Cari Tiket Sekarang');
+  if (status && state.bookingsStatus !== 'error') {
+    container.innerHTML = status;
     return;
   }
-
-  container.innerHTML = state.bookings.map(b => {
-    const isCancelled = b.status === 'CANCELLED';
-    return `
-      <div class="bg-white rounded-2xl border ${isCancelled ? 'border-rose-200 opacity-75' : 'border-slate-200'} p-5 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-        <div class="flex items-start gap-4">
-          ${b.flight.airline.logoSvg}
-          <div>
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full ${isCancelled ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">
-                ${isCancelled ? 'DIBATALKAN' : 'AKTIF • E-TICKET TERBIT'}
-              </span>
-              <span class="text-xs font-extrabold text-charcoal-900">${escapeHTML(b.bookingCode)}</span>
-            </div>
-            <h4 class="text-base font-extrabold text-charcoal-900 mt-1">${b.flight.origin.city} (${b.flight.origin.code}) → ${b.flight.dest.city} (${b.flight.dest.code})</h4>
-            <p class="text-xs text-slate-500 mt-0.5">${b.flight.airline.name} (${escapeHTML(b.flight.flightNum)}) • ${formatDateIndo(b.departDate)} • ${b.paxList.length} Penumpang</p>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2 w-full md:w-auto justify-end">
-          ${!isCancelled ? `
-            <button onclick="openETicketModal('${escapeHTML(b.bookingCode)}')" class="px-3.5 py-2 rounded-xl bg-tealbrand hover:bg-tealbrand-dark text-white text-xs font-bold flex items-center gap-1.5">
-              <i data-lucide="qr-code" class="w-3.5 h-3.5"></i> Lihat E-Ticket
-            </button>
-            <button onclick="openRescheduleModal('${escapeHTML(b.bookingCode)}')" class="px-3.5 py-2 rounded-xl bg-surface hover:bg-slate-200 text-charcoal-900 text-xs font-bold flex items-center gap-1.5">
-              <i data-lucide="calendar-clock" class="w-3.5 h-3.5 text-tealbrand-dark"></i> Reschedule
-            </button>
-            <button onclick="cancelBooking('${escapeHTML(b.bookingCode)}')" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold flex items-center gap-1.5">
-              <i data-lucide="x-circle" class="w-3.5 h-3.5"></i> Batalkan
-            </button>
-          ` : `
-            <span class="text-xs font-bold text-rose-600">Simulasi pembatalan selesai · Tidak ada transaksi dana</span>
-          `}
-        </div>
-      </div>
-    `;
-  }).join('');
+  if (status && (state.sessionStatus !== 'authenticated' || !state.currentUser)) {
+    container.innerHTML = status;
+    return;
+  }
+  container.innerHTML = `${status}<div class="booking-actions"><button type="button" onclick="retryBookingsLoad()">Perbarui riwayat</button></div>${state.bookings.map(booking => {
+    const cancelled = booking.status === 'CANCELLED';
+    const change = state.bookingChanges[booking.bookingCode];
+    const code = escapeHTML(booking.bookingCode);
+    return `<div class="booking-card space-y-4">
+      <div class="flex items-start justify-between gap-4 flex-wrap"><div><p class="eyebrow">${cancelled ? 'DIBATALKAN' : 'AKTIF · SIMULASI TERSIMPAN'}</p><p data-i18n-ignore>${code}</p><h3>${booking.flight.origin.city} (${booking.flight.origin.code}) → ${booking.flight.dest.city} (${booking.flight.dest.code})</h3><p>${booking.flight.airline.name} · ${escapeHTML(booking.flight.flightNum)} · ${formatDateIndo(booking.departDate)}</p>${booking.tripType === 'roundtrip' ? `<p>Tanggal Pulang: ${formatDateIndo(booking.returnDate)}</p>` : ''}<p>${booking.paxList.length} Penumpang · <span>Kelas ${escapeHTML(booking.cabin)}</span></p></div><strong>${formatIDR(booking.totalPaid)}</strong></div>
+      ${change?.error ? `<div class="inline-error" role="alert">${escapeHTML(change.error)}</div>` : ''}
+      ${!cancelled ? `<div class="booking-actions"><button type="button" class="primary" onclick="openETicketModal('${code}')">Lihat E-Ticket</button><button type="button" ${change?.pending ? 'disabled' : ''} onclick="openRescheduleModal('${code}')">Reschedule</button><button type="button" ${change?.pending ? 'disabled' : ''} onclick="cancelBooking('${code}')">Batalkan</button></div>` : '<p>Simulasi pembatalan selesai · Tidak ada transaksi dana</p>'}
+      ${!cancelled && state.cancelConfirmation === booking.bookingCode ? `<section class="feedback-banner" role="group" aria-label="Konfirmasi pembatalan"><h4>Batalkan pesanan simulasi ini?</h4><p>Pembatalan tidak dapat dibatalkan. Tidak ada pengembalian dana nyata.</p><p data-i18n-ignore>${code}</p><div class="booking-actions"><button type="button" id="keep-${code}" onclick="dismissCancellation()" ${change?.pending ? 'disabled' : ''}>Pertahankan pesanan</button><button type="button" class="primary" onclick="confirmCancellation('${code}')" ${change?.pending ? 'disabled' : ''} aria-busy="${Boolean(change?.pending)}">${change?.pending ? 'Menyimpan pembatalan…' : 'Ya, batalkan simulasi'}</button></div></section>` : ''}
+    </div>`;
+  }).join('')}`;
   lucide.createIcons();
+  if (action) {
+    const replacement = [...container.querySelectorAll('button[onclick]')].find(button => button.getAttribute('onclick') === action && !button.disabled);
+    if (replacement) replacement.focus({ preventScroll: true });
+    else { container.tabIndex = -1; container.focus({ preventScroll: true }); }
+  }
 }
-
 function openRescheduleModal(bookingCode) {
-  const b = state.bookings.find(x => x.bookingCode === bookingCode);
-  if (!b) return;
-  document.getElementById('reschedule-modal-body').innerHTML = `
-    <form onsubmit="submitReschedule(event, '${bookingCode}')" class="space-y-4">
-      <div class="p-3.5 rounded-xl bg-surface text-xs">
-        <p class="font-extrabold text-charcoal-900">${b.flight.airline.name} (${escapeHTML(b.bookingCode)})</p>
-        <p class="text-slate-500 mt-0.5">Jadwal saat ini: <b>${formatDateIndo(b.departDate)}</b></p>
-      </div>
-      <div>
-        <label for="new-reschedule-date" class="block text-xs font-bold text-slate-600 mb-1">Pilih Tanggal Keberangkatan Baru</label>
-        <input type="date" id="new-reschedule-date" required value="${escapeHTML(b.departDate)}" min="${localDate()}" class="w-full px-3.5 py-2.5 bg-surface border border-slate-200 rounded-xl text-sm font-bold" />
-      </div>
-      <button type="submit" class="w-full py-3 rounded-xl bg-tealbrand hover:bg-tealbrand-dark text-white font-extrabold text-sm">Simpan Perubahan Jadwal</button>
-    </form>
-  `;
+  const booking = state.bookings.find(item => item.bookingCode === bookingCode);
+  if (!booking || booking.status === 'CANCELLED') return;
+  state.rescheduleCode = bookingCode;
+  renderRescheduleForm(booking);
   openModal('reschedule-modal');
 }
-
-async function submitReschedule(e, bookingCode) {
-  e.preventDefault();
-  const b = state.bookings.find(x => x.bookingCode === bookingCode);
-  if (!b) return;
-  const departDate = document.getElementById('new-reschedule-date').value;
-  try {
-    await apiRequest(`/api/bookings/${encodeURIComponent(bookingCode)}`, { method: 'PATCH', body: JSON.stringify({ departDate }) });
-  } catch (error) {
-    showToast(`Perubahan jadwal gagal: ${error.message}`, 'error');
-    return;
-  }
-  b.departDate = departDate;
-  closeModal('reschedule-modal');
-  renderBookingsList();
-  showToast(`Jadwal ${bookingCode} berhasil diubah ke ${formatDateIndo(b.departDate)}`);
+function renderRescheduleForm(booking) {
+  const change = state.bookingChanges[booking.bookingCode] || {};
+  const body = document.getElementById('reschedule-modal-body');
+  const oldControl = body.contains(document.activeElement) ? document.activeElement.id : '';
+  body.innerHTML = `<form onsubmit="submitReschedule(event, '${escapeHTML(booking.bookingCode)}')" class="booking-main">
+    <section class="booking-review"><h4>${booking.flight.origin.code} → ${booking.flight.dest.code}</h4><p>${booking.flight.airline.name} · <span data-i18n-ignore>${escapeHTML(booking.bookingCode)}</span></p><dl><div><dt>Jadwal saat ini</dt><dd>${formatDateIndo(booking.departDate)}</dd></div>${booking.tripType === 'roundtrip' ? `<div><dt>Tanggal Pulang</dt><dd>${formatDateIndo(booking.returnDate)}</dd></div>` : ''}</dl></section>
+    <p>Hanya tanggal keberangkatan yang diubah. Jadwal penerbangan, kursi, tarif simulasi, dan tanggal pulang tetap; tidak ada perubahan reservasi maskapai.</p>
+    ${change.error ? `<p class="inline-error" role="alert">${escapeHTML(change.error)}</p>` : ''}
+    ${change.pending ? '<p class="feedback-banner" role="status">Menyimpan perubahan jadwal…</p>' : ''}
+    <div><label for="new-reschedule-date">Pilih Tanggal Keberangkatan Baru</label><input class="w-full" type="date" id="new-reschedule-date" required value="${escapeHTML(change.newDate || booking.departDate)}" min="${localDate()}" ${booking.tripType === 'roundtrip' ? `max="${escapeHTML(booking.returnDate)}"` : ''} ${change.pending ? 'disabled' : ''}></div>
+    <div class="booking-actions"><button type="submit" class="primary" ${change.pending ? 'disabled' : ''} aria-busy="${Boolean(change.pending)}">Simpan Perubahan Jadwal</button></div>
+  </form>`;
+  const replacement = oldControl && document.getElementById(oldControl);
+  if (replacement && !replacement.disabled) replacement.focus({ preventScroll: true });
+  else if (getTopDialog()?.id === 'reschedule-modal') { body.tabIndex = -1; body.focus({ preventScroll: true }); }
 }
-
-async function cancelBooking(bookingCode) {
-  const b = state.bookings.find(x => x.bookingCode === bookingCode);
-  if (!b) return;
-  try {
-    await apiRequest(`/api/bookings/${encodeURIComponent(bookingCode)}`, { method: 'PATCH', body: JSON.stringify({ status: 'CANCELLED' }) });
-  } catch (error) {
-    showToast(`Pembatalan gagal: ${error.message}`, 'error');
+function adoptBookingResponse(result, code) {
+  const booking = safeBooking(result.booking);
+  if (!booking || booking.bookingCode !== code) throw new Error('Respons perubahan tidak valid. Periksa riwayat pesanan.');
+  acceptBookingsSnapshot(state.bookings.map(item => item.bookingCode === code ? booking : item));
+  return booking;
+}
+async function submitReschedule(event, bookingCode) {
+  event.preventDefault();
+  const booking = state.bookings.find(item => item.bookingCode === bookingCode);
+  if (!booking || booking.status === 'CANCELLED' || state.bookingChanges[bookingCode]?.pending) return;
+  const departDate = document.getElementById('new-reschedule-date').value;
+  if (!departDate || departDate < localDate() || (booking.tripType === 'roundtrip' && departDate > booking.returnDate)) {
+    state.bookingChanges[bookingCode] = { error: 'Tanggal keberangkatan harus valid dan tidak melewati tanggal pulang.', newDate: departDate };
+    renderRescheduleForm(booking);
     return;
   }
-  b.status = 'CANCELLED';
+  const epoch = state.identityEpoch;
+  state.bookingChanges[bookingCode] = { pending: true, newDate: departDate };
+  renderRescheduleForm(booking);
+  renderBookingsList();
+  try {
+    const result = await apiRequest(`/api/bookings/${encodeURIComponent(bookingCode)}`, { method: 'PATCH', body: JSON.stringify({ departDate }) });
+    if (epoch !== state.identityEpoch) return;
+    const saved = adoptBookingResponse(result, bookingCode);
+    delete state.bookingChanges[bookingCode];
+    if (state.rescheduleCode === bookingCode) { state.rescheduleCode = null; closeModal('reschedule-modal'); }
+    showToast(`Jadwal ${bookingCode} berhasil diubah ke ${formatDateIndo(saved.departDate)}`);
+  } catch (error) {
+    if (epoch !== state.identityEpoch) return;
+    state.bookingChanges[bookingCode] = { pending: false, newDate: departDate, error: `Status perubahan belum tersimpan atau belum pasti: ${error.message}` };
+    if (state.rescheduleCode === bookingCode) renderRescheduleForm(booking);
+  }
   updateBookingBadge();
   renderBookingsList();
-  showToast(`Pesanan ${bookingCode} berhasil dibatalkan`, 'info');
+}
+function cancelBooking(bookingCode) {
+  const booking = state.bookings.find(item => item.bookingCode === bookingCode);
+  if (!booking || booking.status === 'CANCELLED' || state.bookingChanges[bookingCode]?.pending) return;
+  state.cancelConfirmation = bookingCode;
+  renderBookingsList();
+  document.getElementById(`keep-${bookingCode}`)?.focus({ preventScroll: true });
+}
+function dismissCancellation() {
+  const code = state.cancelConfirmation;
+  if (state.bookingChanges[code]?.pending) return;
+  state.cancelConfirmation = null;
+  renderBookingsList();
+  [...document.getElementById('bookings-list-container').querySelectorAll('button[onclick]')].find(button => button.getAttribute('onclick') === `cancelBooking('${code}')`)?.focus({ preventScroll: true });
+}
+async function confirmCancellation(bookingCode) {
+  const booking = state.bookings.find(item => item.bookingCode === bookingCode);
+  if (state.cancelConfirmation !== bookingCode || !booking || booking.status === 'CANCELLED' || state.bookingChanges[bookingCode]?.pending) return;
+  const epoch = state.identityEpoch;
+  state.bookingChanges[bookingCode] = { pending: true };
+  renderBookingsList();
+  try {
+    const result = await apiRequest(`/api/bookings/${encodeURIComponent(bookingCode)}`, { method: 'PATCH', body: JSON.stringify({ status: 'CANCELLED' }) });
+    if (epoch !== state.identityEpoch) return;
+    adoptBookingResponse(result, bookingCode);
+    delete state.bookingChanges[bookingCode];
+    if (state.cancelConfirmation === bookingCode) state.cancelConfirmation = null;
+    showToast(`Pesanan ${bookingCode} berhasil dibatalkan`, 'info');
+  } catch (error) {
+    if (epoch !== state.identityEpoch) return;
+    state.bookingChanges[bookingCode] = { pending: false, error: `Status pembatalan belum pasti. Perbarui riwayat sebelum mencoba lagi: ${error.message}` };
+  }
+  updateBookingBadge();
+  renderBookingsList();
 }
 
 // ==========================================
@@ -1522,21 +1617,8 @@ async function cancelBooking(bookingCode) {
 // ==========================================
 function renderPromoCards() {
   const grid = document.getElementById('promo-cards-grid');
-  grid.innerHTML = PROMOS.map(p => `
-    <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
-      <div>
-        <span class="inline-block px-3 py-1 rounded-full bg-tealbrand-light text-tealbrand-dark text-[11px] font-extrabold mb-3">${p.badge}</span>
-        <h3 class="text-lg font-extrabold text-charcoal-900">${escapeHTML(p.title)}</h3>
-        <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">${p.desc}</p>
-      </div>
-      <div class="mt-6 pt-4 border-t border-dashed border-slate-200 flex items-center justify-between gap-2">
-        <code class="px-3 py-1.5 rounded-xl bg-surface border border-slate-200 text-xs font-extrabold text-coral tracking-wider">${p.code}</code>
-        <button onclick="copyPromoCode('${p.code}')" class="px-3.5 py-2 rounded-xl bg-charcoal-900 hover:bg-charcoal-800 text-white text-xs font-bold flex items-center gap-1.5 transition">
-          <i data-lucide="copy" class="w-3.5 h-3.5 text-tealbrand"></i> Salin Kode
-        </button>
-      </div>
-    </div>
-  `).join('');
+  if (!grid) return;
+  grid.innerHTML = PROMOS.map(promo => `<div class="offer-card flex flex-col justify-between gap-6"><div><p class="eyebrow mb-3">${escapeHTML(promo.badge)}</p><h3>${escapeHTML(promo.title)}</h3><p class="mt-3">${escapeHTML(promo.desc)}</p><p class="simulation-note">Berlaku untuk perhitungan simulasi, bukan penawaran maskapai.</p></div><div class="flex items-center justify-between gap-3 flex-wrap"><code data-i18n-ignore>${promo.code}</code><button type="button" class="primary" onclick="copyPromoCode('${promo.code}')">Salin Kode</button></div></div>`).join('');
 }
 
 async function copyPromoCode(code) {
@@ -1553,265 +1635,321 @@ async function copyPromoCode(code) {
 }
 
 let authMode = 'login';
+function formFeedback(form, id, message, type = 'error') {
+  if (!form) return;
+  let feedback = document.getElementById(id);
+  if (!feedback) { feedback = document.createElement('div'); feedback.id = id; form.prepend(feedback); }
+  feedback.className = type === 'error' ? 'inline-error' : 'feedback-banner';
+  feedback.setAttribute('role', type === 'error' ? 'alert' : 'status');
+  feedback.textContent = message;
+  feedback.classList.toggle('hidden', !message);
+}
+const pendingControlDisabled = new WeakMap();
+function setFormPending(form, pending) {
+  if (!form) return;
+  form.setAttribute('aria-busy', String(pending));
+  form.querySelectorAll('button, input, textarea, select').forEach(control => {
+    if (pending) {
+      if (!pendingControlDisabled.has(control)) pendingControlDisabled.set(control, control.disabled);
+      control.disabled = true;
+    } else if (pendingControlDisabled.has(control)) {
+      control.disabled = pendingControlDisabled.get(control);
+      pendingControlDisabled.delete(control);
+    }
+  });
+}
 function openAuthModal(mode = 'login') {
   switchAuthTab(mode);
   openModal('auth-modal');
   lucide.createIcons();
 }
-
 function switchAuthTab(mode) {
+  if (state.authPending || !['login', 'register'].includes(mode)) return;
   authMode = mode;
-  const isReg = mode === 'register';
-  document.getElementById('tab-login-btn').className = !isReg
-    ? 'py-2 rounded-lg text-xs font-extrabold bg-white text-charcoal-900 shadow-sm transition'
-    : 'py-2 rounded-lg text-xs font-extrabold text-slate-500 transition';
-  document.getElementById('tab-register-btn').className = isReg
-    ? 'py-2 rounded-lg text-xs font-extrabold bg-white text-charcoal-900 shadow-sm transition'
-    : 'py-2 rounded-lg text-xs font-extrabold text-slate-500 transition';
-  document.getElementById('tab-login-btn').setAttribute('aria-pressed', String(!isReg));
-  document.getElementById('tab-register-btn').setAttribute('aria-pressed', String(isReg));
-
-  document.getElementById('auth-name-field').classList.toggle('hidden', !isReg);
-  document.getElementById('auth-phone-field').classList.toggle('hidden', !isReg);
-  document.getElementById('auth-name').required = isReg;
-  document.getElementById('auth-modal-title').textContent = isReg ? 'Daftar Member NusaWing' : 'Masuk ke Akun NusaWing';
-  document.getElementById('auth-submit-btn').textContent = isReg ? 'Daftar & Masuk Sekarang' : 'Masuk Sekarang';
+  const register = mode === 'register';
+  syncChoice(document.getElementById('tab-login-btn'), !register);
+  syncChoice(document.getElementById('tab-register-btn'), register);
+  document.getElementById('auth-name-field').classList.toggle('hidden', !register);
+  document.getElementById('auth-phone-field').classList.toggle('hidden', !register);
+  const name = document.getElementById('auth-name');
+  name.required = register;
+  for (const control of [name, document.getElementById('auth-phone')]) {
+    control.disabled = !register;
+    if (!register) control.setCustomValidity?.('');
+  }
+  const password = document.getElementById('auth-password');
+  const localizedLengthError = password.validity?.tooShort && password.validity?.customError
+    && password.validationMessage === window.NusaWingLocale?.translate('Periksa nilai yang dimasukkan.');
+  password.autocomplete = register ? 'new-password' : 'current-password';
+  password.maxLength = 256;
+  password.minLength = register ? 6 : 0;
+  // Clear a localized length error only when the changed policy resolves it.
+  // Required/email/other active errors keep their existing validation owner.
+  if (localizedLengthError && !password.validity?.tooShort) password.setCustomValidity?.('');
+  document.getElementById('auth-modal-title').textContent = register ? 'Daftar Member NusaWing' : 'Masuk ke Akun NusaWing';
+  document.getElementById('auth-submit-btn').textContent = register ? 'Daftar & Masuk Sekarang' : 'Masuk Sekarang';
   animateSurface(document.getElementById('auth-form'));
 }
-
-async function handleAuthSubmit(e) {
-  e.preventDefault();
+async function handleAuthSubmit(event) {
+  event.preventDefault();
+  if (state.authPending) return;
+  const form = document.getElementById('auth-form');
   const email = document.getElementById('auth-email').value.trim();
-  const nameInput = document.getElementById('auth-name').value.trim();
-  const phoneInput = document.getElementById('auth-phone').value.trim();
-
-  const derivedName = nameInput || email.split('@')[0].replace(/[^a-zA-Z0-9]/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
-  const user = { name: derivedName, email, phone: phoneInput || '081234567890' };
+  const name = document.getElementById('auth-name').value.trim();
+  const phone = document.getElementById('auth-phone').value.trim();
+  const password = document.getElementById('auth-password').value;
+  state.authPending = true;
+  hydrationRequest += 1;
+  setFormPending(form, true);
+  for (const id of ['tab-login-btn', 'tab-register-btn']) document.getElementById(id).disabled = true;
+  formFeedback(form, 'auth-feedback', 'Memeriksa akun…', 'info');
+  document.getElementById('auth-submit-btn').textContent = 'Memproses…';
+  let authenticated = false;
   try {
     const result = await apiRequest(authMode === 'register' ? '/api/auth/register' : '/api/auth/login', {
-      method: 'POST',
-      body: JSON.stringify({ ...user, password: document.getElementById('auth-password').value })
+      method: 'POST', body: JSON.stringify({ name, email, phone, password })
     });
-    state.currentUser = result.user;
+    if (!validSessionUser(result.user)) throw new Error('Respons akun tidak valid.');
+    adoptSession(result.user);
+    authenticated = true;
+    const identity = userIdentity();
+    document.getElementById('auth-password').value = '';
+    updateAuthUI();
+    await loadBookings();
+    // History loading has its own error state; a successful account response stays successful.
+    if (userIdentity() === identity) {
+      closeModal('auth-modal');
+      showToast(`Selamat datang, ${state.currentUser?.name || ''}!`);
+    }
   } catch (error) {
+    formFeedback(form, 'auth-feedback', error.message);
     showToast(error.message, 'error');
-    return;
+  } finally {
+    state.authPending = false;
+    setFormPending(form, false);
+    for (const id of ['tab-login-btn', 'tab-register-btn']) document.getElementById(id).disabled = false;
+    if (authenticated) formFeedback(form, 'auth-feedback', '');
+    document.getElementById('auth-submit-btn').textContent = authMode === 'register' ? 'Daftar & Masuk Sekarang' : 'Masuk Sekarang';
   }
-
-  await hydrateFromApi();
-  updateAuthUI();
-  closeModal('auth-modal');
-  showToast(`Selamat datang, ${escapeHTML(state.currentUser.name)}!`);
 }
-
 function updateAuthUI() {
   const area = document.getElementById('auth-area');
-  if (!state.currentUser) {
-    area.innerHTML = `
-      <button onclick="openAuthModal('login')" aria-label="Daftar / Login" class="px-3.5 py-2 rounded-xl bg-coral hover:bg-coral-dark text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-md shadow-coral/20 transition">
-        <i data-lucide="user-circle-2" class="w-4 h-4"></i>
-        <span>Daftar / Login</span>
-      </button>
-    `;
-  } else {
-    area.innerHTML = `
-      <div class="flex items-center gap-2">
-        <div class="px-3 py-1.5 rounded-xl bg-surface border border-charcoal-700 flex items-center gap-2">
-          <div class="w-6 h-6 rounded-full bg-tealbrand text-white font-extrabold text-xs flex items-center justify-center">
-            ${escapeHTML(state.currentUser.name.charAt(0).toUpperCase())}
-          </div>
-          <span data-i18n-ignore class="text-xs font-bold text-white hidden sm:inline max-w-[110px] truncate">${escapeHTML(state.currentUser.name)}</span>
-        </div>
-        <button onclick="logoutUser()" title="Keluar Akun" class="p-2 rounded-xl bg-charcoal-800 hover:bg-rose-600 text-slate-300 hover:text-white transition">
-          <i data-lucide="log-out" class="w-4 h-4"></i>
-        </button>
-      </div>
-    `;
+  if (area) {
+    if (!validSessionUser(state.currentUser)) area.innerHTML = `<button type="button" class="auth-trigger" onclick="openAuthModal('login')" aria-label="Daftar / Login"><i data-lucide="user-circle-2" aria-hidden="true"></i><span>Daftar / Login</span></button>`;
+    else {
+      const profile = document.getElementById('profile-modal');
+      const expanded = Boolean(profile && !profile.classList.contains('hidden'));
+      area.innerHTML = `<button type="button" id="profile-trigger" class="auth-trigger profile-trigger" onclick="openProfileMenu()" aria-haspopup="dialog" aria-controls="profile-modal" aria-expanded="${expanded}" title="Akun NusaWing"><i data-lucide="user-circle-2" aria-hidden="true"></i><span id="profile-trigger-name" data-i18n-ignore>${escapeHTML(state.currentUser.name)}</span><i data-lucide="chevron-down" aria-hidden="true"></i></button>`;
+    }
+    lucide.createIcons();
   }
-  lucide.createIcons();
+  window.renderProfileMenu?.();
 }
-
 async function logoutUser() {
+  if (state.logoutPending || state.authPending) return false;
+  const epoch = state.identityEpoch;
+  const identity = userIdentity();
+  state.logoutPending = true;
+  let signedOut = false;
+  hydrationRequest += 1;
+  updateAuthUI();
   try {
     await apiRequest('/api/auth/logout', { method: 'POST' });
+    // An older account's response must not sign out a newly adopted identity.
+    if (epoch !== state.identityEpoch || identity !== userIdentity()) return false;
+    adoptSession(null);
+    signedOut = true;
+    removeStoredValue('nusawing_user');
+    removeStoredValue('nusawing_bookings');
+    updateBookingBadge();
+    renderBookingsList();
+    showToast('Anda telah keluar dari akun', 'info');
+    return true;
   } catch (error) {
-    showToast(error.message, 'error');
-    return;
+    if (epoch === state.identityEpoch && identity === userIdentity()) showToast(error.message, 'error');
+    return false;
+  } finally {
+    state.logoutPending = false;
+    updateAuthUI();
+    // Restore only after the final header render: updateAuthUI replaces its
+    // button. Never focus an old account's trigger or steal a surviving dialog.
+    if (signedOut && state.identityEpoch === epoch + 1 && !state.currentUser) {
+      const top = getTopDialog();
+      if (top) {
+        if (!top.contains(document.activeElement)) focusDialog(top);
+      } else document.querySelector('#auth-area button')?.focus({ preventScroll: true });
+    }
   }
-  state.currentUser = null;
-  state.bookings = [];
-  state.activeBookingDraft = null;
-  removeStoredValue('nusawing_user');
-  removeStoredValue('nusawing_bookings');
-  ['booking-modal', 'eticket-modal', 'reschedule-modal'].forEach(closeModal);
-  updateBookingBadge();
-  renderBookingsList();
-  updateAuthUI();
-  showToast('Anda telah keluar dari akun', 'info');
 }
-
 function openHelpModal() {
   openModal('help-modal');
   lucide.createIcons();
 }
-
-async function handleHelpSubmit(e) {
-  e.preventDefault();
-  const message = document.getElementById('help-message').value.trim();
-  const bookingCode = document.getElementById('help-booking-code').value.trim();
+async function handleHelpSubmit(event) {
+  event.preventDefault();
+  if (state.helpPending) return;
+  const messageInput = document.getElementById('help-message');
+  const codeInput = document.getElementById('help-booking-code');
+  const form = messageInput.closest('form');
+  const message = messageInput.value.trim();
+  const bookingCode = codeInput.value.trim();
+  if (!message || message.length > 5000) { formFeedback(form, 'help-feedback', 'Pesan bantuan wajib diisi, maksimal 5.000 karakter.'); return; }
+  state.helpPending = true;
+  setFormPending(form, true);
+  formFeedback(form, 'help-feedback', 'Menyimpan pesan simulasi…', 'info');
   try {
     await apiRequest('/api/support', { method: 'POST', body: JSON.stringify({ email: state.currentUser?.email || '', bookingCode, message }) });
+    messageInput.value = '';
+    codeInput.value = '';
+    formFeedback(form, 'help-feedback', 'Pesan bantuan tersimpan. Ini bukan layanan dukungan langsung.', 'info');
+    showToast('Pesan bantuan tersimpan untuk simulasi layanan pelanggan.');
   } catch (error) {
-    showToast(`Pesan belum terkirim: ${error.message}`, 'error');
-    return;
+    formFeedback(form, 'help-feedback', `Status pesan belum pasti: ${error.message}`);
+  } finally {
+    state.helpPending = false;
+    setFormPending(form, false);
   }
-  document.getElementById('help-message').value = '';
-  document.getElementById('help-booking-code').value = '';
-  closeModal('help-modal');
-  showToast('Pesan bantuan tersimpan untuk simulasi layanan pelanggan.');
 }
 
-function openModal(id) {
-  const dialog = document.getElementById(id);
-  if (dialog.classList.contains('hidden')) dialogTriggers.set(dialog, document.activeElement);
-  dialog.classList.remove('hidden');
-}
-
-function closeModal(id) {
-  document.getElementById(id).classList.add('hidden');
-}
-
-// Keep keyboard focus inside an open dialog and return it to its trigger.
+// Modal roots are siblings of #app-background. Mobile navigation belongs to that
+// explicit boundary, never to a broad header/main/footer selector.
 const dialogTriggers = new WeakMap();
-document.querySelectorAll('[role="dialog"]').forEach(dialog => {
-  new MutationObserver(() => {
-    const hasDialog = [...document.querySelectorAll('[role="dialog"]')].some(item => !item.classList.contains('hidden'));
-    document.body.style.overflow = hasDialog ? 'hidden' : '';
-    document.querySelectorAll('header, main, footer, .skip-link').forEach(item => { item.inert = hasDialog; });
-    if (!dialog.classList.contains('hidden')) {
-      dialog.querySelector('input, select, textarea, button')?.focus();
-    } else {
-      const activeDialog = [...document.querySelectorAll('[role="dialog"]')].reverse().find(item => !item.classList.contains('hidden'));
-      const trigger = dialogTriggers.get(dialog);
-      const destination = activeDialog?.querySelector('input, select, textarea, button') ||
-        (trigger?.isConnected && trigger.getClientRects().length && !trigger.closest('[inert]') ? trigger : document.querySelector('header button'));
-      destination?.focus({ preventScroll: true });
+const dialogTriggerIdentity = new WeakMap();
+let modalStack = [];
+let previousBodyOverflow = '';
+function getTopDialog() {
+  modalStack = modalStack.filter(dialog => dialog.isConnected && !dialog.classList.contains('hidden'));
+  return modalStack.at(-1) || null;
+}
+function focusableControls(surface) {
+  return [...surface.querySelectorAll('a[href], button, input, select, textarea, summary, [tabindex], [contenteditable="true"]')]
+    .filter(control => !control.disabled && control.getAttribute('tabindex') !== '-1' && control.getAttribute('type') !== 'hidden' && !control.closest('[inert]') && control.getClientRects().length);
+}
+function syncModalIsolation() {
+  const top = getTopDialog();
+  const background = document.getElementById('app-background');
+  if (background) background.inert = Boolean(top);
+  document.querySelectorAll('[role="dialog"]').forEach(dialog => {
+    dialog.inert = Boolean(top && dialog !== top);
+    dialog.setAttribute('aria-modal', String(dialog === top));
+    dialog.setAttribute('aria-hidden', String(dialog !== top));
+    const index = modalStack.indexOf(dialog);
+    dialog.style.zIndex = index >= 0 ? String(60 + index) : '';
+  });
+  const profile = document.getElementById('profile-modal');
+  document.querySelectorAll('[aria-controls="profile-modal"]').forEach(trigger => {
+    trigger.setAttribute('aria-expanded', String(Boolean(profile && !profile.classList.contains('hidden'))));
+  });
+  document.body.style.overflow = top ? 'hidden' : previousBodyOverflow;
+}
+function focusDialog(dialog) {
+  const control = focusableControls(dialog)[0];
+  if (control) control.focus({ preventScroll: true });
+  else { dialog.tabIndex = -1; dialog.focus({ preventScroll: true }); }
+}
+function openModal(id) {
+  if (document.getElementById('pax-popover')?.hasAttribute('data-pax-floating')) togglePaxPopover(false, false);
+  const dialog = document.getElementById(id);
+  if (!dialog) return;
+  if (getTopDialog() === dialog) return;
+  const wasHidden = dialog.classList.contains('hidden');
+  if (!getTopDialog()) previousBodyOverflow = document.body.style.overflow || '';
+  if (wasHidden) {
+    const trigger = document.activeElement;
+    dialogTriggers.set(dialog, trigger);
+    dialogTriggerIdentity.set(dialog, trigger && { id: trigger.id, action: trigger.getAttribute('onclick') });
+  }
+  modalStack = modalStack.filter(item => item !== dialog);
+  modalStack.push(dialog);
+  dialog.classList.remove('hidden');
+  syncModalIsolation();
+  focusDialog(dialog);
+}
+function closeModal(id, preserveInputs = true) {
+  const dialog = document.getElementById(id);
+  if (!dialog || dialog.classList.contains('hidden')) return;
+  const wasTop = getTopDialog() === dialog;
+  if (preserveInputs && id === 'booking-modal') captureBookingInputs();
+  if (preserveInputs && id === 'reschedule-modal') {
+    const date = document.getElementById('new-reschedule-date');
+    if (date && state.rescheduleCode) {
+      const change = state.bookingChanges[state.rescheduleCode] ||= {};
+      change.newDate = date.value;
     }
-  }).observe(dialog, { attributes: true, attributeFilter: ['class'] });
+  }
+  dialog.classList.add('hidden');
+  modalStack = modalStack.filter(item => item !== dialog);
+  if (id === 'pax-sheet-modal' && paxHome) {
+    const popover = document.getElementById('pax-popover');
+    popover.classList.add('hidden');
+    popover.classList.remove('modal-sheet');
+    restorePaxHome(popover);
+    document.getElementById('pax-toggle')?.setAttribute('aria-expanded', 'false');
+  }
+  syncModalIsolation();
+  if (!wasTop) return;
+  const top = getTopDialog();
+  const trigger = dialogTriggers.get(dialog);
+  const identity = dialogTriggerIdentity.get(dialog);
+  const valid = control => control?.isConnected && !control.disabled && control.getClientRects().length && !control.closest('[inert]') && (!top || top.contains(control));
+  const replacement = identity?.id ? document.getElementById(identity.id) : identity?.action
+    ? [...document.querySelectorAll('button[onclick], a[onclick]')].find(control => control.getAttribute('onclick') === identity.action && valid(control)) : null;
+  if (valid(trigger)) trigger.focus({ preventScroll: true });
+  else if (valid(replacement)) replacement.focus({ preventScroll: true });
+  else if (top) focusDialog(top);
+  else document.getElementById('origin-select')?.focus({ preventScroll: true });
+}
+
+document.addEventListener('focusin', event => {
+  const dialog = getTopDialog();
+  if (dialog && !dialog.contains(event.target)) focusDialog(dialog);
 });
 document.addEventListener('keydown', event => {
-  const dialog = [...document.querySelectorAll('[role="dialog"]')].reverse().find(item => !item.classList.contains('hidden'));
-  if (!dialog) return;
-  if (event.key === 'Escape') {
+  const dialog = getTopDialog();
+  if (dialog && event.key === 'Escape') {
     closeModal(dialog.id);
     event.preventDefault();
+    return;
   }
-  if (event.key === 'Tab') {
-    const controls = [...dialog.querySelectorAll('button, input, select, textarea, [tabindex="0"]')].filter(item => !item.disabled && item.getClientRects().length);
+  if (dialog && event.key === 'Tab') {
+    const controls = focusableControls(dialog);
     const first = controls[0], last = controls.at(-1);
-    if (event.shiftKey && document.activeElement === first) { last?.focus(); event.preventDefault(); }
-    else if (!event.shiftKey && document.activeElement === last) { first?.focus(); event.preventDefault(); }
+    if (!first) { focusDialog(dialog); event.preventDefault(); }
+    else if (!dialog.contains(document.activeElement) || !controls.includes(document.activeElement)) {
+      (event.shiftKey ? last : first).focus({ preventScroll: true }); event.preventDefault();
+    } else if (event.shiftKey && document.activeElement === first) { last.focus({ preventScroll: true }); event.preventDefault(); }
+    else if (!event.shiftKey && document.activeElement === last) { first.focus({ preventScroll: true }); event.preventDefault(); }
+    return;
   }
-});
-
-
-document.addEventListener('click', event => {
-  const popover = document.getElementById('pax-popover');
-  if (!popover.classList.contains('hidden') && !popover.contains(event.target) && !event.target.closest('#pax-toggle')) {
-    popover.classList.add('hidden');
-    document.getElementById('pax-toggle').setAttribute('aria-expanded', 'false');
+  if (event.key === 'Escape' && !document.getElementById('pax-popover')?.classList.contains('hidden')) {
+    togglePaxPopover(false); event.preventDefault(); return;
   }
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && !document.getElementById('pax-popover').classList.contains('hidden')) {
-    togglePaxPopover(false);
+  if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(event.key)) {
+    const radio = event.target.closest?.('[role="radio"]');
+    if (!radio) return;
+    const radios = [...radio.parentElement.querySelectorAll('[role="radio"]')];
+    const index = radios.indexOf(radio);
+    const next = event.key === 'Home' ? 0 : event.key === 'End' ? radios.length - 1 : (index + (['ArrowLeft', 'ArrowUp'].includes(event.key) ? -1 : 1) + radios.length) % radios.length;
+    const choice = radios[next];
+    if (choice.dataset.cabin) setCabinClass(choice.dataset.cabin);
+    else setTripType(choice.id === 'trip-roundtrip' ? 'roundtrip' : 'oneway');
+    choice.focus({ preventScroll: true });
     event.preventDefault();
   }
 });
-
-
-function initializeFlightScroll() {
-  const hero = document.querySelector('.hero-shell');
-  if (!hero) return;
-  const plane = hero.querySelector('.hero-plane');
-  const sky = hero.querySelector('.hero-sky');
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  let frame = 0;
-  let visible = true;
-
-  function draw() {
-    frame = 0;
-    if (reducedMotion.matches) return;
-    const bounds = hero.getBoundingClientRect();
-    if (!bounds.height) return;
-    const progress = Math.min(1, Math.max(0, -bounds.top / bounds.height));
-    const compact = matchMedia('(max-width: 767px)').matches;
-    const horizontalTravel = compact ? 64 : Math.min(180, bounds.width * .14);
-    const verticalTravel = compact ? 92 : 148;
-    plane.style.transform = `translate3d(${progress * horizontalTravel}px, ${-progress * verticalTravel}px, 0) rotate(${-progress * 7}deg) scale(${1 - progress * .12})`;
-    plane.style.opacity = String(1 - Math.max(0, progress - .65) / .35);
-    sky.style.transform = `translate3d(0, ${progress * 64}px, 0) scale(1.12)`;
+document.addEventListener('click', event => {
+  const popover = document.getElementById('pax-popover');
+  if (getTopDialog() || !popover || popover.classList.contains('hidden')) return;
+  if (!popover.contains(event.target) && !event.target.closest('#pax-toggle')) {
+    togglePaxPopover(false, false);
   }
-
-  function schedule() {
-    if (visible && !frame && !reducedMotion.matches) frame = requestAnimationFrame(draw);
-  }
-
-  function configureMotion() {
-    cancelAnimationFrame(frame);
-    frame = 0;
-    window.removeEventListener('scroll', schedule);
-    window.removeEventListener('resize', schedule);
-    plane.style.removeProperty('transform');
-    plane.style.removeProperty('opacity');
-    sky.style.removeProperty('transform');
-    if (!reducedMotion.matches) {
-      window.addEventListener('scroll', schedule, { passive: true });
-      window.addEventListener('resize', schedule, { passive: true });
-      schedule();
-    }
-  }
-
-  new IntersectionObserver(entries => {
-    visible = entries[0].isIntersecting;
-    hero.classList.toggle('flight-in-view', visible);
-    schedule();
-  }).observe(hero);
-  new ResizeObserver(schedule).observe(hero);
-  reducedMotion.addEventListener('change', configureMotion);
-  configureMotion();
-}
-
-function initializeHeroPointerMotion() {
-  const hero = document.querySelector('.hero-shell');
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
-  if (!hero || !finePointer.matches || reducedMotion.matches) return;
-  let frame = 0;
-  let shiftX = 0;
-  let shiftY = 0;
-  const apply = () => {
-    frame = 0;
-    hero.style.setProperty('--pointer-shift-x', `${shiftX.toFixed(1)}px`);
-    hero.style.setProperty('--pointer-shift-y', `${shiftY.toFixed(1)}px`);
-  };
-  const schedule = () => { if (!frame) frame = requestAnimationFrame(apply); };
-  hero.addEventListener('pointermove', event => {
-    if (reducedMotion.matches || !finePointer.matches || event.pointerType === 'touch') return;
-    const bounds = hero.getBoundingClientRect();
-    shiftX = ((event.clientX - bounds.left) / Math.max(1, bounds.width) - .5) * 24;
-    shiftY = ((event.clientY - bounds.top) / Math.max(1, bounds.height) - .5) * 18;
-    schedule();
-  }, { passive: true });
-  hero.addEventListener('pointerleave', () => { shiftX = 0; shiftY = 0; schedule(); });
-  reducedMotion.addEventListener('change', event => {
-    if (event.matches) { shiftX = 0; shiftY = 0; schedule(); }
-  });
-  finePointer.addEventListener('change', () => { shiftX = 0; shiftY = 0; schedule(); });
-}
-
-initializeFlightScroll();
-initializeHeroPointerMotion();
+});
+window.addEventListener('resize', () => {
+  if (document.getElementById('pax-popover')?.hasAttribute('data-pax-floating')) togglePaxPopover(false, false);
+});
+document.addEventListener('input', event => {
+  if (event.target.closest?.('#booking-modal-body')) captureBookingInputs();
+});
 
 function initializeHeaderScroll() {
   const header = document.querySelector('.site-header');

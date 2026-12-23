@@ -1,0 +1,53 @@
+{
+  "id": "apple-224",
+  "url": "https://developer.apple.com/sample-code/",
+  "catalog_title": "Apple sample code",
+  "category": "official implementation",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://developer.apple.com/sample-code/",
+      "checked_at_utc": "2026-12-22T22:39:44.576692+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/documentation/samplecode/",
+      "content_type": "text/html",
+      "redirect_count": 1,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 1.796,
+      "representation": "HTML text",
+      "title": "Sample Code Library | Apple Developer Documentation",
+      "text_characters": 51,
+      "text_truncated": false,
+      "text": "Sample Code Library | Apple Developer Documentation"
+    },
+    {
+      "access_url": "https://developer.apple.com/tutorials/data/documentation/samplecode.json",
+      "checked_at_utc": "2026-12-22T22:45:32.926218+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/tutorials/data/documentation/samplecode.json",
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.799,
+      "representation": "public DocC JSON",
+      "title": "Sample Code Library",
+      "text_characters": 205,
+      "text": "Enhance and expand your knowledge of Apple technologies by exploring the full library of sample code projects.\nFeatured at WWDC26\nExplore samples that highlight new APIs featured at this year’s conference.",
+      "top_level_keys": [
+        "abstract",
+        "hierarchy",
+        "identifier",
+        "kind",
+        "legalNotices",
+        "metadata",
+        "primaryContentSections",
+        "schemaVersion",
+        "sections",
+        "topicSections",
+        "references"
+      ],
+      "note": "Follow-up through a public documentation representation or explicit redirect; original observation retained."
+    }
+  ]
+}

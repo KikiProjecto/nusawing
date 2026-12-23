@@ -1,0 +1,26 @@
+{
+  "id": "expanded-014",
+  "url": "https://procreate.art/",
+  "catalog_title": "Procreate — Creative apps designed for iPad",
+  "category": "app reference",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://procreate.art/",
+      "checked_at_utc": "2026-12-22T22:39:52.581803+00:00",
+      "http_status": 200,
+      "final_url": "https://procreate.com:443/",
+      "content_type": "text/html;charset=utf-8",
+      "redirect_count": 1,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 1.809,
+      "representation": "HTML text",
+      "title": "Procreate — Creative apps designed for iPad",
+      "text_characters": 969,
+      "text_truncated": false,
+      "text": "Procreate - Home\nCreative tools made for you\nArt is for everyone.\nAmplify your creativity with our powerful and intuitive apps, made for creative professionals and aspiring artists.\nProducts\nProcreate®\nComplete\nart studio.\nLearn moreBuy now\nProcreate® Pocket\nYour creative companion.\nLearn moreBuy now\nProcreate Dreams™\nAnimate on iPad.\nLearn moreBuy now\nResources\nLearn about our apps on the Help Center.\nLearn More\nLearn & Support\nEverything you need to get started.\nProcreate Beginners Series\nCreate stunning digital art, all while learning about the powerful tools and rich features of Procreate.\nLesson ideas\nExplore our ever-growing collection of creative learning resources for the classroom.\nWe're hiring engineers.\nSolve complex technical problems and lead people in pursuit of our ambitious roadmap.\nLearn moreApply\nStories & Insight\nExplore the layers of Procreate.\nArtist profiles, creative events, and news from our team — read our stories here.\nLearn more"
+    }
+  ]
+}

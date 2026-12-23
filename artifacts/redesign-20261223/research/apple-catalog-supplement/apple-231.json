@@ -1,0 +1,26 @@
+{
+  "id": "apple-231",
+  "url": "https://www.designsystems.com/",
+  "catalog_title": "Design Systems",
+  "category": "reference learning",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://www.designsystems.com/",
+      "checked_at_utc": "2026-12-22T22:39:45.859212+00:00",
+      "http_status": 200,
+      "final_url": "https://www.designsystems.com/",
+      "content_type": "text/html; charset=UTF-8",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 1.044,
+      "representation": "HTML text",
+      "title": "DesignSystems.com",
+      "text_characters": 3399,
+      "text_truncated": false,
+      "text": "Setting the record straight\nSix myths holding you back from embracing design systems\nAna Boyer\nGetting Started\nBest in class design systems basics\n01\nSpace, grids, and layouts\nLearn how to define baseline grids, column grids, spacing, and layouts.\n02\nA complete guide to iconography\nLearn how to create, organize, name, and use icons within a design system.\n03\nTypography\nLearn about choosing typefaces, font weights, styles, sizes, line-heights, and responsive type for your design system.\n04\nGuide to content strategy\nContent and microcopy appear all over design system components. This guide will walk you through how to get started with content strategy in your design system.\nRead all articles\nDesign & Development\nExploring collaborations in code\nJuli Sombat\nHow Spotify’s design system goes beyond platforms\nDesign Manager Juli Sombat sheds light on how a need for more cohesion led Spotify’s design systems team to take a cross-platform approach to components.\nFigma\nThe future of design systems is semantic\nVariables, one of Figma’s newest features, help you streamline designs and connect more closely to code, but what do they tell us about larger shifts in the industry? We dig into what they might signal for the future of design systems.\nFigma\nThe future of design systems is accessible\nIn the third part of our series, we talk to design system and accessibility experts about making inclusive systems a top priority.\nRead all articles\nSchema by Figma\nTalks and topics from our annual design systems conference\nFigma\nNew York\nFind out how the Credit Karma team designed a community-driven design system, and more talks from Schema by Figma New York 2022.\nFigma\nLondon\nJuggling new and legacy systems, stakeholders, multidimensional design systems, and more talks from Schema by Figma London 2022.\nFigma\n東京 Tokyo\nHear how teamLab balances efficiency and invention with their design system, and more talks from Schema by Figma Tokyo 2022.\nRead all articles\nDesign Operations\nLessons in process and management\nDaniel O'Connor\nHow Thumbtack structures their design system\nStaff Software Engineer Daniel O'Connor peels back the layers of the home service platform's design system, Thumbprint, to show how they built it for flexibility and efficiency.\nWart Burggraaf\nKeeping design system contributions in check\nIs your design system suffering from a lack of compliance? Learn how one team established a self-governing contribution process that grows with them.\nWart Burggraaf\nA collaborative approach to defining components and their features\nAligning designers, developers, and maintainers around a component’s purpose is the key to creating a system that can be easily extended and governed.\nRead all articles\nDesign Systems Repo\nDesign systems open to everyone in the Figma Community\nAirtable\nAirtable Base SDK↗\nAtlassian\nADS Foundations↗\nGithub\nPrimer↗\nSalesforce\nSalesforce Lightning↗\nSpotify\nSpotify Backstage↗\nMaterial Design\nMaterial 3 Design Kit↗\nSee all featured open design systems\nReady to Contribute?\nThe team at designsystems.com is always looking for interesting content. Share your ideas with us — we’d love to hear from you.\nSubscribe for Updates\nWe will be rolling out new articles and guides on a regular basis. Sign up to get the latest delivered to you.\nI agree to receive emails from Figma, and that my data will be processed in accordance with Figma’s Privacy Policy."
+    }
+  ]
+}

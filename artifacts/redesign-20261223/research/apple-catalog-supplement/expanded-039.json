@@ -1,0 +1,26 @@
+{
+  "id": "expanded-039",
+  "url": "https://www.swiftuifieldguide.com/",
+  "catalog_title": "SwiftUI Field Guide",
+  "category": "developer reference",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://www.swiftuifieldguide.com/",
+      "checked_at_utc": "2026-12-22T22:39:54.568594+00:00",
+      "http_status": 200,
+      "final_url": "https://www.swiftuifieldguide.com/",
+      "content_type": "text/html; charset=utf-8",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.391,
+      "representation": "HTML text",
+      "title": "SwiftUI Field Guide",
+      "text_characters": 1914,
+      "text_truncated": false,
+      "text": "Welcome to the SwiftUI Field Guide\nInteractive guides to help you build an intuition for how SwiftUI works. We're happy to get any feedback, do send us an email.\nFeatured Layout Topics\nSafe Area\nLearn how builtin views interact with the safe area and how to modify the safe area\nLayout Protocol\nLearn how to animate between layouts and write a custom layout.\nAlignment\nAlign views using builtin alignment guides, modify alignment guides and create custom alignment IDs.\nStacks\nLearn about how stacks distribute available space and align their children.\nChangelog\nMar 30, 2026\nBackground\nWe added a new page about background, including how it interacts with the safe area.\nApr 28, 2024\nDynamic Type\nDynamic Typeallows us to scale fonts based on the user's preferences. By combining it with scaled metrics we can make other values scale as well.\nApr 15, 2024\nLazyVGrid\nWe added a new page about LazyVGrids. These are a great way to display a grid of items with a large number of items.\nApr 5, 2024\nZStack\nWe added a new page about ZStacks (and how they compare to overlay and background).\nMar 18, 2024\nSafe Area\nWe added a new page about the safe area and how to use it in SwiftUI.\nMar 1, 2024\nIntroduction\nWe finally added an introduction to the layout system, as well as a page with useful debugging techniques.\nFeb 26, 2024\nCustom Alignment IDs\nWe show how custom alignment IDs help us align views that do not have a direct common parent.\nFeb 22, 2024\nFlow Layout\nWe show how to build a flow layout using the Layout protocol, with annotated example code.\nFeb 19, 2024\nStack Alignment\nWe added an example showing alignment within an HStack. The width distribution visualizations now also have sliders.\nFeb 16, 2024\nCustom Shapes\nWe added a section about custom shapes and stroke styles.\nFeb 15, 2024\nHello, world!\nWe're live now, welcome to the first public release. Keep an eye on this page to see future changes."
+    }
+  ]
+}

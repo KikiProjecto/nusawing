@@ -1,6 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { fixture } from './app-fixture.js';
+import { fixture, initializeDiscovery, initializeLocale } from './app-fixture.js';
+
+// State/generated-markup tests share the existing VM fixture. NUSAWING_STAGED=1
+// explicitly selects the replacement there; default execution targets root source.
+// Static real-markup contracts live in build.test.js; this is not a browser DOM.
 
 test('invalid saved preferences recover to usable search state', () => {
   for (const raw of ['{broken', 'null', '{}', 'true', '"CGK"']) {
@@ -93,39 +97,268 @@ test('favorite toggles retain keyboard focus without moving unrelated focus', ()
   assert.equal(document.activeElement, searchInput);
 });
 
-test('clean fallback aircraft supports drag and Home/arrows, then yields to WebGL', () => {
+test('compact gallery loads the declared companion, selects only admitted photos and ignores invalid indices', async () => {
   const app = fixture();
-  const viewer = app.node('aircraft-viewer');
-  const nestedControl = {};
-  const handlers = {};
-  const captures = [];
-  const styles = new Map();
-  viewer.querySelector = () => ({ style: { setProperty: (name, value) => styles.set(name, value) } });
-  viewer.addEventListener = (name, handler) => { handlers[name] = handler; };
-  viewer.setPointerCapture = id => captures.push(id);
-  app.run('initAircraftFallback()');
-  handlers.pointerdown({ clientX: 50, pointerId: 1, target: { closest: () => nestedControl } });
-  handlers.pointermove({ clientX: 100 });
-  assert.deepEqual(captures, []);
-  assert.equal(styles.size, 0);
-  handlers.pointerdown({ clientX: 50, pointerId: 2, target: { closest: () => null } });
-  handlers.pointermove({ clientX: 100 });
-  assert.deepEqual(captures, [2]);
-  assert.equal(styles.get('--fallback-rotation'), '1deg');
-  handlers.pointerup();
-  handlers.keydown({ key: 'Home', target: viewer, preventDefault() {} });
-  assert.equal(styles.get('--fallback-rotation'), '-8deg');
-  handlers.keydown({ key: 'ArrowRight', target: viewer, preventDefault() {} });
-  assert.equal(styles.get('--fallback-rotation'), '-4deg');
-  handlers.keydown({ key: 'Home', target: viewer, preventDefault() {} });
-  viewer.dataset.aircraftState = 'ready';
-  handlers.pointerdown({ clientX: 50, pointerId: 3, target: { closest: () => null } });
-  handlers.pointermove({ clientX: 150 });
-  handlers.keydown({ key: 'ArrowRight', target: viewer, preventDefault() {} });
-  assert.deepEqual(captures, [2]);
-  assert.equal(styles.get('--fallback-rotation'), '-8deg');
-  app.run('initAircraftFallback()');
-  assert.equal(viewer.tabIndex, -1);
+  const { choices } = await initializeDiscovery(app);
+  assert.equal(app.context.document.getElementById('not-a-real-source-mount'), null, 'discovery mode cannot manufacture a missing HTML mount');
+  app.run('window.openExploreMenu(); window.openTripGallery(1)');
+  assert.equal(app.node('explore-modal').classList.contains('hidden'), false);
+  assert.equal(app.node('gallery-modal').classList.contains('hidden'), false);
+  assert.equal(app.node('app-background').inert, true);
+  assert.equal(app.node('explore-modal').getAttribute('aria-modal'), 'false');
+  assert.equal(app.node('gallery-modal').getAttribute('aria-modal'), 'true');
+  for (const [index, file, place, airport, alt] of [
+    [0, 'bali.jpg', 'Bali', 'DPS / BALI', 'Pemandangan alam Bali'],
+    [1, 'labuan-bajo.jpg', 'Labuan Bajo', 'LBJ / FLORES', 'Perbukitan dan laut di Labuan Bajo'],
+    [2, 'raja-ampat.jpg', 'Raja Ampat', 'SOQ / PAPUA BARAT', 'Gugusan pulau di Raja Ampat']
+  ]) {
+    app.run(`window.selectGalleryPhoto(${index})`);
+    assert.equal(app.node('gallery-image').src, `/assets/${file}`);
+    assert.equal(app.node('gallery-image').alt, alt);
+    assert.equal(app.node('gallery-place').textContent, place);
+    assert.equal(app.node('gallery-airport').textContent, airport);
+    assert.ok(app.node('gallery-description').textContent.trim());
+    assert.deepEqual(choices.map(button => button.getAttribute('aria-pressed')), [0, 1, 2].map(value => String(value === index)));
+  }
+  const photo = app.node('gallery-image');
+  const before = [photo.src, photo.alt, app.node('gallery-place').textContent, app.node('gallery-description').textContent, ...choices.map(button => button.getAttribute('aria-pressed'))];
+  for (const value of ['-1', '3', '0.5', "'0'", 'NaN', 'Infinity', 'null', '{}']) app.run(`window.selectGalleryPhoto(${value})`);
+  assert.deepEqual([photo.src, photo.alt, app.node('gallery-place').textContent, app.node('gallery-description').textContent, ...choices.map(button => button.getAttribute('aria-pressed'))], before);
+  app.run("closeModal('gallery-modal')");
+  assert.equal(app.node('explore-modal').getAttribute('aria-modal'), 'true', 'closing a nested gallery restores the real Explore menu');
+});
+
+test('real profile inline handlers load the packaged companion and reuse discovery/session preferences', async () => {
+  const app = fixture({ fail: 'set' });
+  const { inlineHandlers, profileLanguages } = await initializeDiscovery(app);
+  assert.equal(app.run('window === globalThis'), true, 'the companion exports actual inline-handler globals');
+  const names = inlineHandlers.flatMap(handler => [...handler.matchAll(/(?:^|;\s*)([a-zA-Z]\w*)\(/g)].map(([, name]) => name));
+  for (const name of new Set(names)) assert.equal(app.run(`typeof ${name}`), 'function', `real handler ${name} comes from a loaded controller/companion, not a feature stub`);
+  const action = handler => {
+    assert.ok(inlineHandlers.includes(handler), `${handler} exists in source markup`);
+    return app.run(handler);
+  };
+  let requests = 0;
+  app.context.fetch = async () => { requests++; throw new Error('profile preference/navigation test must not call network'); };
+  action('openProfileMenu()');
+  assert.equal(app.node('auth-modal').classList.contains('hidden'), false, 'guest entry reuses controller auth');
+  assert.equal(app.node('profile-modal').classList.contains('hidden'), true);
+  app.run("closeModal('auth-modal'); adoptSession({name:'Fixture <Traveler>',email:'companion@example.test',phone:'081200001234'}); state.bookingsStatus = 'ready'");
+  action('openProfileMenu()');
+  assert.equal(app.node('profile-modal').classList.contains('hidden'), false);
+  assert.equal(app.node('profile-name').textContent, 'Fixture <Traveler>');
+  assert.equal(app.node('profile-email').textContent, 'companion@example.test');
+  assert.equal(app.node('profile-phone').textContent, '081200001234');
+  const before = app.data('[state.origin, state.dest, state.recentRoutes, state.favoriteDestinations, state.bookings, state.activeBookingDraft]');
+  const locale = await initializeLocale(app);
+  for (const language of ['id', 'en']) {
+    const button = profileLanguages.find(button => button.getAttribute('data-profile-language') === language);
+    assert.ok(button, `${language} uses the real declared preference button`);
+    action(button.getAttribute('onclick'));
+    assert.equal(locale.language, language);
+    assert.deepEqual(profileLanguages.map(item => item.getAttribute('aria-pressed')), ['en', 'id'].map(value => String(value === language)));
+  }
+  action('profileToggleSurfaces()');
+  assert.equal(app.context.document.documentElement.dataset.solidSurfaces, 'true');
+  assert.equal(app.node('material-toggle').getAttribute('aria-pressed'), 'true', 'profile uses the controller shared with Explore');
+  assert.equal(app.node('profile-material-toggle').getAttribute('aria-pressed'), 'true');
+  action('profileOpenGallery()');
+  assert.equal(app.node('profile-modal').classList.contains('hidden'), true);
+  assert.equal(app.node('gallery-modal').classList.contains('hidden'), false, 'profile opens actual gallery markup/controller');
+  assert.equal(app.node('gallery-image').src, '/assets/labuan-bajo.jpg');
+  assert.deepEqual(app.data('[state.origin, state.dest, state.recentRoutes, state.favoriteDestinations, state.bookings, state.activeBookingDraft]'), before);
+  app.run("closeModal('gallery-modal'); adoptSession(null)");
+  for (const id of ['profile-avatar', 'profile-name', 'profile-email', 'profile-phone', 'profile-booking-count', 'profile-status']) assert.equal(app.node(id).textContent, '', `${id} clears at actual identity boundary`);
+  assert.equal(requests, 0);
+});
+
+test('gallery saves use canonical existing preferences without network calls or booking mutations, even with blocked storage', async () => {
+  const app = fixture({ fail: 'set' });
+  await initializeDiscovery(app);
+  const transactions = app.data('[state.bookings, state.activeBookingDraft]');
+  let requests = 0;
+  app.context.fetch = async () => { requests++; throw new Error('gallery must not perform network requests'); };
+  app.run('window.openTripGallery(0); window.saveGalleryDestination()');
+  assert.deepEqual(app.data('state.favoriteDestinations'), ['DPS']);
+  assert.equal(app.node('gallery-save').getAttribute('aria-pressed'), 'true');
+  assert.match(app.node('favorite-destinations').innerHTML, /aria-pressed="true" onclick="toggleFavoriteDestination\('DPS'\)"/);
+  app.run('window.selectGalleryPhoto(2)');
+  assert.equal(app.node('gallery-save').getAttribute('aria-pressed'), 'false');
+  app.run('window.saveGalleryDestination(); window.selectGalleryPhoto(0); window.saveGalleryDestination()');
+  assert.deepEqual(app.data('state.favoriteDestinations'), ['SOQ']);
+  assert.equal(app.node('gallery-save').getAttribute('aria-pressed'), 'false');
+  assert.deepEqual(app.data('[state.bookings, state.activeBookingDraft]'), transactions);
+  assert.equal(requests, 0);
+});
+
+test('gallery route actions close both floating menus and use the real canonical search/results controller', async () => {
+  for (const [index, destination] of ['DPS', 'LBJ', 'SOQ'].entries()) {
+    const app = fixture();
+    await initializeDiscovery(app);
+    app.node('depart-date').value = '2099-12-01';
+    app.node('return-date').value = '2099-12-04';
+    app.run(`window.openExploreMenu(); window.openTripGallery(${index}); window.searchGalleryRoute()`);
+    assert.deepEqual(app.data('[state.currentView, state.workspace, state.origin, state.dest]'), ['search', 'results', 'CGK', destination]);
+    assert.equal(app.context.document.body.dataset.workspace, 'results');
+    assert.equal(app.node('gallery-modal').classList.contains('hidden'), true);
+    assert.equal(app.node('explore-modal').classList.contains('hidden'), true);
+    assert.equal(app.node('app-background').inert, false);
+    assert.deepEqual(app.data('state.recentRoutes'), [{ origin: 'CGK', dest: destination }]);
+    assert.equal(app.data('state.generatedFlights.length'), 7);
+    assert.ok(app.data(`state.generatedFlights.every(flight => flight.origin.code === 'CGK' && flight.dest.code === '${destination}')`));
+    assert.equal(renderedFlightIds(app).length, 7, 'route actions produce real bookable-result markup, not a placeholder');
+  }
+});
+
+test('Explore task navigation and actual locale events preserve the selected photo, canonical route and favorite state', async () => {
+  const app = fixture();
+  await initializeDiscovery(app);
+  const locale = await initializeLocale(app);
+  locale.setLanguage('id');
+  app.run('window.openTripGallery(0); window.saveGalleryDestination()');
+  assert.equal(app.node('gallery-image').alt, 'Pemandangan alam Bali');
+  const before = app.data('[state.origin, state.dest, state.favoriteDestinations, state.recentRoutes, state.activeBookingDraft]');
+  locale.setLanguage('en');
+  assert.equal(app.node('gallery-image').src, '/assets/bali.jpg');
+  assert.equal(app.node('gallery-image').alt, 'Bali landscape', 'the real language event refreshes the currently selected photo');
+  assert.equal(app.node('gallery-place').textContent, 'Bali');
+  assert.equal(app.node('gallery-save').getAttribute('aria-pressed'), 'true');
+  assert.deepEqual(app.data('[state.origin, state.dest, state.favoriteDestinations, state.recentRoutes, state.activeBookingDraft]'), before);
+  app.run("closeModal('gallery-modal')");
+  for (const tab of ['promo', 'bookings', 'search']) {
+    app.run(`window.openExploreMenu(); window.navigateExplore('${tab}')`);
+    assert.equal(app.node('explore-modal').classList.contains('hidden'), true);
+    assert.equal(app.node('app-background').inert, false);
+    assert.equal(app.data('state.currentView'), tab);
+    assert.equal(app.context.document.body.dataset.workspace, tab === 'search' ? 'discovery' : 'task');
+  }
+});
+
+test('desktop and mobile navigation expose the actual current view and preserve their structural classes', () => {
+  const app = fixture();
+  const controls = ['nav-', 'm-nav-'].flatMap(prefix => ['search', 'promo', 'bookings'].map(view => {
+    const button = app.node(`${prefix}${view}`);
+    button.className = prefix === 'nav-' ? 'nav-tab glass-clear' : 'mobile-nav-item';
+    return { button, view, structuralClass: prefix === 'nav-' ? 'nav-tab' : 'mobile-nav-item' };
+  }));
+  for (const view of ['promo', 'bookings', 'search']) {
+    app.run(`switchMainTab('${view}')`);
+    assert.equal(app.data('state.currentView'), view);
+    assert.equal(app.context.document.body.dataset.workspace, view === 'search' ? 'discovery' : 'task');
+    for (const { button, view: target, structuralClass } of controls) {
+      assert.equal(button.getAttribute('aria-current'), target === view ? 'page' : 'false');
+      assert.equal(button.classList.contains('is-active'), target === view);
+      assert.ok(button.classList.contains(structuralClass));
+    }
+  }
+  app.run("switchMainTab('unknown')");
+  assert.equal(app.data('state.currentView'), 'search');
+});
+
+test('trip radios synchronize checked state, roving tab stops and the real return-date requirement', () => {
+  const app = fixture();
+  const buttons = ['trip-oneway', 'trip-roundtrip'].map(id => app.node(id));
+  buttons.forEach(button => { button.className = 'sub-tab'; });
+  app.run('triggerFlightSearch = () => {}');
+  for (const type of ['roundtrip', 'oneway']) {
+    app.run(`setTripType('${type}')`);
+    assert.equal(app.data('state.tripType'), type);
+    assert.deepEqual(buttons.map(button => button.getAttribute('aria-checked')), ['oneway', 'roundtrip'].map(value => String(value === type)));
+    assert.deepEqual(buttons.map(button => button.tabIndex), ['oneway', 'roundtrip'].map(value => value === type ? 0 : -1));
+    assert.ok(buttons.every(button => button.getAttribute('role') === 'radio' && button.getAttribute('aria-pressed') === null));
+    assert.ok(buttons.every(button => button.classList.contains('sub-tab')));
+    assert.equal(app.node('return-date').required, type === 'roundtrip');
+    assert.equal(app.node('return-date-wrap').classList.contains('hidden'), type !== 'roundtrip');
+  }
+  app.run("setTripType('unsupported')");
+  assert.equal(app.data('state.tripType'), 'oneway');
+});
+
+// Only the three selected radio controls are doubled here, not a parallel DOM.
+function cabinControl(cabin) {
+  const attributes = new Map([['aria-pressed', 'stale']]);
+  let className = 'cabin-btn';
+  return {
+    dataset: { cabin },
+    get className() { return className; },
+    set className(value) { className = value; },
+    classList: { toggle(name, active) {
+      const classes = new Set(className.split(/\s+/));
+      if (active) classes.add(name); else classes.delete(name);
+      className = [...classes].join(' ');
+    } },
+    setAttribute(name, value) { attributes.set(name, String(value)); },
+    getAttribute(name) { return attributes.get(name) ?? null; },
+    removeAttribute(name) { attributes.delete(name); }
+  };
+}
+
+test('cabin radios retain canonical values and structural classes when switching away and back', () => {
+  const app = fixture();
+  const cabins = ['Ekonomi', 'Bisnis', 'First Class'];
+  const buttons = cabins.map(cabinControl);
+  app.context.document.querySelectorAll = selector => selector === '.cabin-btn' ? buttons : [];
+  app.run('triggerFlightSearch = () => {}');
+  for (const cabin of ['Bisnis', 'First Class', 'Ekonomi']) {
+    app.run(`setCabinClass('${cabin}')`);
+    assert.equal(app.data('state.cabin'), cabin);
+    assert.equal(app.node('cabin-summary-text').textContent, cabin);
+    assert.deepEqual(buttons.map(button => button.getAttribute('aria-checked')), cabins.map(value => String(value === cabin)));
+    assert.deepEqual(buttons.map(button => button.tabIndex), cabins.map(value => value === cabin ? 0 : -1));
+    assert.ok(buttons.every(button => button.getAttribute('role') === 'radio' && button.getAttribute('aria-pressed') === null));
+    assert.ok(buttons.every(button => button.className.split(/\s+/).includes('cabin-btn')));
+  }
+  app.run("setCabinClass('Business')");
+  assert.equal(app.data('state.cabin'), 'Ekonomi');
+});
+
+test('sort selection synchronizes pressed states without replacing the sort-control classes', () => {
+  const app = fixture();
+  const buttons = ['cheapest', 'earliest', 'fastest'].map(sort => app.node(`sort-${sort}`));
+  buttons.forEach(button => { button.className = 'sort-pill'; });
+  app.run('renderFlightsList = () => {}');
+  for (const sort of ['fastest', 'earliest', 'cheapest']) {
+    app.run(`setSortBy('${sort}')`);
+    assert.equal(app.data('state.sortBy'), sort);
+    assert.deepEqual(buttons.map(button => button.getAttribute('aria-pressed')), ['cheapest', 'earliest', 'fastest'].map(value => String(value === sort)));
+    assert.ok(buttons.every(button => button.classList.contains('sort-pill')));
+  }
+  app.run("setSortBy('unsupported')");
+  assert.equal(app.data('state.sortBy'), 'cheapest');
+});
+
+// Retired with the aircraft/route-profile feature: route telemetry and the
+// initializeFlightScroll harness. Real search focus/reduced-motion tests remain.
+test('mobile Search action returns to the booking form and focuses origin', () => {
+  const app = fixture();
+  const flightSearch = app.node('flight-search');
+  const origin = app.node('origin-select');
+  let scrollOptions;
+  let focusOptions;
+  flightSearch.scrollIntoView = options => { scrollOptions = options; };
+  origin.focus = options => {
+    focusOptions = options;
+    app.context.document.activeElement = origin;
+  };
+
+  app.run('focusFlightSearch()');
+
+  assert.equal(scrollOptions.behavior, 'smooth');
+  assert.equal(scrollOptions.block, 'start');
+  assert.equal(focusOptions.preventScroll, true);
+  assert.equal(app.context.document.activeElement, origin);
+});
+
+test('mobile Search avoids smooth scrolling when reduced motion is requested', () => {
+  const app = fixture();
+  app.context.matchMedia = query => ({ matches: query === '(prefers-reduced-motion: reduce)' });
+  let scrollOptions;
+  app.node('flight-search').scrollIntoView = options => { scrollOptions = options; };
+
+  app.run('focusFlightSearch()');
+
+  assert.equal(scrollOptions.behavior, 'auto');
+  assert.equal(scrollOptions.block, 'start');
 });
 
 function search(app, origin = 'CGK', dest = 'DPS') {
@@ -167,4 +400,153 @@ test('comparison refreshes fares after cabin change and ignores unknown IDs', ()
   assert.equal(app.data('state.compareFlights.length'), 1);
   assert.ok(app.data('state.compareFlights[0].pricePerAdult') > economyFare);
   assert.equal(app.data('state.compareFlights[0].id'), id);
+});
+
+
+test('airport options preserve every canonical route code and results show the active route, not retired telemetry', () => {
+  const app = fixture();
+  app.run('populateAirportSelects()');
+  const codes = ['CGK', 'DPS', 'SUB', 'UPG', 'AMQ', 'KNO', 'YIA', 'BPN', 'LBJ', 'SOQ', 'DJJ'];
+  for (const id of ['origin-select', 'dest-select']) {
+    assert.deepEqual([...app.node(id).innerHTML.matchAll(/<option value="([A-Z]{3})"/g)].map(match => match[1]), codes);
+  }
+  search(app, 'CGK', 'LBJ');
+  assert.equal(app.node('route-title').textContent, 'Jakarta (CGK) → Labuan Bajo (LBJ)');
+  assert.deepEqual(app.data('[state.origin, state.dest, state.departDate, state.returnDate]'), ['CGK', 'LBJ', '2099-12-01', '2099-12-04']);
+  assert.equal(app.data('state.generatedFlights.length'), 7);
+  assert.ok(app.data("state.generatedFlights.every(flight => flight.origin.code === 'CGK' && flight.dest.code === 'LBJ' && flight.origin.tz === 'WIB' && flight.dest.tz === 'WITA')"));
+  assert.equal(app.node('return-date').min, '2099-12-01');
+  assert.equal(app.data('state.workspace'), 'discovery', 'changing a field alone does not navigate away');
+  assert.deepEqual(app.data('state.recentRoutes'), [], 'automatic refresh is not a completed search');
+  app.run("applyRecentRoute('CGK', 'LBJ')");
+  assert.equal(app.data('state.workspace'), 'results');
+  assert.deepEqual(app.data('state.recentRoutes'), [{ origin: 'CGK', dest: 'LBJ' }]);
+});
+
+test('invalid or same-airport routes and reversed dates recover without admitting hostile airport codes', () => {
+  const app = fixture();
+  search(app);
+  app.node('origin-select').value = "CGK');alert(1);//";
+  app.node('dest-select').value = 'XXX';
+  app.node('return-date').value = '2099-11-01';
+  app.run('triggerFlightSearch()');
+  assert.deepEqual(app.data('[state.origin, state.dest, state.returnDate]'), ['CGK', 'DPS', '2099-12-01']);
+  assert.doesNotMatch(app.node('flight-list-container').innerHTML, /alert\(1\)|XXX/);
+  app.node('origin-select').value = 'DPS';
+  app.node('dest-select').value = 'DPS';
+  app.run('triggerFlightSearch()');
+  assert.deepEqual(app.data('[state.origin, state.dest]'), ['DPS', 'CGK']);
+  const before = app.data('[state.origin, state.dest, state.workspace, state.recentRoutes]');
+  app.run("applyQuickRoute('XXX', 'DPS'); applyRecentRoute('CGK', 'CGK'); exploreDestination('XXX')");
+  assert.deepEqual(app.data('[state.origin, state.dest, state.workspace, state.recentRoutes]'), before);
+});
+
+test('favorites cap at four canonical codes and preserve the latest order across reload and removal', () => {
+  const app = fixture();
+  app.run("toggleFavoriteDestination('DPS'); toggleFavoriteDestination('LBJ'); toggleFavoriteDestination('SOQ'); toggleFavoriteDestination('UPG'); toggleFavoriteDestination('AMQ')");
+  assert.deepEqual(app.data('state.favoriteDestinations'), ['AMQ', 'UPG', 'SOQ', 'LBJ']);
+  const reloaded = fixture({ saved: Object.fromEntries(app.values) });
+  assert.deepEqual(reloaded.data('state.favoriteDestinations'), ['AMQ', 'UPG', 'SOQ', 'LBJ']);
+  reloaded.run("toggleFavoriteDestination('SOQ'); toggleFavoriteDestination('unknown')");
+  assert.deepEqual(reloaded.data('state.favoriteDestinations'), ['AMQ', 'UPG', 'LBJ']);
+});
+
+function renderedFlightIds(app) {
+  return [...app.node('flight-list-container').innerHTML.matchAll(/onclick="startBookingFlow\('([^']+)'\)"/g)].map(match => match[1]);
+}
+
+test('generated flight choices honor combined filters, empty recovery and canonical departure order', () => {
+  const app = fixture();
+  search(app);
+  app.run("setSortBy('earliest')");
+  assert.deepEqual(renderedFlightIds(app), ['GA-310-CGK-DPS', 'ID-357-CGK-DPS', 'QG-404-CGK-DPS', 'IU-451-CGK-DPS', 'IP-498-CGK-DPS', 'QZ-545-CGK-DPS', 'GA-592-CGK-DPS']);
+  app.run("state.selectedAirlines = ['QG']; state.selectedTransits = [1]; toggleTimeFilter('pagi')");
+  assert.deepEqual(renderedFlightIds(app), ['QG-404-CGK-DPS']);
+  app.run('toggleTransitFilter(1)');
+  assert.deepEqual(renderedFlightIds(app), []);
+  assert.match(app.node('flight-list-container').innerHTML, /Tidak Ada Jadwal yang Cocok/);
+  assert.match(app.node('flight-list-container').innerHTML, /onclick="resetFilters\(\)"/);
+  app.run('resetFilters()');
+  assert.equal(renderedFlightIds(app).length, 7);
+  assert.deepEqual(app.data('state.selectedAirlines'), ['GA', 'ID', 'QG', 'IU', 'IP', 'QZ']);
+  assert.deepEqual(app.data('state.selectedTransits'), [0, 1]);
+  assert.deepEqual(app.data('state.selectedTimes'), []);
+});
+
+async function bookingFixture({ pax = { adult: 1, child: 1, infant: 1 }, dest = 'AMQ' } = {}) {
+  const app = fixture();
+  await app.run('hydrateFromApi()');
+  search(app, 'CGK', dest);
+  app.context.testPax = pax;
+  app.run('state.pax = testPax; startBookingFlow(state.generatedFlights[0].id)');
+  return app;
+}
+
+test('draft totals retain adult/child/infant fare ratios, tax, add-ons and capped round-trip discounts independently of later search state', async () => {
+  const app = await bookingFixture();
+  app.run("state.activeBookingDraft.flight.pricePerAdult = 1000000; state.activeBookingDraft.addons = {extraBaggage:true, travelInsurance:true}; state.pax = {adult:6, child:4, infant:0}");
+  assert.deepEqual(app.data('calculateBookingTotals()'), { baseFare: 2000000, tax: 220000, addonsTotal: 165000, subtotal: 2385000, discount: 0, grandTotal: 2385000 });
+  app.run("state.activeBookingDraft.promoCode = 'TERBANG12'");
+  assert.deepEqual(app.data('calculateBookingTotals()'), { baseFare: 2000000, tax: 220000, addonsTotal: 165000, subtotal: 2385000, discount: 286200, grandTotal: 2098800 });
+  app.run("state.activeBookingDraft.tripType = 'roundtrip'");
+  assert.deepEqual(app.data('calculateBookingTotals()'), { baseFare: 3840000, tax: 422400, addonsTotal: 165000, subtotal: 4427400, discount: 300000, grandTotal: 4127400 });
+});
+
+test('promo minimums, eastern-route eligibility, percentage cap and nonnegative payable total remain functional contracts', () => {
+  const app = fixture();
+  for (const [code, subtotal, dest, discount, error] of [
+    ['NUSAWING50', 999999, 'DPS', 0, /Minimal transaksi/],
+    ['NUSAWING50', 1000000, 'DPS', 150000, /^$/],
+    ['TERBANG12', 799999, 'AMQ', 0, /Minimal transaksi/],
+    ['TERBANG12', 800000, 'AMQ', 96000, /^$/],
+    ['TERBANG12', 3000000, 'UPG', 300000, /^$/],
+    ['TERBANG12', 3000000, 'DJJ', 300000, /^$/],
+    ['TERBANG12', 3000000, 'DPS', 0, /hanya berlaku ke Ambon, Makassar, atau Jayapura/],
+    ['HEMATWEEKEND', 50000, 'DPS', 50000, /^$/],
+    ['HEMATWEEKEND', 0, 'DPS', 0, /^$/],
+    ['INVALID', 3000000, 'AMQ', 0, /tidak valid/]
+  ]) {
+    const result = app.data(`evaluatePromo('${code}', ${subtotal}, {flight:{dest:{code:'${dest}'}}})`);
+    assert.equal(result.discount, discount, `${code}, ${subtotal}, ${dest}`);
+    assert.match(result.error, error);
+  }
+});
+
+test('seat lists reject occupied, unknown, duplicate and out-of-range assignments; review fills only unassigned non-infant seats', async () => {
+  const app = await bookingFixture({ pax: { adult: 2, child: 1, infant: 1 } });
+  assert.equal(app.data('state.activeBookingDraft.seatCountNeeded'), 3);
+  app.run("toggleSeat('1A'); toggleSeat('99Z'); selectSeatForPassenger(2, '2A'); selectSeatForPassenger(0, '1B'); selectSeatForPassenger(1, '1B'); selectSeatForPassenger(-1, '1C'); selectSeatForPassenger(3, '1C'); selectSeatForPassenger(1, '1F')");
+  assert.deepEqual(app.data('state.activeBookingDraft.selectedSeats'), ['1B', null, '2A']);
+  app.run('renderBookingStep(3)');
+  assert.deepEqual(app.data('state.activeBookingDraft.selectedSeats'), ['1B', '1C', '2A']);
+  assert.match(app.run("renderSeatBtn('1A')"), /aria-label="Kursi 1A, terisi"[^>]*\sdisabled\s/);
+  assert.match(app.run("renderSeatBtn('1B')"), /aria-pressed="true"/);
+  assert.match(app.node('booking-modal-body').innerHTML, /Bayi tanpa kursi terpisah/);
+  assert.equal([...app.node('booking-modal-body').innerHTML.matchAll(/\bid="finalize-booking"/g)].length, 1, 'one actual final save action, not a duplicated hidden one');
+});
+
+test('seat toggles respect the seat count and deselection, while locked saves reject seat, extra and payment changes', async () => {
+  const app = await bookingFixture({ pax: { adult: 1, child: 1, infant: 0 } });
+  app.run("toggleSeat('1B'); toggleSeat('1C'); toggleSeat('2A')");
+  assert.deepEqual(app.data('state.activeBookingDraft.selectedSeats'), ['1C', '2A']);
+  app.run("toggleSeat('1C'); selectSeatForPassenger(0, ''); toggleSeat('2B'); renderBookingStep(3)");
+  assert.deepEqual(app.data('state.activeBookingDraft.selectedSeats'), ['2B', '1B']);
+  app.run("state.activeBookingDraft.saveState = 'pending'; state.activeBookingDraft.feedback = {type:'info', message:'Menyimpan simulasi…'}; renderBookingStep(3)");
+  const before = app.data('state.activeBookingDraft');
+  const markup = app.node('booking-modal-body').innerHTML;
+  assert.match(markup, /Menyimpan simulasi…/);
+  assert.match(markup, /id="finalize-booking"[^>]*disabled[^>]*aria-busy="true"/);
+  app.run("toggleSeat('2C'); selectSeatForPassenger(0, '2C'); toggleAddon('extraBaggage'); selectPaymentMethod('Virtual Account BCA')");
+  assert.deepEqual(app.data('state.activeBookingDraft.selectedSeats'), before.selectedSeats);
+  assert.deepEqual(app.data('state.activeBookingDraft.addons'), before.addons);
+  assert.equal(app.data('state.activeBookingDraft.paymentMethod'), before.paymentMethod);
+  assert.equal(app.node('booking-modal-body').innerHTML, markup, 'rejected changes do not rerender away pending feedback');
+});
+
+test('escaping preserves exact personal values without allowing text or attribute injection', () => {
+  const app = fixture();
+  app.context.hostileValue = '<img src=x onerror="alert(1)"> & \'Nama\'';
+  assert.equal(app.run('escapeHTML(hostileValue)'), '&lt;img src=x onerror=&quot;alert(1)&quot;&gt; &amp; &#39;Nama&#39;');
+  assert.equal(app.run('escapeHTML(null)'), '');
+  assert.equal(app.run('escapeHTML(0)'), '0');
 });

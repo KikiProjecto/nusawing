@@ -1,0 +1,26 @@
+{
+  "id": "apple-205",
+  "url": "https://developer.apple.com/support/terms/",
+  "catalog_title": "Developer agreements",
+  "category": "official terms",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://developer.apple.com/support/terms/",
+      "checked_at_utc": "2026-12-22T22:39:41.002057+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/support/terms/",
+      "content_type": "text/html; charset=UTF-8",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 4.366,
+      "representation": "HTML text",
+      "title": "Agreements and Guidelines - Support - Apple Developer",
+      "text_characters": 3843,
+      "text_truncated": false,
+      "text": "Agreements and guidelines\nIn order to use Apple’s developer tools and services, or distribute software on Apple platforms, you’ll need to adhere to the applicable terms in the following agreements and guidelines. Be certain to read the relevant terms carefully as you design and develop your software.\nProgram license agreements\nPlease note that the English language version of the agreements you accept in your developer account are binding and the most up to date. Any other language translations of select agreements that we may provide are for your convenience.\nApple Developer Program License Agreement\nTerms and conditions that govern membership in the Apple Developer Program and the distribution of free apps.\nView agreement\nView agreement (PDF)\nView translations\nPaid Applications Agreement (Schedules 2 and 3 of the Apple Developer Program License Agreement)\nA schedule to the Apple Developer Program License Agreement. Acceptance of the latest version in App Store Connect is required to offer paid apps and in-app purchases.\nView agreement\nView agreement (PDF)\nView translations\nView exhibits (PDF)\nView translations\nApple Developer Enterprise Program License Agreement\nTerms and conditions that govern membership in the Apple Developer Enterprise Program.\nView agreement\nView translations\nTerms of use agreements\nApple Developer Agreement\nTerms and conditions that govern the use of the Apple Developer website, beta software, events, and more.\nView agreement\nView translations\nXcode and Apple SDKs Agreement\nTerms and conditions that govern the use of Xcode developer tools and software development kits (SDKs).\nView agreement\nApp Store Connect Terms of Service\nTerms and conditions that govern the use of the App Store Connect website and services used to distribute apps on the App Store.\nView agreement\nTestFlight Terms and Conditions\nTerms and conditions that govern the use of TestFlight, including beta testing of any prerelease applications downloaded through TestFlight.\nView agreement\nApple Developer Forums Agreement\nTerms and conditions that govern participation in one or more discussion forums made available by Apple to Apple developers.\nView agreement\nGuidelines\nApp Review Guidelines\nA set of technical, content, and design criteria we use to review all apps and app updates submitted to the App Store in an effort to determine whether they are reliable, perform as expected, respect user privacy, and are free of objectionable content.\nView guidelines\nView translations\nHuman Interface Guidelines\nGuidance and UI resources for designing great apps that integrate seamlessly with Apple platforms.\nView guidelines\nView translations\nApp Store Marketing Resources and Identity Guidelines\nGuidance on including App Store badges, photography and video, Apple product images, and more in your marketing communications.\nView guidelines\nView translations\nGuidelines for Using Apple Trademarks and Copyrights\nGuidance on using Apple trademarks, service marks, or images in your marketing and reference materials, websites, products, and packaging.\nView guidelines\nView licensing and trademarks\nApp Store Promo Artwork Guidelines\nGuidance on preparing your promotional artwork if your app is considered for featuring by the App Store.\nView guidelines\nApple Pay Marketing Guidelines\nGuidance on letting your customers know that you support Apple Pay.\nView guidelines\nAcceptable Use Guidelines for Apple Pay on the Web\nGuidance on incorporating Apple Pay into your website.\nView guidelines\nAdd to Apple Wallet Guidelines\nGuidance on including “Add to Apple Wallet” buttons in your apps, web pages, and emails, as well as using the badge on printed materials.\nView guidelines\nSign in with Apple usage guidelines for websites and other platforms\nGuidelines for websites and apps that support Sign in with Apple.\nView guidelines"
+    }
+  ]
+}

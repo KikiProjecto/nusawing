@@ -1,0 +1,26 @@
+{
+  "id": "apple-242",
+  "url": "https://simpleicons.org/?q=apple",
+  "catalog_title": "Simple Icons Apple entry",
+  "category": "icon terms",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://simpleicons.org/?q=apple",
+      "checked_at_utc": "2026-12-22T22:39:47.893115+00:00",
+      "http_status": 200,
+      "final_url": "https://simpleicons.org/?q=apple",
+      "content_type": "text/html; charset=utf-8",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.478,
+      "representation": "HTML text",
+      "title": "Simple IconsSimple Icons",
+      "text_characters": 12,
+      "text_truncated": false,
+      "text": "Simple Icons"
+    }
+  ]
+}

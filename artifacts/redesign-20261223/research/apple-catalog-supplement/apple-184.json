@@ -1,0 +1,42 @@
+{
+  "id": "apple-184",
+  "url": "https://developer.apple.com/documentation/widgetkit/",
+  "catalog_title": "WidgetKit",
+  "category": "official implementation",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://developer.apple.com/documentation/widgetkit/",
+      "checked_at_utc": "2026-12-22T22:39:34.345048+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/documentation/widgetkit/",
+      "content_type": "text/html",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 1.932,
+      "representation": "HTML text",
+      "title": "WidgetKit | Apple Developer Documentation",
+      "text_characters": 41,
+      "text_truncated": false,
+      "text": "WidgetKit | Apple Developer Documentation"
+    },
+    {
+      "access_url": "https://developer.apple.com/tutorials/data/documentation/widgetkit.json",
+      "checked_at_utc": "2026-12-22T22:39:36.277583+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/tutorials/data/documentation/widgetkit.json",
+      "content_type": "application/json",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.929,
+      "representation": "public DocC JSON",
+      "title": "WidgetKit",
+      "text_characters": 6978,
+      "text_truncated": false,
+      "text": "Extend the reach of your app by creating widgets, watch complications, Live Activities, and controls.\nOverview\nUsing WidgetKit, you can make your app’s content available in contexts outside the app and extend its reach by building an ecosystem of glanceable, up-to-date experiences.\nThe ecosystem that WidgetKit enables consists of:\nDevelop glanceable features iteratively\nWidgetKit enables features across iPad, iPhone, the Mac, Apple Watch, and Apple Vision Pro, but only in a way that best fits a person’s device and personal needs. For example, WidgetKit powers widgets on all platforms in various sizes. It also powers Live Activities and controls, features that aren’t available on Apple Vision Pro.\nEven though not every feature that WidgetKit powers is available on every platform or device, widgets, Live Activities, controls, and watch complications share technology and design similarities. This makes it easy to develop features in tandem and to expand usage across contexts.\nUse an iterative approach and start with support for one feature or select sizes of widgets — for example, start with a small widget as described in Creating a widget extension, but plan and design additional sizes and features across platforms from the beginning. Then allow people to view your content in as many contexts as possible.\nFor more information, refer to Developing a WidgetKit strategy.\nUnderstand interactivity and personalization\nThe WidgetKit ecosystem enables people to view your app content in new contexts and offers specific interactions with your app when and where they need it:\nPeople tap a widget, watch complication, or Live Activity to launch the corresponding app or the app’s scene with matching information or functionality. For example, tapping an Emoji Ranger widget or watch complication launches the scene in the app that matches the displayed hero. For more information, refer to Linking to specific app scenes from your widget or Live Activity.\nPeople use buttons and toggles in widgets, controls, and Live Activities to interact with your app without launching it. For example, the large widget of the Emoji Rangers: Supporting Live Activities, interactivity, and animations sample code project includes a button that people tap to give the healing capability of their hero a temporary boost.\nIn addition to offering relevant information and specific interactivity at a glance, people use widgets, watch complications, Live Activities, and controls to personalize their devices:\nPeople configure widgets and watch complications to display details specific to their needs. For example, a widget of the Emoji Rangers: Supporting Live Activities, interactivity, and animations sample code project allows people to configure the hero that appears on the widget.\nPeople arrange widgets and watch complications in the way that works best for them. When they stack widgets and enable Smart Rotate on iPhone or iPad, WidgetKit automatically rotates the most relevant widget to the top, making sure people see the most important details at the right time. On Apple Watch, the Smart Stack displays widgets based on contextual relevance, and people pin a favorite widget to a fixed position in the Smart Stack.\nUpdate content with timelines and push notifications\nWidgets and watch complications use a special mechanism to update their content: You create a timeline of data updates and hand it to WidgetKit. WidgetKit then makes sure the widget or complication updates its content in an energy-efficient way. For more information on timelines, refer to Keeping a widget up to date. Additionally, widgets can receive updates by using the Apple Push Notification service (APNs) and remote push notifications.\nLive Activities don’t use timelines to update their content. Instead, they use ActivityKit and ActivityKit push notifications you send with APNs. For more information, refer to ActivityKit.\nControls don’t use timelines to update their content. Instead, your controls update their content when someone uses them, the app reloads them, or the system receives a remote push notification from APNs.\nCreate a focused, glanceable design\nWidgets, watch complications, Live Activities, and controls are small and require a focused, glanceable design. For design guidance, refer to Human Interface Guidelines > Widgets, Human Interface Guidelines > Complications, Human Interface Guidelines > Live Activities, and Human Interface Guidelines > Controls.\nEssentials\nDeveloping a WidgetKit strategy: Explore features, tasks, related frameworks, and constraints as you make a plan to implement widgets, controls, watch complications, and Live Activities.\nWidgetKit updates: Learn about important changes in WidgetKit.\nCreating a widget extension: Display your app’s content in a convenient, informative widget on various devices.\nBuilding Widgets Using WidgetKit and SwiftUI: Create widgets to show your app’s content on the Home screen, with custom intents for user-customizable settings.\nEmoji Rangers: Supporting Live Activities, interactivity, and animations: Offer Live Activities, controls, animate data updates, and add interactivity to widgets.\nWidgetBundle: A container used to expose multiple widgets from a single widget extension.\nSystem experiences\nWidgets and watch complications: Allow people to personalize their devices, view relevant information, and perform interactions with widgets and watch complications.\nLive Activities: Let people track updates from your app with Live Activities.\nControls: Offer controls that people place in Control Center, on the Lock Screen, and on the Action button to quickly perform an action from your app.\nPresentation\nCreating views for widgets, Live Activities, and watch complications: Implement glanceable views with WidgetKit and SwiftUI.\nSwiftUI views for widgets: Present your app’s content in widgets with SwiftUI views.\nInteractivity\nAdding interactivity to widgets and Live Activities: Include buttons or toggles in a widget or Live Activity to offer app functionality without launching the app.\nAnimating data updates in widgets and Live Activities: Use SwiftUI animations to indicate data updates in your widgets and Live Activities.\nLinking to specific app scenes from your widget or Live Activity: Add deep links to your widgets and Live Activities that enable people to open a specific scene in your app.\nwidgetURL(_:): Sets the URL to open in the containing app when the user clicks the widget.\nAccessibility\nAdding accessible descriptions to widgets and Live Activities: Describe the interface elements of your widgets and Live Activities to help people understand what they represent.\nPreviews and debugging\nPreviewing widgets and Live Activities in Xcode: Use Xcode previews to iteratively develop, fine-tune, and troubleshoot widgets and Live Activities.\nWidgetPreviewContext: A specification for the context of a widget preview.\nPreview macros: Use Swift macros to create widget previews in Xcode."
+    }
+  ]
+}

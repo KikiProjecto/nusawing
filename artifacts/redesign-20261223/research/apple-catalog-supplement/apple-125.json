@@ -1,0 +1,42 @@
+{
+  "id": "apple-125",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/pop-up-buttons",
+  "catalog_title": "Pop-up buttons",
+  "category": "Apple HIG / component detail",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://developer.apple.com/design/human-interface-guidelines/pop-up-buttons",
+      "checked_at_utc": "2026-12-22T22:39:17.960725+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/design/human-interface-guidelines/pop-up-buttons",
+      "content_type": "text/html",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 1.701,
+      "representation": "HTML text",
+      "title": "Pop-up buttons | Apple Developer Documentation",
+      "text_characters": 46,
+      "text_truncated": false,
+      "text": "Pop-up buttons | Apple Developer Documentation"
+    },
+    {
+      "access_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/pop-up-buttons.json",
+      "checked_at_utc": "2026-12-22T22:39:19.661507+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/pop-up-buttons.json",
+      "content_type": "application/json",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.953,
+      "representation": "public DocC JSON",
+      "title": "Pop-up buttons",
+      "text_characters": 2387,
+      "text_truncated": false,
+      "text": "A pop-up button displays a menu of mutually exclusive options.\nAfter people choose an item from a pop-up button’s menu, the menu closes, and the button can update its content to indicate the current selection.\nBest practices\nUse a pop-up button to present a flat list of mutually exclusive options or states. A pop-up button helps people make a choice that affects their content or the surrounding view. Use a pull-down button instead if you need to:\nOffer a list of actions\nLet people select multiple items\nInclude a submenu\nProvide a useful default selection. A pop-up button can update its content to identify the current selection, but if people haven’t made a selection yet, it shows the default item you specify. When possible, make the default selection an item that most people are likely to want.\nGive people a way to predict a pop-up button’s options without opening it. For example, you can use an introductory label or a button label that describes the button’s effect, giving context to the options.\nConsider using a pop-up button when space is limited and you don’t need to display all options all the time. Pop-up buttons are a space-efficient way to present a wide array of choices.\nIf necessary, include a Custom option in a pop-up button’s menu to provide additional items that are useful in some situations. Offering a Custom option can help you avoid cluttering the interface with items or controls that people need only occasionally. You can also display explanatory text below the list to help people understand how the options work.\nPlatform considerations\nNo additional considerations for iOS, macOS, or visionOS. Not supported in tvOS or watchOS.\niPadOS\nWithin a popover or modal view, consider using a pop-up button instead of a disclosure indicator to present multiple options for a list item. For example, people can quickly choose an option from the pop-up button’s menu without navigating to a detail view. Consider using a pop-up button in this scenario when you have a fairly small, well-defined set of options that work well in a menu.\nResources\nRelated\nPull-down buttons\nButtons\nMenus\nDeveloper documentation\nMenuPickerStyle — SwiftUI\nchangesSelectionAsPrimaryAction — UIKit\nNSPopUpButton — AppKit\nChange log\nDate\nChanges\nOctober 24, 2023\nAdded artwork.\nSeptember 14, 2022\nAdded a guideline on using a pop-up button in a popover or modal view in iPadOS."
+    }
+  ]
+}

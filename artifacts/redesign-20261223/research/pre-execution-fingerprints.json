@@ -1,0 +1,21 @@
+{
+  "checkedAt": "2026-12-23T03:34:03.102409+07:00",
+  "checks": {
+    "index.html": true,
+    "redesign.css": true,
+    "project.js": true,
+    "assets/locale.js": true,
+    "assets/nusawing-mark.svg": true,
+    "assets/nusawing-mark-badge.svg": true,
+    "assets/nusawing-mark-ink.svg": true,
+    "assets/nusawing-mark-inverse.svg": true,
+    "scripts/build.mjs": true,
+    "package.json": true,
+    "package-lock.json": true,
+    "tailwind.config.cjs": true,
+    "NusaWing.figcraft": true,
+    "tests/fixtures/atlas-tokens.json": true
+  },
+  "allMatch": true,
+  "scope": "Research phase: production/native fingerprints must remain unchanged before execution."
+}

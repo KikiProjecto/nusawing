@@ -1,0 +1,42 @@
+{
+  "id": "apple-148",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/sliders",
+  "catalog_title": "Sliders",
+  "category": "Apple HIG / component detail",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://developer.apple.com/design/human-interface-guidelines/sliders",
+      "checked_at_utc": "2026-12-22T22:39:24.192892+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/design/human-interface-guidelines/sliders",
+      "content_type": "text/html",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 3.911,
+      "representation": "HTML text",
+      "title": "Sliders | Apple Developer Documentation",
+      "text_characters": 39,
+      "text_truncated": false,
+      "text": "Sliders | Apple Developer Documentation"
+    },
+    {
+      "access_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/sliders.json",
+      "checked_at_utc": "2026-12-22T22:39:28.103546+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/sliders.json",
+      "content_type": "application/json",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.905,
+      "representation": "public DocC JSON",
+      "title": "Sliders",
+      "text_characters": 4832,
+      "text_truncated": false,
+      "text": "A slider is a horizontal track with a control, called a thumb, that people can adjust between a minimum and maximum value.\nAs a slider’s value changes, the portion of track between the minimum value and the thumb fills with color. A slider can optionally display left and right icons that illustrate the meaning of the minimum and maximum values.\nBest practices\nCustomize a slider’s appearance if it adds value. You can adjust a slider’s appearance — including track color, thumb image and tint color, and left and right icons — to blend with your app’s design and communicate intent. A slider that adjusts image size, for example, could show a small image icon on the left and a large image icon on the right.\nUse familiar slider directions. People expect the minimum and maximum sides of sliders to be consistent in all apps, with minimum values on the leading side and maximum values on the trailing side (for horizontal sliders) and minimum values at the bottom and maximum values at the top (for vertical sliders). For example, people expect to be able to move a horizontal slider that represents a percentage from 0 percent on the leading side to 100 percent on the trailing side.\nConsider supplementing a slider with a corresponding text field and stepper. Especially when a slider represents a wide range of values, people may appreciate seeing the exact slider value and having the ability to enter a specific value in a text field. Adding a stepper provides a convenient way for people to increment in whole values. For related guidance, see Text fields and Steppers.\nPlatform considerations\nNot supported in tvOS.\niOS, iPadOS\nDon’t use a slider to adjust audio volume. If you need to provide volume control in your app, use a volume view, which is customizable and includes a volume-level slider and a control for changing the active audio output device. For guidance, see Playing audio.\nmacOS\nSliders in macOS can also include tick marks, making it easier for people to pinpoint a specific value within the range.\nIn a linear slider either with or without tick marks, the thumb is a narrow lozenge shape, and the portion of track between the minimum value and the thumb is filled with color. A linear slider often includes supplementary icons that illustrate the meaning of the minimum and maximum values.\nIn a circular slider, the thumb appears as a small circle. Tick marks, when present, appear as evenly spaced dots around the circumference of the slider.\nConsider giving live feedback as the value of a slider changes. Live feedback shows people results in real time. For example, your Dock icons are dynamically scaled when adjusting the Size slider in Dock settings.\nChoose a slider style that matches peoples’ expectations. A horizontal slider is ideal when moving between a fixed starting and ending point. For example, a graphics app might offer a horizontal slider for setting the opacity level of an object between 0 and 100 percent. Use circular sliders when values repeat or continue indefinitely. For example, a graphics app might use a circular slider to adjust the rotation of an object between 0 and 360 degrees. An animation app might use a circular slider to adjust how many times an object spins when animated — four complete rotations equals four spins, or 1440 degrees of rotation.\nConsider using a label to introduce a slider. Labels generally use sentence-style capitalization and end with a colon. For guidance, see Labels.\nUse tick marks to increase clarity and accuracy. Tick marks help people understand the scale of measurements and make it easier to locate specific values.\nConsider adding labels to tick marks for even greater clarity. Labels can be numbers or words, depending on the slider’s values. It’s unnecessary to label every tick mark unless doing so is needed to reduce confusion. In many cases, labeling only the minimum and maximum values is sufficient. When the values of the slider are nonlinear, like in the Energy Saver settings pane, periodic labels provide context. It’s also a good idea to provide a tooltip that displays the value of the thumb when people hold their pointer over it.\nvisionOS\nPrefer horizontal sliders. It’s generally easier for people to gesture from side to side than up and down.\nwatchOS\nA slider is a horizontal track — appearing as a set of discrete steps or as a continuous bar — that represents a finite range of values. People can tap buttons on the sides of the slider to increase or decrease its value by a predefined amount.\nIf necessary, create custom glyphs to communicate what the slider does. The system displays plus and minus signs by default.\nResources\nRelated\nSteppers\nPickers\nDeveloper documentation\nSlider — SwiftUI\nUISlider — UIKit\nNSSlider — AppKit\nChange log\nDate\nChanges\nJune 21, 2023\nUpdated to include guidance for visionOS."
+    }
+  ]
+}

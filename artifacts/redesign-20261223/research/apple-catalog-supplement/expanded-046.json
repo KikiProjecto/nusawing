@@ -1,0 +1,26 @@
+{
+  "id": "expanded-046",
+  "url": "https://www.createwithswift.com/",
+  "catalog_title": "Create with Swift - Anything is possible.",
+  "category": "developer reference",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://www.createwithswift.com/",
+      "checked_at_utc": "2026-12-22T22:39:54.943163+00:00",
+      "http_status": 200,
+      "final_url": "https://www.createwithswift.com/",
+      "content_type": "text/html; charset=utf-8",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.579,
+      "representation": "HTML text",
+      "title": "Create with Swift - Anything is possible.",
+      "text_characters": 4099,
+      "text_truncated": false,
+      "text": "Latest article • Machine Learning\nCreate with Swift at Let's Vision 2026\nThis article will get you started with material created for our session presented at Let's Vision 2026.\nTiago Gomes Pereira\nApr 3, 2026 • 3 min read\nFeatured • StoreKit\nImplementing subscriptions In-App Purchases with StoreKit 2\nLearn how to start selling subscriptions In-App Purchases in your SwiftUI app.\nJan Armbrust\nDec 16, 2025 • 8 min read\nFeatured • Creative Coding\nCreative Coding: Randomness and Noise\nUnderstand how to introduce noise in your algorithms to create smooth variations that change across time and space.\nAntonella Giugliano\nNov 6, 2025 • 10 min read\nFeatured • SwiftUI\nEnhancing the tab bar with a bottom accessory\nLearn how to add a custom bottom accessory above the tab bar using the bottom accessory modifier.\nAntonella Giugliano\nSep 2, 2025 • 3 min read\nFeatured • Foundation Models\nExploring the Foundation Models framework\nExplore the different pieces of the Foundation Models framework which allows access to Apple's on-device models.\nLuca Palmese\nAug 7, 2025 • 11 min read\nLatest · Machine Learning\nCreate with Swift at Let's Vision 2026\nFeatured · StoreKit\nImplementing subscriptions In-App Purchases with StoreKit 2\nFeatured · Creative Coding\nCreative Coding: Randomness and Noise\nFeatured · SwiftUI\nEnhancing the tab bar with a bottom accessory\nFeatured · Foundation Models\nExploring the Foundation Models framework\nCollections\nMake it Accessible\nCreating applications that are truly for everyone\nMake it Spatial\nBuilding limitless experiences\nMake it Intelligent\nDesigning apps that learn and adapt\nWeekly Newsletter\nWhat’s brewing in the Swift community, every Friday.\nRead the latest issue →\nYour email\nSubscribe\nSending…\nSomething went wrong. Please try again.\nEmail sent! Check your inbox to complete your signup.\nFree. Join 3,200+ developers. No spam.\nLatest articles\nAll\nSwiftUI\nApp Design\nStoreKit\nSpatial Computing\nMapKit\nMetal\nApp Design\nSmall Choices, Big Impact: The Environmental Cost of Mobile Design Decisions\nMar 13, 2026 • 7 min read\nMapKit\nCreating overlays on a map in a SwiftUI app in iOS 26\nMar 6, 2026 • 2 min read\nMetal\nCustom Parameters and Animation with Metal Shaders\nFeb 24, 2026 • 6 min read\nMapKit\nCreating Maps in SwiftUI apps with MapKit\nFeb 20, 2026 • 3 min read\nMetal\nTaking First Steps into Metal Shaders\nFeb 12, 2026 • 8 min read\nSwift\nCall for Application at the Apple Developer Academy 2026\nFeb 6, 2026 • 2 min read\nApp Design\nBeyond the Human: Designing with Non-Human Personas in Mobile Apps\nFeb 3, 2026 • 6 min read\nSpatial Computing\nSolid Interfaces for visionOS: Widgets and Cognitive Space in Spatial Computing\nJan 30, 2026 • 26 min read\nApp Design\nBranding with AI: Superpowers for Indie Creators\nJan 29, 2026 • 8 min read\nApp Intents\nSharing content among apps using AppEntity and Transferable protocol\nJan 27, 2026 • 7 min read\nSpatial Computing\nK.I.T.E. UX: The First Spatial Ergonomics Benchmark for XR\nJan 23, 2026 • 10 min read\nSwiftUI\nManaging simultaneous, in sequence and exclusive gestures\nJan 22, 2026 • 3 min read\nStoreKit\nProviding access to premium features with StoreKit 2\nJan 20, 2026 • 13 min read\nSwiftUI\nCrafting document-based apps in SwiftUI\nJan 16, 2026 • 6 min read\nEventKit\nCreating reminder lists with EventKit from your app\nJan 13, 2026 • 5 min read\nSwiftUI\nUnderstanding gesture hierarchy\nJan 9, 2026 • 2 min read\nSwiftUI\nUnderstanding Spring Animations in SwiftUI\nJan 8, 2026 • 4 min read\nContacts\nContact Management: Working with the Contact Picker View Controller\nDec 19, 2025 • 3 min read\nStoreKit\nImplementing Consumable In-App Purchases with StoreKit 2\nDec 18, 2025 • 8 min read\nStoreKit\nImplementing subscriptions In-App Purchases with StoreKit 2\nDec 16, 2025 • 8 min read\nSwiftUI\nUnderstanding scenes for your macOS app\nDec 12, 2025 • 3 min read\nApp Design\nThe power of ethics in mobile design\nDec 11, 2025 • 7 min read\nUX Design\nDesigning with people: Creating applications for reality\nDec 9, 2025 • 6 min read\nContacts\nCreating Contacts with SwiftUI\nDec 5, 2025 • 2 min read\nOlder articles →\nLoad more articles"
+    }
+  ]
+}

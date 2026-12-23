@@ -1,0 +1,1095 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "file": "NusaWing.figcraft",
+    "stagedFile": ".figcraft-mcp-output/cinematic/11-liquid-glass-menus.figcraft",
+    "sha256": "d1c658fab3871f49e4c770bf36f24fa4b7273c8f9a72ab68a5c8996cd98cf2f9",
+    "documentMember": "document.json",
+    "documentSha256": "98e78ef5c08764549986e25c4041bc177915ce3308dc440cf90865f361f18a9d"
+  },
+  "archive": {
+    "members": [
+      {
+        "name": "document.json",
+        "size": 16655553,
+        "sha256": "98e78ef5c08764549986e25c4041bc177915ce3308dc440cf90865f361f18a9d"
+      },
+      {
+        "name": "images/0618b5a8e33d15b5c8191d77ece3a3e5d0c933eb23319a59844a365225dc070a",
+        "size": 104919,
+        "sha256": "0618b5a8e33d15b5c8191d77ece3a3e5d0c933eb23319a59844a365225dc070a"
+      },
+      {
+        "name": "images/0f2c1ece2415782121488dfffb04a4bae09f3fd362cee91fdefc3fdeccd7bd18",
+        "size": 215083,
+        "sha256": "0f2c1ece2415782121488dfffb04a4bae09f3fd362cee91fdefc3fdeccd7bd18"
+      },
+      {
+        "name": "images/22a72eb39212287e24f2330efc97675c4143d99d476605d9f2713525b7a7289e",
+        "size": 103913,
+        "sha256": "22a72eb39212287e24f2330efc97675c4143d99d476605d9f2713525b7a7289e"
+      },
+      {
+        "name": "images/26615590b32704fc6f52798c5ec0b9d1bc65b93724d89aba451f065df011b8f5",
+        "size": 128549,
+        "sha256": "26615590b32704fc6f52798c5ec0b9d1bc65b93724d89aba451f065df011b8f5"
+      },
+      {
+        "name": "images/28f2d3b1a269522b446f69224a1da6a7c13c23d9a0162103c27cd2ea09f51d6b",
+        "size": 168304,
+        "sha256": "28f2d3b1a269522b446f69224a1da6a7c13c23d9a0162103c27cd2ea09f51d6b"
+      },
+      {
+        "name": "images/2b88d2efc84d2565a4a391a8b2ab094d6eb2cb88674718ddd9af81227c712f12",
+        "size": 96082,
+        "sha256": "2b88d2efc84d2565a4a391a8b2ab094d6eb2cb88674718ddd9af81227c712f12"
+      },
+      {
+        "name": "images/2ee49caad401b00826897cf7db7accda4460993f838dfcf7469dea3882b44ac4",
+        "size": 129469,
+        "sha256": "2ee49caad401b00826897cf7db7accda4460993f838dfcf7469dea3882b44ac4"
+      },
+      {
+        "name": "images/46de3bcd8eadc01b67766c1d8ef9d0f55952d490d448431c5f44dc573e3d9ef0",
+        "size": 791567,
+        "sha256": "46de3bcd8eadc01b67766c1d8ef9d0f55952d490d448431c5f44dc573e3d9ef0"
+      },
+      {
+        "name": "images/4c7835a5504d16d481ac25b21d126125b6f5c0cda093fe59f30a75327e4b1b35",
+        "size": 624494,
+        "sha256": "4c7835a5504d16d481ac25b21d126125b6f5c0cda093fe59f30a75327e4b1b35"
+      },
+      {
+        "name": "images/8e230bdad059a28523620b8fdf96a8866322d4dfbd19af560fb48666d70ed443",
+        "size": 957120,
+        "sha256": "8e230bdad059a28523620b8fdf96a8866322d4dfbd19af560fb48666d70ed443"
+      },
+      {
+        "name": "images/b7be92ff7cb5bc19f8921d322bcdf2f76d75da16233dc2a16961a0dfb2203515",
+        "size": 148254,
+        "sha256": "b7be92ff7cb5bc19f8921d322bcdf2f76d75da16233dc2a16961a0dfb2203515"
+      },
+      {
+        "name": "images/bae05c4836056339875f5adf6d53e3cd456203797de1f665354603c44f3d4186",
+        "size": 140887,
+        "sha256": "bae05c4836056339875f5adf6d53e3cd456203797de1f665354603c44f3d4186"
+      },
+      {
+        "name": "images/dbbbbb7ea7806024576a9e4b2bd620b7baaeab7edb37ec3398da49350dd894fd",
+        "size": 95716,
+        "sha256": "dbbbbb7ea7806024576a9e4b2bd620b7baaeab7edb37ec3398da49350dd894fd"
+      },
+      {
+        "name": "thumbnail.png",
+        "size": 12885,
+        "sha256": "da0c1f69df34f24d5cff65aa80be513d8ff5cde99cd20623233645fffd14669f"
+      }
+    ]
+  },
+  "document": {
+    "format": "figcraft",
+    "version": 1,
+    "name": "11-liquid-glass-menus",
+    "pageCount": 13,
+    "nodeCount": 26334
+  },
+  "collections": [
+    {
+      "id": "VariableCollectionId:1",
+      "name": "Color",
+      "modes": [
+        {
+          "id": "VariableCollectionId:1/mode1",
+          "name": "Mode 1"
+        }
+      ],
+      "variables": [
+        {
+          "id": "VariableID:1",
+          "name": "canvas",
+          "collection": "VariableCollectionId:1",
+          "resolvedType": "color",
+          "values": {
+            "VariableCollectionId:1/mode1": {
+              "type": "color",
+              "value": {
+                "r": 0.9137255,
+                "g": 0.8901961,
+                "b": 0.84313726,
+                "a": 1.0
+              }
+            }
+          },
+          "resolvedColors": {
+            "VariableCollectionId:1/mode1": {
+              "rgba": [
+                0.9137255,
+                0.8901961,
+                0.84313726,
+                1.0
+              ],
+              "hex": "#E9E3D7FF"
+            }
+          }
+        },
+        {
+          "id": "VariableID:2",
+          "name": "surface",
+          "collection": "VariableCollectionId:1",
+          "resolvedType": "color",
+          "values": {
+            "VariableCollectionId:1/mode1": {
+              "type": "color",
+              "value": {
+                "r": 1.0,
+                "g": 0.9882353,
+                "b": 0.9607843,
+                "a": 1.0
+              }
+            }
+          },
+          "resolvedColors": {
+            "VariableCollectionId:1/mode1": {
+              "rgba": [
+                1.0,
+                0.9882353,
+                0.9607843,
+                1.0
+              ],
+              "hex": "#FFFCF5FF"
+            }
+          }
+        },
+        {
+          "id": "VariableID:3",
+          "name": "panel",
+          "collection": "VariableCollectionId:1",
+          "resolvedType": "color",
+          "values": {
+            "VariableCollectionId:1/mode1": {
+              "type": "color",
+              "value": {
+                "r": 1.0,
+                "g": 0.9882353,
+                "b": 0.9607843,
+                "a": 1.0
+              }
+            }
+          },
+          "resolvedColors": {
+            "VariableCollectionId:1/mode1": {
+              "rgba": [
+                1.0,
+                0.9882353,
+                0.9607843,
+                1.0
+              ],
+              "hex": "#FFFCF5FF"
+            }
+          }
+        },
+        {
+          "id": "VariableID:4",
+          "name": "soft",
+          "collection": "VariableCollectionId:1",
+          "resolvedType": "color",
+          "values": {
+            "VariableCollectionId:1/mode1": {
+              "type": "color",
+              "value": {
+                "r": 0.8666667,
+                "g": 0.8901961,
+                "b": 0.8392157,
+                "a": 1.0
+              }
+            }
+          },
+          "resolvedColors": {
+            "VariableCollectionId:1/mode1": {
+              "rgba": [
+                0.8666667,
+                0.8901961,
+                0.8392157,
+                1.0
+              ],
+              "hex": "#DDE3D6FF"
+            }
+          }
+        },
+        {
+          "id": "VariableID:5",
+          "name": "accent",
+          "collection": "VariableCollectionId:1",
+          "resolvedType": "color",
+          "values": {
+            "VariableCollectionId:1/mode1": {
+              "type": "color",
+              "value": {
+                "r": 0.6862745,
+                "g": 0.20784314,
+                "b": 0.16862746,
+                "a": 1.0
+              }
+            }
+          },
+          "resolvedColors": {
+            "VariableCollectionId:1/mode1": {
+              "rgba": [
+                0.6862745,
+                0.20784314,
+                0.16862746,
+                1.0
+              ],
+              "hex": "#AF352BFF"
+            }
+          }
+        },
+        {
+          "id": "VariableID:6",
+          "name": "accent-hover",
+          "collection": "VariableCollectionId:1",
+          "resolvedType": "color",
+          "values": {
+            "VariableCollectionId:1/mode1": {
+              "type": "color",
+              "value": {
+                "r": 0.57254905,
+                "g": 0.16862746,
+                "b": 0.14117648,
+                "a": 1.0
+              }
+            }
+          },
+          "resolvedColors": {
+            "VariableCollectionId:1/mode1": {
+              "rgba": [
+                0.57254905,
+                0.16862746,
+                0.14117648,
+                1.0
+              ],
+              "hex": "#922B24FF"
+            }
+          }
+        },
+        {
+          "id": "VariableID:7",
+          "name": "accent-pressed",
+          "collection": "VariableCollectionId:1",
+          "resolvedType": "color",
+          "values": {
+            "VariableCollectionId:1/mode1": {
+              "type": "color",
+              "value": {
+                "r": 0.4627451,
+                "g": 0.14509805,
+                "b": 0.12156863,
+                "a": 1.0
+              }
+            }
+          },
+          "resolvedColors": {
+            "VariableCollectionId:1/mode1": {
+              "rgba": [
+                0.4627451,
+                0.14509805,
+                0.12156863,
+                1.0
+              ],
+              "hex": "#76251FFF"
+            }
+          }
+        },
+        {
+          "id": "VariableID:8",
+          "name": "text",
+          "collection": "VariableCollectionId:1",
+          "resolvedType": "color",
+          "values": {
+            "VariableCollectionId:1/mode1": {
+              "type": "color",
+              "value": {
+                "r": 0.14117648,
+                "g": 0.20784314,
+                "b": 0.18039216,
+                "a": 1.0
+              }
+            }
+          },
+          "resolvedColors": {
+            "VariableCollectionId:1/mode1": {
+              "rgba": [
+                0.14117648,
+                0.20784314,
+                0.18039216,
+                1.0
+              ],
+              "hex": "#24352EFF"
+            }
+          }
+        },
+        {
+          "id": "VariableID:9",
+          "name": "muted",
+          "collection": "VariableCollectionId:1",
+          "resolvedType": "color",
+          "values": {
+            "VariableCollectionId:1/mode1": {
+              "type": "color",
+              "value": {
+                "r": 0.33333334,
+                "g": 0.37254903,
+                "b": 0.31764707,
+                "a": 1.0
+              }
+            }
+          },
+          "resolvedColors": {
+            "VariableCollectionId:1/mode1": {
+              "rgba": [
+                0.33333334,
+                0.37254903,
+                0.31764707,
+                1.0
+              ],
+              "hex": "#555F51FF"
+            }
+          }
+        },
+        {
+          "id": "VariableID:10",
+          "name": "border",
+          "collection": "VariableCollectionId:1",
+          "resolvedType": "color",
+          "values": {
+            "VariableCollectionId:1/mode1": {
+              "type": "color",
+              "value": {
+                "r": 0.4509804,
+                "g": 0.49019608,
+                "b": 0.42352942,
+                "a": 1.0
+              }
+            }
+          },
+          "resolvedColors": {
+            "VariableCollectionId:1/mode1": {
+              "rgba": [
+                0.4509804,
+                0.49019608,
+                0.42352942,
+                1.0
+              ],
+              "hex": "#737D6CFF"
+            }
+          }
+        },
+        {
+          "id": "VariableID:11",
+          "name": "success",
+          "collection": "VariableCollectionId:1",
+          "resolvedType": "color",
+          "values": {
+            "VariableCollectionId:1/mode1": {
+              "type": "color",
+              "value": {
+                "r": 0.20784314,
+                "g": 0.38431373,
+                "b": 0.2784314,
+                "a": 1.0
+              }
+            }
+          },
+          "resolvedColors": {
+            "VariableCollectionId:1/mode1": {
+              "rgba": [
+                0.20784314,
+                0.38431373,
+                0.2784314,
+                1.0
+              ],
+              "hex": "#356247FF"
+            }
+          }
+        },
+        {
+          "id": "VariableID:12",
+          "name": "danger",
+          "collection": "VariableCollectionId:1",
+          "resolvedType": "color",
+          "values": {
+            "VariableCollectionId:1/mode1": {
+              "type": "color",
+              "value": {
+                "r": 0.654902,
+                "g": 0.21568628,
+                "b": 0.21176471,
+                "a": 1.0
+              }
+            }
+          },
+          "resolvedColors": {
+            "VariableCollectionId:1/mode1": {
+              "rgba": [
+                0.654902,
+                0.21568628,
+                0.21176471,
+                1.0
+              ],
+              "hex": "#A73736FF"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "VariableCollectionId:2",
+      "name": "Space",
+      "modes": [
+        {
+          "id": "VariableCollectionId:2/mode1",
+          "name": "Mode 1"
+        }
+      ],
+      "variables": [
+        {
+          "id": "VariableID:13",
+          "name": "space/4",
+          "collection": "VariableCollectionId:2",
+          "resolvedType": "number",
+          "values": {
+            "VariableCollectionId:2/mode1": {
+              "type": "number",
+              "value": 4.0
+            }
+          }
+        },
+        {
+          "id": "VariableID:14",
+          "name": "space/8",
+          "collection": "VariableCollectionId:2",
+          "resolvedType": "number",
+          "values": {
+            "VariableCollectionId:2/mode1": {
+              "type": "number",
+              "value": 8.0
+            }
+          }
+        },
+        {
+          "id": "VariableID:15",
+          "name": "space/12",
+          "collection": "VariableCollectionId:2",
+          "resolvedType": "number",
+          "values": {
+            "VariableCollectionId:2/mode1": {
+              "type": "number",
+              "value": 12.0
+            }
+          }
+        },
+        {
+          "id": "VariableID:16",
+          "name": "space/16",
+          "collection": "VariableCollectionId:2",
+          "resolvedType": "number",
+          "values": {
+            "VariableCollectionId:2/mode1": {
+              "type": "number",
+              "value": 16.0
+            }
+          }
+        },
+        {
+          "id": "VariableID:17",
+          "name": "space/24",
+          "collection": "VariableCollectionId:2",
+          "resolvedType": "number",
+          "values": {
+            "VariableCollectionId:2/mode1": {
+              "type": "number",
+              "value": 24.0
+            }
+          }
+        },
+        {
+          "id": "VariableID:18",
+          "name": "space/32",
+          "collection": "VariableCollectionId:2",
+          "resolvedType": "number",
+          "values": {
+            "VariableCollectionId:2/mode1": {
+              "type": "number",
+              "value": 32.0
+            }
+          }
+        },
+        {
+          "id": "VariableID:19",
+          "name": "space/48",
+          "collection": "VariableCollectionId:2",
+          "resolvedType": "number",
+          "values": {
+            "VariableCollectionId:2/mode1": {
+              "type": "number",
+              "value": 48.0
+            }
+          }
+        },
+        {
+          "id": "VariableID:20",
+          "name": "space/64",
+          "collection": "VariableCollectionId:2",
+          "resolvedType": "number",
+          "values": {
+            "VariableCollectionId:2/mode1": {
+              "type": "number",
+              "value": 64.0
+            }
+          }
+        },
+        {
+          "id": "VariableID:21",
+          "name": "space/96",
+          "collection": "VariableCollectionId:2",
+          "resolvedType": "number",
+          "values": {
+            "VariableCollectionId:2/mode1": {
+              "type": "number",
+              "value": 96.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "VariableCollectionId:3",
+      "name": "Motion",
+      "modes": [
+        {
+          "id": "VariableCollectionId:3/mode1",
+          "name": "Mode 1"
+        }
+      ],
+      "variables": [
+        {
+          "id": "VariableID:22",
+          "name": "motion/navigation-ms",
+          "collection": "VariableCollectionId:3",
+          "resolvedType": "number",
+          "values": {
+            "VariableCollectionId:3/mode1": {
+              "type": "number",
+              "value": 240.0
+            }
+          }
+        },
+        {
+          "id": "VariableID:23",
+          "name": "motion/plane-horizontal-desktop",
+          "collection": "VariableCollectionId:3",
+          "resolvedType": "number",
+          "values": {
+            "VariableCollectionId:3/mode1": {
+              "type": "number",
+              "value": 180.0
+            }
+          }
+        },
+        {
+          "id": "VariableID:24",
+          "name": "motion/plane-horizontal-mobile",
+          "collection": "VariableCollectionId:3",
+          "resolvedType": "number",
+          "values": {
+            "VariableCollectionId:3/mode1": {
+              "type": "number",
+              "value": 64.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "VariableCollectionId:4",
+      "name": "Cinematic / Color",
+      "modes": [
+        {
+          "id": "VariableCollectionId:4/mode1",
+          "name": "Mode 1"
+        }
+      ],
+      "variables": [
+        {
+          "id": "VariableID:25",
+          "name": "cinema/canvas",
+          "collection": "VariableCollectionId:4",
+          "resolvedType": "color",
+          "values": {
+            "VariableCollectionId:4/mode1": {
+              "type": "color",
+              "value": {
+                "r": 1.0,
+                "g": 0.9882353,
+                "b": 0.9647059,
+                "a": 1.0
+              }
+            }
+          },
+          "resolvedColors": {
+            "VariableCollectionId:4/mode1": {
+              "rgba": [
+                1.0,
+                0.9882353,
+                0.9647059,
+                1.0
+              ],
+              "hex": "#FFFCF6FF"
+            }
+          }
+        },
+        {
+          "id": "VariableID:26",
+          "name": "cinema/surface",
+          "collection": "VariableCollectionId:4",
+          "resolvedType": "color",
+          "values": {
+            "VariableCollectionId:4/mode1": {
+              "type": "color",
+              "value": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              }
+            }
+          },
+          "resolvedColors": {
+            "VariableCollectionId:4/mode1": {
+              "rgba": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "hex": "#FFFFFFFF"
+            }
+          }
+        },
+        {
+          "id": "VariableID:27",
+          "name": "cinema/ink",
+          "collection": "VariableCollectionId:4",
+          "resolvedType": "color",
+          "values": {
+            "VariableCollectionId:4/mode1": {
+              "type": "color",
+              "value": {
+                "r": 0.1254902,
+                "g": 0.16470589,
+                "b": 0.14901961,
+                "a": 1.0
+              }
+            }
+          },
+          "resolvedColors": {
+            "VariableCollectionId:4/mode1": {
+              "rgba": [
+                0.1254902,
+                0.16470589,
+                0.14901961,
+                1.0
+              ],
+              "hex": "#202A26FF"
+            }
+          }
+        },
+        {
+          "id": "VariableID:28",
+          "name": "cinema/muted",
+          "collection": "VariableCollectionId:4",
+          "resolvedType": "color",
+          "values": {
+            "VariableCollectionId:4/mode1": {
+              "type": "color",
+              "value": {
+                "r": 0.35686275,
+                "g": 0.38431373,
+                "b": 0.35686275,
+                "a": 1.0
+              }
+            }
+          },
+          "resolvedColors": {
+            "VariableCollectionId:4/mode1": {
+              "rgba": [
+                0.35686275,
+                0.38431373,
+                0.35686275,
+                1.0
+              ],
+              "hex": "#5B625BFF"
+            }
+          }
+        },
+        {
+          "id": "VariableID:29",
+          "name": "cinema/border",
+          "collection": "VariableCollectionId:4",
+          "resolvedType": "color",
+          "values": {
+            "VariableCollectionId:4/mode1": {
+              "type": "color",
+              "value": {
+                "r": 0.49019608,
+                "g": 0.50980395,
+                "b": 0.47058824,
+                "a": 1.0
+              }
+            }
+          },
+          "resolvedColors": {
+            "VariableCollectionId:4/mode1": {
+              "rgba": [
+                0.49019608,
+                0.50980395,
+                0.47058824,
+                1.0
+              ],
+              "hex": "#7D8278FF"
+            }
+          }
+        },
+        {
+          "id": "VariableID:30",
+          "name": "cinema/accent",
+          "collection": "VariableCollectionId:4",
+          "resolvedType": "color",
+          "values": {
+            "VariableCollectionId:4/mode1": {
+              "type": "color",
+              "value": {
+                "r": 0.6784314,
+                "g": 0.23529412,
+                "b": 0.16862746,
+                "a": 1.0
+              }
+            }
+          },
+          "resolvedColors": {
+            "VariableCollectionId:4/mode1": {
+              "rgba": [
+                0.6784314,
+                0.23529412,
+                0.16862746,
+                1.0
+              ],
+              "hex": "#AD3C2BFF"
+            }
+          }
+        },
+        {
+          "id": "VariableID:31",
+          "name": "cinema/accent-hover",
+          "collection": "VariableCollectionId:4",
+          "resolvedType": "color",
+          "values": {
+            "VariableCollectionId:4/mode1": {
+              "type": "color",
+              "value": {
+                "r": 0.5529412,
+                "g": 0.18039216,
+                "b": 0.1254902,
+                "a": 1.0
+              }
+            }
+          },
+          "resolvedColors": {
+            "VariableCollectionId:4/mode1": {
+              "rgba": [
+                0.5529412,
+                0.18039216,
+                0.1254902,
+                1.0
+              ],
+              "hex": "#8D2E20FF"
+            }
+          }
+        },
+        {
+          "id": "VariableID:32",
+          "name": "cinema/on-image",
+          "collection": "VariableCollectionId:4",
+          "resolvedType": "color",
+          "values": {
+            "VariableCollectionId:4/mode1": {
+              "type": "color",
+              "value": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              }
+            }
+          },
+          "resolvedColors": {
+            "VariableCollectionId:4/mode1": {
+              "rgba": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "hex": "#FFFFFFFF"
+            }
+          }
+        },
+        {
+          "id": "VariableID:33",
+          "name": "cinema/soft",
+          "collection": "VariableCollectionId:4",
+          "resolvedType": "color",
+          "values": {
+            "VariableCollectionId:4/mode1": {
+              "type": "color",
+              "value": {
+                "r": 0.90588236,
+                "g": 0.9098039,
+                "b": 0.8627451,
+                "a": 1.0
+              }
+            }
+          },
+          "resolvedColors": {
+            "VariableCollectionId:4/mode1": {
+              "rgba": [
+                0.90588236,
+                0.9098039,
+                0.8627451,
+                1.0
+              ],
+              "hex": "#E7E8DCFF"
+            }
+          }
+        },
+        {
+          "id": "VariableID:34",
+          "name": "cinema/scene",
+          "collection": "VariableCollectionId:4",
+          "resolvedType": "color",
+          "values": {
+            "VariableCollectionId:4/mode1": {
+              "type": "color",
+              "value": {
+                "r": 0.13725491,
+                "g": 0.21568628,
+                "b": 0.18431373,
+                "a": 1.0
+              }
+            }
+          },
+          "resolvedColors": {
+            "VariableCollectionId:4/mode1": {
+              "rgba": [
+                0.13725491,
+                0.21568628,
+                0.18431373,
+                1.0
+              ],
+              "hex": "#23372FFF"
+            }
+          }
+        },
+        {
+          "id": "VariableID:35",
+          "name": "cinema/panel",
+          "collection": "VariableCollectionId:4",
+          "resolvedType": "color",
+          "values": {
+            "VariableCollectionId:4/mode1": {
+              "type": "color",
+              "value": {
+                "r": 0.94509804,
+                "g": 0.9372549,
+                "b": 0.9098039,
+                "a": 1.0
+              }
+            }
+          },
+          "resolvedColors": {
+            "VariableCollectionId:4/mode1": {
+              "rgba": [
+                0.94509804,
+                0.9372549,
+                0.9098039,
+                1.0
+              ],
+              "hex": "#F1EFE8FF"
+            }
+          }
+        },
+        {
+          "id": "VariableID:36",
+          "name": "cinema/soft-line",
+          "collection": "VariableCollectionId:4",
+          "resolvedType": "color",
+          "values": {
+            "VariableCollectionId:4/mode1": {
+              "type": "color",
+              "value": {
+                "r": 0.8509804,
+                "g": 0.8627451,
+                "b": 0.81960785,
+                "a": 1.0
+              }
+            }
+          },
+          "resolvedColors": {
+            "VariableCollectionId:4/mode1": {
+              "rgba": [
+                0.8509804,
+                0.8627451,
+                0.81960785,
+                1.0
+              ],
+              "hex": "#D9DCD1FF"
+            }
+          }
+        },
+        {
+          "id": "VariableID:37",
+          "name": "cinema/navigation-glass",
+          "collection": "VariableCollectionId:4",
+          "resolvedType": "color",
+          "values": {
+            "VariableCollectionId:4/mode1": {
+              "type": "colorAlpha",
+              "value": {
+                "variable": "VariableID:34",
+                "opacity": 0.86
+              }
+            }
+          },
+          "resolvedColors": {
+            "VariableCollectionId:4/mode1": {
+              "rgba": [
+                0.13725491,
+                0.21568628,
+                0.18431373,
+                0.86
+              ],
+              "hex": "#23372FDB"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "cssMappings": {
+    "--canvas": {
+      "collection": "VariableCollectionId:4",
+      "variable": "VariableID:25",
+      "name": "cinema/canvas",
+      "mode": "VariableCollectionId:4/mode1"
+    },
+    "--surface": {
+      "collection": "VariableCollectionId:4",
+      "variable": "VariableID:26",
+      "name": "cinema/surface",
+      "mode": "VariableCollectionId:4/mode1"
+    },
+    "--tint": {
+      "collection": "VariableCollectionId:4",
+      "variable": "VariableID:33",
+      "name": "cinema/soft",
+      "mode": "VariableCollectionId:4/mode1"
+    },
+    "--panel": {
+      "collection": "VariableCollectionId:4",
+      "variable": "VariableID:35",
+      "name": "cinema/panel",
+      "mode": "VariableCollectionId:4/mode1"
+    },
+    "--ink": {
+      "collection": "VariableCollectionId:4",
+      "variable": "VariableID:27",
+      "name": "cinema/ink",
+      "mode": "VariableCollectionId:4/mode1"
+    },
+    "--muted": {
+      "collection": "VariableCollectionId:4",
+      "variable": "VariableID:28",
+      "name": "cinema/muted",
+      "mode": "VariableCollectionId:4/mode1"
+    },
+    "--line": {
+      "collection": "VariableCollectionId:4",
+      "variable": "VariableID:36",
+      "name": "cinema/soft-line",
+      "mode": "VariableCollectionId:4/mode1"
+    },
+    "--line-strong": {
+      "collection": "VariableCollectionId:4",
+      "variable": "VariableID:29",
+      "name": "cinema/border",
+      "mode": "VariableCollectionId:4/mode1"
+    },
+    "--red": {
+      "collection": "VariableCollectionId:4",
+      "variable": "VariableID:30",
+      "name": "cinema/accent",
+      "mode": "VariableCollectionId:4/mode1"
+    },
+    "--red-deep": {
+      "collection": "VariableCollectionId:4",
+      "variable": "VariableID:31",
+      "name": "cinema/accent-hover",
+      "mode": "VariableCollectionId:4/mode1"
+    },
+    "--on-accent": {
+      "collection": "VariableCollectionId:4",
+      "variable": "VariableID:32",
+      "name": "cinema/on-image",
+      "mode": "VariableCollectionId:4/mode1"
+    },
+    "--scene": {
+      "collection": "VariableCollectionId:4",
+      "variable": "VariableID:34",
+      "name": "cinema/scene",
+      "mode": "VariableCollectionId:4/mode1"
+    },
+    "--navigation-glass": {
+      "collection": "VariableCollectionId:4",
+      "variable": "VariableID:37",
+      "name": "cinema/navigation-glass",
+      "mode": "VariableCollectionId:4/mode1"
+    }
+  },
+  "selectorRoles": {
+    "on-image": {
+      "collection": "VariableCollectionId:4",
+      "variable": "VariableID:32",
+      "name": "cinema/on-image",
+      "mode": "VariableCollectionId:4/mode1"
+    },
+    "scene": {
+      "collection": "VariableCollectionId:4",
+      "variable": "VariableID:34",
+      "name": "cinema/scene",
+      "mode": "VariableCollectionId:4/mode1"
+    },
+    "navigation-glass": {
+      "collection": "VariableCollectionId:4",
+      "variable": "VariableID:37",
+      "name": "cinema/navigation-glass",
+      "mode": "VariableCollectionId:4/mode1"
+    }
+  },
+  "cssOnlyRoles": [
+    "--red-pressed",
+    "--red-soft",
+    "--focus",
+    "--success",
+    "--danger"
+  ]
+}

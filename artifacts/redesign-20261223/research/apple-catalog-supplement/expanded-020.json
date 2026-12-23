@@ -1,0 +1,26 @@
+{
+  "id": "expanded-020",
+  "url": "https://www.barebones.com/products/bbedit/",
+  "catalog_title": "BBEdit | Bare Bones Software",
+  "category": "app reference",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://www.barebones.com/products/bbedit/",
+      "checked_at_utc": "2026-12-22T22:39:53.052928+00:00",
+      "http_status": 200,
+      "final_url": "https://www.barebones.com/products/bbedit/",
+      "content_type": "text/html",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 1.148,
+      "representation": "HTML text",
+      "title": "BBEdit | Bare Bones Software",
+      "text_characters": 3931,
+      "text_truncated": false,
+      "text": "BBEdit | Bare Bones Software\nSearch\nOpen main menu\nProducts\nProducts\nBBEdit\nYojimbo\nYojimbo for iPad\nTextWrangler\nSupport\nSupport\nBBEdit\nYojimbo\nYojimbo for iPad\nTextWrangler\nProduct Downloads\nLost Serial Numbers\nSDKs & Developer Info\nThe Company Bookshelf\nStore\nStore\nShopping Cart\nLicense Agreements\nMac App Store FAQ\nSales Policies\nFind a Reseller\nMulti-User Licenses\nContact\nContact\nLost Serial Numbers\nMarketing\nSales & Customer Service\nTechnical Support & Product Feedback\nAbout\nAbout Us\nPress Releases\nCompany History\nPrivacy Policy\nWeb Site Credits\nBuilt with BBEdit\nSearch\nClose menu\nProducts\nProducts\nBBEdit\nYojimbo\nYojimbo for iPad\nTextWrangler\nSupport\nSupport\nBBEdit\nYojimbo\nYojimbo for iPad\nTextWrangler\nProduct Downloads\nLost Serial Numbers\nSDKs & Developer Info\nThe Company Bookshelf\nStore\nStore\nShopping Cart\nLicense Agreements\nMac App Store FAQ\nSales Policies\nFind a Reseller\nMulti-User Licenses\nContact\nContact\nLost Serial Numbers\nMarketing\nSales & Customer Service\nTechnical Support & Product Feedback\nAbout\nAbout Us\nPress Releases\nCompany History\nPrivacy Policy\nWeb Site Credits\nBuilt with BBEdit\nHome\nProducts\nBBEdit\nBBEdit 16\nIt doesn’t suck.®\nBBEdit is the leading professional HTML and text editor for macOS. This award-winning product has been crafted to serve the needs of writers, Web authors and software developers, and provides an abundance of features for editing, searching, and manipulation of prose, source code, and textual data.\nDownloadBuy\nAbout Free Mode\nOverview\nWhat’s New in 16\nProduct Tour\nScreencasts\nTestimonials\nSupport\nUpdates\nBBEdit offers a 30-day evaluation period. During that period, all of BBEdit’s features are available. When it ends, you can still use BBEdit — with no nag screens or unsolicited interruptions, for free, forever.\nAfter the evaluation period, you may re-enable all of BBEdit’s exclusive features at any time by purchasing a license or by subscribing in the Mac App Store.\nWith BBEdit, you can…\nExercise Total Control Over Text\nWork YOUR Way\nCommand Files, Folders, Disks, and Servers\nEnjoy Textual Omnipotence\nLive Up To Standards\nIntegrate Smoothly Into Existing Workflows\nAn intelligent interface provides easy access to BBEdit’s best-of-class features. These features include (but aren’t limited to): grep pattern matching; search and replace across multiple files; project definition tools; function navigation and syntax coloring for numerous source code languages; code folding; FTP and SFTP open and save; Git and Subversion integration; AppleScript; macOS Unix scripting support; text and code completion; and of course a complete set of robust HTML markup tools.\nWhat’s new in BBEdit 16?\nLots. Read all about it…\nWhere can I learn more?\nTake the full feature tour, or see a detailed list of changes.\nHow can I get BBEdit 16?\nDownload it directly from us and dive in!\nGet it from the Mac App Store!\nHow do I upgrade to BBEdit 16 from an older version?\nIf you have been using BBEdit in Free Mode, simply download and install the new version. You’ll get a fresh 30-day evaluation period so that you can try out all the new features, and then BBEdit will return to Free Mode.\nIf you have a paid license for BBEdit 15.5.5 or any older commercial version of BBEdit, you can purchase an upgrade.\nMac App Store customers please note: if you have an active BBEdit subscription, you will immediately have access to all of BBEdit 16’s advanced features. This does not alter your subscription period. More information is available in our FAQ for Mac App Store customers.\nTo purchase additional or new copies of BBEdit, please visit our online store or contact our Sales Department or any authorized reseller.\nBBEdit 16 System Requirements\nmacOS 14.0 or later required\ncompatible with modern macOS versions (see details)\nuniversal, for Macs with Intel and Apple silicon processors\nCopyright © 1992–2026 Bare Bones Software, Inc. All rights reserved. Privacy Policy"
+    }
+  ]
+}

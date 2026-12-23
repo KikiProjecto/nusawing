@@ -1,0 +1,42 @@
+{
+  "id": "apple-039",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/managing-notifications",
+  "catalog_title": "Managing notifications",
+  "category": "Apple HIG / patterns",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://developer.apple.com/design/human-interface-guidelines/managing-notifications",
+      "checked_at_utc": "2026-12-22T22:38:50.990582+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/design/human-interface-guidelines/managing-notifications",
+      "content_type": "text/html",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 2.277,
+      "representation": "HTML text",
+      "title": "Managing notifications | Apple Developer Documentation",
+      "text_characters": 54,
+      "text_truncated": false,
+      "text": "Managing notifications | Apple Developer Documentation"
+    },
+    {
+      "access_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/managing-notifications.json",
+      "checked_at_utc": "2026-12-22T22:38:53.268119+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/managing-notifications.json",
+      "content_type": "application/json",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.312,
+      "representation": "public DocC JSON",
+      "title": "Managing notifications",
+      "text_characters": 6517,
+      "text_truncated": false,
+      "text": "Notifications can give people timely and important information, whether the device is locked or in use.\nYou need to get permission before sending any notification. The system lets people change this decision in settings, where they can also silence all notifications (except for government alerts in some locales).\nIntegrating with Focus\nPeople appreciate receiving a notification for something they care about, but they don’t always appreciate being interrupted. To help people manage the experience, the system lets them specify delivery times and set up a Focus.\nA Focus helps people filter notifications during a time period they reserve for an activity like sleeping, working, reading, or driving.\nDelivery scheduling lets people choose whether to receive notification alerts immediately or in a summary that’s delivered at times they choose.\nPeople identify the contacts and apps that can break through a Focus to deliver notification alerts. In a Work Focus, for example, people might want to receive alerts from work colleagues, family members, and work-related apps as soon as notifications arrive. People might also want to receive all Time Sensitive notification alerts during a Focus. A Time Sensitive notification contains essential information people appreciate getting right away.\nImportant\nEven though a Focus might delay the delivery of a notification alert, the notification itself is available as soon as it arrives.\nTo support these behavior customizations, you first identify the types of notifications your app or game can send. If you support direct communications — like phone calls and messages — you use communication notifications; for all other types of tasks, you use noncommunication notifications. To support communication notifications, you adopt SiriKit intents, which means people can use Siri to customize notification behaviors; for developer guidance, see INSendMessageIntent and UNNotificationContentProviding.\nYou need to specify a system-defined interruption level for each noncommunication notification you send. The system uses the interruption level to help determine when to deliver the alert; when a communication notification arrives, the system uses the sender to determine when to deliver the alert.\nThe system defines four interruption levels for noncommunication notifications:\nPassive. Information people can view at their leisure, like a restaurant recommendation.\nActive (the default). Information people might appreciate knowing about when it arrives, like a score update on their favorite sports team.\nTime Sensitive. Information that directly impacts the person and requires their immediate attention, like an account security issue or a package delivery.\nCritical. Urgent information about health and safety that directly impacts the person and demands their immediate attention. Critical notifications are extremely rare and typically come from governmental and public agencies or apps that help people manage their health or home.\nNotification alerts in each system-defined interruption level can behave in the following ways:\nInterruption level\nOverrides scheduled delivery\nBreaks through Focus\nOverrides Ring/Silent switch on iPhone and iPad\nPassive\nNo\nNo\nNo\nActive\nNo\nNo\nNo\nTime Sensitive\nYes\nYes\nNo\nCritical\nYes\nYes\nYes\nNote\nBecause a Critical notification can override the Ring/Silent switch and break through scheduled delivery and Focus, you must get an entitlement to send one.\nBest practices\nBuild trust by accurately representing the urgency of each notification. People have several ways to adjust how they receive your notifications — including turning off all notifications — so it’s essential to be as realistic as possible when assigning an interruption level. You don’t want people to feel that a notification uses a high level of urgency to interrupt them with low-priority information.\nUse the Time Sensitive interruption level only for notifications that are relevant in the moment. To help people understand the benefits of letting Time Sensitive notifications break through a Focus or scheduled delivery, make sure the notification is about an event that’s happening now or will happen within an hour. The first time a Time Sensitive notification arrives from your app, the system describes how such a notification works and gives people a way to turn it off if they don’t agree that the information requires their immediate attention. Going forward, the system periodically gives people additional opportunities to evaluate how your Time Sensitive notification is working for them. For developer guidance, see UNNotificationInterruptionLevel.\nSending marketing notifications\nDon’t use notifications to send marketing or promotional content unless people explicitly agree to receive such information. When people want to learn about new features, content, or events related to your app or game, they can grant their permission to receive marketing notifications. For example, people who use a subscription app might appreciate getting an offer to become a subscriber, and game players might want to receive a special offer related to a live game event.\nNever use the Time Sensitive interruption level to send a marketing notification. People may have agreed to receive marketing notifications from your app, but such a notification must never break through a Focus or scheduled delivery setting.\nGet people’s permission if you want to send them promotional or marketing notifications. Before you send these notifications to people, you must receive their explicit permission to do so. Create an alert, modal view, or other interface that describes the types of information you want to send and gives people a clear way to opt in or out.\nMake sure people can manage their notification settings within your app. In addition to requesting permission to send informational or marketing notifications, you must also provide an in-app settings screen that lets people change their choice. For guidance, see Settings.\nPlatform considerations\nNo additional considerations for iOS, iPadOS, macOS, tvOS, or visionOS.\nwatchOS\nBy default, the notification settings people use for apps on their iPhone apply to the same apps on their Apple Watch. People can manage these settings in the Apple Watch app on iPhone, or they can access per-notification options — such as Mute 1 Hour or Turn off Time Sensitive — by swiping left when a notification arrives on their Apple Watch.\nResources\nRelated\nPrivacy\nDeveloper documentation\nUser Notifications\nVideos"
+    }
+  ]
+}

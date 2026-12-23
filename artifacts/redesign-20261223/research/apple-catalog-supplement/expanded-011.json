@@ -1,0 +1,26 @@
+{
+  "id": "expanded-011",
+  "url": "https://sleepcycle.com/",
+  "catalog_title": "Sleep Cycle — Try Now - 30 Days Trial",
+  "category": "app reference",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://sleepcycle.com/",
+      "checked_at_utc": "2026-12-22T22:39:52.455052+00:00",
+      "http_status": 200,
+      "final_url": "https://sleepcycle.com/",
+      "content_type": "text/html; charset=utf-8",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.375,
+      "representation": "HTML text",
+      "title": "Sleep Cycle — Try Now - 30 Days Trial",
+      "text_characters": 973,
+      "text_truncated": false,
+      "text": "Wake up in your lightest sleep.\nSleep Cycle tracks your night with just your phone, and wakes you at a light moment.\nTry 30 days free\n80M+ downloads · 1M+ five-star ratings\n22:3022:4107:1207:19Skip\nWake window06:45 – 07:15\nListeningall night\nWoken at07:12\nSleep quality84%\n22:30 Set your alarm\ndownloads80M+\nsubscribers10M+\nfive-star ratings1M+\nWhat would you change about your nights?\nI wake up groggySomeone says I snoreI can’t fall asleepI don’t know how I sleep\nWake up in light sleep instead.\nSet the latest you need to be up. In the half hour before it, Sleep Cycle waits for a light moment and wakes you there.\nThe smart alarm\nEverything in the app\nSmart alarmWakes you in light sleep\nSleep trackingJust your phone by the bed\nJournalYour night, explained every morning\nSoundsSnoring, sleep talk and coughing\nSleep aidSound that helps you drift off\n30 days free.\nTodayEverything, unlocked.\nDay 27We remind you.\nDay 31Billed yearly, unless you cancel.\nTry 30 days free"
+    }
+  ]
+}

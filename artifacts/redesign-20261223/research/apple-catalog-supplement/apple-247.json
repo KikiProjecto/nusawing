@@ -1,0 +1,26 @@
+{
+  "id": "apple-247",
+  "url": "https://fonts.google.com/noto",
+  "catalog_title": "Noto script coverage",
+  "category": "open fonts",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://fonts.google.com/noto",
+      "checked_at_utc": "2026-12-22T22:39:48.981852+00:00",
+      "http_status": 200,
+      "final_url": "https://fonts.google.com/noto",
+      "content_type": "text/html; charset=utf-8",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.431,
+      "representation": "HTML text",
+      "title": "Noto Home - Google Fonts",
+      "text_characters": 24,
+      "text_truncated": false,
+      "text": "Noto Home - Google Fonts"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "apple-041",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/multitasking",
+  "catalog_title": "Multitasking",
+  "category": "Apple HIG / patterns",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://developer.apple.com/design/human-interface-guidelines/multitasking",
+      "checked_at_utc": "2026-12-22T22:38:51.525567+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/design/human-interface-guidelines/multitasking",
+      "content_type": "text/html",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.722,
+      "representation": "HTML text",
+      "title": "Multitasking | Apple Developer Documentation",
+      "text_characters": 44,
+      "text_truncated": false,
+      "text": "Multitasking | Apple Developer Documentation"
+    },
+    {
+      "access_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/multitasking.json",
+      "checked_at_utc": "2026-12-22T22:38:52.247371+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/multitasking.json",
+      "content_type": "application/json",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.31,
+      "representation": "public DocC JSON",
+      "title": "Multitasking",
+      "text_characters": 6698,
+      "text_truncated": false,
+      "text": "Multitasking lets people switch quickly from one app to another, performing tasks in each.\nPeople expect to use multitasking on their devices, and they may think something is wrong if your app doesn’t allow it. With rare exceptions — such as some games, and Apple Vision Pro apps running in a Full Space — every app needs to work well with multitasking.\nIn addition to app switching, multitasking can present different experiences on different devices; see Platform considerations.\nBest practices\nA great multitasking experience helps people accomplish tasks in multiple apps by managing content in a variety of simultaneous contexts. Because you don’t know when people will initiate multitasking, your app or game always needs to be prepared to save and restore their context.\nPause activities that require people’s attention or active participation when they switch away. If your app is a game or a media-viewing app, for example, make sure people don’t miss anything when they switch to another app. When they switch back, let them continue as if they never left.\nRespond smoothly to audio interruptions. Occasionally, audio from another app or the system itself may interrupt your app’s audio. For example, an incoming phone call or a music playlist initiated by Siri might interrupt your app’s audio. When situations like these occur, people expect your app to respond in the following ways:\nPause audio indefinitely for primary audio interruptions, such as playing music, podcasts, or audiobooks.\nTemporarily lower the volume or pause the audio for shorter interruptions, such as GPS directional notifications, and resume the original volume or playback when the interruption ends.\nFor guidance, see Playing audio.\nFinish user-initiated tasks in the background. When someone starts a task like downloading assets or processing a video file, they expect it to finish even if they switch away from your app. If your app is in the middle of performing a task that doesn’t need additional input, complete it in the background before suspending.\nUse notifications sparingly. Your app can send notifications when it’s suspended or running in the background. If people start an important or time-sensitive task in your app, and then switch away from it, they might appreciate receiving a notification when the task completes so they can switch back to your app and take the next step. In contrast, people don’t generally need to know the moment a routine or secondary task completes. In this scenario, avoid sending an unnecessary notification; instead, let people check on the task when they return to your app. For guidance, see Managing notifications.\nPlatform considerations\nNot supported in watchOS.\niOS\nOn iPhone, multitasking lets people use FaceTime or watch a video in Picture in Picture while they also use a different app.\niPadOS\nOn iPad, people can view and interact with the windows of several different apps at the same time. An individual app can also support multiple open windows, which lets people view and interact with more than one window in the same app at one time.\nPeople can use iPad with either full-screen or windowed apps. When full screen, apps occupy the full screen, and people can switch between individual app windows using the app switcher.\nWhen using windowed apps, app windows are resizable, and people can arrange them to suit their needs with behavior similar to macOS. The system provides window controls for common tiling configurations, entering full screen, minimizing, and closing windows. The system identifies the frontmost window by coloring its window controls and casting a drop shadow on windows behind it. For guidance, see Windows > iPadOS.\nAdditionally, videos and FaceTime calls can also play in a Picture in Picture overlay above other content regardless of whether apps are full screen or windowed.\nNote\nApps don’t control multitasking configurations or receive any indication of the ones that people choose.\nTo help your app respond correctly when people open it while windowed, make sure it adapts gracefully to different screen sizes. For guidance, see Layout and Windows; for developer guidance, see Multitasking on iPad, Mac, and Apple Vision Pro. To learn more about how people use iPad multitasking features, see Use multitasking on your iPad.\nmacOS\nOn Mac, multitasking is the default experience because people typically run more than one app at a time, switching between windows and tasks as they work. When multiple app windows are open, macOS applies drop shadows that make the windows appear layered on the desktop, and applies other visual effects to help people distinguish different window states; for guidance, see macOS window states.\ntvOS\nOn Apple TV, people can play or browse content while also playing movies or TV shows in Picture in Picture (where supported).\nvisionOS\nOn Apple Vision Pro, people can run multiple apps at the same time in the Shared Space, viewing and switching between windows and volumes throughout the space.\nOnly one window is active at a time in the Shared Space. When people look from one window to another, the window they’re currently looking at becomes active while the previous window becomes more translucent and appears to recede along the z-axis. Closing an app window in the Shared Space transitions the app to the background without quitting it.\nNote\nWhen an app is the Now Playing app, closing its window automatically pauses audio playback; if people want to resume playback, they can do so in Control Center without opening the window.\nAvoid interfering with the system-provided multitasking behavior. When people look from one window to another, visionOS applies a feathered mask to the window they look away from to clarify its changed state. To avoid interfering with this visual feedback, don’t change the appearance of a window’s edges.\nDon’t pause a window’s video playback when people look away from it. In visionOS, as in macOS, people expect the playback they start in one window to continue while they view or perform a task in another window.\nBe prepared for situations where your audio can duck. Unless an app is currently the Now Playing app, its audio can duck when people look away from it to another app.\nResources\nRelated\nLayout\nWindows\nPlaying video\nDeveloper documentation\nResponding to the launch of your app — UIKit\nMultitasking on iPad, Mac, and Apple Vision Pro — UIKit\nVideos\nChange log\nDate\nChanges\nJune 9, 2025\nReorganized guidance in platform considerations, and added guidance for multitasking with multiple windows in iPadOS.\nDecember 5, 2023\nAdded artwork for primary and auxiliary windows in iPadOS.\nJune 21, 2023\nUpdated to include guidance for visionOS."
+    }
+  ]
+}

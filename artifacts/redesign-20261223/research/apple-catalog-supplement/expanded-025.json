@@ -1,0 +1,26 @@
+{
+  "id": "expanded-025",
+  "url": "https://netnewswire.com/",
+  "catalog_title": "NetNewsWire: Free and Open Source RSS Reader for Mac, iPhone, and iPad",
+  "category": "app reference",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://netnewswire.com/",
+      "checked_at_utc": "2026-12-22T22:39:53.479818+00:00",
+      "http_status": 200,
+      "final_url": "https://netnewswire.com/",
+      "content_type": "text/html; charset=utf-8",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 1.017,
+      "representation": "HTML text",
+      "title": "NetNewsWire: Free and Open Source RSS Reader for Mac, iPhone, and iPad",
+      "text_characters": 2502,
+      "text_truncated": false,
+      "text": "NetNewsWire: Free and Open Source RSS Reader for Mac, iPhone, and iPad\nNetNewsWire 7\nMore news, less junk. Faster\nHome\nHelp\nBlog\nRSS\nIt’s like podcasts — but for reading.\nNetNewsWire is a free and open source RSS reader for Mac, iPhone, and iPad. It shows you articles from your favorite blogs and news sites and keeps track of what you've read.\nIt's fast, stable, and accessible.\nInstead of going from site to site in your browser looking for new articles — or relying on big tech social media and their algorithms — let NetNewsWire bring you the news you actually want.\nIt's easy and fun. And it puts you, not billionaires, in control of your news.\nDownload NetNewsWire for Mac\nmacOS 15 and newer\niOS 26 and newer\nFeatures\nSafari extension for easy feed-adding\nDirect feed downloading\nSyncing via iCloud, Feedbin, Feedly, BazQux, Inoreader, NewsBlur, The Old Reader, and FreshRSS\nCustomizable article themes\nReader view\nSharing to Mail, MarsEdit, Micro.blog, Notes, Messages, and more\nEasy keyboard navigation\nSingle-key keyboard shortcuts\nDark Mode\nStarred articles\nAll Unread and Today smart feeds\nHiding read articles and read feeds\nFolders\nBackground refreshing\nImporting and exporting OPML feed lists\nSearching\nMultiple accounts\nCustomizable toolbar (Mac)\nSupport for multiple windows (Mac)\nAppleScript support (Mac)\nSee Mac screenshots and iOS screenshots to see the app in action.\nCheck out NetNewsWire help to learn more about how NetNewsWire works.\nThings people say about NetNewsWire\nIt is fast, small, and remarkably stable. It looks and feels and acts exactly how a modern Mac app should — and at the same time it feels and acts exactly like the NetNewsWire of a decade ago.\nJohn Gruber, Daring Fireball\nI adore its simplicity, clarity, and speed.\nNick Heer, Pixel Envy\nNetNewsWire is now my go to RSS Reader of choice on the iOS. I was truly amazed how accessible this app was right out of the box on its opening day.\nReviewer on AppleVis\nNetNewsWire coming back to the scene is an important and notable step for the revival of the RSS ecosystem as we once knew it.\nAkshay Pathare, Beautiful Pixels\nMore about NetNewsWire\nMac Screenshots\niOS Screenshots\nHelp\nBlog\nForum\nTestFlight\nFrequently Asked Questions\nNetNewsWire History\nOld Versions of NetNewsWire\nHow to Support NetNewsWire\nNetNewsWire Bug Tracker\nNetNewsWire Repository\nFAQ | Help | Forum | Bug Tracker | Privacy Policy\nBlog | RSS | Mastodon | Bluesky | Micro.blog\n© 2002-2026 Brent Simmons\nMade in Seattle and around the world"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "source": {
+    "file": "NusaWing.figcraft",
+    "sha256": "7ca7924bf7ca251be315ef0d1fde123ab668f9ae5a70f764da5b5825cf375a85"
+  },
+  "colors": {
+    "canvas": "#E9E3D7",
+    "surface": "#FFFCF5",
+    "panel": "#FFFCF5",
+    "soft": "#DDE3D6",
+    "accent": "#AF352B",
+    "accent-hover": "#922B24",
+    "accent-pressed": "#76251F",
+    "text": "#24352E",
+    "muted": "#555F51",
+    "border": "#737D6C",
+    "success": "#356247",
+    "danger": "#A73736"
+  }
+}

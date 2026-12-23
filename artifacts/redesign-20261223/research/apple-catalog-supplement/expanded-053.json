@@ -1,0 +1,42 @@
+{
+  "id": "expanded-053",
+  "url": "https://developer.apple.com/documentation/charts",
+  "catalog_title": "Swift Charts | Apple Developer Documentation",
+  "category": "official implementation expansion",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://developer.apple.com/documentation/charts",
+      "checked_at_utc": "2026-12-22T22:39:55.254942+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/documentation/charts",
+      "content_type": "text/html",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.82,
+      "representation": "HTML text",
+      "title": "Swift Charts | Apple Developer Documentation",
+      "text_characters": 44,
+      "text_truncated": false,
+      "text": "Swift Charts | Apple Developer Documentation"
+    },
+    {
+      "access_url": "https://developer.apple.com/tutorials/data/documentation/charts.json",
+      "checked_at_utc": "2026-12-22T22:39:56.074878+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/tutorials/data/documentation/charts.json",
+      "content_type": "application/json",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.681,
+      "representation": "public DocC JSON",
+      "title": "Swift Charts",
+      "text_characters": 6278,
+      "text_truncated": false,
+      "text": "Construct and customize charts on every Apple platform.\nOverview\nSwift Charts is a powerful and concise SwiftUI framework you can use to transform your data into informative visualizations. With Swift Charts, you can build effective and customizable charts with minimal code. This framework provides marks, scales, axes, and legends as building blocks that you can combine to develop a broad range of data-driven charts.\nThere are many ways you can use Swift Charts to communicate patterns or trends in your data. You can create a variety of charts including line charts, bar charts, and scatter plots as shown above. When you create a chart using this framework, it automatically generates scales and axes that fit your data.\nSwift Charts supports localization and accessibility features. You can also override default behavior to customize your charts by using chart modifiers. For example, you can create a dynamic experience by adding animations to your charts.\nEssentials\nSwift Charts updates: Learn about important changes to Swift Charts.\nCharts\nCreating a chart using Swift Charts: Make a chart by combining chart building blocks in SwiftUI.\nVisualizing your app’s data: Build complex and interactive charts using Swift Charts.\nChart: A SwiftUI view that displays a chart.\nChartContent: A type that represents the content that you draw on a chart.\nChartContentBuilder: A result builder that you use to compose the contents of a chart.\nPlot: A mechanism for grouping chart contents into a single entity.\n3D charts\nChart3D: A SwiftUI view that displays interactive 3D charts and visualizations.\nChart3DContent: A type that represents the three-dimensional content that you draw on a chart.\nChart3DContentBuilder: A result builder that you use to compose the three-dimensional contents of a chart.\nSurfacePlot: Chart content that represents a mathematical function of two variables using a 3D surface.\nMarks\nAreaMark: Chart content that represents data using the area of one or more regions.\nLineMark: Chart content that represents data using a sequence of connected line segments.\nPointMark: Chart content that represents data using points.\nRectangleMark: Chart content that represents data using rectangles.\nRuleMark: Chart content that represents data using a single horizontal or vertical rule.\nBarMark: Chart content that represents data using bars.\nSectorMark: A sector of a pie or donut chart, which shows how individual categories make up a meaningful total.\nVectorized plots\nCreating a data visualization dashboard with Swift Charts: Visualize an entire data collection efficiently by instantiating a single vectorized plot in Swift Charts.\nAreaPlot: Chart content that represents a function or a collection of data using the area of one or more regions.\nLinePlot: Chart content that represents a function or a collection of data using a sequence of connected line segments.\nPointPlot: Chart content that represents a collection of data using points.\nRectanglePlot: Chart content that represents a collection of data using rectangles.\nRulePlot: Chart content that represents a collection of data using a single horizontal or vertical rule.\nBarPlot: Chart content that represents a collection of data using bars.\nSectorPlot: Chart content that represents a collection of data using a sector of a pie or donut chart, which shows how individual categories make up a meaningful total.\nVectorizedChartContent: A generic type that represents content conveyed via a chart.\nMark configuration\nMarkStackingMethod: The ways in which you can stack marks in a chart.\nMarkDimension: An individual dimension representing a mark’s width or height.\nInterpolationMethod: The ways in which line or area marks interpolate their data.\nBasicChartSymbolShape: A basic chart symbol shape.\nChartSymbolShape: A type that can act as a shape for the marks that you add to a chart.\nAnyChartSymbolShape: A type-erased plotting shape.\nLabeled data\nPlottableValue: Labeled data that you plot in a chart using marks.\nPlottable: A type that can serve as data to plot in a chart.\nScales\nScaleRange: A type that you can use to configure the range of a chart.\nPositionScaleRange: A type that configures the x-axis and y-axis values.\nPlotDimensionScaleRange: A range that represents the plot area’s width or height.\nScaleDomain: A type that you can use to configure the domain of a chart.\nAutomaticScaleDomain: A domain that the chart infers from its data.\nScaleType: The ways you can scale the domain or range of a plot.\nAxes\nCustomizing axes in Swift Charts: Improve the clarity of your chart by configuring the appearance of its axes.\nChartAxisContent: A view that represents a chart’s axis.\nAxisContent: A type that represents the elements you use to build a chart’s axes.\nAxisMarks: A group of visual marks that a chart draws to indicate the composition of a chart’s axes.\nAnyAxisContent: A type-erased element of a chart’s axis.\nAxisContentBuilder: A result builder that constructs axis content.\nAxis marks\nAxisMark: A type that serves as the basic building block for the elements of an axis.\nAxisTick: A mark that a chart draws on an axis to indicate a reference point along that axis.\nAxisGridLine: A line that a chart draws across its plot area to indicate a reference point along a particular axis.\nAxisValueLabel: A label that describes the value for an axis mark.\nAxisValue: A value for an axis mark.\nAnyAxisMark: A type-erased axis mark.\nAxisMarkBuilder: A result builder that constructs axis marks and overrides default marks.\nAnnotations\nAnnotationContext: Information about an item that you add an annotation to.\nAnnotationPosition: The position of an annotation.\nData bins\nNumberBins: A collection of bins for a chart that plots data against numbers.\nDateBins: A collection of bins for a chart that plots data against dates.\nChartBinRange: The range of data that a single bin of a chart represents.\nChart management\nChartPlotContent: A view that represents a chart’s plot area.\nChartProxy: A proxy that you use to access the scales and plot area of a chart.\nScrolling\nChartScrollTargetBehavior: A type that configures the scroll behavior of charts.\nChartScrollTargetBehaviorContext: Contextual information that you can use to determine how to best adjust how charts scroll.\nStructures"
+    }
+  ]
+}

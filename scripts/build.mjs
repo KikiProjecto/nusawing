@@ -11,7 +11,6 @@ const exists = async file => stat(file).then(() => true, error => {
   throw error;
 });
 
-// Only replace output that this build has previously marked as its own.
 if (await exists(output)) {
   if (!(await exists(marker))) throw new Error('public/ is not marked as generated; refusing to replace its contents.');
   await rm(output, { recursive: true });
@@ -22,12 +21,22 @@ for (const file of ['index.html', 'project.js', 'redesign.css']) {
   await cp(path.join(root, file), path.join(output, file));
 }
 for (const file of [
-  'bali.jpg', 'labuan-bajo.jpg', 'raja-ampat.jpg', 'nusawing-mark.svg', 'ATTRIBUTION.md',
-  'aircraft-viewer.js', 'locale.js', 'vendor/three-r169.module.min.js',
-  'vendor/THREE-LICENSE.txt', 'vendor/THREE-PROVENANCE.json'
+  'bali.jpg', 'labuan-bajo.jpg', 'raja-ampat.jpg', 'padar-landscape.webp', 'padar-portrait.webp',
+  'nusawing-mark.svg', 'nusawing-mark-inverse.svg', 'nusawing-mark-ink.svg', 'nusawing-mark-badge.svg',
+  'ATTRIBUTION.md', 'locale.js', 'discovery.js', 'profile.js'
 ]) await cp(path.join(root, 'assets', file), path.join(output, 'assets', file));
+
+await mkdir(path.join(output, 'assets', 'fonts'), { recursive: true });
+for (const file of [
+  'PlusJakartaSans-VF.ttf', 'plusjakartasans-OFL.txt',
+  'IBMPlexMono-Regular.ttf', 'ibmplexmono-OFL.txt'
+]) {
+  await cp(path.join(root, 'assets', 'fonts', file), path.join(output, 'assets', 'fonts', file));
+}
+
 await cp(path.join(root, 'node_modules/lucide/dist/umd/lucide.min.js'), path.join(output, 'assets/vendor/lucide-0.468.0.min.js'));
 await cp(path.join(root, 'node_modules/lucide/LICENSE'), path.join(output, 'assets/vendor/lucide-LICENSE'));
+
 const result = spawnSync(process.execPath, [
   path.join(root, 'node_modules/tailwindcss/lib/cli.js'),
   '--config', 'tailwind.config.cjs', '--input', 'styles/tailwind.css',
@@ -35,6 +44,7 @@ const result = spawnSync(process.execPath, [
 ], { cwd: root, stdio: 'inherit' });
 if (result.error) throw result.error;
 if (result.status !== 0) process.exit(result.status || 1);
+
 const html = await readFile(path.join(output, 'index.html'), 'utf8');
 if (/https?:\/\/[^\s"']*(?:tailwind|unpkg)/i.test(html)) throw new Error('A development CDN dependency remains in the built HTML.');
-console.log('NusaWing production assets built in public/; no database connection was opened.');
+console.log('NusaWing cinematic assets built in public/; local fonts and media; no database connection was opened.');

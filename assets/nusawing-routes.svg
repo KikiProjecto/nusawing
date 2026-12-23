@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" fill="none" aria-hidden="true">
+  <g stroke="#24352E" stroke-opacity=".12" stroke-width="2">
+    <path transform="matrix(1 0 0 1 513.189 0)" d="M26.811 900C-73.189 676 132.811 640 214.811 512C296.811 384 38.811 304 188.811 92C224.811 40 290.811 14 318.811 0" fill="none" stroke="#24352E" stroke-opacity="0.102" stroke-width="1.2"/>
+    <path transform="matrix(1 0 0 1 597.414 0)" d="M30.586 900C-81.414 664 144.586 656 220.586 520C292.586 390 52.586 282 182.586 114C234.586 48 286.586 30 320.586 0" fill="none" stroke="#24352E" stroke-opacity="0.102" stroke-width="1.2"/>
+    <path transform="matrix(1 0 0 1 688.085 0)" d="M31.915 900C-84.085 676 147.915 672 221.915 530C295.915 388 63.915 280 189.915 128C251.915 52 315.915 28 355.915 0" fill="none" stroke="#24352E" stroke-opacity="0.102" stroke-width="1.2"/>
+    <path transform="matrix(1 0 0 1 788.768 0)" d="M33.232 900C-86.768 704 151.232 682 225.232 548C315.232 386 93.232 274 197.232 152C277.232 56 345.232 32 393.232 0" fill="none" stroke="#24352E" stroke-opacity="0.102" stroke-width="1.2"/>
+    <path transform="matrix(1 0 0 1 906.351 0)" d="M33.649 900C-84.351 722 139.649 710 219.649 568C327.649 378 109.649 284 195.649 178C281.649 66 367.649 34 423.649 0" fill="none" stroke="#24352E" stroke-opacity="0.102" stroke-width="1.2"/>
+    <path transform="matrix(1 0 0 1 1034.099 40)" d="M35.901 860C-84.099 710 127.901 694 215.901 562C343.901 374 141.901 282 201.901 166C253.901 68 357.901 16 405.901 0" fill="none" stroke="#24352E" stroke-opacity="0.102" stroke-width="1.2"/>
+  </g>
+</svg>

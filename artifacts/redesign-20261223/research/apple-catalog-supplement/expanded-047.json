@@ -1,0 +1,26 @@
+{
+  "id": "expanded-047",
+  "url": "https://www.appcoda.com/",
+  "catalog_title": "AppCoda - Learn Swift, SwiftUI, iOS, and Mac App Programming",
+  "category": "developer reference",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://www.appcoda.com/",
+      "checked_at_utc": "2026-12-22T22:39:54.959994+00:00",
+      "http_status": 200,
+      "final_url": "https://www.appcoda.com/",
+      "content_type": "text/html; charset=utf-8",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.889,
+      "representation": "HTML text",
+      "title": "AppCoda - Learn Swift, SwiftUI, iOS, and Mac App Programming",
+      "text_characters": 4003,
+      "text_truncated": false,
+      "text": "Learn to Build Your Own iOS Apps from Scratch with Swift & SwiftUI\nKickstart your app development journey with our tutorials and ebooks. Learn iOS programming step-by-step to transform your innovative ideas into fully functional apps.\nSubscribe to receive a free ebook and tutorial updates.\nGet Free Ebook\nFeatured\nSwiftUI\nFeatured\nAnnouncing Mastering SwiftUI 7 for iOS 26 and Xcode 26\nWe’re excited to announce the release of Mastering SwiftUI 7, fully updated for iOS 26 and Xcode 26.\nThis\nSimon Ng\nAI\nFeatured\nGetting Started with Foundation Models in iOS 26\nWith iOS 26, Apple introduces the Foundation Models framework, a privacy-first, on-device AI toolkit that brings the same language models\nSimon Ng\nSwiftUI\nFeatured\nIntroducing MotionBar - the Animated Tab Bar Library\nIn an earlier tutorial, we shared how to create a custom tab bar view using SwiftUI to replace the standard\nSimon Ng\nAll posts\nSwiftUI\nSwift\nAI\nARKit\nDatabase\nLatest\nAI\nOn-Device Text Recognition with OCRTool in iOS 27\nWith iOS 27, Vision adds OCRTool, a system tool you attach to a Foundation Models session. Before this, reading a\nSimon Ng\nAI\nWhat's New in Xcode 27\nXcode 27 is probably Apple's most significant IDE update in years, and it's not just about a fresh coat of paint. This release introduces agentic coding, a unified Device Hub, and a redesigned workspace that fundamentally changes how you build apps.\nSimon Ng\nSwiftUI\nFeatured\nAnnouncing Mastering SwiftUI 7 for iOS 26 and Xcode 26\nWe’re excited to announce the release of Mastering SwiftUI 7, fully updated for iOS 26 and Xcode 26.\nThis\nSimon Ng\nSwiftUI\nDeveloping Live Activities in SwiftUI Apps\nLive Activities, first introduced in iOS 16, are one of Apple's most exciting updates for creating apps that\nSimon Ng\nSwift\nIntegrating Siri Shortcuts into SwiftUI Apps with App Intents\nHave you ever wondered how to make your app’s features accessible from the built-in Shortcuts app on iOS? That’\nSimon Ng\nAI\nUsing Tool Calling to Supercharge Foundation Models\nIn the previous tutorials, we explored how Foundation Models work in iOS 26 and how you can start building AI-powered\nSimon Ng\nAI\nWorking with @Generable and @Guide in Foundation Models\nIn the previous tutorial, we introduced the Foundation Models framework and demonstrated how to use it for basic content generation.\nSimon Ng\nAI\nFeatured\nGetting Started with Foundation Models in iOS 26\nWith iOS 26, Apple introduces the Foundation Models framework, a privacy-first, on-device AI toolkit that brings the same language models\nSimon Ng\nSwiftUI\nExploring WebView and WebPage in SwiftUI for iOS 26\nIn iOS 26, SwiftUI finally introduced one of its most highly anticipated components: WebView, a native solution for displaying web\nSimon Ng\nSwiftUI\nIn-App Language Switch in iOS with SwiftUI - No Restart Required\nWe've covered iOS localization in several tutorials, including one that shows how to fully localize an app using\nSimon Ng\nSwiftUI\nExploring ImagePlayground: AI-Powered Image Generation in iOS 18\nWith the release of iOS 18, Apple has unveiled a suite of exciting features under the Apple Intelligence umbrella, and\nSimon Ng\nSwiftUI\nAnnouncing Mastering SwiftUI for iOS 18 and Xcode 16\nWe're thrilled to announce that our Mastering SwiftUI ebook has been fully updated for iOS 18 and Xcode\nSimon Ng\nPrev\nPage 1 of 42\nNext\nJoin Over 25,000 people to learn with our books and tutorials\nNot everyone can become a professional developer, but we firmly believe that anyone can learn Swift and build their own app, even without prior programming experience. Our learning materials have been tried and tested by over 25,000 readers from various backgrounds. Many of our students have been able to release their own apps or become job-ready developers after completing the course. Whether you're a programmer looking to learn a new language, a designer aiming to transform your designs into iOS apps, or an entrepreneur interested in coding, our learning materials are designed for you.\nLearn more"
+    }
+  ]
+}

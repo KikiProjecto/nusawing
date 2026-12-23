@@ -1,0 +1,224 @@
+[
+  {
+    "requestedUrl": "https://developer.mozilla.org/en-US/docs/Web/CSS",
+    "observedAt": "2026-12-22T19:36:55.685Z",
+    "error": null,
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS",
+    "title": "CSS: Cascading Style Sheets | MDN",
+    "text": "Skip to main content\nSkip to search\nWeb\nCSS\nCSS: Cascading Style Sheets\n\nCascading Style Sheets (CSS) is a stylesheet language used to describe the presentation of a document written in HTML or XML (including XML dialects such as SVG, MathML or XHTML). CSS describes how elements should be rendered on screen, on paper, in speech, or on other media.\n\nCSS is among the core languages of the open web and is standardized across web browsers according to W3C specifications. Previously, the development of various parts of the CSS specification was done synchronously, which allowed the versioning of the latest recommendations. You might have heard about CSS1, CSS2.1, or even CSS3. There will never be a CSS3 or a CSS4; rather, everything is now just \"CSS\" with individual CSS modules having version numbers.\n\nAfter CSS 2.1, the scope of the specification increased significantly and the progress on different CSS modules started to differ so much that it became more effective to develop and release recommendations separately per module. Instead of versioning the CSS specification, W3C now periodically takes a snapshot of the latest stable state of the CSS specification and individual modules progress. CSS modules now have version numbers, or levels, such as CSS Color Module Level 5.\n\nIn this article\nBeginner's tutorials\nGuides\nHow to\nTools\nReference\nSee also\nBeginner's tutorials\n\nOur learn web development core modules contain modern, up-to-date tutorials covering CSS fundamentals.\n\nYour first website: Styling the content\n\nThis article provides a brief tour of what CSS is and how to use it, aimed at people who are completely new to web development.\n\nCSS styling basics\n\nThis module provides all the CSS fundamentals you'll need to start learning the technology effectively, including syntax, features, and techniques.\n\nCSS text styling\n\nHere we look at CSS text fundamentals including setting font, boldness, italics, line and letter spacing, and drop shadows. We round off the module by looking at applying custom fonts to your page, and styling lists and links.\n\nCSS layout\n\nThis module looks at floats, positioning, other modern layout tools, and building responsive designs that will adapt to different devices, screen sizes, and resolutions.\n\nGuides\n\nCSS guides are organized by modules and are there to help you learn what you can achieve using CSS. Browse the complete list at CSS guides, which includes topics such as:\n\nCSS syntax including declarations and rulesets.\nSpecificity, inheritance, and cascade\nNesting, scoping and shadow parts\nMedia and container queries\nNumeric and textual data types\nBox model and margin collapse\nContaining block\nStacking and block-formatting contexts\nProperty value processing\nShorthand properties\nFlexible box, multi-column and grid layouts\nAnimations, transitions, and transforms\nHow to\nCSS layout cookbook\n\nRecipes for common layout patterns you might need to implement in your sites. These recipes provide code you can use as a starting point in your projects. These recipes also highlight the different ways layout specifications can be used and the choices you can make as a developer.\n\nTools\nBorder-image generator\n\nGenerate CSS border-image values.\n\nBorder-radius generator\n\nGenerate CSS border-radius effects.\n\nBox-shadow generator\n\nAdd box-shadow effects to your CSS objects.\n\nColor format converter\n\nEnter or pick a color and copy its corresponding value in any CSS color format.\n\nColor mixer\n\nMix two colors in any color space using the color-mix() function and copy the resulting color in any CSS color format.\n\nShape generator\n\nDefine coordinates and syntax for <basic-shape> features.\n\nYou can also use the following resources:\n\nW3C CSS Validation Service: To check if your CSS is valid. This is an invaluable debugging tool.\nFirefox Developer Tools: To view and edit a page's live CSS via the Inspector and the Style Editor tools.\nWeb Developer extension: To track and edit live CSS on websites in Firefox.\nReference\n\nBrowse the complete CSS reference documentation.\n\nCSS properties\n\nReference for all CSS properties.\n\nCSS selectors\n\nReference for CSS selectors, combinators, pseudo-classes, and pseudo-elements.\n\nCSS at-rules\n\nReference for CSS at-rules including media queries.\n\nCSS values\n\nReference for CSS keywords, data types, and functions.\n\nSee also\nWeb languages to which CSS is often applied: HTML, SVG, MathML, XHTML, and XML.\nStack Overflow questions about CSS\nHelp improve MDN\nLearn how to contribute\n\nThis page was last modified on Nov 24, 2026 by MDN contributors.\n\nView this page on GitHub • Report a problem with this content\n\nYour blueprint for a better internet.\n\nMDN\nAbout\nBlog\nMozilla careers\nAdvertise with us\nMDN Plus\nProduct help\nContribute\nMDN Community\nCommunity resources\nWriting guidelines\nMDN Discord\nMDN on GitHub\nDevelopers\nWeb technologies\nLearn web development\nGuides\nTutorials\nGlossary\nHacks blog\nWebsite Privacy Notice\nTelemetry Settings\nLegal\nCommunity Participation Guidelines\n\nPortions of th",
+    "headings": [
+      "CSS: Cascading Style Sheets",
+      "In this article",
+      "Beginner's tutorials",
+      "Guides",
+      "How to",
+      "Tools",
+      "Reference",
+      "See also",
+      "Help improve MDN"
+    ]
+  },
+  {
+    "requestedUrl": "https://motion.dev/docs",
+    "observedAt": "2026-12-22T19:36:55.773Z",
+    "error": null,
+    "url": "https://motion.dev/docs",
+    "title": "Motion docs: animation for React, JavaScript and Vue",
+    "text": "Skip to content\nMotion\nDOCS\nDOCS\nEXAMPLES\nEXAMPLES\nAI KIT\nAI KIT\nMOTION+\nMOTION+\nDocs\nv15.0.1\nSearch the docs\nK\n\nGuides, API reference and examples for React, JavaScript and Vue.\n\nPlatforms\nReact\nJavaScript\nVue\nGuides\nSvelte\nThree.js\nvgpu\nDeveloper tools\nMotion Studio\nAI Kit\nPerformance Doctor\nPlatforms\nMotion for React\n\nAnimate React components with the motion component.\n\n<motion.div\n  animate={{ x: 100 }}\n  transition={{ type: \"spring\" }}\n/>\nGET STARTED\nGET STARTED\nnpm install motion\nMotion component\nLayout animation\nScroll animations\nAnimatePresence\nMotion for JavaScript\n\nAnimate HTML, SVG and WebGL in any framework, or none.\n\nanimate(\".box\", { x: 100 }, {\n  type: \"spring\",\n  bounce: 0.3\n})\nGET STARTED\nGET STARTED\nnpm install motion\nanimate\nScroll animations\nSprings\nStagger\nMotion for Vue\n\nAnimate Vue components with the motion component.\n\n<motion.div\n  :animate=\"{ x: 100 }\"\n  :transition=\"{ type: 'spring' }\"\n/>\nGET STARTED\nGET STARTED\nnpm install motion-v\nMotion component\nLayout animation\nScroll animations\nGestures\nGuides\nSvelte\n\nLayout, gestures, scroll and view animations in Svelte 5.\n\nThree.js\n\nAnimate objects, materials and shader uniforms.\n\nvgpu\n\nAnimate WebGPU uniforms, scenes and cameras.\n\nDeveloper tools\n0.0\n0.5\n1.0\n1.5\nh1\n.description\nbuttons\n0.00 / 1.52s\nMotion Studio\n\nEdit animations on a visual timeline in your own site.\n\nSTUDIO DOCS\nAI Kit\n\nMotion docs, examples and skills for your coding agent.\n\nAI KIT DOCS\nRANK\nB\n3 of 18 animations need work.\nFix them to reach rank A\nFIX ALL 3\nFIX ALL 3\nF\n→\nA\nLayout thrashing\n-\nconst top = card.getBoundingClientRect().top\n+\nframe.read(() => top = card.getBoundingClientRect().top)\nCOPY PROMPT\nFIX\nFIX\nD\n→\nS\nAnimating width\n-\nanimate={{ width: open ? 320 : 0 }}\n+\nanimate={{ scaleX: open ? 1 : 0 }}\nUNDO\nFIXED\nFIXED\nPerformance Doctor\n\nFind and fix slow animations from your agent's chat.\n\nDOCTOR DOCS\nsection.hero\n×\nCSS Studio\nCSS Studio\n\nEdit the CSS of your existing project visually.\n\nCSS STUDIO DOCS\nPopular pages\nREACT\nReact animation\nMotion component\nScroll animations\nLayout animation\nAnimatePresence\nTransitions\nJAVASCRIPT\nanimate\nScroll animations\nEasing functions\nSprings\nSVG animation\nText animation\nVUE\nVue animation\nMotion component\nLayout animation\nAnimatePresence\nTransitions\nGestures\n\nMotion is supported by\nthe best in the industry\n\nDISCUSS A PARTNERSHIP\nPARTNERS\nPLATINUM\n\nSubscribe to the newsletter\n\nSUBSCRIBE\n\nSITE\nAbout\nChangelog\nDocs\nExamples\nMagazine\nMade with Motion\nPartners\nTroubleshooting\nPRODUCTS\nAI Kit\nCSS Studio\nMotion\nMotion+\nMotion Studio\nThe Book of Motion\nMOST POPULAR\nReact animation\nLayout animation\nSVG animation\nMotion component\nGSAP vs Motion\nDOCS\nJavaScript\nReact\nVue\nAI Kit\nSOCIAL\nGitHub\nRSS: Changelog\nRSS: Magazine\nX/Twitter\nYouTube\n\n© 2026 Motion\n\n+\nLOGIN\nPURCHASE",
+    "headings": [
+      "Docs",
+      "Platforms",
+      "Motion for React",
+      "Motion for JavaScript",
+      "Motion for Vue",
+      "Guides",
+      "Svelte",
+      "Three.js",
+      "vgpu",
+      "Developer tools",
+      "Motion Studio",
+      "AI Kit",
+      "Performance Doctor",
+      "CSS Studio"
+    ]
+  },
+  {
+    "requestedUrl": "https://web.dev/learn/css",
+    "observedAt": "2026-12-22T19:36:56.058Z",
+    "error": null,
+    "url": "https://web.dev/learn/css",
+    "title": "Learn CSS  |  web.dev",
+    "text": "Skip to main content\nResources\nModern Web Guidance is now stable! Upgrade your coding agents with expert-vetted web development best practices. Read the announcement.\nLearn CSS\n\nAn evergreen CSS course and reference to level up your web styling expertise.\n\n\n \nWe want to help you build beautiful, accessible, fast, and secure websites that work cross-browser, and for all of your users. This site is our home for content to help you on that journey, written by members of the Chrome team, and external experts.\nContribute\nFile a bug\nSee open issues\nRelated Content\nChrome for Developers\nChromium updates\nCase studies\nPodcasts & shows\nFollow\n@ChromiumDev on X\nYouTube\nChrome for Developers on LinkedIn\nRSS\nTerms\nPrivacy",
+    "headings": [
+      "Learn CSS",
+      "\n                    Welcome to Learn CSS!\n                  ",
+      "\n                    Box Model\n                  ",
+      "\n                    Selectors\n                  ",
+      "\n                    Nesting\n                  ",
+      "\n                    The cascade\n                  ",
+      "\n                    Specificity\n                  ",
+      "\n                    Inheritance\n                  ",
+      "\n                    Color\n                  ",
+      "\n                    Sizing Units\n                  ",
+      "\n                    Layout\n                  ",
+      "\n                    Flexbox\n                  ",
+      "\n                    Grid\n                  ",
+      "\n                    Logical Properties\n                  "
+    ]
+  },
+  {
+    "requestedUrl": "https://animista.net/",
+    "observedAt": "2026-12-22T19:36:57.047Z",
+    "error": null,
+    "url": "https://animista.net/",
+    "title": "Animista - On-Demand CSS Animations Library",
+    "text": "On-Demand CSS Animations Library Start animating0CloseOptionsselect objectbox darkbox lightcircleimagebuttontextletterbg gradient horizontalbg gradient verticalbg gradient diagonalbg flat colorbg imagecover imagecard (hor-flip)card (ver-flip)card (diag-1-flip)card (diag-2-flip)cubetriangular prismsvg logodurationsmstiming-functionlineareaseeaseIneaseOuteaseInOuteaseInQuadeaseInCubiceaseInQuarteaseInQuinteaseInSineeaseInExpoeaseInCirceaseInBackeaseOutQuadeaseOutCubiceaseOutQuarteaseOutQuinteaseOutSineeaseOutExpoeaseOutCirceaseOutBackeaseInOutQuadeaseInOutCubiceaseInOutQuarteaseInOutQuinteaseInOutSineeaseInOutExpoeaseInOutCirceaseInOutBackuse stepsstartenddelaysmsiteration-countinfinitedirectionnormalreversealternatealternate-reversefill-modenoneforwardsbackwardsbothApplyReplayFavGenerate codeAnimistaAnimistaAABABABAB123456123CloseMinifyAutoprefixerCopy ClassCopy KeyframesLike Animista? Support it! AboutAnimista is a place where you can play with a collection of pre-made CSS animations, tweak them and get only those you will actually use.Animista started out as a small side-project of mine. As I was increasingly using CSS animations, I thought it would come in handy to have them organised in a meaningful and accessible way so that they can be easily reused on different projects.The idea was to create a playground of a sorts where a collection of pre-made animations could be tested and tweaked before actually using them. Seeing how various options like easing, delay, duration and others affect the animation proved to be very useful. And basically that is how Animista was born.I have been using Animista for a while now and I hope some of you will find it useful as well. It is still very much a work in progress and hopefully it will evolve over the time :)Huge thanks to @sergej108 for helping me out with the JS part and for supporting and encouraging me to publish this project. Animista wouldn't be possible without him.Get in touchShould you decide to use Animista for your next cool project or have any suggestions/feedback it would be awesome if you gave me a shout at hello(at)animista.net! How to PlaySo this is how it works… You start by browsing through animations and playing with various options like easing, delay, duration etc. You will be able to see how they affect the animation on the spot. LikeYou see something you like - just  it. Rinse and repeat until you are happy with your picks. You can see your favourites at any time by hitting the  button or click the  button to start from scratch. Copy / Download CodeWhen you are ready, head to download screen by clicking the  button or download link in main navigation. If you use Chrome browser, hit the download button and check your download folder. Boom - if everything went well the 'animista.css' file should be there. Otherwise you can simply copy the generated CSS code and paste it into your favourite code editor.Few notesDownload feature relies on HTML5 FileSystem API and is supported in Chrome browser only. No worries, in other browsers you will have the option to copy the generated CSS code to clipboard. Also, some of the animations are experimental and may not work as expected in older browsers no matter how you prefix them. Use your own judgement or better yet – consult the super-useful caniuse.com to check for browser support.DownloadThese are your picks so far…You can remove animations from the download queue by clicking on the 'x' button. Worry not though – this will not remove them from your favourites list!Pick more animationsDownload optionsMinifyAutoprefixerCSS minification and autoprefixer are on by default. You can turn those features off by unchecking them above.Generated codeCSS code below is free for personal and commercial usage and is licensed under FreeBSD License.Like Animista? Support it!Awwwh!How about picking some animations first :)Go back 404Oops… Whatever you were looking for isn't here :(  Perhaps you meant one of these: HomeAboutHow toDownload Brand PromotionPromote your brand, product or service on Animista and reach thousands of web developers and designers from across the globe.Animista is a high traffic niche web app that gets tens of thousands unique visitors montly. It has been voted both Product of the Week and Product of the Day on Product Hunt. It has also been featured in many industry-leading magazines and websites such as net magazine (print edition feature article), Creative Bloq, Smashing Magazine, CSS Tricks, Hongkiat ant others.Brand placementPremium sponsors are featured with a linked brand logo on Animista front page and other pages throughout the website. Number of Premium sponsor slots is limited so as to ensure the best possible exposure.Brand logo graphic styleguideBrand logo image has to be 30px high and maximum 220px wide (i.e. 60px and max. 440px for high PPI screens). Accepted image formats are *.svg, *.png and *.jpg. Here is the brand logo styleguide:How to applyIf you are interested in promoting your ",
+    "headings": [
+      "On-Demand CSS Animations Library",
+      "About",
+      "Get in touch",
+      "How to",
+      "Few notes",
+      "Download",
+      "Awwwh!",
+      "Brand Promotion",
+      "Brand placement",
+      "Brand logo graphic styleguide",
+      "How to apply",
+      "Privacy Policy",
+      "TL;DR Version",
+      "COMPLETE PRIVACY POLICY"
+    ]
+  },
+  {
+    "requestedUrl": "https://oklch.com/",
+    "observedAt": "2026-12-22T19:36:58.147Z",
+    "error": null,
+    "url": "https://oklch.com/",
+    "title": "OKLCH Color Picker & Converter",
+    "text": "OKLCH Color Picker & Converter\nsrgb space\nAuto hex/rgba\n#7dae72\nrgb(125, 174, 114)\nhsl(109.2 27% 56.42%)\ncolor(display-p3 0.5298 0.6766 0.4695)\nlch(66.4 36.23 135.43)\nlab(66.4 -25.81 25.43)\noklab(0.7 -0.08 0.06)\nLinear RGB vec(0.20387, 0.4226, 0.16783, 1)\n0.7, 0.1, 140\nFigma P3 #87ad78ff\nPaste HEX/RGB/HSL to convert to OKLCH\nOKLCH\nLCH\nMade at Evil Martians, devtools building consultancy. By Andrey Sitnik & Roman Shamin\nWhy OKLCH is better than RGB and HSL\nBuild palette with OKLCH and APCA\nLightness\nC\nL\nChroma\nC\nH\nHue\nL\nH\n3D\nAlpha\nShow 3D\nShow graphs\nShow P3\nShow Rec2020",
+    "headings": [
+      "OKLCH Color Picker & Converter",
+      "Lightness",
+      "Chroma",
+      "Hue",
+      "3D",
+      "Alpha",
+      "OKLCH 3D model"
+    ]
+  },
+  {
+    "requestedUrl": "https://www.realtimecolors.com/",
+    "observedAt": "2026-12-22T19:36:58.585Z",
+    "error": null,
+    "url": "https://www.realtimecolors.com/?colors=050315-fbfbfe-2f27ce-dedcff-433bff&fonts=Inter-Inter",
+    "title": "Realtime Colors",
+    "text": "Realtime Colors\n\nVisualize Your\nColors & Fonts\nOn a Real Site\n\nChoosing colors or typography for your website?\nUse the Toolbar below to realize your choices.\n\nGet Started\nHow does it work?\nScroll to see more sections\nWhy Realtime Colors?\nSaves time\n\nNo need to spend hours implementing different variations of colors. Decide right away!\n\nIt’s Realistic\n\nColor Palettes make it hard to pick. This tool distributes the colors on a real website.\n\nIt’s simple\n\nPush a few buttons, and there you have it! Your very own branding colors, ready to export.\n\n300K+ Users\nand counting...\n100% Free!\nForever.\n19K+ Plugin Users\nCheck it out on Figma\n200+ ProductHunt Upvotes\nLeave a review\nHow Does it Work?\nGet your personalized color palette in 4 steps.\n\nStart with two neutral colors for the text and the background.\n\nChoose your primary and secondary colors. Primary is for main CTAs and sections, and Secondary is for less important buttons and info cards.\n\nAccent color is an additional color. It appears in images, highlights, hyperlinks, boxes, cards, etc.\n\nHappy with the results? Press on “Export” and choose among different options to export in various formats, like .zip, .png, CSS, SCSS, QR Code, and more.\n\nPlans & Pricing\nThe tool is 100% free! This is just a generic section.\nBasic\n\nFree\n\nChoose any color\n\nExport all you want\n\nGet Started\n\nMost Popular\n\nPro\n\n$0.00 / month\n\nChoose any color\n\nExport all you want\n\nGet a big thank you for checking this site out\n\nGet access to dashboard\n\nGo to Dashboard\nEnterprise\n\n$0.00 / month\n\nChoose any color\n\nExport all you want\n\nGet a big thank you for checking this site out\n\nGet access to dashboard\n\nSuper duper exclusive members-only content.\n\nLearn more\nTestimonials\nWhat (imaginary) people are saying about this site.\nCool User\nProduct Designer\n\n\"Wow! I love this site. Realtime Colors is all websites at the same time.\"\n\nCreative Person\nProduct Owner\n\n\"Amazing. I found my favorite colors in literally... 2 minutes? Woah! Totally real review.\"\n\nReal Reviewer\nDeveloper\n\n\"Astonished. This product is so cool. You should try it and upgrade to Enterprise plan. No kidding.\"\n\nFAQ\nAnswers to some questions you might have.\nHow many colors should I choose?\n\nNormally, 3 colors are absolutely fine (meaning background, text, and one accent color).\nHowever, if you want, you can have more. Usually, we don’t add more than 6 colors across a platform. It would just make things too... complicated. Plus, it makes it hard to keep the colors consistent throughout the design.\n\nHow does the contrast checker work?\n\nThe contrast checker shows the contrast ratio between the selected color and its background/foreground.\n\nThe contrast checker has 3 lights:\n\nx / Red: The contrast ratio does not pass either AAA or AA. Therefore, both large and normal texts are hardly readable.\n- / Yellow: The contrast ratio might pass AA but won't pass AAA. Large texts might be readable but normal texts are probably not readable.\n✓ / Green: The contrast ratio passes both AA and AAA. Both large and normal texts are readable.\n\nLearn more about the contrast checker.\n\nWhat does the hero image represent?\n\nThe hero image is inspired by Piet Mondrian's Composition with Large Red Plane, Yellow, Black, Grey and Blue. This composition keeps the ratio of the main colors (red, blue, and yellow) very close to the 60-30-10 rule of UI design. This is mainly why I've chosen this composition to visualize the distribution of the colors on the page.\n\nHow can I set up the fonts?\n\nYou can enter the name of a font from Google Fonts or the fonts installed on your device. Read more about Font Setup.\n\nCan I use the generated colors commercially?\n\nYes! You can use the colors you generate here however you'd like, commercially or non-commercially (I don't own the colors/fonts). The license only applies to the source code and materials specific to this website.\n\nHow can I learn more about this tool?\n\nYou can find more information about Realtime Colors on the Docs. You can also contact me for any questions you might have.\n\nFeatured Articles\nJust some interesting guides and posts.\nExamples of Colors from Popular Sites\nHow to Select Colors\nLearn More about the Releases\nYour Journey Shouldn't End Here.\nFollow me on social media to stay tuned on more projects.\nStay Tuned\n\nRealtime Colors\n\nVisualize your color choices.\n\nEXPLORE\nDocs\nFigma Plugin \nVS Code Theme Editor \nDashboard template\nBlog post template\nColor Game\nLET'S CONNECT\nContact me\nYouTube \nGitHub \nCodePen \n\nMade with ❤ by @Juxtopposed\n\nNo cookies 🍪 Just colors 🎨 and fonts 🔡\n\nCopyright © 2024 All Rights Reserved. CC BY-NC-ND License.\nColors\nFonts",
+    "headings": [
+      "Visualize Your\nColors & Fonts\nOn a Real Site",
+      "Why Realtime Colors?",
+      "300K+ Users",
+      "100% Free!",
+      "How Does it Work?",
+      "Plans & Pricing",
+      "Testimonials",
+      "FAQ",
+      "Featured Articles",
+      "Your Journey Shouldn't End Here."
+    ]
+  },
+  {
+    "requestedUrl": "https://www.fontshare.com/",
+    "observedAt": "2026-12-22T19:36:59.017Z",
+    "error": null,
+    "url": "https://www.fontshare.com/",
+    "title": "Fontshare: Quality Fonts. Free.",
+    "text": "",
+    "headings": []
+  },
+  {
+    "requestedUrl": "https://fonts.google.com/",
+    "observedAt": "2026-12-22T19:37:06.098Z",
+    "error": null,
+    "url": "https://fonts.google.com/",
+    "title": "Browse Fonts - Google Fonts",
+    "text": "Skip to content\nfont_download\nFonts\nlanguage\nNoto\ninterests\nIcons\nschool\nKnowledge\nhelp\nFAQ\ndark_mode\nsearch\nshopping_bag\nView selected families. Dismiss\ntune\n Filters\nview_list\nRow\nview_module\nGrid\nimage\nSample\nReadability\nHow type influences readability\naccessibility_new\nMaterial design guidelines\nStyling text\nmaterial_design\nOptimize font loading\nAchieve faster page load times\narrow_outward\nGoogle Fonts API\nGet started with web fonts\ncode\nSelf-hosting web fonts\nGet the most out of self-hosting\narrow_outward\nInternationalization\nConsider your language needs\nlanguage\narrow_forward_ios\nFind the fonts for your project\n\n1,961 of 1,961 families\n\nAbout these results\ninfo\nRoboto\nVariable (3 axes)\n Christian Robertson, ParaType, Font Bureau\nEveryone has the right to freedom of thought, conscience and religion; this right includes freedom to change his religion or belief, and freedom, either alone or in community with others and in public or private, to manifest his religion or belief in teaching, practice, worship and observance. Everyone has the right to freedom of opinion and expression; this right includes freedom to hold opinions without interference and to seek, receive and impart information and ideas through any media and regardless of frontiers. Everyone has the right to rest and leisure, including reasonable limitation of working hours and periodic holidays with pay.\nPlaywrite France Traditionnelle Guides\n1 style\n TypeTogether, Veronika Burian, José Scaglione\nConsidérant que la reconnaissance de la dignité inhérente à tous les membres de la famille humaine et de leurs droits égaux et inaliénables constitue le fondement de la liberté, de la justice et de la paix dans le monde, Considérant que la méconnaissance et le mépris des droits de l’homme ont conduit à des actes de barbarie qui révoltent la conscience de l’humanité et que l’avènement d’un monde où les êtres humains seront libres de parler et de croire, libérés de la terreur et de la misère, a été proclamé comme la plus haute aspiration de l’homme, Considérant qu’il est essentiel que les droits de l’homme soient protégés par un régime de droit pour que l’homme ne soit pas contraint, en suprême recours, à la révolte contre la tyrannie et l’oppression,\nKripa\nVariable (1 axis)\n Kedar Gadge\nप्रत्येक व्यक्ति को विचार और उसकी अभिव्यक्ति की स्वतन्त्रता का अधिकार है । इसके अन्तर्गत बिना हस्तक्षेप के कोई राय रखना और किसी भी माध्यम के ज़रिए से तथा सीमाओं की परवाह न कर के किसी की मूचना और धारणा का अन्वेषण, प्रहण तथा प्रदान सम्मिलित है । समाज के एक सदस्य के रूप में प्रत्येक व्यक्ति को सामाजिक सुरक्षा का अधिकार है और प्रत्येक व्यक्ति को अपने व्यक्तित्व के उस स्वतन्त्र विकास तथा गोरव के लिए—जो राष्ट्रीय प्रयत्न या अन्तर्राष्ट्रीय सहयोग तथा प्रत्येक राज्य के संगठन एवं साधनों के अनुकूल हो—अनिकार्यतः आवश्यक आर्थिक, सामाजिक, और सांस्कृतिक अधिकारों की प्राप्ति का हक़ है । प्रत्येक व्यक्ति को विश्राम और अवकाश का अधिकार है । इसके अन्तर्गत काम के घंटों की उचित हदबन्दी और समयसमय पर मज़दूरी सहित छुट्टियां सम्मिलित है । प्रत्येक व्यक्ति को ऐसी सामाजिक और अन्तर्राष्ट्रीय व्यवस्था की प्राप्ति का अधिकार है जिसमें इस घोषणा में उल्लिखित अधिकारों और स्वतन्त्रताओं को पूर्णतः प्राप्त किया जा सके ।\nGoogle Sans\nVariable (4 axes)\n Google\nEveryone has the right to freedom of thought, conscience and religion; this right includes freedom to change his religion or belief, and freedom, either alone or in community with others and in public or private, to manifest his religion or belief in teaching, practice, worship and observance. Everyone has the right to freedom of opinion and expression; this right includes freedom to hold opinions without interference and to seek, receive and impart information and ideas through any media and regardless of frontiers. Everyone has the right to rest and leisure, including reasonable limitation of working hours and periodic holidays with pay.\nPlaywrite New Zealand Guides\n1 style\n TypeTogether, Veronika Burian, José Scaglione\nEveryone has the right to freedom of thought, conscience and religion; this right includes freedom to change his religion or belief, and freedom, either alone or in community with others and in public or private, to manifest his religion or belief in teaching, practice, worship and observance. Everyone has the right to freedom of opinion and expression; this right includes freedom to hold opinions without interference and to seek, receive and impart information and ideas through any media and regardless of frontiers. Everyone has the right to rest and leisure, including reasonable limitation of working hours and periodic holidays with pay.\nOpen Sans\nVariable (3 axes)\n Steve Matteson\nEveryone has the right to freedom of thought, conscience and religion; this right includes freedom to change his religion or belief, and freedom, either alone or in community with others and in public or private, to manifest his religion or belief in teaching, practice, worship and observance. Everyone has the right to freedom of opinion and expression; this ",
+    "headings": [
+      "Preview",
+      "Filter",
+      "Find the fonts for your project"
+    ]
+  },
+  {
+    "requestedUrl": "https://fontsource.org/",
+    "observedAt": "2026-12-22T19:37:18.399Z",
+    "error": null,
+    "url": "https://fontsource.org/",
+    "title": "Fontsource — Download & Self-Host Open-Source Fonts",
+    "text": "Skip to content\nFonts\nDocumentation\nTools\nSearch fonts\nSearch by\nSamples\nAll fonts\nAll categories\nAll languages\nVariable fonts\n\n2,381 font families\n\nMost Popular\nDisplay\nGrid view\nList view\nInter\nVariable\nJetBrains Mono\nVariable\nGeist\nVariable\nGeist Mono\nVariable\nIBM Plex Mono\nIBM Plex Sans\nVariable\nRoboto\nVariable\nDM Sans\nVariable\nManrope\nVariable\nSpace Grotesk\nVariable\nMontserrat\nVariable\nPlus Jakarta Sans\nVariable\nFraunces\nVariable\nPoppins\nSource Serif 4\nVariable\nFigtree\nVariable\nPlayfair Display\nVariable\nOpen Sans\nVariable\nBricolage Grotesque\nVariable\nArchivo\nVariable\nInstrument Sans\nVariable\nOutfit\nVariable\nNunito\nVariable\nNewsreader\nVariable\nCormorant Garamond\nVariable\nInstrument Serif\nNoto Sans JP\nVariable\nNoto Sans\nVariable\nSource Sans 3\nVariable\nLato\nRoboto Mono\nVariable\nLora\nVariable\nCaveat\nVariable\nOswald\nVariable\nBarlow Condensed\nHanken Grotesk\nVariable\nPublic Sans\nVariable\nInter Tight\nVariable\nSpace Mono\nNoto Sans SC\nVariable\nEB Garamond\nVariable\nSora\nVariable\nBarlow\nNoto Sans Arabic\nVariable\nNunito Sans\nVariable\nAnton\nDM Mono\nWork Sans\nVariable",
+    "headings": []
+  },
+  {
+    "requestedUrl": "https://heroicons.com/",
+    "observedAt": "2026-12-22T19:37:19.734Z",
+    "error": null,
+    "url": "https://heroicons.com/",
+    "title": "Heroicons",
+    "text": "v2.1.5\nShare on Twitter\nBeautiful hand-crafted SVG icons, by the makers of Tailwind CSS.\n\n316 icons\n\nMIT license\n\nReact & Vue libraries\n\nDocumentation\nGet Figma File\nOutline\nSolid\nMini\nMicro\nOutline24x24, 1.5px stroke\nacademic-cap\nadjustments-horizontal\nadjustments-vertical\narchive-box-arrow-down\narchive-box-x-mark\narchive-box\narrow-down-circle\narrow-down-left\narrow-down-on-square-stack\narrow-down-on-square\narrow-down-right\narrow-down-tray\narrow-down\narrow-left-circle\narrow-left-end-on-rectangle\narrow-left-start-on-rectangle\narrow-left\narrow-long-down\narrow-long-left\narrow-long-right\narrow-long-up\narrow-path-rounded-square\narrow-path\narrow-right-circle\narrow-right-end-on-rectangle\narrow-right-start-on-rectangle\narrow-right\narrow-top-right-on-square\narrow-trending-down\narrow-trending-up\narrow-turn-down-left\narrow-turn-down-right\narrow-turn-left-down\narrow-turn-left-up\narrow-turn-right-down\narrow-turn-right-up\narrow-turn-up-left\narrow-turn-up-right\narrow-up-circle\narrow-up-left\narrow-up-on-square-stack\narrow-up-on-square\narrow-up-right\narrow-up-tray\narrow-up\narrow-uturn-down\narrow-uturn-left\narrow-uturn-right\narrow-uturn-up\narrows-pointing-in\narrows-pointing-out\narrows-right-left\narrows-up-down\nat-symbol\nbackspace\nbackward\nbanknotes\nbars-2\nbars-3-bottom-left\nbars-3-bottom-right\nbars-3-center-left\nbars-3\nbars-4\nbars-arrow-down\nbars-arrow-up\nbattery-0\nbattery-100\nbattery-50\nbeaker\nbell-alert\nbell-slash\nbell-snooze\nbell\nbold\nbolt-slash\nbolt\nbook-open\nbookmark-slash\nbookmark-square\nbookmark\nbriefcase\nbug-ant\nbuilding-library\nbuilding-office-2\nbuilding-office\nbuilding-storefront\ncake\ncalculator\ncalendar-date-range\ncalendar-days\ncalendar\ncamera\nchart-bar-square\nchart-bar\nchart-pie\nchat-bubble-bottom-center-text\nchat-bubble-bottom-center\nchat-bubble-left-ellipsis\nchat-bubble-left-right\nchat-bubble-left\nchat-bubble-oval-left-ellipsis\nchat-bubble-oval-left\ncheck-badge\ncheck-circle\ncheck\nchevron-double-down\nchevron-double-left\nchevron-double-right\nchevron-double-up\nchevron-down\nchevron-left\nchevron-right\nchevron-up-down\nchevron-up\ncircle-stack\nclipboard-document-check\nclipboard-document-list\nclipboard-document\nclipboard\nclock\ncloud-arrow-down\ncloud-arrow-up\ncloud\ncode-bracket-square\ncode-bracket\ncog-6-tooth\ncog-8-tooth\ncog\ncommand-line\ncomputer-desktop\ncpu-chip\ncredit-card\ncube-transparent\ncube\ncurrency-bangladeshi\ncurrency-dollar\ncurrency-euro\ncurrency-pound\ncurrency-rupee\ncurrency-yen\ncursor-arrow-rays\ncursor-arrow-ripple\ndevice-phone-mobile\ndevice-tablet\ndivide\ndocument-arrow-down\ndocument-arrow-up\ndocument-chart-bar\ndocument-check\ndocument-currency-bangladeshi\ndocument-currency-dollar\ndocument-currency-euro\ndocument-currency-pound\ndocument-currency-rupee\ndocument-currency-yen\ndocument-duplicate\ndocument-magnifying-glass\ndocument-minus\ndocument-plus\ndocument-text\ndocument\nellipsis-horizontal-circle\nellipsis-horizontal\nellipsis-vertical\nenvelope-open\nenvelope\nequals\nexclamation-circle\nexclamation-triangle\neye-dropper\neye-slash\neye\nface-frown\nface-smile\nfilm\nfinger-print\nfire\nflag\nfolder-arrow-down\nfolder-minus\nfolder-open\nfolder-plus\nfolder\nforward\nfunnel\ngif\ngift-top\ngift\nglobe-alt\nglobe-americas\nglobe-asia-australia\nglobe-europe-africa\nh1\nh2\nh3\nhand-raised\nhand-thumb-down\nhand-thumb-up\nhashtag\nheart\nhome-modern\nhome\nidentification\ninbox-arrow-down\ninbox-stack\ninbox\ninformation-circle\nitalic\nkey\nlanguage\nlifebuoy\nlight-bulb\nlink-slash\nlink\nlist-bullet\nlock-closed\nlock-open\nmagnifying-glass-circle\nmagnifying-glass-minus\nmagnifying-glass-plus\nmagnifying-glass\nmap-pin\nmap\nmegaphone\nmicrophone\nminus-circle\nminus\nmoon\nmusical-note\nnewspaper\nno-symbol\nnumbered-list\npaint-brush\npaper-airplane\npaper-clip\npause-circle\npause\npencil-square\npencil\npercent-badge\nphone-arrow-down-left\nphone-arrow-up-right\nphone-x-mark\nphone\nphoto\nplay-circle\nplay-pause\nplay\nplus-circle\nplus\npower\npresentation-chart-bar\npresentation-chart-line\nprinter\npuzzle-piece\nqr-code\nquestion-mark-circle\nqueue-list\nradio\nreceipt-percent\nreceipt-refund\nrectangle-group\nrectangle-stack\nrocket-launch\nrss\nscale\nscissors\nserver-stack\nserver\nshare\nshield-check\nshield-exclamation\nshopping-bag\nshopping-cart\nsignal-slash\nsignal\nslash\nsparkles\nspeaker-wave\nspeaker-x-mark\nsquare-2-stack\nsquare-3-stack-3d\nsquares-2x2\nsquares-plus\nstar\nstop-circle\nstop\nstrikethrough\nsun\nswatch\ntable-cells\ntag\nticket\ntrash\ntrophy\ntruck\ntv\nunderline\nuser-circle\nuser-group\nuser-minus\nuser-plus\nuser\nusers\nvariable\nvideo-camera-slash\nvideo-camera\nview-columns\nviewfinder-circle\nwallet\nwifi\nwindow\nwrench-screwdriver\nwrench\nx-circle\nx-mark\n\nBy the makers of tailwindcss\n\nShare on Twitter",
+    "headings": [
+      "Beautiful hand-crafted SVG icons, by the makers of Tailwind CSS.",
+      "Outline",
+      "Solid",
+      "Mini",
+      "Micro"
+    ]
+  },
+  {
+    "requestedUrl": "https://lucide.dev/",
+    "observedAt": "2026-12-22T19:37:19.735Z",
+    "error": null,
+    "url": "https://lucide.dev/",
+    "title": "Lucide",
+    "text": "Skip to content\nLucide\nIcons\nGuide\nResources\nPackages\nShowcase\nMCP\nSponsor\nv1.95.0\nBeautiful &\nconsistent icons\n\n\nMade by the community.\n\nView all icons\nGet Started\nGitHub\nSearch 2204 icons...\nCtrl+K\nLightweight & Scalable\n\nIcons are lightweight, highly optimized scalable vector graphics (SVG).\n\nClean & consistent\n\nDesigned with a strict set of design rules for consistency in style and readability.\n\nCustomizable\n\nCustomize the color, size, stroke width, and more.\n\nPackages support\n\nLucide is available as a package for all major package managers.\n\nTree shakable\n\nThe icons are tree shakable, so you only import the icons you use.\n\nActive community\n\nLucide has active community on GitHub and Discord.\n\nAvailable For:\nAnd more\nStyle as you please\n\nLucide has a lot of customization options to match the icons with your UI.\n\nColor\nStroke width\n2px\nSize\n24px\nNon-scaling stroke\nMeet the team\nEric Fennis\n\nCreator & Maintainer of Lucide\n\nSponsor\nKarsa Rigó\n\nMaintainer of Lucide & Software engineer @sztaki\n\nJakob Guddas\n\nCreator of Lucide Studio & Software engineer @LEGO\n\nSponsor the Lucide maintainers\nBecome a sponsor\nLicense\nContribute\nSponsor\nChangelog\nGitHub\nIssues\n\nReleased under the ISC License.\n\nCopyright © 2026 Lucide Icons",
+    "headings": [
+      "Beautiful &\nconsistent icons\n",
+      "Lightweight & Scalable",
+      "Clean & consistent",
+      "Customizable",
+      "Packages support",
+      "Tree shakable",
+      "Active community",
+      "Available For:",
+      "Style as you please",
+      "Meet the team",
+      "Eric Fennis",
+      "Karsa Rigó",
+      "Jakob Guddas",
+      "Sponsor the Lucide maintainers"
+    ]
+  },
+  {
+    "requestedUrl": "https://heropatterns.com/",
+    "observedAt": "2026-12-22T19:37:19.798Z",
+    "error": null,
+    "url": "https://heropatterns.com/",
+    "title": "Hero Patterns | Free repeatable SVG background patterns for your web projects",
+    "text": "INTRODUCING\n\nHero Patterns\n\nA collection of repeatable SVG background patterns for you to use on your web projects.\n\nBrowse Patterns\n\nIf you like Hero Patterns then you’re going to love Heroicons. Check out Heroicons\n\nJigsaw\nOvercast\nFormal Invitation\nTopography\nTexture\nJupiter\nArchitect\nCutout\nHideout\nGraph Paper\nYYY\nSquares\nFalling Triangles\nPiano Man\nPie Factory\nDominos\nHexagons\nCharlie Brown\nAutumn\nTemple\nStamp Collection\nDeath Star\nChurch on Sunday\nI Like Food\nOverlapping Hexagons\n4 Point Stars\nBamboo\nBathroom Floor\nCork Screw\nHappy Intersection\nKiwi\nLips\nLisbon\nRandom Shapes\nSteel Beams\nTiny Checkers\nX Equals\nAnchors Away\nBevel Circle\nBrick Wall\nFancy Rectangles\nHeavy Rain\nOverlapping Circles\nPlus\nRounded Plus Connected\nVolcano Lamp\nWiggle\nBubbles\nCage\nConnections\nCurrent\nDiagonal Stripes\nFlipped Diamonds\nFloating Cogs\nGlamorous\nHoundstooth\nLeaf\nLines in Motion\nMoroccan\nMorphing Diamonds\nRails\nRain\nSkulls\nSquares in Squares\nStripes\nTic Tac Toe\nZig Zag\nAztec\nBank Note\nBoxes\nCircles & Squares\nCircuit Board\nCurtain\nDiagonal Lines\nEndless Clouds\nEyes\nFloor Tile\nGroovy\nIntersecting Circles\nMelt\nOverlapping Diamonds\nParkay Floor\nPixel Dots\nPolka Dots\nSignal\nSlanted Stars\nWallpaper\nAbout\n\nHello! I’m Steve Schoger, a UI designer and illustrator from Kitchener, Ontario. I draw and maintain Hero Patterns. Hero Patterns will always be updating and will always be free. Follow me on Twitter and Dribbble to find out when new updates are available.\n\nAlso, check out Zondicons: A set of free premium SVG icons for you to use on your digital products.\n\nTwitter Dribbble\n\nCC BY 4.0",
+    "headings": [
+      "Hero Patterns",
+      "Jigsaw",
+      "Overcast",
+      "Formal Invitation",
+      "Topography",
+      "Texture",
+      "Jupiter",
+      "Architect",
+      "Cutout",
+      "Hideout",
+      "Graph Paper",
+      "YYY",
+      "Squares",
+      "Falling Triangles"
+    ]
+  }
+]

@@ -1,0 +1,154 @@
+[
+  {
+    "requestedUrl": "https://uiverse.io/",
+    "observedAt": "2026-12-22T19:34:07.271Z",
+    "error": null,
+    "url": "https://uiverse.io/",
+    "title": "Attention Required! | Cloudflare",
+    "text": "Sorry, you have been blocked\nYou are unable to access uiverse.io\nWhy have I been blocked?\n\nThis website is using a security service to protect itself from online attacks. The action you just performed triggered the security solution. There are several actions that could trigger this block including submitting a certain word or phrase, a SQL command or malformed data.\n\nWhat can I do to resolve this?\n\nYou can email the site owner to let them know you were blocked. Please include what you were doing when this page came up and the Cloudflare Ray ID found at the bottom of this page.\n\nCloudflare Ray ID: a6e18fe3fa5aa0b8\nYour IP: Click to reveal\nPerformance & security by Cloudflare",
+    "headings": [
+      "Sorry, you have been blocked",
+      "You are unable to access uiverse.io",
+      "Why have I been blocked?",
+      "What can I do to resolve this?"
+    ]
+  },
+  {
+    "requestedUrl": "https://www.hyperui.dev/",
+    "observedAt": "2026-12-22T19:34:07.579Z",
+    "error": null,
+    "url": "https://www.hyperui.dev/",
+    "title": "Free Tailwind CSS Components | HyperUI",
+    "text": "Skip to content\nHyperUI\nSearch\nCtrl K\nGitHub\n\nHyperUI · Free and open source\n\nTailwind CSS components, checked before you ship them\n\nYour AI can write a modal in seconds. It can't promise the modal works with a keyboard, flips for right-to-left or holds up in dark mode. HyperUI's components and templates are checked for all three, and published in a format your AI can read.\n\nBrowse templates\n\nUsing an AI agent? Give it this:\n\nBuild with Tailwind components from https://hyperui.dev/llms.txt\nCopy\nView more AI examples\nDark mode\n\nSwaps in the dark variant. Every template and most components have one.\n\nRight-to-left\n\nFlips the direction. Logical properties mean the layout mirrors with it.\n\nFocus order\n\nNumbers every stop a keyboard reaches. Every example passes axe (WCAG 2.1 AA).\n\nSaaS landing page template\n\nView template\nTemplates\n\nFull pages built from HyperUI components. Accessible, responsive and dark mode ready.\n\nAnalytics Dashboard\nUpdated\n\n5 pages\n\nDeveloper Tool Landing Page\n\n1 page\n\nPortfolio\n\n2 pages\n\nSaaS Landing Page\n\n1 page\n\nStorefront\n\n2 pages\n\nView all 6 templates\nApplication Components\n\nComponents for building application user interfaces.\n\nAccordions\n\n12 components\n\nApp shells\n\n6 components\n\nCharts\nUpdated\n\n22 components\n\nForm layouts\n\n6 components\n\nInputs\nUpdated\n\n28 components\n\nLoaders\n\n14 components\n\nPage headers\n\n8 components\n\nSide Menu\n\n4 components\n\nTables\n\n10 components\n\nView all 36 application components\nMarketing Components\n\nComponents for building marketing websites and landing pages.\n\nBanners\nUpdated\n\n6 components\n\nBlog Cards\n\n12 components\n\nButtons\nUpdated\n\n10 components\n\nCards\n\n14 components\n\nCTAs\n\n16 components\n\nFeature Grids\n\n10 components\n\nFooters\n\n12 components\n\nHeader\n\n8 components\n\nProduct Cards\n\n16 components\n\nView all 21 marketing components\n\nNeed the JavaScript too?\n\nHyperUX has JavaScript patterns for dialogs, dropdowns, tabs and more, made to go with HyperUI components.\n\nBrowse HyperUX\n\nBuilt by Mark Mead\n\nFAQs\nTailwind Plus alternative\n\nReleased under the MIT License",
+    "headings": [
+      "Tailwind CSS components, checked before you ship them",
+      "Templates",
+      "Analytics Dashboard",
+      "Developer Tool Landing Page",
+      "Portfolio",
+      "SaaS Landing Page",
+      "Storefront",
+      "Application Components",
+      "Accordions",
+      "App shells",
+      "Charts",
+      "Form layouts"
+    ]
+  },
+  {
+    "requestedUrl": "https://www.radix-ui.com/colors",
+    "observedAt": "2026-12-22T19:34:08.297Z",
+    "error": null,
+    "url": "https://www.radix-ui.com/colors",
+    "title": "Radix Colors",
+    "text": "Radix Homepage\nMade by WorkOS\nThemes\nPrimitives\nIcons\nColors\nA gorgeous, accessible color system for user interfaces\n\nComprehensive color system for designing beautiful, accessible websites and apps.\n\nGo to docs\nCustom palette\nBackgrounds\nInteractive components\nBorders and separators\nSolid colors\nAccessible text\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\nGray\ngray 1\ngray 2\ngray 3\ngray 4\ngray 5\ngray 6\ngray 7\ngray 8\ngray 9\ngray 10\ngray 11\ngray 12\nMauve\nmauve 1\nmauve 2\nmauve 3\nmauve 4\nmauve 5\nmauve 6\nmauve 7\nmauve 8\nmauve 9\nmauve 10\nmauve 11\nmauve 12\nSlate\nslate 1\nslate 2\nslate 3\nslate 4\nslate 5\nslate 6\nslate 7\nslate 8\nslate 9\nslate 10\nslate 11\nslate 12\nSage\nsage 1\nsage 2\nsage 3\nsage 4\nsage 5\nsage 6\nsage 7\nsage 8\nsage 9\nsage 10\nsage 11\nsage 12\nOlive\nolive 1\nolive 2\nolive 3\nolive 4\nolive 5\nolive 6\nolive 7\nolive 8\nolive 9\nolive 10\nolive 11\nolive 12\nSand\nsand 1\nsand 2\nsand 3\nsand 4\nsand 5\nsand 6\nsand 7\nsand 8\nsand 9\nsand 10\nsand 11\nsand 12\nTomato\ntomato 1\ntomato 2\ntomato 3\ntomato 4\ntomato 5\ntomato 6\ntomato 7\ntomato 8\ntomato 9\ntomato 10\ntomato 11\ntomato 12\nRed\nred 1\nred 2\nred 3\nred 4\nred 5\nred 6\nred 7\nred 8\nred 9\nred 10\nred 11\nred 12\nRuby\nruby 1\nruby 2\nruby 3\nruby 4\nruby 5\nruby 6\nruby 7\nruby 8\nruby 9\nruby 10\nruby 11\nruby 12\nCrimson\ncrimson 1\ncrimson 2\ncrimson 3\ncrimson 4\ncrimson 5\ncrimson 6\ncrimson 7\ncrimson 8\ncrimson 9\ncrimson 10\ncrimson 11\ncrimson 12\nPink\npink 1\npink 2\npink 3\npink 4\npink 5\npink 6\npink 7\npink 8\npink 9\npink 10\npink 11\npink 12\nPlum\nplum 1\nplum 2\nplum 3\nplum 4\nplum 5\nplum 6\nplum 7\nplum 8\nplum 9\nplum 10\nplum 11\nplum 12\nPurple\npurple 1\npurple 2\npurple 3\npurple 4\npurple 5\npurple 6\npurple 7\npurple 8\npurple 9\npurple 10\npurple 11\npurple 12\nViolet\nviolet 1\nviolet 2\nviolet 3\nviolet 4\nviolet 5\nviolet 6\nviolet 7\nviolet 8\nviolet 9\nviolet 10\nviolet 11\nviolet 12\nIris\niris 1\niris 2\niris 3\niris 4\niris 5\niris 6\niris 7\niris 8\niris 9\niris 10\niris 11\niris 12\nIndigo\nindigo 1\nindigo 2\nindigo 3\nindigo 4\nindigo 5\nindigo 6\nindigo 7\nindigo 8\nindigo 9\nindigo 10\nindigo 11\nindigo 12\nBlue\nblue 1\nblue 2\nblue 3\nblue 4\nblue 5\nblue 6\nblue 7\nblue 8\nblue 9\nblue 10\nblue 11\nblue 12\nCyan\ncyan 1\ncyan 2\ncyan 3\ncyan 4\ncyan 5\ncyan 6\ncyan 7\ncyan 8\ncyan 9\ncyan 10\ncyan 11\ncyan 12\nTeal\nteal 1\nteal 2\nteal 3\nteal 4\nteal 5\nteal 6\nteal 7\nteal 8\nteal 9\nteal 10\nteal 11\nteal 12\nJade\njade 1\njade 2\njade 3\njade 4\njade 5\njade 6\njade 7\njade 8\njade 9\njade 10\njade 11\njade 12\nGreen\ngreen 1\ngreen 2\ngreen 3\ngreen 4\ngreen 5\ngreen 6\ngreen 7\ngreen 8\ngreen 9\ngreen 10\ngreen 11\ngreen 12\nGrass\ngrass 1\ngrass 2\ngrass 3\ngrass 4\ngrass 5\ngrass 6\ngrass 7\ngrass 8\ngrass 9\ngrass 10\ngrass 11\ngrass 12\nBronze\nbronze 1\nbronze 2\nbronze 3\nbronze 4\nbronze 5\nbronze 6\nbronze 7\nbronze 8\nbronze 9\nbronze 10\nbronze 11\nbronze 12\nGold\ngold 1\ngold 2\ngold 3\ngold 4\ngold 5\ngold 6\ngold 7\ngold 8\ngold 9\ngold 10\ngold 11\ngold 12\nBrown\nbrown 1\nbrown 2\nbrown 3\nbrown 4\nbrown 5\nbrown 6\nbrown 7\nbrown 8\nbrown 9\nbrown 10\nbrown 11\nbrown 12\nOrange\norange 1\norange 2\norange 3\norange 4\norange 5\norange 6\norange 7\norange 8\norange 9\norange 10\norange 11\norange 12\nAmber\namber 1\namber 2\namber 3\namber 4\namber 5\namber 6\namber 7\namber 8\namber 9\namber 10\namber 11\namber 12\nYellow\nyellow 1\nyellow 2\nyellow 3\nyellow 4\nyellow 5\nyellow 6\nyellow 7\nyellow 8\nyellow 9\nyellow 10\nyellow 11\nyellow 12\nLime\nlime 1\nlime 2\nlime 3\nlime 4\nlime 5\nlime 6\nlime 7\nlime 8\nlime 9\nlime 10\nlime 11\nlime 12\nMint\nmint 1\nmint 2\nmint 3\nmint 4\nmint 5\nmint 6\nmint 7\nmint 8\nmint 9\nmint 10\nmint 11\nmint 12\nSky\nsky 1\nsky 2\nsky 3\nsky 4\nsky 5\nsky 6\nsky 7\nsky 8\nsky 9\nsky 10\nsky 11\nsky 12\nShadows, highlights, and overlays\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\nBlack\nblack 1\nblack 2\nblack 3\nblack 4\nblack 5\nblack 6\nblack 7\nblack 8\nblack 9\nblack 10\nblack 11\nblack 12\nWhite\nwhite 1\nwhite 2\nwhite 3\nwhite 4\nwhite 5\nwhite 6\nwhite 7\nwhite 8\nwhite 9\nwhite 10\nwhite 11\nwhite 12\nAccessibility made easy\n\nText colors are guaranteed to pass target contrast ratios against the corresponding background colors.\n\nAutomatic dark mode\n\nSwitching to dark theme is as simple as applying a class to a container. Dark mode Just Works™.\n\nTransparent variants\n\nEach scale has a matching alpha color variant, which is handy for UI components that need to blend into colored backgrounds.\n\nAPCA text contrast\n\nContrast targets are based on the m",
+    "headings": [
+      "A gorgeous, accessible color system for user interfaces",
+      "Accessibility made easy",
+      "Automatic dark mode",
+      "Transparent variants",
+      "APCA text contrast",
+      "P3 color gamut support",
+      "Designed for user interfaces"
+    ]
+  },
+  {
+    "requestedUrl": "https://open-props.style/",
+    "observedAt": "2026-12-22T19:34:17.641Z",
+    "error": null,
+    "url": "https://open-props.style/",
+    "title": "Open Props: sub-atomic styles",
+    "text": "OPEN\nPROPS\nGet Started\nTry in browser RAD\nSupercharged\nCSS variables.\nExpertly crafted web design tokens\nCreate consistent components\nUseful in any framework\nv1.7.23\nMIT\n@import \"https://unpkg.com/open-props\";\n.card {\n  border-radius: var(--radius-2);\n  padding: var(--size-fluid-3);\n  box-shadow: var(--shadow-2);\n\n  &:hover {\n    box-shadow: var(--shadow-3);\n  }\n\n  @media (--motionOK) {\n    animation: var(--animation-fade-in);\n  }\n}\nBuilt with Open Props\nHero Layout\n\n18 props + normalize.css\n\nAdaptive Buttons\n\n10 props\n\nAdaptive Cards\n\n8 props + normalize.css\n\nPagination Example\n\n10 props\n\n4 Color Schemes\n\n16 props\n\nLight / Dark Switch\n\n+2 imports\n\nMake it pop\n\nExample loads only the animations and easings for a springy scale-in animation\n\nNormalize Preview\n\nLight + dark HTML5 minimal styles\n\nWhy Use Open Props?\n\nIt's non-prescriptive.\n\nDesign Consistently\nIncidentally harmonious.\nPredictable\nThanks to consistent naming conventions.\nIncrementally Adoptable\nGrab all the props, props as JS, or only what you need.\nCustomizable\nMap the props from JS or customize builds from the command line.\nOverview\n\nFile sizes and links to source:\n\nFile Sizes\n\nThe following sizes are for the minified files and after Brotli compression.\n\nLibrary bundles\n4.0kB\nopen-props.min.css\n500+ props\nExtras\n1.3kB\nnormalize.min.css demo\nnormalize.light.css\nnormalize.dark.css\ntheme.light.css\ntheme.dark.css\n0.81kB\nbuttons.min.css demo\nIndividual PropPacks ™\n0.49kB\nanimations.css demo\n0.1kB\naspects.css\n0.25kB\nborders.css\n1.3kB\ncolors.css (228)\npink.css\nindigo.css\netc...\n1.2kB\ncolors-hsl.css\npink-hsl.css\nindigo-hsl.css\netc...\n1.4kB\ndurations.css\n0.2kB\neasings.css\n0.4kB\nfonts.css\n1.0kB\ngradients.css\n0.62kB\nmasks.edges.css\n0.23kB\nmasks.corner-cuts.css\n0.38kB\nmedia.css\n0.26kB\nshadows.css\n0.2kB\nsizes.css\n0.1kB\nsupports.css\n0.05kB\nzindex.css\n0.30kB\nbrand-colors.css demo\nComing Soon?!\n??\nicons.css WIP\n??\nsvg.css WIP\n??\npatterns.css WIP\n??\nat-property.css WIP\n??\nshapes.css WIP\n??\nlayouts.css WIP\n??\nclips.css WIP\n??\nvariable-fonts.css WIP\n??\nlists.css WIP\n??\ncounters.css WIP\n??\nutilities.css WIP\nThis site\nis built\nwith Open Props.\n@import \"https://unpkg.com/open-props\";\n.just-for-gap {\n  display: grid;\n  gap: var(--size-4);\n}\nblockquote {\n  --_accent-1: var(--lime-5);\n  --_accent-2: var(--lime-4);\n  --_bg: var(--surface-2);\n  --_ink: var(--text-1);\n\n  color: var(--_ink);\n  border-color: var(--_accent-2);\n  background-color: var(--_bg);\n  justify-self: flex-start;\n}\n.gradient-swatch {\n  border-radius: var(--radius-2);\n  aspect-ratio: var(--ratio-landscape);\n}\npre > code {\n  box-shadow: var(--shadow-6);\n  font-family: var(--font-mono);\n  font-size: var(--font-size-2);\n}\n.yellow-badge {\n  padding-inline: var(--size-1);\n  border-width: var(--border-size-1);\n  border-color: var(--yellow-6);\n  color: var(--yellow-2);\n  border-radius: var(--radius-round);\n\n  [data-theme=\"light\"] & {\n    border-color: var(--orange-2);\n    color: var(--orange-6);\n  }\n}\n.block-wrap {\n  display: flex;\n  flex-wrap: wrap;\n  flex-basis: var(--size-content-2);\n  gap: var(--size-5) var(--size-8);\n  align-items: flex-start;\n}\n.demo-gallery figure {\n  border-radius: var(--radius-3);\n  box-shadow: var(--shadow-4);\n}\n.op-icon-p {\n  stroke: var(--indigo-2);\n  a:hover & { stroke: var(--indigo-1); }\n\n  [data-theme=\"light\"] & {\n    stroke: var(--indigo-9);\n    a:hover & { stroke: var(--indigo-8); }\n  }\n}\n.checkmark-list {\n  align-self: flex-start;\n  display: grid;\n  gap: var(--size-2);\n  font-size: var(--font-size-fluid-1);\n  font-weight: var(--font-weight-2);\n  padding-inline-start: 0;\n}\nGetting Started\n\nThese props come in many flavors: CSS, PostCSS, JSON, or Javascript. Get em from a CDN or NPM. Try it in browser with Preact, Vite, Vanilla Extract, Lit, Qwik, you name it, it's in this helpful Stackblitz collection\n\nNeed help?\nAsk a question on Discord\n\nLearn with Jason & Adam\nCDN\n\nNo installation required.\n\nView all ↗\n\nCSS\nPostCSS\nDesign Tokens\nStyle Dictionary\nWeb Components\nNPM\nnpm install open-props\nCSS\nPostCSS\nJavaScript\nDesign Tokens\nPostCSS JIT Props\n\nOnly ship the props you use. Learn more.\n\nPostCSS\nCLI\ngit clone https://github.com/argyleink/open-props.git\nCustomize your build\nAutocomplete\nVScode\n",
+    "headings": [
+      "Supercharged",
+      "CSS variables.",
+      "Built with Open Props",
+      "Hero Layout",
+      "Adaptive Buttons",
+      "Adaptive Cards",
+      "Pagination Example",
+      "4 Color Schemes",
+      "Light / Dark Switch",
+      "Make it pop",
+      "Normalize Preview",
+      "Why Use Open Props?"
+    ]
+  },
+  {
+    "requestedUrl": "https://moderncss.dev/",
+    "observedAt": "2026-12-22T19:34:25.345Z",
+    "error": null,
+    "url": "https://moderncss.dev/",
+    "title": "Modern CSS Solutions",
+    "text": "Modern CSS Solutions\nfor Old CSS Problems\n\nA series by Stephanie Eckles\n\nBrowse By Topic\nProviding Type Definitions for CSS with @property\n\nWrite safer CSS using `@property`, which enables defining types for custom properties. Learn why traditional fallback values can fail, and how `@property` features improve the resilience of custom property definitions.\n\n12 Modern CSS One-Line Upgrades\n\nSometimes, improving your application CSS just takes a one-line upgrade or enhancement! Learn about 12 properties to start incorporating into your projects, and enjoy reducing technical debt, removing JavaScript, and scoring easy wins for user experience.\n\nHow Custom Property Values are Computed\n\nReview behaviors to be aware of regarding how the browser computes final custom property values. A misunderstanding of this process may lead to an unexpected or missing value and difficulty troubleshooting and resolving the issue.\n\nModern CSS For Dynamic Component-Based Architecture\n\nExplore modern project architecture, theming, responsive layouts, and component design. Learn to improve code organization, dig into layout techniques, and review real-world, context-aware components that use cutting-edge CSS techniques.\n\nTesting Feature Support for Modern CSS\n\nHow do you know using a new CSS features is \"safe\" to use? Review how to find information on new features, test for support, determine when to use a feature, and manage support with fallbacks and build tools.\n\nContainer Query Units and Fluid Typography\n\nTo learn more about the behaviors of container query units, we'll explore three fluid typography techniques applied via a \"mixin\" using custom properties. These upgraded methods will produce truly responsive typography, regardless of context.\n\nContextual Spacing For Intrinsic Web Design\n\nLearn how to coexist with that unpredictability by using adaptive, contextual spacing techniques. We'll construct a starter set of custom properties for gap, margin, and padding.\n\nSmolCSS\n\nCheck out the ModernCSS companion site SmolCSS and demo minimal snippets for modern CSS layouts and components\n\nVisit SmolCSS.dev\nPractical Uses of CSS Math Functions: calc, clamp, min, max\n\nReview the four best supported CSS math functions, and see how they can be used in both practical and unexpected ways, such as within gradients and color functions and in combination with CSS custom properties.\n\nModern CSS Upgrades To Improve Accessibility\n\nAccessibility is a critical skill for developers doing work at any point in the stack. For front-end tasks, modern CSS provides capabilities we can leverage to make layouts more accessibly inclusive for users of all abilities across any device.\n\nDeveloping For Imperfect: Future Proofing CSS Styles\n\nHow do we plan future-proof styles in a world with an infinite degree of device and user ability variance? Let's explore how things can break and how modern CSS provides solutions.\n\nGuide to Advanced CSS Selectors - Part Two\n\nContinuing from part one, this episode will focus on the advanced CSS selectors categorized as pseudo classes and pseudo elements and practical applications for each.\n\nGuide to Advanced CSS Selectors - Part One\n\nWhether you choose to completely write your own CSS, or use a framework, understanding selectors, the cascade, and specificity are critical to developing CSS and modifying existing style rules.\n\nCSS Tips in Your Inbox\n\nJoin my newsletter for article updates, CSS tips, and front-end resources!\n\nNewsletter Signup\nThe 3 CSS Methods for Adding Element Borders\n\nIn CSS, sometimes a `border` is not really a `border`. In this episode, we'll cover the differences between `border`, `outline`, and `box-shadow` and when to choose each.\n\nSupport this Series\n\nEnjoying the series? I would appreciate a coffee to help me keep writing and coding!\n\nBuy me a coffee\nPure CSS Shapes 3 Ways\n\nModern CSS and modern browser support provides us three excellent methods to create pure, basic CSS shapes. We'll look at making CSS triangles with borders, linear gradients, and `clip-path`.\n\nCustom CSS Styles for Form Inputs and Textareas\n\nCreate custom form input and textarea styles that have a near-identical appearance across the top browsers",
+    "headings": [
+      "Modern CSS Solutions\nfor Old CSS Problems",
+      "Additional Resources",
+      "Frontend Development Videos",
+      "Learn Web Development",
+      "12 Days of Web"
+    ]
+  },
+  {
+    "requestedUrl": "https://utopia.fyi/",
+    "observedAt": "2026-12-22T19:34:25.836Z",
+    "error": null,
+    "url": "https://utopia.fyi/",
+    "title": "Fluid Responsive Design | Utopia",
+    "text": "Type\nSpace\nGrid\nClamp\nBlog\nShowcase\nMerch\nLink\nLink\nLink\nElegantly scale type and space without breakpoints\n\nInstead of tightening our grip by loading up on breakpoints, we can let go, embracing the ebb and flow with a more fluid and systematic approach to our design foundations\n\nDefine type and space scales for a small screen\nDefine type and space scales for a large screen\nTell the browser to interpolate between the two scales, based on the current viewport width\nViewport\n@MIN\n@MAX\nSHOW SPACE\n\nUtopia emerges when designers and developers share a systematic approach to fluidity in responsive design. Instead of designing for x number of arbitrary breakpoints, we can design a system within which elements scale proportionally and fluidly. This can help you to:\n\nDesign and code minimally and elegantly\nStreamline collaboration between design and development roles\nEnsure visual harmony and consistency\n\nUtopia is not a product, a plugin, or a framework. It’s a memorable/pretentious word we use to refer to a way of thinking about fluid responsive design. There’s no program or dependency to install, although we are developing some free tools to support your next Utopian project:\n\nType calculator\nSpace calculator\nGrid calculator\nan introduction to utopian design\n\nAlthough conceptually simple, thinking in Utopian terms can require a bit of a shift in mindset. We’ve written some articles on the what, how, and why of fluid responsive design.\n\nA video introduction to Utopia\n\nWatch on YouTube\n\nA DESIGNER'S PERSPECTIVE\n\ndesigning with fluid type scales\nby James Gilyead\n\nA DEVELOPER'S PERSPECTIVE\n\ncss-only fluid modular type scales\nby Trys Mudford\n\nA DESIGNER'S PERSPECTIVE\n\ndesigning with a fluid space palette\nby James Gilyead\n\nA DEVELOPER'S PERSPECTIVE\n\npainting with a fluid space palette\nby Trys Mudford\nwhy utopia?\n\nUtopia was originally a joke name describing a halcyon future where designers and developers sing from the same stylesheet, effortlessly crafting beautiful products through deliberate decisions clearly communicated. Sounded funny at the time. Now it’s just a stretch goal.\n\nCreated by James Gilyead & Trys Mudford\n\nSUPPORTED BY",
+    "headings": [
+      "Elegantly scale type and space without breakpoints",
+      "Type calculator",
+      "Space calculator",
+      "Grid calculator",
+      "an introduction to utopian design",
+      "A video introduction to Utopia",
+      "designing with fluid type scales",
+      "css-only fluid modular type scales",
+      "designing with a fluid space palette",
+      "painting with a fluid space palette",
+      "why utopia?"
+    ]
+  },
+  {
+    "requestedUrl": "https://css-tricks.com/almanac/",
+    "observedAt": "2026-12-22T19:34:26.078Z",
+    "error": null,
+    "url": "https://css-tricks.com/almanac/",
+    "title": "CSS Almanac | CSS-Tricks",
+    "text": "Skip to main content\nCSS-Tricks\nSince 2007\nArticles\nAlmanac\nGuides\nLinks\nNewsletter\nMembership\nAccount\nSearch\nAlmanac\n\nAn ever-growing reference for all CSS features with simple explanations, helpful demos, and links to relevant articles to go deeper.\n\nProperties\nALL PROPERTIES\n{ }\nAc\naccent-color\n{ }\nAc\nalign-content\n{ }\nAi\nalign-items\n{ }\nAs\nalign-self\n{ }\nAl\nall\n{ }\nAn\nanchor-name\n{ }\nAs\nanchor-scope\n{ }\nAn\nanimation\n{ }\nAr\nanimation-range\n{ }\nAt\nanimation-timeline\n{ }\nAt\nanimation-trigger\n{ }\nAp\nappearance\n{ }\nAr\naspect-ratio\n{ }\nBf\nbackdrop-filter\n{ }\nBv\nbackface-visibility\nPseudo-selectors\nALL PSEUDO-SELECTORS\n::\nBa\n::backdrop\n::\nB/\n::before / ::after\n::\nCh\n::checkmark\n::\nDc\n::details-content\n::\nFs\n::file-selector-button\n::\nFl\n::first-letter\n::\nFl\n::first-line\n::\nHi\n::highlight()\n::\nMa\n::marker\n::\nPi\n::picker()\n::\nPi\n::picker-icon\n::\nPl\n::placeholder\n::\nSb\n::scroll-button()\n::\nSm\n::scroll-marker\n::\nSm\n::scroll-marker-group\nFunctions\nALL FUNCTIONS\nf()\nHe\n:heading\nf()\nAb\nabs()\nf()\nAc\nacos()\nf()\nAl\nalpha()\nf()\nAn\nanchor()\nf()\nAs\nanchor-size()\nf()\nAs\nasin()\nf()\nAt\natan()\nf()\nAt\natan2()\nf()\nAt\nattr()\nf()\nBl\nblur()\nf()\nBr\nbrightness()\nf()\nCa\ncalc()\nf()\nCs\ncalc-size()\nf()\nCi\ncircle()\nSelectors\nALL SELECTORS\n#.\nAs\nAdjacent sibling\n#.\nCh\nChained\n#.\nCh\nChild\n#.\nCl\nClass\n#.\nDe\nDescendant\n#.\nGs\nGeneral sibling\n#.\nId\nID\n#.\nTy\nType\n#.\nUn\nUniversal\n#.\n[a\n[attribute]\nAt-rules\nALL AT-RULES\n@\nCh\n@charset\n@\nCp\n@color-profile\n@\nCo\n@container\n@\nCs\n@counter-style\n@\nCm\n@custom-media\n@\nFf\n@font-face\n@\nFf\n@font-feature-values\n@\nFp\n@font-palette-values\n@\nFu\n@function\n@\nIm\n@import\n@\nKe\n@keyframes\n@\nLa\n@layer\n@\nMe\n@media\n@\nNa\n@namespace\n@\nPa\n@page\nCSS-Tricks Members\n\nJoin our community of front-end nerds! You'll get into the Discord server and member-only perks and free swag.\n\nCSS-Tricks Newsletter\n\nSign up to get front-end roundups, browser updates, and exclusive content sent to your inbox bi-weekly.\n\nCSS-Tricks Store\n\nGet your t-shirts, prints, stickers, and yes, even mousepads at the brand-spankin' new CSS-Tricks store, now open.\n\nCSS-Tricks is powered by a small team of real-life humans.\n\nGet Curated Front-End Roundups Right in Your Inbox\n\nHandwritten. Twice a month. No spam. See past issues →\n\nEnter your email\nCSS-Tricks\nMemberships\nStore\nNewsletters\nGuest Writing\nSupport Us\nAdvertising\nContact Us\nSocial\nRSS Feeds\nBluesky\nMastodon\nCodePen\nX / Twitter\nLinkedIn\nLegalese\nCSS-Tricks License\nAI Statement\nTerms of Use\nPrivacy Policy\nBack to Top\n⌃",
+    "headings": [
+      "Almanac",
+      "Properties",
+      "Pseudo-selectors",
+      "Functions",
+      "Selectors",
+      "At-rules",
+      "CSS-Tricks Members",
+      "CSS-Tricks Newsletter",
+      "CSS-Tricks Store"
+    ]
+  },
+  {
+    "requestedUrl": "https://every-layout.dev/",
+    "observedAt": "2026-12-22T19:34:26.238Z",
+    "error": null,
+    "url": "https://every-layout.dev/",
+    "title": "Relearn CSS layout: Every Layout",
+    "text": "Skip to content\n\nHeads up! We’ve got a coupon code: BLACK_FRIDAY. This lets you buy Every Layout for $34.50 instead of $69. We’ve already applied it at checkout for you.\n\nLearn to write better, resilient CSS\n\nIf you find yourself wrestling with CSS layout, it’s likely you’re making decisions for browsers they should be making themselves.\n\nThrough a series of simple, composable layouts, Every Layout will teach you how to better harness the built-in algorithms that power browsers and CSS.\n\nBuy Every Layout For $69 $34.50\n\nRead the free rudiments and axioms\n\nAlready purchased Every Layout, but lost your access?\n\nNo worries. Add the email address that you used to purchase Every Layout and we’ll re-send your access link.\n\nYour email\nGet my access link\nEvery Layout has helped thousands of developers and companies simplify CSS layout in their projects\n\nEmploying algorithmic layout design means doing away with @media breakpoints, “magic numbers”, and other hacks, to create context-independent layout components.\n\nYour future design systems will be more consistent, terser in code, and more malleable in the hands of your users and their devices. Every Layout is now in its 3rd edition and has helped some of the largest companies in the world achieve exactly this.\n\nLet these happy folks tell you how Every Layout helped them\nKevin Powell\n\nI can’t recommend Every Layout enough. Fantasic for all of the layouts you can use in your projects obviously, but also for how much you’ll learn about flexbox, and CSS in general.\n\nAmie Chen\n\nCSS is one of the few things I’m comfortable with, but I’m still learning A TON reading Every Layout. Such a great resource!\n\nJosh Tumath\n\nEven two years later, Every Layout is still the best resource for learning common, intrinsic layout patterns. It’s revolutionized our design system at the BBC. I’m always sharing it with colleagues who want more experience with CSS.\n\nMariana Cortés Rueda\n\nThis is dev love in form of a resource guide and you’d do well in reviewing it and sharing it. Yes. AGAIN. Thank you Heydon and Andy for this piece of niche art.\n\nJess Peck\n\nEvery Layout is a fantastic resource, a great reference, and also has really helped me understand the structure and styling decisions that go into building websites.\n\nChris Weekly\n\nEvery Layout has fantastic free content, but the full price for all the materials (book, site, components) has had absurdly high ROI for me. I spent less than an hour’s consulting wages, and it’s been transformative - a gift that keeps giving. Highest possible recommendation\n\nP J Łaszkowicz\n\nStarted web development in 1997 and approached the same problems with CSS with updated solutions over the years. Even after all this time references like Every Layout from Andy and Heydon are invaluable materials for re-reading and improving.\n\nBest practices do work\n\nSome influential people have framed CSS as a flawed technology. They’ve encouraged CSS authors to brute force layout in ways that don’t make the most of CSS’s features.\n\nWith our introductory chapters, the “rudiments”, we catch you up on just how smart and elegant modern CSS can be. What you learn in these chapters is then applied to 12 specially designed, modular layout solutions, documented with customizable code generators and implemented as handy custom elements.\n\nWe teach you best practices that are guaranteed to make you a better, well-rounded CSS programmer, whether you are a full-stack developer, a designer, a back-end developer or even a ${yourJobTitleHere}.\n\nRead the free rudiments and axioms\n\nThe Stack\nREAD\nFOR\nFREE\nThe Box\nThe Center\nThe Cluster\nThe Sidebar\nREAD\nFOR\nFREE\nThe Switcher\nREAD\nFOR\nFREE\nThe Cover\nThe Grid\nThe Frame\nThe Reel\nThe Imposter\nThe Icon\nThe Container\nMeet the authors who brought you Every Layout\nHeydon Pickering\n\nHeydon is a front-end developer and technical writer specializing in inclusive interface design. They have written and edited a number of books on designing for the web. Every Layout is his second to be republished in Japan.\n\nHeydon has consulted organizations like Spotify, The BBC, and SpringerNature, helping them to code and document accessible design systems. They also own an online g",
+    "headings": [
+      "Learn to write better, resilient CSS",
+      "Already purchased Every Layout, but lost your access?",
+      "Every Layout has helped thousands of developers and companies simplify CSS layout in their projects",
+      "Let these happy folks tell you how Every Layout helped them",
+      "Kevin Powell",
+      "Amie Chen",
+      "Josh Tumath",
+      "Mariana Cortés Rueda",
+      "Jess Peck",
+      "Chris Weekly",
+      "P J Łaszkowicz",
+      "Best practices do work"
+    ]
+  }
+]

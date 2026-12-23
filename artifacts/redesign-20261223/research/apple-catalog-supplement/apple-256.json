@@ -1,0 +1,26 @@
+{
+  "id": "apple-256",
+  "url": "https://kenney.nl/assets",
+  "catalog_title": "Kenney assets",
+  "category": "open assets",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://kenney.nl/assets",
+      "checked_at_utc": "2026-12-22T22:39:50.549561+00:00",
+      "http_status": 200,
+      "final_url": "https://kenney.nl/assets",
+      "content_type": "text/html; charset=UTF-8",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.887,
+      "representation": "HTML text",
+      "title": "Assets · Kenney",
+      "text_characters": 994,
+      "text_truncated": false,
+      "text": "Assets · Kenney Kenney Game Assets All-in-1 is now available on Steam!\nGames\nTools\nAssets\nStarters\nDonate\nGames\nTools\nAssets\nStarters\nSupport\nKnowledge Base\nDonate\nAppearance\n2D 3D UI Audio Pixel Textures\nRelease date Latest update Popular Most downloaded Quantity Name\nComing soon\nGame Icons Remastered\n2D\nUpdated\nCube Pets\n3D\nUpdated\nAnimated Characters Retro\n3D •Animated Characters\nRoad Block Kit\n3D\nRetro Textures Liminal\nTextures •Retro\nAnimated Characters Protagonists\n3D •Animated Characters\nScribble Planes\n2D •Scribble\nMini Characters\n3D •Mini\nMini Shop\n3D •Mini\nTiny City\n2D •Tiny\nMini Skate\n3D •Mini\nCity Kit (Roads)\n3D •City\nSkyboxes Space\nTextures •Skyboxes\nTiny Factory\n2D •Tiny\nCity Kit (Industrial)\n3D •City\nScribble Platformer Expansion\n2D •Scribble\nPattern Pack Extra\nTextures •Patterns\nCrosshair Pack\n2D\nDomino Pack\n2D •Board Games\nMini Dungeon\n3D •Mini\n1\n2\n3\n4\n5\n…\n11\nCopyright © 2010 - 2026 · All rights reserved\nFeed Support Knowledge Base Privacy Policy Terms of Service"
+    }
+  ]
+}

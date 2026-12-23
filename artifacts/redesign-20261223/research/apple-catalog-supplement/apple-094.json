@@ -1,0 +1,42 @@
+{
+  "id": "apple-094",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/photo-editing",
+  "catalog_title": "Photo editing",
+  "category": "Apple HIG / technologies",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://developer.apple.com/design/human-interface-guidelines/photo-editing",
+      "checked_at_utc": "2026-12-22T22:39:07.319773+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/design/human-interface-guidelines/photo-editing",
+      "content_type": "text/html",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 1.927,
+      "representation": "HTML text",
+      "title": "Photo editing | Apple Developer Documentation",
+      "text_characters": 45,
+      "text_truncated": false,
+      "text": "Photo editing | Apple Developer Documentation"
+    },
+    {
+      "access_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/photo-editing.json",
+      "checked_at_utc": "2026-12-22T22:39:09.246966+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/photo-editing.json",
+      "content_type": "application/json",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.75,
+      "representation": "public DocC JSON",
+      "title": "Photo editing",
+      "text_characters": 1677,
+      "text_truncated": false,
+      "text": "Photo-editing extensions let people modify photos and videos within the Photos app by applying filters or making other changes.\nEdits are always saved in the Photos app as new files, safely preserving the original versions.\nTo access a photo editing extension, a photo must be in edit mode. While in edit mode, tapping the extension icon in the toolbar displays an action menu of available editing extensions. Selecting one displays the extension’s interface in a modal view containing a top toolbar. Dismissing this view confirms and saves the edit, or cancels it and returns to the Photos app.\nBest practices\nConfirm cancellation of edits. Editing a photo or video can be time consuming. If someone taps the Cancel button, don’t immediately discard their changes. Ask them to confirm that they really want to cancel, and inform them that any edits will be lost after cancellation. There’s no need to show this confirmation if no edits have been made yet.\nDon’t provide a custom top toolbar. Your extension loads within a modal view that already includes a toolbar. Providing a second toolbar is confusing and takes space away from the content being edited.\nLet people preview edits. It’s hard to approve an edit if you can’t see what it looks like. Let people see the result of their work before closing your extension and returning to the Photos app.\nUse your app icon for your photo editing extension icon. This instills confidence that the extension is in fact provided by your app.\nPlatform considerations\nNo additional considerations for iOS, iPadOS, or macOS. Not supported in tvOS, visionOS, or watchOS.\nResources\nDeveloper documentation\nApp extensions\nPhotoKit\nVideos"
+    }
+  ]
+}

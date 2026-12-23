@@ -1,0 +1,42 @@
+{
+  "id": "apple-053",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/content",
+  "catalog_title": "Content",
+  "category": "Apple HIG / components",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://developer.apple.com/design/human-interface-guidelines/content",
+      "checked_at_utc": "2026-12-22T22:38:54.082939+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/design/human-interface-guidelines/content",
+      "content_type": "text/html",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 3.631,
+      "representation": "HTML text",
+      "title": "Content | Apple Developer Documentation",
+      "text_characters": 39,
+      "text_truncated": false,
+      "text": "Content | Apple Developer Documentation"
+    },
+    {
+      "access_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/content.json",
+      "checked_at_utc": "2026-12-22T22:38:57.714275+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/content.json",
+      "content_type": "application/json",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.672,
+      "representation": "public DocC JSON",
+      "title": "Content",
+      "text_characters": 454,
+      "text_truncated": false,
+      "text": "Charts: Organize data in a chart to communicate information with clarity and visual appeal.\nImage views: An image view displays a single image — or in some cases, an animated sequence of images — on a transparent or opaque background.\nText views: A text view displays multiline, styled text content, which can optionally be editable.\nWeb views: A web view loads and displays rich web content, such as embedded HTML and websites, directly within your app."
+    }
+  ]
+}

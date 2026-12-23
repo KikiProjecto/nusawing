@@ -1,0 +1,26 @@
+{
+  "id": "apple-254",
+  "url": "https://ambientcg.com/",
+  "catalog_title": "ambientCG",
+  "category": "open 3D assets",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://ambientcg.com/",
+      "checked_at_utc": "2026-12-22T22:39:50.371732+00:00",
+      "http_status": 200,
+      "final_url": "https://ambientcg.com/",
+      "content_type": "text/html; charset=UTF-8",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 1.29,
+      "representation": "HTML text",
+      "title": "ambientCG - Free Textures, HDRIs and Models",
+      "text_characters": 257,
+      "text_truncated": false,
+      "text": "Free 3D Assets for Everyone and Everything.\nPBR Surfaces\nHDRIs\nSubstances\n3D Assets\nMetal\nNEWFacades\nFabric and Leather\nOnyx\nPaving Stones\nGround & Sand\nRocks\nIce & Snow\nTiles\nBlender Conference 2025\nHelp & Documentation\nGallery\nSupport ambientCG on Patreon"
+    }
+  ]
+}

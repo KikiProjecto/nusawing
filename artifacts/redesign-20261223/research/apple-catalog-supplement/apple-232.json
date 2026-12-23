@@ -1,0 +1,26 @@
+{
+  "id": "apple-232",
+  "url": "https://www.figma.com/community/",
+  "catalog_title": "Figma Community",
+  "category": "kit discovery",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://www.figma.com/community/",
+      "checked_at_utc": "2026-12-22T22:39:45.866918+00:00",
+      "http_status": 200,
+      "final_url": "https://www.figma.com/community",
+      "content_type": "text/html; charset=utf-8",
+      "redirect_count": 1,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 1.455,
+      "representation": "HTML text",
+      "title": "Discover community-made templates, plugins, and widgets | Figma",
+      "text_characters": 63,
+      "text_truncated": false,
+      "text": "Discover community-made templates, plugins, and widgets | Figma"
+    }
+  ]
+}

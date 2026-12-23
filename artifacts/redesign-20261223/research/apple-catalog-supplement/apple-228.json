@@ -1,0 +1,26 @@
+{
+  "id": "apple-228",
+  "url": "https://mobbin.com/",
+  "catalog_title": "Mobbin",
+  "category": "reference gallery",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://mobbin.com/",
+      "checked_at_utc": "2026-12-22T22:39:45.550320+00:00",
+      "http_status": 200,
+      "final_url": "https://mobbin.com/",
+      "content_type": "text/html; charset=utf-8",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 3.571,
+      "representation": "HTML text",
+      "title": "Mobbin — UI & UX design inspiration for mobile & web appsMobbinMobbin",
+      "text_characters": 1572,
+      "text_truncated": false,
+      "text": "Whereteamsand agentsfinddesignsthat work.\nThe design reference library for apps and sites.\nOver 600,000 shipped screens, new every week.\nJoin for freeSee plans\nTrusted by teams and agents at\nDesign research took hours.\nNow, it's one search.\nEvery designer has that folder.\nHundreds of screenshots saved for later,\nyet somehow never the right one.\nJoyful onboarding|Joyful onboarding\nOne libraryfor all your needs.\nApps\nSites\nScreens\nFlows\nAnimations\nUI Elements\nGive your AI agentsaccess to Mobbin.\nConnect MCP\nAvailable on Pro & Team plans\nCursorChatGPTClaudeFigmaGrok\nShow me how top apps design paywalls that make upgrading feel worth it\nCurating apps...Gathering insights...\nFound 5 apps\nTrusted by teams that build world-class apps.\nRead stories\nHow Cursor offloads the 20% to Mobbin, so the team can build the 80%\nSaaS/Devtools·Read story\nHow Sanctum's solo designer became a \"1.5x designer team\" without hiring\nFintech·Read story\nHow OKX's designers study apps that aren't available in their market\nFintech·Read story\n“\nWe want to spend 80% of our time designing new features. For the rest, we look to Mobbin since it's easier to stick with what works.\nJohn BaiDesigner at SpacexAI\nDesigning in fintech?\nFinance+ goes deeper.\nOver 60 investment, banking, and crypto apps, including flows behind KYC walls and geo-locks. Available on Team & Enterprise plans.\nExplore Finance+\nFind what works.\nDesign what's next.\nMobbin started in 2018 as Jiho's Dropbox folder of screenshots. It's still that folder at heart, just over 600,000 screens bigger.\nJoin for freeSee plans"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "apple-113",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/lockups",
+  "catalog_title": "Lockups",
+  "category": "Apple HIG / component detail",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://developer.apple.com/design/human-interface-guidelines/lockups",
+      "checked_at_utc": "2026-12-22T22:39:13.226640+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/design/human-interface-guidelines/lockups",
+      "content_type": "text/html",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 4.8,
+      "representation": "HTML text",
+      "title": "Lockups | Apple Developer Documentation",
+      "text_characters": 39,
+      "text_truncated": false,
+      "text": "Lockups | Apple Developer Documentation"
+    },
+    {
+      "access_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/lockups.json",
+      "checked_at_utc": "2026-12-22T22:39:18.026729+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/lockups.json",
+      "content_type": "application/json",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.925,
+      "representation": "public DocC JSON",
+      "title": "Lockups",
+      "text_characters": 2384,
+      "text_truncated": false,
+      "text": "Lockups combine multiple separate views into a single, interactive unit.\nEach lockup consists of a content view, a header, and a footer. Headers appear above the main content for a lockup, and footers appear below the main content. All three views expand and contract together as the lockup gets focus.\nAccording to the needs of your app, you can combine four types of lockup: cards, caption buttons, monograms, and posters.\nBest practices\nAllow adequate space between lockups. A focused lockup expands in size, so leave enough room between lockups to avoid overlapping or displacing other lockups. For guidance, see Layout.\nUse consistent lockup sizes within a row or group. A group of buttons or a row of content images is more visually appealing when the widths and heights of all elements match.\nFor developer guidance, see TVLockupView and TVLockupHeaderFooterView.\nCards\nA card combines a header, footer, and content view to present ratings and reviews for media items.\nFor developer guidance, see TVCardView.\nCaption buttons\nA caption button can include a title and a subtitle beneath the button. A caption button can contain either an image or text.\nMake sure that when people focus on them, caption buttons tilt with the motion that they swipe. When aligned vertically, caption buttons tilt up and down. When aligned horizontally, caption buttons tilt left and right. When displayed in a grid, caption buttons tilt both vertically and horizontally.\nFor developer guidance, see TVCaptionButtonView.\nMonograms\nMonograms identify people, usually the cast and crew for a media item. Each monogram consists of a circular picture of the person and their name. If an image isn’t available, the person’s initials appear in place of an image.\nPrefer images over initials. An image of a person creates a more intimate connection than text.\nFor developer guidance, see TVMonogramContentView.\nPosters\nPosters consist of an image and an optional title and subtitle, which are hidden until the poster comes into focus. Posters can be any size, but the size needs to be appropriate for their content. For related guidance, see Image views.\nFor developer guidance, see TVPosterView.\nPlatform considerations\nNot supported in iOS, iPadOS, macOS, visionOS, or watchOS.\nResources\nRelated\nDesigning for tvOS\nLayout\nDeveloper documentation\nTVLockupView — TVUIKit\nTVLockupHeaderFooterView — TVUIKit"
+    }
+  ]
+}

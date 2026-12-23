@@ -1,0 +1,26 @@
+{
+  "id": "expanded-032",
+  "url": "https://mimestream.com/",
+  "catalog_title": "Mimestream | A native macOS email client for Gmail",
+  "category": "app reference",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://mimestream.com/",
+      "checked_at_utc": "2026-12-22T22:39:54.201791+00:00",
+      "http_status": 200,
+      "final_url": "https://mimestream.com/",
+      "content_type": "text/html; charset=UTF-8",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.366,
+      "representation": "HTML text",
+      "title": "Mimestream | A native macOS email client for Gmail",
+      "text_characters": 3974,
+      "text_truncated": false,
+      "text": "Made for Mac. Optimized for Gmail.\nMimestream combines the power of macOS with Gmail’s advanced features for a new kind of email client that lets you move through your email effortlessly.\nDownload Free Trial\nWatch Video\nRequires macOS 12 Monterey or newer.\nPowered by the Gmail API\nMimestream isn’t like other email clients – it uses the Gmail API for a new kind of lightning-fast experience that’s full of features. You’ll feel the difference.\nSoar through your Inbox with powerful triage features\nInbox Categories\nFocus on what matters most and triage the rest at your leisure. Use Gmail’s intelligent message categorization to separate non-essential messages out of your Primary Inbox.\nLabels\nFull support for Gmail labels, including color-coding and visibility settings.\nFilters\nManage your server-side Gmail filters in Mimestream and organize your incoming email.\nCalendar Invitation Responses\nQuickly respond to calendar invitation emails without leaving the app. View your own calendars (Google Calendar or anything in Apple Calendar) alongside the invite to know if you’re free to accept the invite.\nGmail Search\nFind what you’re looking for every time with the full power of Gmail-backed search.\nProfile Photos\nSee the Google profile photo/color, or Apple Contacts photo of whom you’re communicating with.\nList Filtering\nFocus on the messages that matter the most (like unread or starred) with the message list filter.\nTracking Prevention\nRead your email privately. Mimestream blocks trackers from 75+ common services.\nSnooze Labs\nSnooze messages to get them out of your Inbox, scheduling them to return at a better time.\nVacation Responses\nEasily configure and manage your vacation response right within the app.\nAll your Gmail accounts in one place\nMultiple Accounts\nNo more switching back and forth in the browser. Add all of your accounts to Mimestream and keep tabs on everything.\nPersonal\nme@gmail.com\nWork\nme@company.com\nCollege\nme@university.edu\nProfiles\nKeep work and personal accounts separate. Customize notification schedules too, or disable during a Focus.\nUnified Inbox\nView all of your inboxes together, as one unified inbox. Or keep them entirely separate – you decide.\nPersonal\nWork\nCollege\nPersonal\nWorking Hours\nTake control of your work-life balance with a custom notification schedule for work accounts.\nFocus Filters\nStay focused when you need to get work done, and tune out unimportant profiles when in a specific Focus.\nAccount Colors\nAssign a unique color to each account, and easily spot messages and labels associated with it.\nFast and effortless writing\nGmail Aliases\nEasily compose from any Gmail Alias configured in your account, and send through that alias.\nTemplates\nRespond faster than ever by using pre-written templates. Customize the templates with variables that trigger a fillable form.\nSend and Archive\nSend a reply and archive the conversation in a single step. Use the ⇧⌘⏎ shortcut or add the button to your toolbar.\nUndo Send\nHit send too quickly? No problem! Just hit ⌘Z to undo send and reopen the draft you were working on!\nMarkdown and Code\nExpress yourself clearly with markdown formatting shortcuts and code blocks.\nMentions\nEasily mention other people while typing and add them to the conversation with helpful in-text mentions.\nBuilt for Privacy\nYour email is your business. Mimestream is built for privacy, and only stores your data and tokens on your device. The app establishes direct connections to the Gmail API, without going through any intermediary sync service.\nDeeply integrated with macOS\nGet out of the browser and use the power of macOS to get through your email faster.\nLightweight and Fast\nKeyboard Shortcuts\nDark Mode Reformatting\nSystem Notifications\nSwipe Gestures\nBuilt for Apple Silicon\nIn Your Dock\nMultiple Windows\nMenu Bar Extra\nSharing\nImage Markup\nContinuity Camera\nMimestream in the News\nJoin our Mailing List\nStay on top of the latest news and feature updates by joining our mailing list."
+    }
+  ]
+}

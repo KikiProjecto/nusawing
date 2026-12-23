@@ -1,0 +1,26 @@
+{
+  "id": "expanded-009",
+  "url": "https://structured.app/",
+  "catalog_title": "Structured — Daily Planner",
+  "category": "app reference",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://structured.app/",
+      "checked_at_utc": "2026-12-22T22:39:52.194306+00:00",
+      "http_status": 200,
+      "final_url": "https://structured.app/",
+      "content_type": "text/html; charset=utf-8",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.403,
+      "representation": "HTML text",
+      "title": "Structured — Daily Planner",
+      "text_characters": 1814,
+      "text_truncated": false,
+      "text": "your all in one day planner\nStructured combines all your tasks and to-dos into a single visual timeline.\nStart planning for free!\n600K+\ntasks daily\n15M+\ndownloads\n500K+\npro users\n30+\nlanguages\n400K+\n5-star reviews\n600K+\ntasks daily\n15M+\ndownloads\n500K+\npro users\n30+\nlanguages\n400K+\n5-star reviews\n600K+\ntasks daily\n15M+\ndownloads\n500K+\npro users\n30+\nlanguages\n400K+\n5-star reviews\n600K+\ntasks daily\n15M+\ndownloads\n500K+\npro users\n30+\nlanguages\n400K+\n5-star reviews\nStart planning for free!\nexplore the features\nvisual planning\nBetter time management with a visual timeline, flexible views, and vibrant colors.\nlearn more →\nimport calendars\nCombine Apple Reminders and Calendars to centralize your schedule.\nlearn more →\nplan with AI\nWork with intuitive planning tools that simplify daily routines and boost productivity.\nlearn more →\naccess everywhere\nAvailable on iOS, Mac, Web, and Android. Access your plans anytime, anywhere.\nlearn more →\nalign your rhythm\nOptimize your energy, achieve balance, and align tasks with wellness-focused features.\nlearn more →\njoin more than 1 million\nhappy planners\n“Just downloaded this app & setup my week. As someone who struggles with scheduling things, I’ve looked for a simple clean app for years.” — Instagram\n“I invested in the lifetime membership because this app has saved me at least two hours a week — which adds up to over 100 hours a year.” — App Store\n“If you’ve never tried this app, take the plunge. One of the BEST apps for productivity and organization!” — Instagram\nshow more\nfrequently asked\nquestions\nIs Structured free?\nI use Google Calendar! How is Structured different?\nDo you show ads or sell my data?\nWho is Structured for?\nWhat if it's not right for me?\nHelp center\ntrusted by\nmillions of planners\nmore than 400K5-star reviews\nTry Structured for free"
+    }
+  ]
+}

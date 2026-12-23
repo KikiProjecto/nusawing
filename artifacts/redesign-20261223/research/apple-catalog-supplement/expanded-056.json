@@ -1,0 +1,42 @@
+{
+  "id": "expanded-056",
+  "url": "https://developer.apple.com/documentation/swiftui/navigationstack",
+  "catalog_title": "NavigationStack | Apple Developer Documentation",
+  "category": "official implementation expansion",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://developer.apple.com/documentation/swiftui/navigationstack",
+      "checked_at_utc": "2026-12-22T22:39:55.423437+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/documentation/swiftui/navigationstack",
+      "content_type": "text/html",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.87,
+      "representation": "HTML text",
+      "title": "NavigationStack | Apple Developer Documentation",
+      "text_characters": 47,
+      "text_truncated": false,
+      "text": "NavigationStack | Apple Developer Documentation"
+    },
+    {
+      "access_url": "https://developer.apple.com/tutorials/data/documentation/swiftui/navigationstack.json",
+      "checked_at_utc": "2026-12-22T22:39:56.293645+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/tutorials/data/documentation/swiftui/navigationstack.json",
+      "content_type": "application/json",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.663,
+      "representation": "public DocC JSON",
+      "title": "NavigationStack",
+      "text_characters": 3935,
+      "text_truncated": false,
+      "text": "A view that displays a root view and enables you to present additional views over the root view.\nnonisolated struct NavigationStack<Data, Root> where Root : View\nOverview\nUse a navigation stack to present a stack of views over a root view. People can add views to the top of the stack by clicking or tapping a NavigationLink, and remove views using built-in, platform-appropriate controls, like a Back button or a swipe gesture. The stack always displays the most recently added view that hasn’t been removed, and doesn’t allow the root view to be removed.\nTo create navigation links, associate a view with a data type by adding a navigationDestination(for:destination:) modifier inside the stack’s view hierarchy. Then initialize a NavigationLink that presents an instance of the same kind of data. The following stack displays a ParkDetails view for navigation links that present data of type Park:\nNavigationStack {\nList(parks) { park in\nNavigationLink(park.name, value: park)\n}\n.navigationDestination(for: Park.self) { park in\nParkDetails(park: park)\n}\n}\nIn this example, the List acts as the root view and is always present. Selecting a navigation link from the list adds a ParkDetails view to the stack, so that it covers the list. Navigating back removes the detail view and reveals the list again. The system disables backward navigation controls when the stack is empty and the root view, namely the list, is visible.\nManage navigation state\nBy default, a navigation stack manages state to keep track of the views on the stack. However, your code can share control of the state by initializing the stack with a binding to a collection of data values that you create. The stack adds items to the collection as it adds views to the stack and removes items when it removes views. For example, you can create a State property to manage the navigation for the park detail view:\n@State private var presentedParks: [Park] = []\nInitializing the state as an empty array indicates a stack with no views. Provide a Binding to this state property using the dollar sign ($) prefix when you create a stack using the init(path:root:) initializer:\nNavigationStack(path: $presentedParks) {\nList(parks) { park in\nNavigationLink(park.name, value: park)\n}\n.navigationDestination(for: Park.self) { park in\nParkDetails(park: park)\n}\n}\nLike before, when someone taps or clicks the navigation link for a park, the stack displays the ParkDetails view using the associated park data. However, now the stack also puts the park data in the presentedParks array. Your code can observe this array to read the current stack state. It can also modify the array to change the views on the stack. For example, you can create a method that configures the stack with a specific set of parks:\nfunc showParks() {\npresentedParks = [Park(\"Yosemite\"), Park(\"Sequoia\")]\n}\nThe showParks method replaces the stack’s display with a view that shows details for Sequoia, the last item in the new presentedParks array. Navigating back from that view removes Sequoia from the array, which reveals a view that shows details for Yosemite. Use a path to support deep links, state restoration, or other kinds of programmatic navigation.\nNavigate to different view types\nTo create a stack that can present more than one kind of view, you can add multiple navigationDestination(for:destination:) modifiers inside the stack’s view hierarchy, with each modifier presenting a different data type. The stack matches navigation links with navigation destinations based on their respective data types.\nTo create a path for programmatic navigation that contains more than one kind of data, you can use a NavigationPath instance as the path.\nCreating a navigation stack\ninit(root:): Creates a navigation stack that manages its own navigation state.\nCreating a navigation stack with a path\ninit(path:root:): Creates a navigation stack with homogeneous navigation state that you can control."
+    }
+  ]
+}

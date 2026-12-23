@@ -10,8 +10,39 @@
     'Pesanan Saya (': 'My bookings (', 'Pesanan (': 'Bookings (', 'Pesanan Saya': 'My bookings',
     'Pusat Bantuan 24/7': '24/7 help centre', 'Bantuan': 'Help', 'Daftar / Login': 'Sign up / Log in',
     'Cari': 'Search', 'Bahasa': 'Language', 'Gunakan bahasa Inggris': 'Use English', 'Gunakan bahasa Indonesia': 'Use Indonesian',
-    'NUSAWING · PERJALANAN DOMESTIK': 'NUSAWING · DOMESTIC JOURNEYS',
     'Indonesia,': 'Indonesia,', 'dari sudut baru.': 'a fresh perspective.',
+    'tanpa batas.': 'without limits.',
+    'Penerbangan domestik lintas Nusantara dengan harga terbuka, peta kursi 2D yang presisi, dan e-ticket dalam satu tempat.': 'Domestic flights across the archipelago with open fares, a clear 2D seat map, and e-tickets in one place.',
+    '11 bandara domestik · 6 maskapai': '11 domestic airports · 6 airlines',
+    'Jaringan domestik NusaWing': 'NusaWing domestic network',
+    'BANDARA': 'AIRPORTS',
+    '6 MASKAPAI': '6 AIRLINES',
+    'TERBANG': 'FLY',
+    'MELINTASI': 'ACROSS',
+    'NUSANTARA.': 'NUSANTARA.',
+    'Harga terbuka · Denah kursi 2D': 'Open fares · 2D seat map',
+    'Pesawat 2D NusaWing Airbus A320': 'NusaWing 2D Airbus A320 aircraft',
+    'Profil rute 2D': '2D route profile',
+    'Menu utama pemesanan': 'Primary booking menu',
+    'Cari Penerbangan': 'Book flights',
+    'Promo & Voucher': 'Offers & Vouchers',
+    'Temukan ritme pulau': 'Find your island rhythm',
+    'Tepi laut di timur': 'Where the sea meets the east',
+    'Gugusan pulau murni': 'Clear waters in West Papua',
+    'Nama lengkap': 'Full name',
+    'DESTINASI PILIHAN': 'FEATURED DESTINATIONS',
+    'Ke mana rute berikutnya?': 'Where to next?',
+    'Tiga rute domestik ikonik yang menghubungkan Jawa, Kepulauan Sunda Kecil, dan Papua Barat.': 'Three iconic domestic routes connecting Java, the Lesser Sundas, and West Papua.',
+    'Gugusan pulau murni di Papua Barat.': 'Clear island waters in West Papua.',
+    'PERBANDINGAN': 'COMPARISON',
+    'Daftar singkat tujuan pilihanmu.': 'A shortlist of saved destinations.',
+    'Bandingkan hingga dua penerbangan sebelum memutuskan. Semua harga yang tampil adalah simulasi akademik.': 'Compare up to two flights before deciding. All fares shown are academic simulations.',
+    'JADWAL & TARIF SIMULASI': 'SIMULATED SCHEDULES & FARES',
+    'PENAWARAN NUSAWING': 'NUSAWING OFFERS',
+    'RIWAYAT & E-TICKET': 'HISTORY & E-TICKETS',
+    'Pilih kabin, kursi 2D, dan bagasi.': 'Choose your cabin, 2D seat and baggage.',
+    'Usia 2-11 tahun': 'Ages 2-11',
+    'Rute aktif': 'Active route',
     'Rute yang terasa dekat, detail yang terasa tenang. Temukan penerbangan yang pas untuk ritmemu.': 'Familiar routes. Thoughtful details. Find a flight that moves to your rhythm.',
     'Temukan perjalananmu': 'Find your next journey',
     'Pesawat NusaWing interaktif': 'Interactive NusaWing aircraft',
@@ -29,10 +60,11 @@
     'Kelas Kabin': 'Cabin class', 'Ekonomi': 'Economy', 'Bisnis': 'Business', 'First Class': 'First Class',
     'Selesai': 'Done', 'Cari penerbangan': 'Search flights', 'Alat perjalanan': 'Travel tools',
     'RUTE TERAKHIR': 'RECENT ROUTES', 'Mulai lagi dari': 'Pick up where', 'tempat terakhir.': 'you left off.',
+    'Mulai lagi dari tempat terakhir.': 'Pick up where you left off.',
     'DESTINASI TERSIMPAN': 'SAVED DESTINATIONS', 'Daftar kecil untuk': 'A little list for', 'perjalanan besar.': 'big journeys.',
     'PILIHAN TENANG': 'TAKE YOUR TIME',
     'Bandingkan hingga dua penerbangan sebelum memutuskan. Semua harga di sini adalah simulasi akademik.': 'Compare up to two flights before deciding. All fares shown are academic simulations.',
-    'Lihat jadwal': 'Explore flights', 'CATATAN PERJALANAN': 'TRAVEL NOTES',
+    'Lihat jadwal': 'Explore flights',
     'Ke mana hatimu ingin pergi?': 'Where will curiosity take you?',
     'Sedikit inspirasi untuk perjalanan': 'A little inspiration for a journey', 'yang akan lama kamu ingat.': 'you will long remember.',
     'Cari penerbangan Jakarta ke Bali': 'Search flights from Jakarta to Bali', 'Pemandangan alam Bali': 'Bali landscape',
@@ -47,7 +79,7 @@
     'Harga yang terbuka.': 'Fares, made clear.', 'Rincian biaya sebelum kamu memesan.': 'See every cost before you book.',
     'Perjalanan versimu.': 'Travel your way.', 'Pilih kabin, kursi, dan bagasi.': 'Choose your cabin, seat and baggage.',
     'Semua dalam genggaman.': 'Everything, together.', 'Kelola jadwal dan e-ticket di satu tempat.': 'Manage flights and e-tickets in one place.',
-    'PILIH PERJALANANMU': 'CHOOSE YOUR JOURNEY', 'Langit baru menantimu.': 'New skies await.',
+    'Langit baru menantimu.': 'New skies await.',
     'Jadwal dan tarif simulasi. Pilih yang paling pas untukmu.': 'Simulated schedules and fares. Find the flight that suits you.',
     'Memuat jadwal penerbangan terbaik...': 'Finding your flights…', 'Urutkan:': 'Sort by:',
     'Termurah': 'Lowest price', 'Paling Awal': 'Earliest departure', 'Tercepat': 'Shortest journey',
@@ -63,6 +95,7 @@
     'Syarat Promo': 'Offer terms', 'Akun Member': 'Member account',
     'Detail penerbangan': 'Flight details', 'Detail Penerbangan & Fasilitas': 'Flight details & amenities',
     'Tutup dialog': 'Close dialog', 'Pemesanan tiket': 'Flight booking', 'Pemesanan Tiket Penerbangan': 'Book your flight',
+    'Alur pemesanan': 'Booking progress',
     'Data Penumpang': 'Passenger details', 'Pilih Kursi & Add-on': 'Seats & extras', 'Pembayaran': 'Payment',
     'E-ticket simulasi': 'Simulated e-ticket', 'E-Ticket Simulasi NusaWing': 'NusaWing simulated e-ticket', 'Cetak / PDF': 'Print / PDF',
     'Akun NusaWing': 'NusaWing account', 'Masuk ke Akun NusaWing': 'Log in to NusaWing',
@@ -153,7 +186,181 @@
     'Server tidak dapat memproses permintaan.': 'The server could not process the request.',
     'Tidak dapat terhubung. Silakan coba lagi.': 'Unable to connect. Please try again.',
     'Kolom ini wajib diisi.': 'Please complete this field.', 'Masukkan alamat email yang valid.': 'Enter a valid email address.',
-    'Periksa nilai yang dimasukkan.': 'Check the value entered.'
+    'Periksa nilai yang dimasukkan.': 'Check the value entered.',
+
+    'Virtual Account Mandiri': 'Mandiri virtual account',
+    'Virtual Account BCA': 'BCA virtual account',
+    'GoPay / E-Wallet': 'GoPay / e-wallet',
+    // Cinematic discovery and complete task/recovery copy. Source strings may be EN or ID.
+    "NusaWing | Sudut baru dimulai di sini": "NusaWing | A new view starts here",
+    "Jelajahi Indonesia dengan prototipe pemesanan penerbangan domestik NusaWing. Bandingkan tarif simulasi, pilih kursi, dan kelola pesanan Anda.": "Explore Indonesia with NusaWing's domestic flight booking prototype. Compare simulated fares, choose seats and manage your bookings.",
+    "Navigasi utama": "Main navigation",
+    "INDONESIA, DARI SUDUT BARU": "INDONESIA, A FRESH PERSPECTIVE",
+    "Sudut baru, cerita baru.": "A new view, a new story.",
+    "Temukan penerbangan di Indonesia. Sisakan ruang untuk cerita baru.": "Find flights across Indonesia. Leave room for a new story.",
+    "Tiga teluk. Ritme yang berbeda.": "Three bays. A different rhythm.",
+    "Tempat berikutnya, pilihanmu.": "Your next destination, your choice.",
+    "Sudut baru,": "A new view,",
+    "cerita baru.": "a new story.",
+    "Temukan penerbangan di Indonesia.": "Find flights across Indonesia.",
+    "Sisakan ruang untuk cerita baru.": "Leave room for a new story.",
+    "01 / NUSANTARA MENUNGGU": "01 / THE ARCHIPELAGO AWAITS",
+    "Tiga teluk.": "Three bays.",
+    "Ritme yang berbeda.": "A different rhythm.",
+    "Pulau Padar, melalui Labuan Bajo · LBJ": "Padar Island, via Labuan Bajo · LBJ",
+    "Jelajahi rute ini": "Explore this route",
+    "PERJALANAN BERIKUTNYA": "YOUR NEXT JOURNEY",
+    "Ubah pencarian": "Edit search",
+    "Jenis perjalanan": "Trip type",
+    "Utama": "First",
+    "Simulasi pemesanan · tanpa pembayaran nyata": "Booking simulation · no real payment",
+    "Pulang-pergi menggunakan estimasi tarif, tanpa pemilihan penerbangan pulang terpisah.": "Round-trip fares are estimates; a separate return flight is not selected.",
+    "SIMPAN RENCANAMU": "KEEP YOUR PLANS",
+    "Tempat berikutnya,": "Your next destination,",
+    "pilihanmu.": "your choice.",
+    "Atur ulang": "Reset",
+    "Simulasi perjalanan. Rasa ingin tahu yang nyata.": "Simulated journeys. Real curiosity.",
+    "Prototipe akademik · bukan layanan maskapai atau pembayaran": "Academic prototype · not an airline or payment service",
+    "Informasi": "Information",
+    "Tampilan solid": "Solid surfaces",
+    "Navigasi seluler": "Mobile navigation",
+    "Pesanan": "Bookings",
+    "Kursi & Tambahan": "Seats & extras",
+    "Tinjau & Simulasikan": "Review & simulate",
+    "Pusat Bantuan NusaWing": "NusaWing help centre",
+    "Panduan prototipe & pesan simulasi": "Prototype guidance & simulated support messages",
+    "Dalam simulasi ini, bagasi mengikuti rincian yang ditampilkan pada setiap penerbangan. Ini bukan penawaran dari maskapai.": "In this simulation, baggage follows the details shown for each flight. This is not an airline offer.",
+    "Potongan Simulasi Rp 85.000": "Simulated discount of Rp 85.000",
+    "Potongan simulasi tanpa minimum transaksi. Kode tidak membatasi hari atau kelas kabin.": "A simulated discount with no minimum spend. The code has no day or cabin restrictions.",
+    "Berlaku untuk perhitungan simulasi, bukan penawaran maskapai.": "For simulated fare calculations only, not an airline offer.",
+    "Layanan penuh": "Full Service",
+    "Layanan menengah": "Medium Service",
+    "Bertarif rendah · Smart": "Smart LCC",
+    "Bertarif rendah · Value": "Value LCC",
+    "Respons akun tidak valid.": "The account response is invalid.",
+    "Respons pesanan tidak valid.": "The bookings response is invalid.",
+    "Respons simpan tidak valid.": "The save response is invalid.",
+    "Respons perubahan tidak valid. Periksa riwayat pesanan.": "The change response is invalid. Check your booking history.",
+    "Fasilitas simulasi": "Simulated amenities",
+    "Jadwal, tarif, kursi, dan fasilitas adalah simulasi. Tidak ada reservasi maskapai atau pembayaran nyata.": "Schedules, fares, seats and amenities are simulated. No airline reservation or real payment is made.",
+    "Periksa status pemesanan sebelumnya sebelum membuat pesanan baru.": "Check the status of your previous booking attempt before creating another booking.",
+    "Lengkapi nama, email, dan nomor telepon pemesan.": "Enter the contact person's name, email and phone number.",
+    "Lengkapi nama dan identitas setiap penumpang.": "Enter every passenger's name and identification details.",
+    "Rincian perjalanan": "Itinerary details",
+    "Maskapai & penerbangan": "Airline & flight",
+    "Berangkat": "Departure",
+    "Tiba": "Arrival",
+    "Periksa status tersimpan": "Check saved status",
+    "Daftar terbaru belum memuat pesanan ini. Permintaan awal masih mungkin selesai; mencoba lagi dapat membuat pesanan ganda.": "This booking is not in the latest list yet. The original request may still complete; trying again could create a duplicate booking.",
+    "Periksa lagi": "Check again",
+    "Coba lagi dengan risiko duplikat": "Retry with duplicate risk",
+    "Lihat pesanan tersimpan": "View saved bookings",
+    "Ringkasan simulasi": "Simulation summary",
+    "Bagasi ekstra simulasi": "Simulated extra baggage",
+    "NusaSafe simulasi": "NusaSafe simulation",
+    "Diskon Promo": "Offer discount",
+    "Total simulasi": "Simulated total",
+    "Simulasi akademik. Tidak ada pembayaran, asuransi, atau reservasi maskapai yang diproses.": "Academic simulation. No payment, insurance or airline reservation is processed.",
+    "Menyimpan simulasi…": "Saving simulation…",
+    "Memeriksa status…": "Checking status…",
+    "Simulasi tersimpan": "Simulation saved",
+    "Denah simulasi. Geser denah atau gunakan daftar pilihan kursi di bawahnya. Kursi yang belum dipilih akan diisi otomatis sebelum tinjauan.": "Simulated seat map. Scroll the map or use the seat selection lists below. Unselected seats will be assigned automatically before review.",
+    "○ Tersedia": "○ Available",
+    "✓ Dipilih": "✓ Selected",
+    "× Terisi": "× Occupied",
+    "Pilih kursi melalui daftar": "Choose seats from a list",
+    "Otomatis sebelum tinjauan": "Assign automatically before review",
+    "Tambahan simulasi per pemesanan, bukan pembelian bagasi.": "A simulated extra per booking, not a baggage purchase.",
+    "Opsi demonstrasi saja. Tidak menerbitkan polis atau perlindungan asuransi.": "Demonstration option only. No insurance policy or coverage is issued.",
+    "Tinjau pemesanan": "Review booking",
+    "Tinjau Data Pemesan": "Review contact details",
+    "Kursi": "Seat",
+    "Bayi tanpa kursi terpisah": "Infant without a separate seat",
+    "Pilihan metode hanya dicatat untuk simulasi. Jangan masukkan data pembayaran.": "The selected method is recorded for the simulation only. Do not enter payment details.",
+    "Promo yang diterapkan:": "Applied offer:",
+    "Tidak memenuhi syarat untuk total saat ini; potongan Rp 0.": "Not eligible at the current total; discount Rp 0.",
+    "Kode promo tidak valid.": "This offer code is invalid.",
+    "Menyimpan simulasi. Jangan kirim ulang; status akan diperiksa bila respons terputus.": "Saving the simulation. Do not submit again; the status will be checked if the response is interrupted.",
+    "Akun berubah. Masuk kembali sebelum menyimpan.": "The account has changed. Log in again before saving.",
+    "Beberapa pesanan cocok dengan percobaan ini. Periksa riwayat; penyimpanan ulang diblokir.": "Several bookings match this attempt. Check your history; saving again is blocked.",
+    "Respons penyimpanan terputus. Pesanan mungkin sudah tersimpan; status akan diperiksa sebelum mencoba lagi.": "The save response was interrupted. Your booking may already be saved; its status will be checked before any retry.",
+    "Memeriksa pesanan tersimpan. Tidak mengirim pemesanan baru.": "Checking saved bookings. No new booking is being submitted.",
+    "Akun berubah. Masuk kembali untuk memeriksa pesanan.": "The account has changed. Log in again to check your bookings.",
+    "Pemeriksaan selesai: belum ada pesanan baru yang cocok.": "Check complete: no matching new booking was found yet.",
+    "E-Ticket tidak tersedia untuk pesanan ini.": "An e-ticket is not available for this booking.",
+    "NusaWing · E-Ticket Simulasi": "NusaWing · Simulated e-ticket",
+    "SIMULASI AKADEMIK — BUKAN DOKUMEN PERJALANAN": "ACADEMIC SIMULATION — NOT A TRAVEL DOCUMENT",
+    "Tidak berlaku untuk check-in atau naik pesawat. Tidak ada pembayaran nyata.": "Not valid for check-in or boarding. No real payment has been made.",
+    "Total simulasi tersimpan": "Saved simulated total",
+    "Pilihan metode hanya dicatat. Tidak ada pembayaran atau polis asuransi yang diterbitkan.": "The selected method is only recorded. No payment is made and no insurance policy is issued.",
+    "Memeriksa akun…": "Checking account…",
+    "Riwayat akan dimuat setelah sesi akun diperiksa.": "Your history will load after the account session has been checked.",
+    "Akun belum dapat diperiksa": "Unable to check your account",
+    "Coba lagi": "Try again",
+    "Masuk untuk melihat pesanan": "Log in to view your bookings",
+    "Riwayat pemesanan tersimpan di akun, bukan di perangkat ini.": "Booking history is saved to your account, not on this device.",
+    "Memuat pesanan…": "Loading bookings…",
+    "Mengambil riwayat pesanan dari akun Anda.": "Retrieving booking history from your account.",
+    "Pesanan belum dapat dimuat": "Unable to load bookings",
+    "Muat ulang pesanan": "Reload bookings",
+    "Riwayat belum dimuat": "History not loaded yet",
+    "Muat riwayat untuk memeriksa pesanan tersimpan.": "Load your history to check saved bookings.",
+    "Muat pesanan": "Load bookings",
+    "Mulai cari jadwal simulasi dan simpan pemesanan pertama Anda.": "Find a simulated flight and save your first booking.",
+    "Perbarui riwayat": "Refresh history",
+    "AKTIF · SIMULASI TERSIMPAN": "ACTIVE · SIMULATION SAVED",
+    "Konfirmasi pembatalan": "Confirm cancellation",
+    "Batalkan pesanan simulasi ini?": "Cancel this simulated booking?",
+    "Pembatalan tidak dapat dibatalkan. Tidak ada pengembalian dana nyata.": "Cancellation cannot be undone. No real refund is processed.",
+    "Pertahankan pesanan": "Keep booking",
+    "Menyimpan pembatalan…": "Saving cancellation…",
+    "Ya, batalkan simulasi": "Yes, cancel simulation",
+    "Jadwal saat ini": "Current departure",
+    "Hanya tanggal keberangkatan yang diubah. Jadwal penerbangan, kursi, tarif simulasi, dan tanggal pulang tetap; tidak ada perubahan reservasi maskapai.": "Only the departure date changes. Flight times, seats, simulated fares and the return date stay the same; no airline reservation is changed.",
+    "Menyimpan perubahan jadwal…": "Saving departure date change…",
+    "Tanggal keberangkatan harus valid dan tidak melewati tanggal pulang.": "Enter a valid departure date no later than the return date.",
+    "Memproses…": "Processing…",
+    "Pesan bantuan wajib diisi, maksimal 5.000 karakter.": "Enter a support message of up to 5,000 characters.",
+    "Menyimpan pesan simulasi…": "Saving simulated message…",
+    "Pesan bantuan tersimpan. Ini bukan layanan dukungan langsung.": "Your support message was saved. This is not a live support service.",
+
+    // Compact gallery/explore additions follow the preserved original catalog.
+    "Jelajahi": "Explore",
+    "Galeri perjalanan": "Trip gallery",
+    "Buka galeri perjalanan": "Open trip gallery",
+    "Jelajahi NusaWing": "Explore NusaWing",
+    "Simpan destinasi": "Save destination",
+    "Pilih foto destinasi": "Choose destination photo",
+    "NUSANTARA, DALAM BINGKAI": "THE ISLANDS, IN FOCUS",
+    "DALAM SATU TEMPAT": "EVERYTHING, IN ONE PLACE",
+    "Unsplash · foto destinasi": "Unsplash · destination photography",
+    "Prototipe akademik": "Academic prototype",
+    "Ruang untuk ritme pulau.": "Make room for island time.",
+    "Gugusan pulau, sejauh mata memandang.": "Islands, as far as the eye can see.",
+
+    // Floating account and return-to-discovery copy follows all 479 prior pairs.
+    "RUANG PERJALANAN": "YOUR TRAVEL SPACE",
+    "Akun saya": "My account",
+    "Informasi akun": "Account information",
+    "Email": "Email address",
+    "Telepon": "Phone",
+    "Belum tersedia": "Not available",
+    "Nama belum tersedia": "Name not available",
+    "Menu akun": "Account menu",
+    "Pesanan & e-ticket": "Bookings & e-tickets",
+    "Destinasi tersimpan": "Saved destinations",
+    "Preferensi akun": "Account preferences",
+    "Keluar": "Log out",
+    "Memeriksa sesi akun…": "Checking your account session…",
+    "Sesi belum dapat diperiksa. Buka pesanan untuk mencoba lagi.": "Your session could not be checked. Open bookings to try again.",
+    "Memuat riwayat pesanan…": "Loading booking history…",
+    "Riwayat belum dapat dimuat. Buka pesanan untuk mencoba lagi.": "Booking history could not be loaded. Open bookings to try again.",
+    "Riwayat belum dimuat. Buka pesanan untuk memuatnya.": "Booking history has not loaded. Open bookings to load it.",
+    "Sedang keluar…": "Signing out…",
+    "Keluar akun belum dapat dipastikan. Coba lagi.": "Sign-out could not be confirmed. Try again.",
+    "Menu ini belum tersedia. Tutup lalu coba lagi.": "This menu is not available yet. Close it and try again.",
+    "Pilihan bahasa belum tersedia. Tutup lalu coba lagi.": "Language options are not available yet. Close this menu and try again.",
+    "Kembali ke pencarian": "Back to search",
   };
   let language = 'en';
   try { if (window.localStorage.getItem('nusawing_language') === 'id') language = 'id'; } catch { /* Optional preference. */ }
@@ -180,9 +387,65 @@
       const index = Math.max(dateMonths.indexOf(month), englishMonths.indexOf(month));
       if (index < 0) return whole;
       const date = new Date(Date.UTC(Number(year), index, Number(day)));
+      if (date.getUTCDate() !== Number(day)) return whole;
       return new Intl.DateTimeFormat(locale(), { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(date);
     });
   }
+  function formatDisplay(value) {
+    const duration = language === 'id'
+      ? value.replace(/\b(\d+)h\s+(\d+)m\b/g, '$1j $2m')
+      : value.replace(/\b(\d+)j\s+(\d+)m\b/g, '$1h $2m');
+    return formatDates(duration).replace(/\bRp\s*(\d(?:[\d.,]*\d)?)/g, (_, amount) => `Rp ${Number(amount.replace(/[.,]/g, '')).toLocaleString(locale())}`);
+  }
+
+  // Anchored pairs also handle English-first/recreated nodes. Captured identities/codes
+  // are opaque; only known presentation labels and nested error prose are translated.
+  // Keep the original 30 message families alongside the cinematic additions.
+  const patterns = [
+    [/^Hapus (.+) dari perbandingan$/, /^Remove (.+) from comparison$/, flight => `Hapus ${flight} dari perbandingan`, flight => `Remove ${flight} from comparison`],
+    [/^Kursi ([A-Z0-9]+)(, terisi)?$/, /^Seat ([A-Z0-9]+)(, occupied)?$/, (seat, occupied) => `Kursi ${seat}${occupied ? ', terisi' : ''}`, (seat, occupied) => `Seat ${seat}${occupied ? ', occupied' : ''}`],
+    [/^(\d+) kursi$/, /^(\d+) seats?$/, count => `${count} kursi`, count => `${count} ${count === '1' ? 'seat' : 'seats'}`],
+    [/^Status Simulasi \((.+)\)$/, /^Simulation status \((.+)\)$/, payment => `Status Simulasi (${translate(payment)})`, payment => `Simulation status (${translate(payment)})`],
+    [/^(\d+) Penumpang$/, /^(\d+) passengers?$/, count => `${count} Penumpang`, count => `${count} ${count === '1' ? 'passenger' : 'passengers'}`],
+    [/^Kelas (.+)$/, /^(.+) (?:class|cabin)$/, cabin => `Kelas ${translate(cabin)}`, cabin => `${translate(cabin)} ${cabin === 'First Class' ? 'cabin' : 'class'}`],
+    [/^Rute diperbarui: (.+)$/, /^Route updated: (.+)$/, route => `Rute diperbarui: ${route}`, route => `Route updated: ${route}`],
+    [/^(\d+)\s+MASKAPAI$/, /^(\d+) AIRLINES$/, count => `${count} MASKAPAI`, count => `${count} AIRLINES`],
+    [/^Rincian Penumpang \((\d+) Orang\)$/, /^Passenger details \((\d+) (?:person|people)\)$/, count => `Rincian Penumpang (${count} Orang)`, count => `Passenger details (${count} ${count === '1' ? 'person' : 'people'})`],
+    [/^Denah Kursi Kabin \((.+)\)$/, /^Cabin seat map \((.+)\)$/, aircraft => `Denah Kursi Kabin (${aircraft})`, aircraft => `Cabin seat map (${aircraft})`],
+    [/^BANDINGKAN PENERBANGAN · (\d)\/2$/, /^COMPARE FLIGHTS · (\d)\/2$/, count => `BANDINGKAN PENERBANGAN · ${count}/2`, count => `COMPARE FLIGHTS · ${count}/2`],
+    [/^Armada: (.+) • Kelas (.+)$/, /^Aircraft: (.+) • Cabin: (.+)$/, (aircraft, cabin) => `Armada: ${aircraft} • Kelas ${translate(cabin)}`, (aircraft, cabin) => `Aircraft: ${aircraft} • Cabin: ${translate(cabin)}`],
+    [/^Transit 1x di (.+) \(durasi transit ±1 jam 15 menit\)$/, /^1 stop in (.+) \(approximately 1h 15m\)$/, city => `Transit 1x di ${city} (durasi transit ±1 jam 15 menit)`, city => `1 stop in ${city} (approximately 1h 15m)`],
+    [/^1 Transit \((.+)\)$/, /^1 stop \((.+)\)$/, city => `1 Transit (${city})`, city => `1 stop (${city})`],
+    [/^Promo berhasil! Hemat (.+)$/, /^Offer applied! Save (.+)$/, amount => `Promo berhasil! Hemat ${amount}`, amount => `Offer applied! Save ${amount}`],
+    [/^Tiket Dasar \((\d+) Penumpang\)$/, /^Base fare \((\d+) passengers?\)$/, count => `Tiket Dasar (${count} Penumpang)`, count => `Base fare (${count} ${count === '1' ? 'passenger' : 'passengers'})`],
+    [/^Diskon Promo \((.+)\)$/, /^Offer discount \((.+)\)$/, code => `Diskon Promo (${code})`, code => `Offer discount (${code})`],
+    [/^Minimal transaksi (.+) untuk kode ini$/, /^Minimum spend (.+) for this code$/, amount => `Minimal transaksi ${amount} untuk kode ini`, amount => `Minimum spend ${amount} for this code`],
+    [/^Kode (.+) berhasil diterapkan!$/, /^Code (.+) applied!$/, code => `Kode ${code} berhasil diterapkan!`, code => `Code ${code} applied!`],
+    [/^Booking belum tersimpan: (.+)$/, /^Booking not saved: (.+)$/, error => `Booking belum tersimpan: ${translate(error)}`, error => `Booking not saved: ${translate(error)}`],
+    [/^Simulasi pemesanan berhasil\. Kode: (.+)$/, /^Simulated booking created\. Code: (.+)$/, code => `Simulasi pemesanan berhasil. Kode: ${code}`, code => `Simulated booking created. Code: ${code}`],
+    [/^Perubahan jadwal gagal: (.+)$/, /^Reschedule failed: (.+)$/, error => `Perubahan jadwal gagal: ${translate(error)}`, error => `Reschedule failed: ${translate(error)}`],
+    [/^Jadwal (.+) berhasil diubah ke (.+)$/, /^Booking (.+) moved to (.+)$/, (code, date) => `Jadwal ${code} berhasil diubah ke ${date}`, (code, date) => `Booking ${code} moved to ${date}`],
+    [/^Pembatalan gagal: (.+)$/, /^Cancellation failed: (.+)$/, error => `Pembatalan gagal: ${translate(error)}`, error => `Cancellation failed: ${translate(error)}`],
+    [/^Pesanan (.+) berhasil dibatalkan$/, /^Booking (.+) cancelled$/, code => `Pesanan ${code} berhasil dibatalkan`, code => `Booking ${code} cancelled`],
+    [/^Salin kode (.+) untuk digunakan saat pembayaran\.$/, /^Copy code (.+) to use at payment\.$/, code => `Salin kode ${code} untuk digunakan saat pembayaran.`, code => `Copy code ${code} to use at payment.`],
+    [/^Kode promo (.+) disalin! Gunakan saat pembayaran\.$/, /^Offer code (.+) copied! Use it at payment\.$/, code => `Kode promo ${code} disalin! Gunakan saat pembayaran.`, code => `Offer code ${code} copied! Use it at payment.`],
+    [/^Clipboard tidak tersedia\. Salin kode (.+) secara manual\.$/, /^Clipboard unavailable\. Copy code (.+) manually\.$/, code => `Clipboard tidak tersedia. Salin kode ${code} secara manual.`, code => `Clipboard unavailable. Copy code ${code} manually.`],
+    [/^Pesan belum terkirim: (.+)$/, /^Message not sent: (.+)$/, error => `Pesan belum terkirim: ${translate(error)}`, error => `Message not sent: ${translate(error)}`],
+    [/^(.+) • (\d+) Penumpang • Kelas (.+)$/, /^(.+) • (\d+) passengers? • (.+)$/, (date, count, cabin) => `${date} • ${count} Penumpang • Kelas ${translate(cabin)}`, (date, count, cabin) => `${date} • ${count} ${count === '1' ? 'passenger' : 'passengers'} • ${translate(cabin)}`],
+    [/^Penumpang (\d+) \((Dewasa|Anak|Bayi)\)$/, /^Passenger (\d+) \((Adult|Child|Infant)\)$/, (count, type) => `Penumpang ${count} (${translate(type)})`, (count, type) => `Passenger ${count} (${translate(type)})`],
+    [/^(\d+)\/(\d+) kursi terpilih$/, /^(\d+) of (\d+) seats? selected$/, (selected, count) => `${selected}/${count} kursi terpilih`, (selected, count) => `${selected} of ${count} ${count === '1' ? 'seat' : 'seats'} selected`],
+    [/^Kursi penumpang (\d+)$/, /^Passenger (\d+) seat$/, count => `Kursi penumpang ${count}`, count => `Passenger ${count} seat`],
+    [/^Kursi: ([A-Z0-9—-]+)$/, /^Seat: ([A-Z0-9—-]+)$/, code => `Kursi: ${code}`, code => `Seat: ${code}`],
+    [/^Tanggal Pulang: (.+)$/, /^Return date: (.+)$/, date => `Tanggal Pulang: ${date}`, date => `Return date: ${date}`],
+    [/^(\d+) Penumpang ·$/, /^(\d+) passengers? ·$/, count => `${count} Penumpang ·`, count => `${count} ${count === '1' ? 'passenger' : 'passengers'} ·`],
+    [/^Potongan saat ini: (.+)$/, /^Current discount: (.+)$/, amount => `Potongan saat ini: ${amount}`, amount => `Current discount: ${amount}`],
+    [/^Simulasi pemesanan tersimpan\. Kode: (.+)$/, /^Simulated booking saved\. Code: (.+)$/, code => `Simulasi pemesanan tersimpan. Kode: ${code}`, code => `Simulated booking saved. Code: ${code}`],
+    [/^Penyimpanan belum dimulai atau ditolak: (.+)$/, /^Save not started or rejected: (.+)$/, error => `Penyimpanan belum dimulai atau ditolak: ${translate(error)}`, error => `Save not started or rejected: ${translate(error)}`],
+    [/^Status belum dapat dipastikan: (.+)$/, /^Status is still uncertain: (.+)$/, error => `Status belum dapat dipastikan: ${translate(error)}`, error => `Status is still uncertain: ${translate(error)}`],
+    [/^Status perubahan belum tersimpan atau belum pasti: (.+)$/, /^The change has not been saved or its status is uncertain: (.+)$/, error => `Status perubahan belum tersimpan atau belum pasti: ${translate(error)}`, error => `The change has not been saved or its status is uncertain: ${translate(error)}`],
+    [/^Status pembatalan belum pasti\. Perbarui riwayat sebelum mencoba lagi: (.+)$/, /^Cancellation status is uncertain\. Refresh your bookings before trying again: (.+)$/, error => `Status pembatalan belum pasti. Perbarui riwayat sebelum mencoba lagi: ${translate(error)}`, error => `Cancellation status is uncertain. Refresh your bookings before trying again: ${translate(error)}`],
+    [/^Status pesan belum pasti: (.+)$/, /^Message status is uncertain: (.+)$/, error => `Status pesan belum pasti: ${translate(error)}`, error => `Message status is uncertain: ${translate(error)}`]
+  ];
 
   function translate(value) {
     const input = String(value ?? '');
@@ -190,61 +453,37 @@
     if (!text) return input;
     const surround = result => input.match(/^\s*/)[0] + result + input.match(/\s*$/)[0];
     const canonical = aliases.get(text) || (Object.hasOwn(catalog, text) ? text : reverse.get(text) || text);
-    const welcome = canonical.match(/^Selamat datang, (.+)!$/);
-    if (welcome) return surround(language === 'id' ? canonical : `Welcome, ${welcome[1]}!`);
-    if (language === 'id') {
-      const result = canonical.replace(/^(Booking belum tersimpan|Perubahan jadwal gagal|Pembatalan gagal|Pesan belum terkirim): (.+)$/, (_, prefix, error) => `${prefix}: ${translate(error)}`);
-      return surround(formatDates(result).replace(/\b(\d+)h (\d+)m\b/g, '$1j $2m'));
-    }
-    let result = Object.hasOwn(catalog, canonical) ? catalog[canonical] : undefined;
+    // A personal name can equal a catalog label, currency, date or error. Never
+    // recursively translate/format it, in either source language.
+    const welcome = canonical.match(/^(?:Selamat datang, |Welcome, )(.*)!$/);
+    if (welcome) return surround(language === 'id' ? `Selamat datang, ${welcome[1]}!` : `Welcome, ${welcome[1]}!`);
+    let result = Object.hasOwn(catalog, canonical) ? (language === 'id' ? canonical : catalog[canonical]) : undefined;
     if (result === undefined) {
-      const patterns = [
-        [/^Hapus (.+) dari perbandingan$/, (_, flight) => `Remove ${flight} from comparison`],
-        [/^Kursi ([A-Z0-9]+)(, terisi)?$/, (_, seat, occupied) => `Seat ${seat}${occupied ? ', occupied' : ''}`],
-        [/^(\d+) kursi$/, (_, count) => `${count} ${count === '1' ? 'seat' : 'seats'}`],
-        [/^Status Simulasi \((.+)\)$/, (_, payment) => `Simulation status (${translate(payment)})`],
-        [/^(\d+) Penumpang$/, (_, count) => `${count} ${count === '1' ? 'passenger' : 'passengers'}`],
-        [/^Kelas (.+)$/, (_, cabin) => `${translate(cabin)} class`],
-        [/^Rute diperbarui: (.+)$/, (_, route) => `Route updated: ${route}`],
-        [/^Rincian Penumpang \((\d+) Orang\)$/, (_, count) => `Passenger details (${count} ${count === '1' ? 'person' : 'people'})`],
-        [/^Denah Kursi Kabin \((.+)\)$/, (_, aircraft) => `Cabin seat map (${aircraft})`],
-        [/^BANDINGKAN PENERBANGAN · (\d)\/2$/, (_, count) => `COMPARE FLIGHTS · ${count}/2`],
-        [/^Armada: (.+) • Kelas (.+)$/, (_, aircraft, cabin) => `Aircraft: ${aircraft} • Cabin: ${translate(cabin)}`],
-        [/^Transit 1x di (.+) \(durasi transit ±1 jam 15 menit\)$/, (_, city) => `1 stop in ${city} (approximately 1h 15m)`],
-        [/^1 Transit \((.+)\)$/, (_, city) => `1 stop (${city})`],
-        [/^Promo berhasil! Hemat (.+)$/, (_, amount) => `Offer applied! Save ${amount}`],
-        [/^Tiket Dasar \((\d+) Penumpang\)$/, (_, count) => `Base fare (${count} ${count === '1' ? 'passenger' : 'passengers'})`],
-        [/^Diskon Promo \((.+)\)$/, (_, code) => `Offer discount (${code})`],
-        [/^Minimal transaksi (.+) untuk kode ini$/, (_, amount) => `Minimum spend ${amount} for this code`],
-        [/^Kode (.+) berhasil diterapkan!$/, (_, code) => `Code ${code} applied!`],
-        [/^Booking belum tersimpan: (.+)$/, (_, error) => `Booking not saved: ${translate(error)}`],
-        [/^Simulasi pemesanan berhasil\. Kode: (.+)$/, (_, code) => `Simulated booking created. Code: ${code}`],
-        [/^Perubahan jadwal gagal: (.+)$/, (_, error) => `Reschedule failed: ${translate(error)}`],
-        [/^Jadwal (.+) berhasil diubah ke (.+)$/, (_, code, date) => `Booking ${code} moved to ${formatDates(date)}`],
-        [/^Pembatalan gagal: (.+)$/, (_, error) => `Cancellation failed: ${translate(error)}`],
-        [/^Pesanan (.+) berhasil dibatalkan$/, (_, code) => `Booking ${code} cancelled`],
-        [/^Salin kode (.+) untuk digunakan saat pembayaran\.$/, (_, code) => `Copy code ${code} to use at payment.`],
-        [/^Kode promo (.+) disalin! Gunakan saat pembayaran\.$/, (_, code) => `Offer code ${code} copied! Use it at payment.`],
-        [/^Clipboard tidak tersedia\. Salin kode (.+) secara manual\.$/, (_, code) => `Clipboard unavailable. Copy code ${code} manually.`],
-        [/^Pesan belum terkirim: (.+)$/, (_, error) => `Message not sent: ${translate(error)}`],
-        [/^(.+) • (\d+) Penumpang • Kelas (.+)$/, (_, date, count, cabin) => `${formatDates(date)} • ${count} ${count === '1' ? 'passenger' : 'passengers'} • ${translate(cabin)}`]
-      ];
-      const matched = patterns.find(([pattern]) => pattern.test(canonical));
-      result = matched ? canonical.replace(matched[0], matched[1]) : canonical;
-      if (!matched) {
-        for (const [id, en] of Object.entries(terms)) result = result.replace(new RegExp(`\\b${escapeRE(id)}\\b`, 'g'), en);
-        result = result.replace(/\bLangsung\b/g, 'Non-stop').replace(/\b1 transit\b/g, '1 stop');
+      for (const [idPattern, enPattern, idText, enText] of patterns) {
+        const matched = idPattern.exec(canonical) || enPattern.exec(canonical);
+        if (matched) { result = (language === 'id' ? idText : enText)(...matched.slice(1)); break; }
+      }
+      if (result === undefined) {
+        result = canonical;
+        if (language === 'en') {
+          for (const [id, en] of Object.entries(terms)) result = result.replace(new RegExp(`\\b${escapeRE(id)}\\b`, 'g'), en);
+          result = result.replace(/\bLangsung\b/g, 'Non-stop').replace(/\b1 transit\b/g, '1 stop');
+        } else result = result.replace(/\b1 stop\b/g, '1 transit');
       }
     }
-    result = formatDates(result).replace(/\b(\d+)j\s+(\d+)m\b/g, '$1h $2m');
-    result = result.replace(/\bRp\s*(\d(?:[\d.,]*\d)?)/g, (_, amount) => `Rp ${Number(amount.replace(/[.,]/g, '')).toLocaleString('en-GB')}`);
-    return surround(result);
+    return surround(formatDisplay(result));
   }
 
   const attributes = ['aria-label', 'aria-description', 'aria-valuetext', 'title', 'placeholder', 'alt'];
+  const excludedTags = ['SCRIPT', 'STYLE', 'CODE', 'NOSCRIPT'];
+  const opaqueDescendants = ['INPUT', 'TEXTAREA', 'SVG'];
   function excluded(node) {
     for (let parent = node.nodeType === 1 ? node : node.parentElement; parent; parent = parent.parentElement) {
-      if (parent.hasAttribute?.('data-i18n-ignore') || ['SCRIPT', 'STYLE', 'CODE', 'NOSCRIPT'].includes(parent.tagName)) return true;
+      const tag = parent.tagName?.toUpperCase();
+      if (parent.hasAttribute?.('data-i18n-ignore') || excludedTags.includes(tag)) return true;
+      // Skip descendants consistently even when an observer receives one directly.
+      // The control/SVG root's own accessible attributes remain translatable.
+      if (parent !== node && opaqueDescendants.includes(tag)) return true;
     }
     return false;
   }
@@ -268,11 +507,11 @@
         const value = root.getAttribute(name);
         if (value !== null) update(saved, name, value, next => root.setAttribute(name, next));
       }
-      if (root.tagName === 'META' && root.getAttribute('name') === 'description') {
+      if (root.tagName?.toUpperCase() === 'META' && root.getAttribute('name') === 'description') {
         const value = root.getAttribute('content');
         if (value !== null) update(saved, 'content', value, next => root.setAttribute('content', next));
       }
-      if (['INPUT', 'TEXTAREA', 'SVG'].includes(root.tagName?.toUpperCase())) return;
+      if (opaqueDescendants.includes(root.tagName?.toUpperCase())) return;
     }
     for (const child of root.childNodes || []) apply(child);
   }
@@ -306,7 +545,7 @@
     });
     roots.forEach(root => apply(root));
   });
-  observer.observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: attributes });
+  observer.observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: [...attributes, 'content'] });
   document.addEventListener('DOMContentLoaded', () => { syncControls(); apply(); });
   document.addEventListener('invalid', event => {
     const input = event.target;

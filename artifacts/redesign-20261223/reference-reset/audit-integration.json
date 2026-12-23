@@ -1,0 +1,31 @@
+{
+  "at": "2026-12-23T04:44:45.512997+07:00",
+  "reports": [
+    {
+      "report": "/home/kiki/Projects/projectKelompok/docs/redesign-20261223/frontend-layout-analysis-v2.md",
+      "sha256": "d7177d6145caefd071c59dcdc3e8f9eba259bb4e043cd99a917c932a03c324ed",
+      "checked_links": 34,
+      "failures": []
+    },
+    {
+      "report": "/home/kiki/Projects/projectKelompok/docs/redesign-20261223/frontend-behavior-analysis-v2.md",
+      "sha256": "9a8225a6e5cbdfdfd36304eaa51a156a2ef2427923e3dbfb3aae80edbe0ca0ff",
+      "checked_links": 290,
+      "failures": []
+    },
+    {
+      "report": "/home/kiki/Projects/projectKelompok/docs/redesign-20261223/frontend-quality-analysis-v2.md",
+      "sha256": "a2fb9b9cccd0799eaf07507bb9288679a499089e0c14f301e692df544d095d8f",
+      "checked_links": 206,
+      "failures": []
+    }
+  ],
+  "production": {
+    "index.html": "f3424e795cd8e7daf40b12801b365913ec95210d28f7c49c87e1416b1c7d57ea",
+    "redesign.css": "191852613a5ef8f25ecd28100804d2a8073b7fc5d698b1c76c27236c8a8a2fd9",
+    "project.js": "d64ef7e8ede2864097502e4922bc06ec31d6839ecfaa78ab27eb1a7ca0278c08",
+    "assets/locale.js": "aeca266eed6b7ddeb50b86b6d3945f1541406ca6d3eb40f5d75e74ce21bb605e",
+    "NusaWing.figcraft": "7ca7924bf7ca251be315ef0d1fde123ab668f9ae5a70f764da5b5825cf375a85"
+  },
+  "type": "static report integration; not a runtime pass"
+}

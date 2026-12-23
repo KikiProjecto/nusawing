@@ -1,0 +1,26 @@
+{
+  "id": "expanded-034",
+  "url": "https://agiletortoise.com/drafts/",
+  "catalog_title": "Redirecting…",
+  "category": "app reference",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://agiletortoise.com/drafts/",
+      "checked_at_utc": "2026-12-22T22:39:54.390871+00:00",
+      "http_status": 200,
+      "final_url": "https://agiletortoise.com/drafts/",
+      "content_type": "text/html",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.981,
+      "representation": "HTML text",
+      "title": "Redirecting…",
+      "text_characters": 63,
+      "text_truncated": false,
+      "text": "Redirecting…\nRedirecting…\nClick here if you are not redirected."
+    }
+  ]
+}

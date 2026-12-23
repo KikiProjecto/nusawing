@@ -1,0 +1,42 @@
+{
+  "id": "apple-120",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/dock-menus",
+  "catalog_title": "Dock menus",
+  "category": "Apple HIG / component detail",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://developer.apple.com/design/human-interface-guidelines/dock-menus",
+      "checked_at_utc": "2026-12-22T22:39:15.939900+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/design/human-interface-guidelines/dock-menus",
+      "content_type": "text/html",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 3.202,
+      "representation": "HTML text",
+      "title": "Dock menus | Apple Developer Documentation",
+      "text_characters": 42,
+      "text_truncated": false,
+      "text": "Dock menus | Apple Developer Documentation"
+    },
+    {
+      "access_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/dock-menus.json",
+      "checked_at_utc": "2026-12-22T22:39:19.141943+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/dock-menus.json",
+      "content_type": "application/json",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.334,
+      "representation": "public DocC JSON",
+      "title": "Dock menus",
+      "text_characters": 1608,
+      "text_truncated": false,
+      "text": "On a Mac, people can secondary click an app’s or game’s icon in the Dock to reveal a Dock menu, which presents both system-provided and custom items.\nThe system-provided Dock menu items can vary depending on whether the app is open. For example, the Dock menu for Safari includes menu items for actions like viewing a current window or creating a new window.\nNote\nAlthough iOS and iPadOS don’t support a Dock menu, people can reveal a similar menu of system-provided and custom items — called Home Screen quick actions — when they long press an app icon on the Home Screen or in the Dock. For guidance, see Home Screen quick actions.\nBest practices\nAs with all menus, you need to label Dock menu items succinctly and organize them logically. For guidance, see Menus.\nMake custom Dock menu items available in other places, too. Not everyone uses a Dock menu, so it’s important to offer the same commands elsewhere, like in your menu bar menus or within your interface.\nPrefer high-value custom items for your Dock menu. For example, a Dock menu can list all currently or recently open windows, making it a convenient way to jump to the window people want. Also consider listing a few of the actions that are most likely to be useful when your app isn’t frontmost or when there are no open windows. For example, Mail includes items for getting new mail and composing a new message in addition to listing all open windows.\nPlatform considerations\nNot supported in iOS, iPadOS, tvOS, visionOS, or watchOS.\nResources\nRelated\nMenus\nHome Screen quick actions\nDeveloper documentation\napplicationDockMenu(_:) — AppKit"
+    }
+  ]
+}

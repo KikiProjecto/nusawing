@@ -1,0 +1,26 @@
+{
+  "id": "apple-186",
+  "url": "https://developer.apple.com/documentation/swift-charts/",
+  "catalog_title": "Swift Charts",
+  "category": "official implementation",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://developer.apple.com/documentation/swift-charts/",
+      "checked_at_utc": "2026-12-22T22:39:35.235316+00:00",
+      "http_status": 404,
+      "final_url": "https://developer.apple.com/documentation/swift-charts/",
+      "content_type": "text/html",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.71,
+      "representation": "HTML text",
+      "title": "Apple Developer Documentation",
+      "text_characters": 29,
+      "text_truncated": false,
+      "text": "Apple Developer Documentation"
+    }
+  ]
+}

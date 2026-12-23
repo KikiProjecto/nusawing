@@ -1,0 +1,42 @@
+{
+  "id": "apple-088",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/imessage-apps-and-stickers",
+  "catalog_title": "iMessage apps and stickers",
+  "category": "Apple HIG / technologies",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://developer.apple.com/design/human-interface-guidelines/imessage-apps-and-stickers",
+      "checked_at_utc": "2026-12-22T22:39:05.484145+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/design/human-interface-guidelines/imessage-apps-and-stickers",
+      "content_type": "text/html",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 2.278,
+      "representation": "HTML text",
+      "title": "iMessage apps and stickers | Apple Developer Documentation",
+      "text_characters": 58,
+      "text_truncated": false,
+      "text": "iMessage apps and stickers | Apple Developer Documentation"
+    },
+    {
+      "access_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/imessage-apps-and-stickers.json",
+      "checked_at_utc": "2026-12-22T22:39:07.762640+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/imessage-apps-and-stickers.json",
+      "content_type": "application/json",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.704,
+      "representation": "public DocC JSON",
+      "title": "iMessage apps and stickers",
+      "text_characters": 4282,
+      "text_truncated": false,
+      "text": "An iMessage app can help people share content, collaborate, and even play games with others in a conversation; stickers are images that people can use to decorate a conversation.\nAn iMessage app or sticker pack is available within the context of a Messages conversation and also in effects in both Messages and FaceTime. You can create an iMessage app or sticker pack as a standalone app or as an app extension within your iOS or iPadOS app. For developer guidance, see Messages and Adding Sticker packs and iMessage apps to the system Stickers app, Messages camera, and FaceTime.\nBest practices\nPrefer providing one primary experience in your iMessage app. People are in a conversational flow when they choose your app, so your functionality or content needs to be easy to understand and immediately available. If you want to provide multiple types of functionality or different collections of content, consider creating a separate iMessage app for each one.\nConsider surfacing content from your iOS or iPadOS app. For example, your iMessage app could offer app-specific information that people might want to share — such as a shopping list or a trip itinerary — or support a simple, collaborative task, like deciding where to go for a meal or which movie to watch.\nPresent essential features in the compact view. People can experience your iMessage app in a compact view that appears below the message transcript, or they can expand the view to occupy most of the window. Make sure the most frequently used items are available in the compact view, reserving additional content and features for the expanded view.\nIn general, let people edit text only in the expanded view. The compact view occupies roughly the same space as the keyboard. To ensure that the iMessage app’s content remains visible while people edit, display the keyboard in the expanded view.\nCreate stickers that are expressive, inclusive, and versatile. Whether your stickers are rich, static images or short animations, make sure that each one remains legible against a wide range of backgrounds and when rotated or scaled. You can also use transparency to help people visually integrate a sticker with text, photos, and other stickers.\nFor each sticker, provide a localized alternative description. VoiceOver can help people use your sticker pack by speaking a sticker’s alternative description.\nSpecifications\nIcon sizes\nThe icon for an iMessage app or sticker pack can appear in Messages, the App Store, notifications, and Settings. After people install your iMessage app or sticker pack, its icon also appears in the app drawer in the Messages app.\nYou supply a square-cornered icon for each extension you offer, and the system automatically applies a mask that rounds the corners.\nTo ensure that your icon looks great in any context and on various devices, create a square-cornered icon in the following sizes:\nUsage\n@2x (pixels)\n@3x (pixels)\nMessages, notifications\n148x110\n-\n143x100\n-\n120x90\n180x135\n64x48\n96x72\n54x40\n81x60\nSettings\n58x58\n87x87\nApp Store\n1024x1024\n1024x1024\nSticker sizes\nMessages supports small, regular, and large stickers. Pick the size that works best for your content and prepare all of your stickers at that size; don’t mix sizes within a single sticker pack. Messages displays stickers in a grid, organized differently for different sizes.\nCreate your sticker images using the following @3x dimensions for the sticker size you chose. If necessary, the system generates @2x and @1x versions by downscaling the images at runtime. For developer guidance, see MSStickerSize.\nSticker size\n@3x dimensions (pixels)\nSmall\n300x300\nRegular\n408x408\nLarge\n618x618\nA sticker file must be 500 KB or smaller in size. For each supported format, the table below provides guidance for using transparency and animation.\nFormat\nTransparency\nAnimation\nPNG\n8-bit\nNo\nAPNG\n8-bit\nYes\nGIF\nSingle-color\nYes\nJPEG\nNo\nNo\nPlatform considerations\nNo additional considerations for iOS or iPadOS. Not supported in macOS, tvOS, visionOS, or watchOS.\nResources\nRelated\niMessage Apps and Stickers\nDeveloper documentation\nMessages\nAdding Sticker packs and iMessage apps to the system Stickers app, Messages camera, and FaceTime — Messages\nVideos\nChange log\nDate\nChanges\nMay 2, 2023\nConsolidated guidance into one page."
+    }
+  ]
+}

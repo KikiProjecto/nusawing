@@ -1,0 +1,26 @@
+{
+  "id": "apple-241",
+  "url": "https://simpleicons.org/",
+  "catalog_title": "Simple Icons brand icons",
+  "category": "icon discovery",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://simpleicons.org/",
+      "checked_at_utc": "2026-12-22T22:39:47.829443+00:00",
+      "http_status": 200,
+      "final_url": "https://simpleicons.org/",
+      "content_type": "text/html; charset=utf-8",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.448,
+      "representation": "HTML text",
+      "title": "Simple IconsSimple Icons",
+      "text_characters": 12,
+      "text_truncated": false,
+      "text": "Simple Icons"
+    }
+  ]
+}

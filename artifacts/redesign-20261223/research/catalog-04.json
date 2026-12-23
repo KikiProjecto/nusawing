@@ -1,0 +1,153 @@
+[
+  {
+    "requestedUrl": "https://github.com/pacocoursey/cmdk",
+    "observedAt": "2026-12-22T19:45:39.317Z",
+    "error": "page.goto: Timeout 8000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/pacocoursey/cmdk\", waiting until \"domcontentloaded\"\n",
+    "url": "https://github.com/dip/cmdk",
+    "title": "GitHub - dip/cmdk: Fast, unstyled command menu React component. · GitHub",
+    "text": "Skip to content",
+    "headings": []
+  },
+  {
+    "requestedUrl": "https://github.com/tailwindlabs/tailwindcss",
+    "observedAt": "2026-12-22T19:45:44.233Z",
+    "error": "page.goto: Timeout 8000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/tailwindlabs/tailwindcss\", waiting until \"domcontentloaded\"\n",
+    "url": "https://github.com/tailwindlabs/tailwindcss",
+    "title": "GitHub - tailwindlabs/tailwindcss: A utility-first CSS framework for rapid UI development. · GitHub",
+    "text": "Skip to content",
+    "headings": []
+  },
+  {
+    "requestedUrl": "https://github.com/emilkowalski/sonner",
+    "observedAt": "2026-12-22T19:45:44.939Z",
+    "error": "page.goto: Timeout 8000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/emilkowalski/sonner\", waiting until \"domcontentloaded\"\n",
+    "url": "https://github.com/emilkowalski/sonner",
+    "title": "GitHub - emilkowalski/sonner: An opinionated toast component for React. · GitHub",
+    "text": "Skip to content",
+    "headings": []
+  },
+  {
+    "requestedUrl": "https://github.com/magicuidesign/magicui",
+    "observedAt": "2026-12-22T19:45:47.278Z",
+    "error": "page.goto: Timeout 8000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/magicuidesign/magicui\", waiting until \"domcontentloaded\"\n",
+    "url": "https://github.com/magicuidesign/magicui",
+    "title": "GitHub - magicuidesign/magicui: UI Library for Design Engineers. Animated components and effects you can copy and paste into your apps. Free. Open Source. · GitHub",
+    "text": "Skip to content\nNavigation Menu\nSign in",
+    "headings": [
+      "Navigation Menu"
+    ]
+  },
+  {
+    "requestedUrl": "https://github.com/emilkowalski/vaul",
+    "observedAt": "2026-12-22T19:46:03.771Z",
+    "error": "page.goto: Timeout 8000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/emilkowalski/vaul\", waiting until \"domcontentloaded\"\n",
+    "url": "https://github.com/emilkowalski/vaul",
+    "title": "GitHub - emilkowalski/vaul: A drawer component for React. · GitHub",
+    "text": "Skip to content",
+    "headings": []
+  },
+  {
+    "requestedUrl": "https://github.com/tremorlabs/tremor",
+    "observedAt": "2026-12-22T19:46:03.833Z",
+    "error": "page.goto: Timeout 8000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/tremorlabs/tremor\", waiting until \"domcontentloaded\"\n",
+    "url": "https://github.com/tremorlabs/tremor",
+    "title": "GitHub - tremorlabs/tremor: Copy & Paste React components to build modern web applications. · GitHub",
+    "text": "Skip to content",
+    "headings": []
+  },
+  {
+    "requestedUrl": "https://github.com/tabler/tabler-icons",
+    "observedAt": "2026-12-22T19:46:03.835Z",
+    "error": "page.goto: Timeout 8000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/tabler/tabler-icons\", waiting until \"domcontentloaded\"\n",
+    "url": "https://github.com/tabler/tabler-icons",
+    "title": "GitHub - tabler/tabler-icons: A set of over 7000 free MIT-licensed high-quality SVG icons for you to use in your web projects. · GitHub",
+    "text": "Skip to content",
+    "headings": []
+  },
+  {
+    "requestedUrl": "https://github.com/storybookjs/storybook",
+    "observedAt": "2026-12-22T19:46:04.624Z",
+    "error": "page.goto: Timeout 8000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/storybookjs/storybook\", waiting until \"domcontentloaded\"\n",
+    "url": "https://github.com/storybookjs/storybook",
+    "title": "GitHub - storybookjs/storybook: Storybook is the industry standard workshop for building, documenting, and testing UI components in isolation · GitHub",
+    "text": "Skip to content",
+    "headings": []
+  },
+  {
+    "requestedUrl": "https://github.com/mantinedev/mantine",
+    "observedAt": "2026-12-22T19:46:35.262Z",
+    "error": "page.goto: Timeout 8000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/mantinedev/mantine\", waiting until \"domcontentloaded\"\n",
+    "url": "https://github.com/mantinedev/mantine",
+    "title": "GitHub - mantinedev/mantine: A fully featured React components library · GitHub",
+    "text": "Skip to content",
+    "headings": []
+  },
+  {
+    "requestedUrl": "https://github.com/recharts/recharts",
+    "observedAt": "2026-12-22T19:46:35.537Z",
+    "error": "page.goto: Timeout 8000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/recharts/recharts\", waiting until \"domcontentloaded\"\n",
+    "url": "https://github.com/recharts/recharts",
+    "title": "GitHub - recharts/recharts: Redefined chart library built with React and D3 · GitHub",
+    "text": "recharts\nrecharts\nRepository navigation\nCode\nIssues\n421\n (421)\nPull requests\n140\n (140)\nDiscussions\nActions\nProjects\nWiki\nSecurity and quality\nInsights",
+    "headings": [
+      "Navigation Menu",
+      "Repository navigation"
+    ]
+  },
+  {
+    "requestedUrl": "https://github.com/excalidraw/excalidraw",
+    "observedAt": "2026-12-22T19:46:37.946Z",
+    "error": "page.goto: Timeout 8000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/excalidraw/excalidraw\", waiting until \"domcontentloaded\"\n",
+    "url": "https://github.com/excalidraw/excalidraw",
+    "title": "GitHub - excalidraw/excalidraw: Virtual whiteboard for sketching hand-drawn like diagrams · GitHub",
+    "text": "Skip to content",
+    "headings": []
+  },
+  {
+    "requestedUrl": "https://github.com/saadeghi/daisyui",
+    "observedAt": "2026-12-22T19:46:38.390Z",
+    "error": "page.goto: Timeout 8000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/saadeghi/daisyui\", waiting until \"domcontentloaded\"\n",
+    "url": "https://github.com/saadeghi/daisyui",
+    "title": "GitHub - saadeghi/daisyui: 🌼 🌼 🌼 🌼 🌼  The most popular, free and open-source Tailwind CSS component library · GitHub",
+    "text": "Skip to content\nNavigation Menu\nSign in",
+    "headings": [
+      "Navigation Menu"
+    ]
+  },
+  {
+    "requestedUrl": "https://github.com/unocss/unocss",
+    "observedAt": "2026-12-22T19:46:58.604Z",
+    "error": "page.goto: Timeout 8000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/unocss/unocss\", waiting until \"domcontentloaded\"\n",
+    "url": "https://github.com/unocss/unocss",
+    "title": "GitHub - unocss/unocss: The instant on-demand atomic CSS engine. · GitHub",
+    "text": "Skip to content",
+    "headings": []
+  },
+  {
+    "requestedUrl": "https://github.com/chakra-ui/chakra-ui",
+    "observedAt": "2026-12-22T19:47:00.148Z",
+    "error": "page.goto: Timeout 8000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/chakra-ui/chakra-ui\", waiting until \"domcontentloaded\"\n",
+    "url": "https://github.com/chakra-ui/chakra-ui",
+    "title": "GitHub - chakra-ui/chakra-ui: Chakra UI is a component system for building SaaS products with speed ⚡️ · GitHub",
+    "text": "Skip to content",
+    "headings": []
+  },
+  {
+    "requestedUrl": "https://github.com/GrapesJS/grapesjs",
+    "observedAt": "2026-12-22T19:47:02.522Z",
+    "error": "page.goto: Timeout 8000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/GrapesJS/grapesjs\", waiting until \"domcontentloaded\"\n",
+    "url": "https://github.com/GrapesJS/grapesjs",
+    "title": "GitHub - GrapesJS/grapesjs: Free and Open source Web Builder Framework. Next generation tool for building templates without coding · GitHub",
+    "text": "Skip to content",
+    "headings": []
+  },
+  {
+    "requestedUrl": "https://github.com/style-dictionary/style-dictionary",
+    "observedAt": "2026-12-22T19:47:02.830Z",
+    "error": "page.goto: Timeout 8000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/style-dictionary/style-dictionary\", waiting until \"domcontentloaded\"\n",
+    "url": "https://github.com/style-dictionary/style-dictionary",
+    "title": "GitHub - style-dictionary/style-dictionary: A build system for creating cross-platform styles. · GitHub",
+    "text": "Skip to content",
+    "headings": []
+  }
+]

@@ -1,0 +1,42 @@
+{
+  "id": "apple-109",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/column-views",
+  "catalog_title": "Column views",
+  "category": "Apple HIG / component detail",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://developer.apple.com/design/human-interface-guidelines/column-views",
+      "checked_at_utc": "2026-12-22T22:39:12.096176+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/design/human-interface-guidelines/column-views",
+      "content_type": "text/html",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 2.21,
+      "representation": "HTML text",
+      "title": "Column views | Apple Developer Documentation",
+      "text_characters": 44,
+      "text_truncated": false,
+      "text": "Column views | Apple Developer Documentation"
+    },
+    {
+      "access_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/column-views.json",
+      "checked_at_utc": "2026-12-22T22:39:14.306194+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/column-views.json",
+      "content_type": "application/json",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.869,
+      "representation": "public DocC JSON",
+      "title": "Column views",
+      "text_characters": 1775,
+      "text_truncated": false,
+      "text": "A column view — also called a browser — lets people view and navigate a data hierarchy using a series of vertical columns.\nEach column represents one level of the hierarchy and contains horizontal rows of data items. Within a column, any parent item that contains nested child items is marked with a triangle icon. When people select a parent, the next column displays its children. People can continue navigating in this way until they reach an item with no children, and can also navigate back up the hierarchy to explore other branches of data.\nNote\nIf you need to manage the presentation of hierarchical content in your iPadOS or visionOS app, consider using a split view.\nBest practices\nConsider using a column view when you have a deep data hierarchy in which people tend to navigate back and forth frequently between levels, and you don’t need the sorting capabilities that a list or table provides. For example, Finder offers a column view (in addition to icon, list, and gallery views) for navigating directory structures.\nShow the root level of your data hierarchy in the first column. People know they can quickly scroll back to the first column to begin navigating the hierarchy from the top again.\nConsider showing information about the selected item when there are no nested items to display. The Finder, for example, shows a preview of the selected item and information like the creation date, modification date, file type, and size.\nLet people resize columns. This is especially important if the names of some data items are too long to fit within the default column width.\nPlatform considerations\nNot supported in iOS, iPadOS, tvOS, visionOS, or watchOS.\nResources\nRelated\nLists and tables\nOutline views\nSplit views\nDeveloper documentation\nNSBrowser — AppKit"
+    }
+  ]
+}

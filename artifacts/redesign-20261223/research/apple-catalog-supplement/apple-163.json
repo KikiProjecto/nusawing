@@ -1,0 +1,42 @@
+{
+  "id": "apple-163",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/status-bars",
+  "catalog_title": "Status bars",
+  "category": "Apple HIG / component detail",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://developer.apple.com/design/human-interface-guidelines/status-bars",
+      "checked_at_utc": "2026-12-22T22:39:29.009940+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/design/human-interface-guidelines/status-bars",
+      "content_type": "text/html",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 1.36,
+      "representation": "HTML text",
+      "title": "Status bars | Apple Developer Documentation",
+      "text_characters": 43,
+      "text_truncated": false,
+      "text": "Status bars | Apple Developer Documentation"
+    },
+    {
+      "access_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/status-bars.json",
+      "checked_at_utc": "2026-12-22T22:39:30.370298+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/status-bars.json",
+      "content_type": "application/json",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.946,
+      "representation": "public DocC JSON",
+      "title": "Status bars",
+      "text_characters": 1666,
+      "text_truncated": false,
+      "text": "A status bar appears along the upper edge of the screen and displays information about the device’s current state, like the time, cellular carrier, and battery level.\nBest practices\nObscure content under the status bar. By default, the background of the status bar is transparent, allowing content beneath to show through. This transparency can make it difficult to see information presented in the status bar. If controls are visible behind the status bar, people may attempt to interact with them and be unable to do so. Be sure to keep the status bar readable, and don’t imply that content behind it is interactive. Prefer using a scroll edge effect to place a blurred view behind the status bar. For developer guidance, see ScrollEdgeEffectStyle and UIScrollEdgeEffect.\nConsider temporarily hiding the status bar when displaying full-screen media. A status bar can be distracting when people are paying attention to media. Temporarily hide these elements to provide a more immersive experience. The Photos app, for example, hides the status bar and other interface elements when people browse full-screen photos.\nAvoid permanently hiding the status bar. Without a status bar, people have to leave your app to check the time or see if they have a Wi-Fi connection. Let people redisplay a hidden status bar with a simple, discoverable gesture. For example, when browsing full-screen photos in the Photos app, a single tap shows the status bar again.\nPlatform considerations\nNo additional considerations for iOS or iPadOS. Not supported in macOS, tvOS, visionOS, or watchOS.\nResources\nDeveloper documentation\nUIStatusBarStyle — UIKit\npreferredStatusBarStyle — UIKit"
+    }
+  ]
+}

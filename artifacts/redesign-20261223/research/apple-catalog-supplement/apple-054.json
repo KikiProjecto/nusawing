@@ -1,0 +1,42 @@
+{
+  "id": "apple-054",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/layout-and-organization",
+  "catalog_title": "Layout and organization",
+  "category": "Apple HIG / components",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://developer.apple.com/design/human-interface-guidelines/layout-and-organization",
+      "checked_at_utc": "2026-12-22T22:38:54.352838+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/design/human-interface-guidelines/layout-and-organization",
+      "content_type": "text/html",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 1.624,
+      "representation": "HTML text",
+      "title": "Layout and organization | Apple Developer Documentation",
+      "text_characters": 55,
+      "text_truncated": false,
+      "text": "Layout and organization | Apple Developer Documentation"
+    },
+    {
+      "access_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/layout-and-organization.json",
+      "checked_at_utc": "2026-12-22T22:38:55.977391+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/layout-and-organization.json",
+      "content_type": "application/json",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.828,
+      "representation": "public DocC JSON",
+      "title": "Layout and organization",
+      "text_characters": 1210,
+      "text_truncated": false,
+      "text": "Boxes: A box creates a visually distinct group of logically related information and components.\nCollections: A collection manages an ordered set of content and presents it in a customizable and highly visual layout.\nColumn views: A column view — also called a browser — lets people view and navigate a data hierarchy using a series of vertical columns.\nDisclosure controls: Disclosure controls reveal and hide information and functionality related to specific controls or views.\nLabels: A label is a static piece of text that people can read and often copy, but not edit.\nLists and tables: Lists and tables present data in one or more columns of rows.\nLockups: Lockups combine multiple separate views into a single, interactive unit.\nOutline views: An outline view presents hierarchical data in a scrolling list of cells that are organized into columns and rows.\nSplit views: A split view manages the presentation of multiple adjacent panes of content, each of which can contain a variety of components, including tables, collections, images, and custom views.\nTab views: A tab view presents multiple mutually exclusive panes of content in the same area, which people can switch between using a tabbed control."
+    }
+  ]
+}

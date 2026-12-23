@@ -1,0 +1,42 @@
+{
+  "id": "apple-156",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/rating-indicators",
+  "catalog_title": "Rating indicators",
+  "category": "Apple HIG / component detail",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://developer.apple.com/design/human-interface-guidelines/rating-indicators",
+      "checked_at_utc": "2026-12-22T22:39:26.496398+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/design/human-interface-guidelines/rating-indicators",
+      "content_type": "text/html",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 1.927,
+      "representation": "HTML text",
+      "title": "Rating indicators | Apple Developer Documentation",
+      "text_characters": 49,
+      "text_truncated": false,
+      "text": "Rating indicators | Apple Developer Documentation"
+    },
+    {
+      "access_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/rating-indicators.json",
+      "checked_at_utc": "2026-12-22T22:39:28.423050+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/rating-indicators.json",
+      "content_type": "application/json",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 1.032,
+      "representation": "public DocC JSON",
+      "title": "Rating indicators",
+      "text_characters": 1024,
+      "text_truncated": false,
+      "text": "A rating indicator uses a series of horizontally arranged graphical symbols — by default, stars — to communicate a ranking level.\nA rating indicator doesn’t display partial symbols; it rounds the value to display complete symbols only. Within a rating indicator, symbols are always the same distance apart and don’t expand or shrink to fit the component’s width.\nBest practices\nMake it easy to change rankings. When presenting a list of ranked items, let people adjust the rank of individual items inline without navigating to a separate editing screen.\nIf you replace the star with a custom symbol, make sure that its purpose is clear. The star is a very recognizable ranking symbol, and people may not associate other symbols with a rating scale.\nPlatform considerations\nNo additional considerations for macOS. Not supported in iOS, iPadOS, tvOS, visionOS, or watchOS.\nResources\nRelated\nRatings and reviews\nDeveloper documentation\nNSLevelIndicator.Style.rating — AppKit\nChange log\nDate\nChanges\nSeptember 23, 2022\nNew page."
+    }
+  ]
+}

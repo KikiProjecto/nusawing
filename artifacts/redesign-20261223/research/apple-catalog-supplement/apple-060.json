@@ -1,0 +1,42 @@
+{
+  "id": "apple-060",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/system-experiences",
+  "catalog_title": "System experiences",
+  "category": "Apple HIG / components",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://developer.apple.com/design/human-interface-guidelines/system-experiences",
+      "checked_at_utc": "2026-12-22T22:38:56.589609+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/design/human-interface-guidelines/system-experiences",
+      "content_type": "text/html",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 3.575,
+      "representation": "HTML text",
+      "title": "System experiences | Apple Developer Documentation",
+      "text_characters": 50,
+      "text_truncated": false,
+      "text": "System experiences | Apple Developer Documentation"
+    },
+    {
+      "access_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/system-experiences.json",
+      "checked_at_utc": "2026-12-22T22:39:00.164323+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/system-experiences.json",
+      "content_type": "application/json",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.799,
+      "representation": "public DocC JSON",
+      "title": "System experiences",
+      "text_characters": 1319,
+      "text_truncated": false,
+      "text": "App Shortcuts: An App Shortcut gives people access to your app’s key functions or content throughout the system.\nComplications: A complication displays timely, relevant information on the watch face, where people can view it each time they raise their wrist.\nControls: A control provides quick access to a feature of your app from Control Center, the Lock Screen, or the Action button.\nLive Activities: A Live Activity lets people track the progress of an activity, event, or task at a glance.\nNotifications: A notification gives people timely, high-value information they can understand at a glance.\nSnippets: When someone performs a task with Siri or an App Shortcut, a snippet shows the result or asks for confirmation.\nStatus bars: A status bar appears along the upper edge of the screen and displays information about the device’s current state, like the time, cellular carrier, and battery level.\nTop Shelf: The Apple TV Home Screen provides an area called Top Shelf, which showcases your content in a rich, engaging way while also giving people access to their favorite apps in the Dock.\nWatch faces: A watch face is a view that people choose as their primary view in watchOS.\nWidgets: A widget provides quick access to essential information and focused interactions from your app or game in additional contexts."
+    }
+  ]
+}

@@ -1,9 +1,41 @@
 # NusaWing locale and navigation update
 
-## English / Indonesian update — December 1, 2026
+## Current bilingual delivery — December 23, 2026
 
-The current app defaults to English, remembers an explicit EN/ID navbar choice, and localizes generated booking, account, help, validation and date copy. The aircraft has no visible rotation guide or helper toolbar; hold-drag, arrows and Home remain. The global academic notice is removed. Simulation context remains in payment/ticket flows. After scrolling, navigation uses a translucent20px backdrop blur with opaque accessibility fallbacks.
+The delivered shared catalog contains **501 source/translation pairs**. The original 333-pair digest and all prior 479 pairs remain pinned, with 22 account/return entries appended. English remains the default unless Indonesian was explicitly remembered. The shared locale controller is the sole catalog owner; profile/discovery companions do not maintain competing translation catalogs.
 
-The native file now contains208 linked states across EN/ID desktop/mobile pages, including four scrolled-header states. All208 rendered; all416 language buttons and2420 prototype interactions were structurally checked. Use `artifacts/design/FINAL-QA-20261201.json` for current source identities, browser evidence and limitations. Historical screenshots/notes below predate this update.
+Mounted real-profile tests cover language/material/actions, private values, status copy, pending/error/retry logout and stale responses. Presentation-only EN/ID changes retain and retranslate unresolved logout uncertainty rather than hiding it. Identity changes synchronously clear personal fields and old trigger maps. These are real-script parsed-DOM/VM regressions, not browser/assistive-technology certification.
 
-Checks:27 tests passed; syntax and whitespace checks passed. Browser checks cover both languages at320,375,768,1024,1280 and1440 requested widths. Signed-in header checks use synthetic page-memory data, not a real account. No physical-device or screen-reader certification is claimed.
+The 13-page native master preserves the six-page historical Atlas library and adds cinematic EN/ID desktop/mobile presets. The passenger material specimens are explicitly visual-only; read-only native sample accounts are not production sessions. Current counts and verification are in [the liquid-glass delivery record](redesign-20261223/liquid-glass-delivery.md). The December 22 totals below describe only the older Atlas revision.
+
+---
+
+## Historical English / Indonesian update — December 22, 2026
+
+The application defaults to English, remembers an explicit EN/ID navbar choice,
+and localizes generated booking, account, help, validation, and date copy. The
+Atlas frontend uses a 2D aircraft illustration and route artwork, not a WebGL
+viewer or a drag/rotate toolbar. Simulation context remains in payment and ticket
+flows.
+
+The delivered native document has **216 journey states**, 54 for each EN/ID ×
+desktop/mobile combination. All were re-exported at their saved viewport sizes.
+All **432 language controls** were structurally checked to retain device family,
+screen key, and the selected destination language. The four new rescheduled-ticket
+and four print-preview states keep their December 5 fixture when switching
+language; ordinary tickets retain December 3, 2026. Both dates are historical demo
+data as of December 22, 2026.
+
+There are **2,492 saved interactions**, eight starting flows, and 208 reachable
+journey roots. Four `scrolled` and four `discovery-full` review roots remain outside
+the saved start graph. This is saved navigation evidence, not actual prototype
+playback or persistent form/booking state.
+
+The current automated suite passes **57/57 tests**, including both-language view
+checks and token/interaction-state regressions. Earlier browser width checks and
+synthetic signed-in header checks are historical, not freshly recaptured evidence
+for this revision. No physical-device or screen-reader certification is claimed.
+
+See [verification.md](verification.md), [figcraft-prototype.md](figcraft-prototype.md),
+and [the exact delivery manifest](../artifacts/design/atlas-delivery-20261222/manifest.json)
+for source identities, methods, and remaining limits.

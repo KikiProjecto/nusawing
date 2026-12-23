@@ -1,0 +1,42 @@
+{
+  "id": "apple-055",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/menus-and-actions",
+  "catalog_title": "Menus and actions",
+  "category": "Apple HIG / components",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://developer.apple.com/design/human-interface-guidelines/menus-and-actions",
+      "checked_at_utc": "2026-12-22T22:38:54.987373+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/design/human-interface-guidelines/menus-and-actions",
+      "content_type": "text/html",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 2.688,
+      "representation": "HTML text",
+      "title": "Menus and actions | Apple Developer Documentation",
+      "text_characters": 49,
+      "text_truncated": false,
+      "text": "Menus and actions | Apple Developer Documentation"
+    },
+    {
+      "access_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/menus-and-actions.json",
+      "checked_at_utc": "2026-12-22T22:38:57.675280+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/menus-and-actions.json",
+      "content_type": "application/json",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 1.01,
+      "representation": "public DocC JSON",
+      "title": "Menus and actions",
+      "text_characters": 1498,
+      "text_truncated": false,
+      "text": "Activity views: An activity view — often called a share sheet — presents a range of tasks that people can perform in the current context.\nButtons: A button initiates an instantaneous action.\nContext menus: A context menu provides access to functionality that’s directly related to an item, without cluttering the interface.\nDock menus: On a Mac, people can secondary click an app’s or game’s icon in the Dock to reveal a Dock menu, which presents both system-provided and custom items.\nEdit menus: An edit menu lets people make changes to selected content in the current view, in addition to offering related commands like Copy, Select, Translate, and Look Up.\nHome Screen quick actions: Home Screen quick actions give people a way to perform app-specific actions from the Home Screen.\nMenus: A menu reveals its options when people interact with it, making it a space-efficient way to present commands in your app or game.\nOrnaments: In visionOS, an ornament presents controls and information related to a window, without crowding or obscuring the window’s contents.\nPop-up buttons: A pop-up button displays a menu of mutually exclusive options.\nPull-down buttons: A pull-down button displays a menu of items or actions that directly relate to the button’s purpose.\nThe menu bar: On a Mac or an iPad, the menu bar at the top of the screen displays the top-level menus in your app or game.\nToolbars: A toolbar provides convenient access to frequently used commands, controls, navigation, and search."
+    }
+  ]
+}

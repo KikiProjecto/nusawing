@@ -1,0 +1,209 @@
+[
+  {
+    "requestedUrl": "https://undraw.co/license",
+    "observedAt": "2026-12-22T20:01:00.849Z",
+    "error": "page.goto: Timeout 12000ms exceeded.\nCall log:\n  - navigating to \"https://undraw.co/license\", waiting until \"domcontentloaded\"\n",
+    "url": "https://undraw.co/license",
+    "title": "License | unDraw",
+    "text": "unDraw\n❤️ Supporters\nMore\nIllustrations\nLicense\n\nRead below for the actual license but the gist is that you can use the illustrations in any project, commercial or personal without attribution or any costs. Just don’t try to replicate unDraw, use for machine learning, redistribute in packs the illustrations or create integrations for it.\n\na rule of thumb (tldr)\n\nIf you are working on something and want to use illustrations to improve its appearance, modified or not, without the need for attribution or cost, you are good to go. If you find unDraw or its illustrations to be in the center of what you are doing (e.g. sell or re-distribute one/some of them, train an ai model, add them in an app), then you probably should not proceed.\n\nfull license text\nCopyright 2026 Katerina Limpitsouni\n\nAll images, assets and vectors published on unDraw can be used for free. You can use them for noncommercial and commercial purposes. You do not need to ask permission from or provide credit to the creator or unDraw.\n\nMore precisely, unDraw grants you an nonexclusive, worldwide copyright license to download, copy, modify, distribute, perform, and use the assets provided from unDraw for free, including for commercial purposes, without permission from or attributing the creator or unDraw. This license does not include the right to compile assets, vectors or images from unDraw to replicate a similar or competing service, in any form or distribute the assets in packs or otherwise. This extends to automated and non-automated ways to link, embed, scrape, search or download the assets included on the website without our consent.\n\nAdditionally, this license explicitly prohibits the use of unDraw assets, vectors, and images for training, fine-tuning, or developing artificial intelligence, machine learning models, or similar technologies. This includes but is not limited to:\n\nUsing the assets as training data for generative AI models\nIncorporating the assets into machine learning datasets\nFine-tuning a machine learning model\nUsing the assets to train, validate, or test AI systems\nAny automated processing of the assets for AI/ML model development\n\nAny such use requires separate explicit written permission from unDraw.\n\nRegarding brand logos that are included:\n\nAre registered trademarks of their respected owners. Are included on a promotional basis and do not represent an association with unDraw or its users. Do not indicate any kind of endorsement of the trademark holder towards unDraw, nor vice versa. Are provided with the sole purpose to represent the actual brand/service/company that has registered the trademark and must not be used otherwise.\n\nBrowse unDraw\nSupporters\nThankful\nTwitter\nBlog\nLicense\n\n© 2026 · Katerina Limpitsouni · All rights reserved\n\nCreated by Katerina Limpitsouni\n\nCode / Design by Aggelos Gesoulis",
+    "headings": [
+      "License",
+      "a rule of thumb (tldr)",
+      "full license text",
+      "Copyright 2026 Katerina Limpitsouni",
+      "Regarding brand logos that are included:"
+    ]
+  },
+  {
+    "requestedUrl": "https://undraw.co/illustrations",
+    "observedAt": "2026-12-22T20:01:02.092Z",
+    "error": "page.goto: Timeout 12000ms exceeded.\nCall log:\n  - navigating to \"https://undraw.co/illustrations\", waiting until \"domcontentloaded\"\n",
+    "url": "https://undraw.co/illustrations",
+    "title": "Illustrations | unDraw",
+    "text": "unDraw\n❤️ Supporters\nMore\nSearch\nIllustrations\n\nBrowse to find the images that fit your needs and click to download. Use the on-the-fly color image generation to match your brand identity.\n\nSupporters Update: unDraw Pictograms, 200 new Bookstyle illustrations and more... 😁\nGift Card\nWriting a Letter\nChristmas Gifts\nSnowman\nText Files\nRobot Programming\nLocation Review\nMobile Experience\nCozy Moments\nTeaching\nWeb Infographic\nMissed chances\nPeek Inside\nSocial Media Manager\nAndroid\nConfident Presenter\nWilderness\nStore Offer\nPresents\nUnlock with Phone\nWalking Carefree\nOffice Collaboration\nChecklist\nChoice\nPerformance Overview\nMailbox\nSpeech to Text\nPlant\nDoctor\nSecure Server\nPost Photo\nWeb Research\nDocuments\nBookworm\nMissing Piece\nSign Here\nAdd a Note\nConnected\nWiFi Access Point\nEmail Campaign\nPage 1 of 46\nNext\nSupporters\nThankful\nTwitter\nBlog\nLicense\n\n© 2026 · Katerina Limpitsouni · All rights reserved\n\nCreated by Katerina Limpitsouni\n\nCode / Design by Aggelos Gesoulis",
+    "headings": [
+      "Illustrations"
+    ]
+  },
+  {
+    "requestedUrl": "https://www.opendoodles.com/about",
+    "observedAt": "2026-12-22T20:01:02.106Z",
+    "error": "page.goto: Timeout 12000ms exceeded.\nCall log:\n  - navigating to \"https://www.opendoodles.com/about\", waiting until \"domcontentloaded\"\n",
+    "url": "https://www.opendoodles.com/about",
+    "title": "Open Doodles - About",
+    "text": "Open Doodles\nIllustrations\nCompositions\nExample\nAbout\nUse with Blush\nAbout Open Doodles\n\nOpen Doodles is a set of free illustrations that embraces the idea of Open Design. You can copy, edit, remix, share, or redraw these images for any purpose without restriction under copyright or database law (CC0 license.)\n\nI hope that this kind of resource makes it easier for designers to show the value of illustration in their mockups. Maybe you use these images as placeholders, before you're ready to hire an illustrator. Or perhaps this will encourage others to create their own kit and share it with the world.\n\nWhy Open?\n\nI believe in the idea of Open Design. That the knowledge behind our craft should not be kept behind gates but rather freely accessible to the world. By teaching and sharing our skills and best practices, we improve the community and increase the value of design. Openly sharing our work invites people to collaborate, tinker, learn from each other, and grow together.\n\nI don’t want to simply share a cropped static PNG at a finite resolution. The source files are available for people to download so they can see exactly how everything was done. I invite you to check the layers, inspect the colors, see how things were organized—look at my mess! Maybe by glancing at my untidy process, you get some bits to incorporate into yours or see if you would have done it differently. The opportunities to improve, build on top of, fix, and reinvent are yours to discover.\n\nI feel in debt to all the designers, developers, and artists that have shared their work in the form of freebies, tutorials, brushes, templates, UI kits, and open-source code. I’ve learned so much over the years from inspecting your files and layers. From you giving me the freedom to build on top of your work. This is my way of giving back to that amazing community and to everyone else who’s starting their path.\n\nHow it was made\n\nSome of these doodles are direct scans of sketches I drew on my notebook during downtime or meetings. Somehow, doodling while on conference calls help me focus. The rest were first sketched on an iPad using Procreate, vectorized in Illustrator, made into a library with global styles in Sketch, and then exported as SVG and PNG. You can download the individual assets and source files on Dropbox.\n\nYou can also clone this site! It uses a combination of CSS Grid, Flexbox, two CMS collections, symbols, and hover interactions! You can use it as a starting point or inspect it to learn how it was made. If you have suggestions on how to improve it, I would love to hear them!\n\n\nTutorials sharing my process\n\n- Video showing how I create illustration libraries.\n- Livestream in which I create a landing page using the illustrations.\n\nStarting as a Thief\n\nIn my beginnings as a designer, there was no one around to teach me the craft, and I was broke as hell. I wanted to learn how to do digital art, but I had no money to get the programs. So, I had to pirate software (sorry Adobe) and even steal the CDs that used to come inside tech magazines. Mind you, this was in Mexico before the web was easily accessible. These CDs had demos of apps and some cool graphic design stuff. I learned so much from scraping all the content in these discs.\n\nI once got caught and got arrested for taking one of these CDs. I was a teenager, so they let me go when my mom came to pick me up from the police station. She was so disappointed and I was truly embarrassed—I have never stolen after that. Looking back and seeing myself as a kid, I understand why I did it. I was hungry to discover new things, and I was willing to risk it all to get better at this thing that I loved so much. I now offer my stuff for free because I know other people are equally eager to learn and are looking for guidance, anywhere they can. I hope that opening my work helps them grow, get better at their craft, and make their parents proud.\n\nI encourage you to make Open Design a part of your process and share your source material. Invite anyone to transform, copy, adapt, and reimagine your work—embrace the new opportunities that this could bring. Collaboration is the ultimate form of creativity.\n\nHire Illustrators\n\nIf you want to go beyond what this set can do, I encourage you to hire an illustrator to help you tell your story the right way. Here’s a list of places in which you can find talented creative people to help you with your next project.\n\nWomen Who Draw\nPeople of Craft\nQueer Design Club\nDesigner Hunt\nBlacks Who Design\nLatinxs Who Design\nDribbble Illustration\nOther Open Source Illustrations\nIlllustrations.co\nUnDraw\nAbsurd Design\nDrawKit\nOuch!\nLukaz Adam Illustrations\nFresh Folk\nHumaaans\nBlush\nLummi\n\nGo out and doodle!\n—Pablo Stanley\n\nOther Stuff\nExample Site\nIllustrations\nCompositions\nGenerator\n\nOpen Doodles by Pablo Stanley.\n\n\nFree for Commercial and Personal Use. No need to credit, license, or anything.",
+    "headings": [
+      "Open Doodles",
+      "About Open Doodles",
+      "Why Open?",
+      "How it was made",
+      "Tutorials sharing my process",
+      "Starting as a Thief",
+      "Hire Illustrators",
+      "Other Open Source Illustrations",
+      "Other Stuff"
+    ]
+  },
+  {
+    "requestedUrl": "https://www.opendoodles.com/",
+    "observedAt": "2026-12-22T20:01:04.984Z",
+    "error": "page.goto: Timeout 12000ms exceeded.\nCall log:\n  - navigating to \"https://www.opendoodles.com/\", waiting until \"domcontentloaded\"\n",
+    "url": "https://www.opendoodles.com/",
+    "title": "Open Doodles",
+    "text": "Open Doodles\nIllustrations\nCompositions\nExample\nAbout\nUse with Blush\nA Free Set of Open-Source Illustrations!\nEdit in Blush\nBlush\nSVG\nPNG\nBlush\nSVG\nPNG\nGIF\nBlush\nSVG\nPNG\nBlush\nSVG\nPNG\nBlush\nSVG\nPNG\nBlush\nSVG\nPNG\nGIF\nBlush\nSVG\nPNG\nBlush\nSVG\nPNG\nBlush\nSVG\nPNG\nBlush\nSVG\nPNG\nBlush\nSVG\nPNG\nBlush\nSVG\nPNG\nGIF\nBlush\nSVG\nPNG\nBlush\nSVG\nPNG\nBlush\nSVG\nPNG\nBlush\nSVG\nPNG\nBlush\nSVG\nPNG\nBlush\nSVG\nPNG\nBlush\nSVG\nPNG\nBlush\nSVG\nPNG\nBlush\nSVG\nPNG\nBlush\nSVG\nPNG\nGIF\nBlush\nSVG\nPNG\nBlush\nSVG\nPNG\nBlush\nSVG\nPNG\nBlush\nSVG\nPNG\nBlush\nSVG\nPNG\nBlush\nSVG\nPNG\nBlush\nSVG\nPNG\nBlush\nSVG\nPNG\nBlush\nSVG\nPNG\nBlush\nSVG\nPNG\nBlush\nSVG\nPNG\nOther Stuff\nExample Site\nIllustrations\nCompositions\nGenerator\n\nOpen Doodles by Pablo Stanley.\n\n\nFree for Commercial and Personal Use. No need to credit, license, or anything.\n\nMade with Webflow",
+    "headings": [
+      "Open Doodles",
+      "A Free Set of Open-Source Illustrations!",
+      "Other Stuff"
+    ]
+  },
+  {
+    "requestedUrl": "https://unsplash.com/",
+    "observedAt": "2026-12-22T20:01:14.814Z",
+    "error": null,
+    "url": "https://unsplash.com/",
+    "title": "Something went wrong",
+    "text": "Something went wrong\n\nAccess Denied: error code 4d1dbaddfcc0f385.\n\nTry again",
+    "headings": [
+      "Something went wrong"
+    ]
+  },
+  {
+    "requestedUrl": "https://www.pexels.com/",
+    "observedAt": "2026-12-22T20:01:27.363Z",
+    "error": null,
+    "url": "https://www.pexels.com/",
+    "title": "Just a moment...",
+    "text": "www.pexels.com\nPerforming security verification\n\nThis website uses a security service to protect against malicious bots. This page is displayed while the website verifies you are not a bot.\n\nWhy is this verification taking longer?\n\nThis verification can take longer due to an older computer or a slow internet connection.\n\nWhat to do next:\n\nWait briefly. Refreshing the page will restart the security verification and may take longer.\nIf the verification still does not complete, refresh this page.\nIf you are still stuck on this page after a page refresh, refer to Cloudflare’s troubleshooting documentation for more help.\n\nIf the problem persists, please submit a feedback report.\n\nRay ID: a6e1b7770d1dba3d\nPerformance and Security by Cloudflare\nPrivacy",
+    "headings": [
+      "www.pexels.com",
+      "Performing security verification",
+      "Verification successful. Waiting for www.pexels.com to respond",
+      "Why is this verification taking longer?"
+    ]
+  },
+  {
+    "requestedUrl": "https://www.pexels.com/license/",
+    "observedAt": "2026-12-22T20:01:27.502Z",
+    "error": null,
+    "url": "https://www.pexels.com/license/",
+    "title": "Just a moment...",
+    "text": "www.pexels.com\nPerforming security verification\n\nThis website uses a security service to protect against malicious bots. This page is displayed while the website verifies you are not a bot.\n\nRay ID: a6e1b774286dba3d\nPerformance and Security by Cloudflare\nPrivacy",
+    "headings": [
+      "www.pexels.com",
+      "Performing security verification",
+      "Verification successful. Waiting for www.pexels.com to respond"
+    ]
+  },
+  {
+    "requestedUrl": "https://www.openpeeps.com/",
+    "observedAt": "2026-12-22T20:01:34.639Z",
+    "error": "page.goto: Timeout 12000ms exceeded.\nCall log:\n  - navigating to \"https://www.openpeeps.com/\", waiting until \"domcontentloaded\"\n",
+    "url": "https://www.openpeeps.com/",
+    "title": "Open Peeps, Hand-Drawn Illustration Library",
+    "text": "Open Peeps\nA hand-drawn illustration library.\nUse with Blush\nDownload\n\nOpen Peeps by Pablo Stanley.\nFree for commercial and personal use under CC0 License.",
+    "headings": [
+      "Open Peeps",
+      "A hand-drawn illustration library.",
+      "Mix & Match.",
+      "Creations for all occasions.",
+      "How to mix a Peep.",
+      "Grab and go!",
+      "Showcase",
+      "Start creating."
+    ]
+  },
+  {
+    "requestedUrl": "https://www.lapa.ninja/",
+    "observedAt": "2026-12-22T20:01:44.068Z",
+    "error": null,
+    "url": "https://www.lapa.ninja/",
+    "title": "Attention Required! | Cloudflare",
+    "text": "Sorry, you have been blocked\nYou are unable to access lapa.ninja\nWhy have I been blocked?\n\nThis website is using a security service to protect itself from online attacks. The action you just performed triggered the security solution. There are several actions that could trigger this block including submitting a certain word or phrase, a SQL command or malformed data.\n\nWhat can I do to resolve this?\n\nYou can email the site owner to let them know you were blocked. Please include what you were doing when this page came up and the Cloudflare Ray ID found at the bottom of this page.\n\nCloudflare Ray ID: a6e1b830f857a08b\nYour IP: Click to reveal\nPerformance & security by Cloudflare",
+    "headings": [
+      "Sorry, you have been blocked",
+      "You are unable to access lapa.ninja",
+      "Why have I been blocked?",
+      "What can I do to resolve this?"
+    ]
+  },
+  {
+    "requestedUrl": "https://medium.com/@sahupriyanshu2006/top-5-websites-every-frontend-developer-must-know-2026-f5549f03cf05",
+    "observedAt": "2026-12-22T20:01:44.671Z",
+    "error": null,
+    "url": "https://medium.com/@sahupriyanshu2006/top-5-websites-every-frontend-developer-must-know-2026-f5549f03cf05",
+    "title": "Attention Required! | Cloudflare",
+    "text": "Sorry, you have been blocked\nYou are unable to access medium.com\nWhy have I been blocked?\n\nThis website is using a security service to protect itself from online attacks. The action you just performed triggered the security solution. There are several actions that could trigger this block including submitting a certain word or phrase, a SQL command or malformed data.\n\nWhat can I do to resolve this?\n\nYou can email the site owner to let them know you were blocked. Please include what you were doing when this page came up and the Cloudflare Ray ID found at the bottom of this page.\n\nCloudflare Ray ID: a6e1b83149b1e77a\nYour IP: Click to reveal\nPerformance & security by Cloudflare",
+    "headings": [
+      "Sorry, you have been blocked",
+      "You are unable to access medium.com",
+      "Why have I been blocked?",
+      "What can I do to resolve this?"
+    ]
+  },
+  {
+    "requestedUrl": "https://land-book.com/",
+    "observedAt": "2026-12-22T20:01:47.753Z",
+    "error": null,
+    "url": "https://land-book.com/",
+    "title": "Just a moment...",
+    "text": "land-book.com\nPerforming security verification\n\nThis website uses a security service to protect against malicious bots. This page is displayed while the website verifies you are not a bot.\n\nRay ID: a6e1b836a8e020bb\nPerformance and Security by Cloudflare\nPrivacy",
+    "headings": [
+      "land-book.com",
+      "Performing security verification",
+      "Verification successful. Waiting for land-book.com to respond"
+    ]
+  },
+  {
+    "requestedUrl": "https://www.awwwards.com/",
+    "observedAt": "2026-12-22T20:02:03.014Z",
+    "error": "page.goto: Timeout 12000ms exceeded.\nCall log:\n  - navigating to \"https://www.awwwards.com/\", waiting until \"domcontentloaded\"\n",
+    "url": "https://www.awwwards.com/",
+    "title": "Awwwards - Website Awards - Best Web Design Trends",
+    "text": "Log in\nSign Up\nSite of the Day\nDec 22, 2026\nScore 7.54 of 10\nLOOPSII\nLatest\nNOMINEES\nVote for the latest websites on awwwards\nKoèsia\nby\nWEGO\nA Journey of Wonder\nby\nMONOGRID PRO\nCheck out all submitted websites\nView Nominees\nWinners\nRecent Sites\nof the Day.\nAutopilot\nby\nOFF+BRAND. PRO\nBaseline Studio\nby\nvictor-deaconu\nDwell | A new way home\nby\nUncommon Design Group PRO\nbooleanSequence\nby\nniceunderground\nQuynh Folio\nby\nQuynh Cao\nNo Mercy Michel\nby\nMerci Michel PRO\nCheck out all submitted websites\nView Winners\nAcademy\nLearn from the\nbest instructors.\nLearn UI Design with Figma from Scratch\nInstructor\nDaniele Buffa\nScore 4.9/5\nNordic Design Intensive Course: Complete Branding\nInstructor\nHmmm Creative Studio\nScore 5/5\nChoose from over hundreds of courses\nView Academy\nCollections\nExplore a wide\nvariety of collections.\nHandy Tools and Apps for De...\nfollowed by\n+1073\nText Marquee animation\nfollowed by\n+37\nFind inspiration for your projects\nView Collections\nDirectory\nW.CREATORS\nActive creators in your country.\n\nFree\n\nnkinteractivo\nWorks\n00\n0 awards\n\nFree\n\nVeithamitty\nWorks\n00\n0 awards\nName\tProfile\tAwards\tCategories\t\n\nFikri Studio PRO\n\tAgency\t0\t\nWeb Design , UX/UI , App Development\n\t\nView\n\n\nOdama PRO\n\tAgency\t1\t\nUX/UI\n\t\nView\n\n\nBrian Stefans PRO\n\tFreelance\t3\t\nWeb Design\n\t\nView\n\n\nReksa Andhika PRO\n\tFreelance\t5\t\nWeb Development\n\t\nView\nConnect with over 6,138 Agencies and Professionals\nView Directory\nBlog\nExplore these\npopular posts.\nShopify vs WooCommerce: What's the better?\nWhat's the best website builder for an e-commerce? In the world of eCommerce, choosing the right platform can mean the difference between success...\n100 Best Free Fonts for Designers in 2025\nTypography is currently playing a central role in web design, with progressive improvements like Variable Fonts, CSS Shapes, FlexBox\nTrendy Gradients in Web Design\nThis year we have seen many&nbsp;multicolored gradients with vibrant color palettes and irregular shapes with blur and distortion effects. Gradients...\n30 Great Websites with Parallax Scrolling\nThe parallax effect has been around for years in classic video games, but it&nbsp;became a trend in the web design world. This cool effect is...\nBrowse all articles\nView Blog\nMarket\nA curated marketplace\nfor digital & physical products\nDigital Product\nFrysta - Creative Studio Framer Template\nBy OrbitX Supply\nfrom\n39USD\nView Product\nDigital Product\nMoose — A Creative Studio Framer Template\nBy kayode-sasona\nfrom\n99USD\nView Product\nBrowse specially curated products\nView Market\n\nShare your work\n\nSubmit your website for visibility and recognition\nSubmit Website\nGot questions? Read our FAQs\n\nBe a member\n\nGet access to special pro features\nBe Pro\nGot questions? Read our FAQs\nNominees\nCourses\nCollections\nDirectory\nMarket\nVisit Sotd.\n\nWebsites\nCollections\nElements\nAcademy\nJobs\nMarket\nDirectory\nConferences\nBlog\nFAQs\nAbout Us\nContact Us\nCookies Policy\nCookie Settings\nLegal Terms\nPrivacy Policy\nConnect:\nInstagram\nLinkedIn\nTwitter\nFacebook\nYouTube\nTikTok\nPinterest\n\nThis website uses cookies to ensure you get the best experience on our website. Cookies Policy\n\nGOT IT",
+    "headings": [
+      "Site of the Day\nDec 22, 2026\nScore 7.54 of 10",
+      "LOOPSII",
+      "Latest",
+      "NOMINEES",
+      "",
+      "Koèsia",
+      "",
+      "A Journey of Wonder",
+      "BUSHKOPPIES",
+      "\n                    BUSHKOPPIES\n                ",
+      "Winners",
+      "Recent Sites\nof the Day.",
+      "",
+      "Autopilot",
+      "",
+      "Baseline Studio",
+      "",
+      "Dwell | A new way home",
+      "",
+      "booleanSequence"
+    ]
+  },
+  {
+    "requestedUrl": "https://webaim.org/resources/contrastchecker/",
+    "observedAt": "2026-12-22T20:02:15.398Z",
+    "error": null,
+    "url": "https://webaim.org/resources/contrastchecker/",
+    "title": "WebAIM: Contrast Checker",
+    "text": "Contrast Checker\n\nYou are here:\nHome > Resources > Contrast Checker\n\nForeground\nHex Value\n#\n Color Picker\n Alpha\n Lightness\n \nBackground\nHex Value\n#\n Color Picker\n Lightness\nContrast Ratio\npermalink\nNormal Text\n\nWCAG AA:\n\nWCAG AAA:\n\nThe five boxing wizards jump quickly.\nLarge Text\n\nWCAG AA:\n\nWCAG AAA:\n\nThe five boxing wizards jump quickly.\nGraphical Objects and User Interface Components\n\nWCAG AA:  \n\n★\nWebAIM Accessibility Testing Services\n\nWeb accessibility testing can be difficult! The experts at WebAIM can audit your web site and provide a detailed report to help you remediate accessibility and WCAG compliance issues.\n\nLearn more about WebAIM Evaluation Services\n\nExplanation\n\nEnter a foreground and background color in RGB hexadecimal format or choose a color using the Color Picker. Enter an Alpha value to adjust the transparency of the foreground color. Use the Lightness slider to adjust the perceived lightness of the color.\n\nWCAG 2.0 level AA requires a contrast ratio of at least 4.5:1 for normal text and 3:1 for large text. WCAG 2.1 requires a contrast ratio of at least 3:1 for graphics and user interface components (such as form input borders). WCAG Level AAA requires a contrast ratio of at least 7:1 for normal text and 4.5:1 for large text.\n\nLarge text is defined as 14 point (typically 18.66px) and bold or larger, or 18 point (typically 24px) or larger.\n\nHint: Use the eye dropper tool in the Color Picker to extract the color value from any element on screen. Additionally, WAVE can analyze contrast ratios for all page text elements at once.\n\nUse our link contrast checker to evaluate links that are identified using color alone.\n\nContrast Checker API and Bookmarklet\n\nThis tool also functions as a basic API. Simply append &api to any permalink to get a JSON object with the contrast ratio and the AA/AAA pass/fail states. For example: https://webaim.org/resources/contrastchecker/?fcolor=0000FF&bcolor=EEEEEE&api.\n\nA miniature version of this Contrast Checker can be initiated within any web page by installing and using the Contrast Checker Bookmarklet. This tool allows easy contrast testing of any content on your screen by using the foreground and background eyedropper tools.",
+    "headings": [
+      "",
+      "Main Navigation",
+      "Contrast Checker",
+      "Normal Text",
+      "Large Text",
+      "Graphical Objects and User Interface Components",
+      "Explanation",
+      "Related Resources",
+      "©2026 WebAIM",
+      "Check Your Accessibility",
+      "From the Blog",
+      "Popular Resources"
+    ]
+  }
+]

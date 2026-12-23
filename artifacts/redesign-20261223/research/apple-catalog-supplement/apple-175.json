@@ -1,0 +1,26 @@
+{
+  "id": "apple-175",
+  "url": "https://developer.apple.com/pass-designer/",
+  "catalog_title": "Pass Designer",
+  "category": "official tooling",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://developer.apple.com/pass-designer/",
+      "checked_at_utc": "2026-12-22T22:39:32.480141+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/pass-designer/",
+      "content_type": "text/html; charset=UTF-8",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 3.433,
+      "representation": "HTML text",
+      "title": "Pass Designer - Apple Developer",
+      "text_characters": 2128,
+      "text_truncated": false,
+      "text": "Introducing Pass Designer\nWhether you’re creating passes for a local fitness center, a small music venue, a global airline, or a national coffee chain, Pass Designer makes it easy to craft and preview passes that reflect your business.\nBuilding passes made easy\nStart with templates provided by Apple or your own to capture the personality of your brand. You can use your preferred design tool to create images for passes — such as logos, backgrounds, or strip images — then bring them into Pass Designer to complete a pass design.\nAs you edit, Pass Designer updates the preview in real time to show how a pass will appear on iPhone and Apple Watch. The preview uses the same rendering as iOS and watchOS, so what you see in Pass Designer is exactly what customers will see on their device.\nColors and appearance\nEasily adjust a pass’s background, foreground, and label colors.\nAdaptable layouts\nPass Designer supports designs that take full advantage of the latest advances in Apple Wallet, as well as backward-compatible passes.\nStandard fields\nEach pass type includes standard fields for displaying information, and you can edit each field’s content directly in Pass Designer.\nValidation\nPass Designer validates your pass as you work and alerts you to any issues such as missing required key values and unexpected definitions.\nSemantic tags\nFor boarding passes and event tickets, semantic tags add structured data — such as event dates, venue locations, or flight details — that the system uses to enable features like Siri Suggestions, Calendar integration, and Maps directions.\nPass Designer lets you edit semantic tags directly in the UI, and you can view a semantic and non-semantic pass side by side. It can also automatically generate a backward-compatible pass structure from your semantic data that doesn’t require semantic tags, ensuring your pass works where they may not be supported.\nDownload Pass Designer\nPass Designer requires macOS 27 or later. To download, sign in with your Apple Account. If prompted, complete the free registration and accept the Apple Developer Agreement.\nView download\nView documentation"
+    }
+  ]
+}

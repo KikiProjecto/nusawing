@@ -1,6 +1,6 @@
 # NusaWing on Vercel
 
-This project uses Vercel's Express integration, generated `public/` assets, and a remote libSQL-compatible database. Desktop/mobile layouts and the editable FigCraft file keep their existing design. Flights, fares, payment and tickets remain simulations.
+This project uses Vercel's Express integration, generated `public/` assets, and a remote libSQL-compatible database. The cinematic desktop/mobile layouts and editable FigCraft file use the shared liquid-glass material system. Flights, fares, payment and tickets remain simulations.
 
 ## Local verification
 
@@ -46,12 +46,12 @@ The install command includes development dependencies because Tailwind and Lucid
 Local checks do not prove hosted-database connectivity, provider limits, deployed latency, or physical-phone performance. Before approving a production deployment, check a Vercel preview with the configured remote database:
 
 - `/` and `/index.html` display the same complete UI.
-- `/assets/tailwind.css`, `/assets/vendor/lucide-0.468.0.min.js`, `/assets/vendor/three-r169.module.min.js`, `/assets/aircraft-viewer.js`, and all three destination photos return 200 with correct content types.
+- `/assets/tailwind.css`, `/assets/vendor/lucide-0.468.0.min.js`, `/assets/padar-landscape.webp`, `/assets/padar-portrait.webp`, `/assets/discovery.js`, `/assets/profile.js`, the two active font files, and all three destination photos return 200 with correct content types.
 - `/server.js`, `/nusawing.db`, `/.env`, and `/package.json` return 404.
 - `/api/health` confirms database initialization; a bad/missing database configuration must not appear healthy. It is not a continuous availability probe: verify live reads and writes below too.
 - Register a designated test account, inspect `Secure`, `HttpOnly` and `SameSite` on its session cookie, and verify login/logout and session restoration on HTTPS. Use only a separate preview/test database or explicitly approved test account.
 - Create, reload, reschedule and cancel a simulated test booking; another test account must not read or change it. Confirm persistence through separate backend instances, not just one warm process.
 - An unrelated request origin must receive 403 on a modifying API call; normal same-origin calls must succeed.
-- Check desktop and 320px/mobile layouts, both languages, remembered language choice, all menus, scrolled-header blur, and aircraft pointer/keyboard controls. Pointer drag must not draw the rectangular outline; keyboard focus must remain visible.
+- Check desktop and 320px/mobile layouts, both languages, remembered language choice, all menus, the cinematic photographic hero, and solid-surface/accessibility fallbacks. Keyboard focus must remain visible and the hero must not introduce horizontal overflow.
 
 The project can be prepared and verified locally without creating an account, provisioning a paid service, uploading existing data, committing, or deploying. Those actions are separate from the build. Live Vercel and remote-database acceptance remains unverified until performed with the intended account and environment.

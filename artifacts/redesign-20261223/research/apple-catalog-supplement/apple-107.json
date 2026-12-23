@@ -1,0 +1,42 @@
+{
+  "id": "apple-107",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/boxes",
+  "catalog_title": "Boxes",
+  "category": "Apple HIG / component detail",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://developer.apple.com/design/human-interface-guidelines/boxes",
+      "checked_at_utc": "2026-12-22T22:39:11.484920+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/design/human-interface-guidelines/boxes",
+      "content_type": "text/html",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 1.947,
+      "representation": "HTML text",
+      "title": "Boxes | Apple Developer Documentation",
+      "text_characters": 37,
+      "text_truncated": false,
+      "text": "Boxes | Apple Developer Documentation"
+    },
+    {
+      "access_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/boxes.json",
+      "checked_at_utc": "2026-12-22T22:39:13.432402+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/boxes.json",
+      "content_type": "application/json",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.776,
+      "representation": "public DocC JSON",
+      "title": "Boxes",
+      "text_characters": 1614,
+      "text_truncated": false,
+      "text": "A box creates a visually distinct group of logically related information and components.\nBy default, a box uses a visible border or background color to separate its contents from the rest of the interface. A box can also include a title.\nBest practices\nPrefer keeping a box relatively small in comparison with its containing view. As a box’s size gets close to the size of the containing window or screen, it becomes less effective at communicating the separation of grouped content, and it can crowd other content.\nConsider using padding and alignment to communicate additional grouping within a box. A box’s border is a distinct visual element — adding nested boxes to define subgroups can make your interface feel busy and constrained.\nContent\nProvide a succinct introductory title if it helps clarify the box’s contents. The appearance of a box helps people understand that its contents are related, but it might make sense to provide more detail about the relationship. Also, a title can help VoiceOver users predict the content they encounter within the box.\nIf you need a title, write a brief phrase that describes the contents. Use sentence-style capitalization. Avoid ending punctuation unless you use a box in a settings pane, where you append a colon to the title.\nPlatform considerations\nNo additional considerations for visionOS. Not supported in tvOS or watchOS.\niOS, iPadOS\nBy default, iOS and iPadOS use the secondary and tertiary background colors in boxes.\nmacOS\nBy default, macOS displays a box’s title above it.\nResources\nRelated\nLayout\nDeveloper documentation\nGroupBox — SwiftUI\nNSBox — AppKit"
+    }
+  ]
+}

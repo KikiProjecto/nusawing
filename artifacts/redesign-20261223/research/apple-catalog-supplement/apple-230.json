@@ -1,0 +1,26 @@
+{
+  "id": "apple-230",
+  "url": "https://screenlane.com/",
+  "catalog_title": "Screenlane",
+  "category": "reference gallery",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://screenlane.com/",
+      "checked_at_utc": "2026-12-22T22:39:45.823810+00:00",
+      "http_status": 301,
+      "final_url": "https://pageflows.com/",
+      "content_type": "text/html; charset=utf-8",
+      "redirect_count": 1,
+      "curl_exit_code": 28,
+      "error": "curl: (28) Connection timeout after 5000 ms",
+      "elapsed_seconds": 5.672,
+      "representation": "HTML text",
+      "title": "",
+      "text_characters": 0,
+      "text_truncated": false,
+      "text": ""
+    }
+  ]
+}

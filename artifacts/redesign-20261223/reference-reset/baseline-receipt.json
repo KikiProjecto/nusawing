@@ -1,0 +1,15 @@
+{
+  "timestamp": "2026-12-23T04:32:21.687739+07:00",
+  "decision": "Selat layouts rejected. Full frontend analysis precedes new exploration. No prior staged design promoted. Interrupted remapping stopped.",
+  "requestedPath": "/home/kiki/projectKelompok",
+  "actualExistingPath": "/home/kiki/Projects/projectKelompok",
+  "files": {
+    "index.html": "f3424e795cd8e7daf40b12801b365913ec95210d28f7c49c87e1416b1c7d57ea",
+    "redesign.css": "191852613a5ef8f25ecd28100804d2a8073b7fc5d698b1c76c27236c8a8a2fd9",
+    "project.js": "d64ef7e8ede2864097502e4922bc06ec31d6839ecfaa78ab27eb1a7ca0278c08",
+    "assets/locale.js": "aeca266eed6b7ddeb50b86b6d3945f1541406ca6d3eb40f5d75e74ce21bb605e",
+    "NusaWing.figcraft": "7ca7924bf7ca251be315ef0d1fde123ab668f9ae5a70f764da5b5825cf375a85",
+    ".figcraft-mcp-output/selat/04-repaired.figcraft": "e1e707e652cf1eb0264476497ae4c05dca936123b1b2a73e7a53ff5d3ae6dab3",
+    ".figcraft-mcp-output/selat/remap_actions.py": "8e3d42c86764a93ad516fb8db75e01a1c672a188fb0aaba7b5d6b2c63035e8ba"
+  }
+}

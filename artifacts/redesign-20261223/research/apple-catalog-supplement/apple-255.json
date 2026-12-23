@@ -1,0 +1,26 @@
+{
+  "id": "apple-255",
+  "url": "https://docs.ambientcg.com/license/",
+  "catalog_title": "ambientCG CC0",
+  "category": "asset terms",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://docs.ambientcg.com/license/",
+      "checked_at_utc": "2026-12-22T22:39:50.458313+00:00",
+      "http_status": 200,
+      "final_url": "https://docs.ambientcg.com/license/",
+      "content_type": "text/html",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 1.075,
+      "representation": "HTML text",
+      "title": "License - ambientCG Docs",
+      "text_characters": 1825,
+      "text_truncated": false,
+      "text": "ambientCG Docs\nHome\nLicense\nLicense\nTable of contents\nLicense Details\nGiving credit\nAsset Types\nCreation Methods\nPatreon Rewards\nPatreon Rewards\nGetting Started\nDiscord\nNextcloud Access\nNextcloud Access\nGetting Started\nDownloading Files\nDownloading Files\nStart Downloading\nOfficial Nextcloud Client\nWindows Explorer\nMacOS Finder\nWinSCP\nSynology Cloud Sync\nOther WebDAV Clients\nBlender Assets\nEarly Access\nAPI\nAPI\nAbout the API\nv1\nv1\nHome\n/downloads_csv\n/full_json\nv2\nv2\nHome\n/downloads_csv\n/full_json\n/categories_json\n/releases_rss\nv3\nv3\nHome\n/assets\n/categories\n/collections\n/rss\n/user\nTechnical Updates\nLogo\nLegal/Imprint\nTable of contents\nLicense Details\nGiving credit\nLicense information¶\nAll ambientCG assets are provided under the\nCreative Commons CC0 1.0 Universal License.\nThis applies to the downloadable asset files and the material preview renders shown for each asset on the site.\nLicense Details¶\nThe Creative Commons CC0 license gives you near limitless freedom to use the materials, models and other assets:\nCreative Commons CC0 License\nYou can copy, modify, distribute and perform the assets, even for commercial purposes, all without asking permission.\nYou can include the raw files in your project, for example a video game.\nYou can read the full text on the Creative Commons website. There you can also read the full license in many languages by using the dropdown menu in the top right corner.\nGiving credit¶\nYou don't need to give credit but I would of course appreciate it, if you did it anyways. You can do so using this text:\nCreated using <asset name> from ambientCG.com,\nlicensed under the Creative Commons CC0 1.0 Universal License.\nTip\nYou can use the short and neat URLs to link to assets on ambientCG, like this:\nhttps://ambientcg.com/a/<id>, for example https://ambientcg.com/a/PavingStones036."
+    }
+  ]
+}

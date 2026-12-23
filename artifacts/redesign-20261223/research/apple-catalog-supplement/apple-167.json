@@ -1,0 +1,26 @@
+{
+  "id": "apple-167",
+  "url": "https://developer.apple.com/design/",
+  "catalog_title": "Apple Design",
+  "category": "official hub",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://developer.apple.com/design/",
+      "checked_at_utc": "2026-12-22T22:39:30.074372+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/design/",
+      "content_type": "text/html",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 2.329,
+      "representation": "HTML text",
+      "title": "Design - Apple Developer",
+      "text_characters": 1879,
+      "text_truncated": false,
+      "text": "Design incredible apps and games that integrate seamlessly with Apple platforms.\nHuman Interface Guidelines\nGet the latest guidance and best practices for creating great experiences for any Apple platform.\nBrowse the HIG\nApple Design Resources\nTake advantage of official templates for Figma and Sketch, color guides, and more.\nDive into resources\nIcon Composer\nBuild app icons for the new design, and apply real-time dynamic properties and other effects.\nGet Icon Composer\nSF Symbols\nBrowse a library of over 7,000 symbols designed to integrate seamlessly with Apple platforms.\nGet SF Symbols\nPass Designer\nCreate passes for Apple Wallet on your Mac.\nGet Pass Designer beta\nReality Composer Pro\nRapidly iterate, preview, and prepare 3D content.\nGet Reality Composer Pro beta\nWatch design videos\nLearn about designing great experiences from Apple experts.\nBrowse all design videos\nMeet Liquid Glass\nGet to know the new design system\nSay hello to the new look of app icons\nCreate icons with Icon Composer\nDesign foundations from idea to interface\nElevate the design of your iPad app\nDeveloper stories\nHow Klemens Strasser prioritized inclusivity with Art of Fauna\nMore than a decade into his career as a developer, Strasser earned a second Apple Design Award — this time in the Inclusivity category.\nSeptember 1, 2026\nA sit-down interview with the creators of Is This Seat Taken?\nA tricky puzzler dressed up as a Saturday morning cartoon, this delightful logic game hides its puzzles in a fun narrative about the perils of sitting near others on buses, in restaurants, and in other familiar places.\nMay 16, 2026\ngrug team make app good\nThe playful grug delivers daily wisdom in Neolithic grunts, and looks good doing it.\nMay 16, 2026\nApple Design Awards\nApple Design Awards\nCelebrate innovation, ingenuity, and technical achievement in app and game design.\nMeet this year’s winners"
+    }
+  ]
+}

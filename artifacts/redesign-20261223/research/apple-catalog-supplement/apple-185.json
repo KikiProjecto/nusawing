@@ -1,0 +1,42 @@
+{
+  "id": "apple-185",
+  "url": "https://developer.apple.com/documentation/activitykit/",
+  "catalog_title": "ActivityKit",
+  "category": "official implementation",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://developer.apple.com/documentation/activitykit/",
+      "checked_at_utc": "2026-12-22T22:39:34.470166+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/documentation/activitykit/",
+      "content_type": "text/html",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 1.955,
+      "representation": "HTML text",
+      "title": "ActivityKit | Apple Developer Documentation",
+      "text_characters": 43,
+      "text_truncated": false,
+      "text": "ActivityKit | Apple Developer Documentation"
+    },
+    {
+      "access_url": "https://developer.apple.com/tutorials/data/documentation/activitykit.json",
+      "checked_at_utc": "2026-12-22T22:39:36.425223+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/tutorials/data/documentation/activitykit.json",
+      "content_type": "application/json",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 1.13,
+      "representation": "public DocC JSON",
+      "title": "ActivityKit",
+      "text_characters": 4042,
+      "text_truncated": false,
+      "text": "Share live updates from your app as Live Activities that appear in the Dynamic Island and other highly visible locations.\nOverview\nWith the ActivityKit framework, you can start a Live Activity to share live updates from your app. Live Activities offer a rich, interactive, and highly glanceable way for people to keep track of an event or activity over several hours, especially for apps that push the limit of notifications to provide updated information. For example, a sports app might start a Live Activity that makes live information available at a glance. For the duration of an event, the Live Activity allows people to view the current score on iPhone, in CarPlay, on a paired Apple Watch or Mac, and on other devices.\nIn addition to viewing real-time information, people perform essential functionality without launching your app using buttons or toggles included in a Live Activity layout or tap the Live Activity to launch the app to a scene that matches the activity’s content.\nIn your app, use ActivityKit to configure, start, update, and end the Live Activity, and create the user interface of your Live Activities with a widget extension, WidgetKit, and SwiftUI. By using SwiftUI and WidgetKit, you can share code between widgets and Live Activities or develop them in tandem.\nHowever, Live Activities use a different mechanism to receive updates compared to widgets. Instead of using a timeline mechanism, Live Activities receive updated data from your app with ActivityKit and from your server with ActivityKit push notifications, and you can start Live Activities with ActivityKit push notifications.\nNote\nvisionOS doesn’t support Live Activities. Requests to start a Live Activity from a compatible iPad or iPhone app fail.\nEssentials\nDeveloping a WidgetKit strategy: Explore features, tasks, related frameworks, and constraints as you make a plan to implement widgets, controls, watch complications, and Live Activities.\nActivityKit updates: Learn about important changes in ActivityKit.\nStarting a Live Activity\nDisplaying live data with Live Activities: Display up-to-date data and offer quick interactions in highly visible places like the Dynamic Island, the menu bar, a paired Apple Watch, or in CarPlay.\nStarting and updating Live Activities with ActivityKit push notifications: Use ActivityKit to receive push tokens and to remotely start, update, and end your Live Activity with ActivityKit notifications.\nActivity: The object you use to start, update, and end a Live Activity.\nEmoji Rangers: Supporting Live Activities, interactivity, and animations: Offer Live Activities, controls, animate data updates, and add interactivity to widgets.\nNSSupportsLiveActivities: A Boolean value that indicates whether an app supports Live Activities.\nNSSupportsLiveActivitiesFrequentUpdates: A Boolean value that indicates whether an app can update its Live Activities frequently.\nUser interface\nCreating custom views for Live Activities: Create reusable custom views and layouts that support each Live Activity presentation.\nAdding accessible descriptions to widgets and Live Activities: Describe the interface elements of your widgets and Live Activities to help people understand what they represent.\nLaunching your app from a Live Activity: Use deep links to enable people to open your app’s scene that matches the data of you Live Activity.\nWidget ecosystem\nCreating a widget extension: Display your app’s content in a convenient, informative widget on various devices.\nAnimating data updates in widgets and Live Activities: Use SwiftUI animations to indicate data updates in your widgets and Live Activities.\nCreating views for widgets, Live Activities, and watch complications: Implement glanceable views with WidgetKit and SwiftUI.\nLinking to specific app scenes from your widget or Live Activity: Add deep links to your widgets and Live Activities that enable people to open a specific scene in your app.\nWidgetKit: Extend the reach of your app by creating widgets, watch complications, Live Activities, and controls."
+    }
+  ]
+}

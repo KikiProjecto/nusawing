@@ -1,0 +1,42 @@
+{
+  "id": "apple-058",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/selection-and-input",
+  "catalog_title": "Selection and input",
+  "category": "Apple HIG / components",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://developer.apple.com/design/human-interface-guidelines/selection-and-input",
+      "checked_at_utc": "2026-12-22T22:38:55.480064+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/design/human-interface-guidelines/selection-and-input",
+      "content_type": "text/html",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 1.879,
+      "representation": "HTML text",
+      "title": "Selection and input | Apple Developer Documentation",
+      "text_characters": 51,
+      "text_truncated": false,
+      "text": "Selection and input | Apple Developer Documentation"
+    },
+    {
+      "access_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/selection-and-input.json",
+      "checked_at_utc": "2026-12-22T22:38:57.358885+00:00",
+      "http_status": 200,
+      "final_url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/selection-and-input.json",
+      "content_type": "application/json",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.312,
+      "representation": "public DocC JSON",
+      "title": "Selection and input",
+      "text_characters": 1277,
+      "text_truncated": false,
+      "text": "Color wells: A color well lets people adjust the color of text, shapes, guides, and other onscreen elements.\nCombo boxes: A combo box combines a text field with a pull-down button in a single control.\nDigit entry views: A digit entry view fills the entire screen and prompts people to enter a series of digits, like a PIN, using a digit-specific keyboard.\nImage wells: An image well is an editable version of an image view.\nPickers: A picker displays one or more scrollable lists of distinct values that people can choose from.\nSegmented controls: A segmented control is a linear set of two or more segments, each of which functions as a button.\nSliders: A slider is a horizontal track with a control, called a thumb, that people can adjust between a minimum and maximum value.\nSteppers: A stepper is a two-segment control that people use to increase or decrease an incremental value.\nText fields: A text field is a rectangular area in which people enter or edit small, specific pieces of text.\nToggles: A toggle lets people choose between a pair of opposing states, like on and off, using a different appearance to indicate each state.\nVirtual keyboards: On devices without physical keyboards, the system offers various types of virtual keyboards people can use to enter data."
+    }
+  ]
+}

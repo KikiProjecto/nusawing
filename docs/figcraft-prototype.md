@@ -1,114 +1,134 @@
-# NusaWing — desktop and mobile Figcraft prototype
+# NusaWing — native Atlas design and prototype
 
-## English / Indonesian update — December 1, 2026
+## Current native delivery — December 23, 2026
 
-The current app defaults to English, remembers an explicit EN/ID navbar choice, and localizes generated booking, account, help, validation and date copy. The aircraft has no visible rotation guide or helper toolbar; hold-drag, arrows and Home remain. The global academic notice is removed. Simulation context remains in payment/ticket flows. After scrolling, navigation uses a translucent20px backdrop blur with opaque accessibility fallbacks.
+The delivered `NusaWing.figcraft` is revision **11-liquid-glass-menus**, SHA-256 `d1c658fab3871f49e4c770bf36f24fa4b7273c8f9a72ab68a5c8996cd98cf2f9`: **13 pages, 26,334 serialized nodes, 37 variables, 18 text styles and 13 image members**. It was authored and inspected through FigCraft MCP, then byte-verified into the root filename and freshly reopened from that root path.
 
-The native file now contains208 linked states across EN/ID desktop/mobile pages, including four scrolled-header states. All208 rendered; all416 language buttons and2420 prototype interactions were structurally checked. Use `artifacts/design/FINAL-QA-20261201.json` for current source identities, browser evidence and limitations. Historical screenshots/notes below predate this update.
+The design adds cinematic EN/ID desktop/mobile journeys, floating gallery/tools/account overlays and matched warm-glass outlines. All six Atlas pages and all 10,991 original nodes are preserved; the only altered legacy field is an opening-flow marker. The prior root is protected under `.figcraft-mcp-output/cinematic/menu-finish/production-before/NusaWing.figcraft` and the original backup files remain untouched.
 
-Delivered November 25, 2026. This is a saved native Figcraft design and connected prototype, not a fallback specification. The application source was read for requirements; this task did not edit `index.html`, `project.js`, or stop the application server. Concurrent application changes by the main agent are outside this task's source verification.
+Passenger material frames **30540** and **30564** are explicitly labeled visual-only specifications; sample account flows are read-only presets, not a fabricated signed-in production session. Working inputs, authentication, bookings and live identity isolation belong to the web app. Existing transaction content remains opaque. Native render, source/VM test, and actual browser evidence are separate classes.
 
-## Open and review
+Current cinematic typography uses Plus Jakarta Sans and IBM Plex Mono. Fonts are not embedded; the historical Atlas pages retain their earlier typography. See [current delivery and limits](redesign-20261223/liquid-glass-delivery.md) and [the preservation receipt](../.figcraft-mcp-output/cinematic/menu-finish/native-preservation.json). The older counts and checks below apply only to their named historical revision.
 
-- Native document: [NusaWing.figcraft](/home/kiki/Prototypes/NusaWing.figcraft).
-- Visual overview: [review-contact-sheet.png](/home/kiki/Prototypes/NusaWing-review/review-contact-sheet.png).
-- Desktop search: [D-search.png](/home/kiki/Prototypes/NusaWing-review/D-search.png), 1440 × 1024.
-- Mobile search: [M-search.png](/home/kiki/Prototypes/NusaWing-review/M-search.png), 393 × 852.
-- Desktop results: [D-results.png](/home/kiki/Prototypes/NusaWing-review/D-results.png).
-- Mobile results: [M-results.png](/home/kiki/Prototypes/NusaWing-review/M-results.png).
-- Desktop seats: [D-seats-selected.png](/home/kiki/Prototypes/NusaWing-review/D-seats-selected.png).
-- Mobile seats: [M-seats-selected.png](/home/kiki/Prototypes/NusaWing-review/M-seats-selected.png).
-- Desktop payment: [D-payment-promo.png](/home/kiki/Prototypes/NusaWing-review/D-payment-promo.png).
-- Mobile payment: [M-payment-promo.png](/home/kiki/Prototypes/NusaWing-review/M-payment-promo.png).
-- Desktop e-ticket: [D-ticket.png](/home/kiki/Prototypes/NusaWing-review/D-ticket.png).
-- Mobile e-ticket: [M-ticket.png](/home/kiki/Prototypes/NusaWing-review/M-ticket.png).
+---
 
-Open the native file in Figcraft. Choose the **Desktop · Book a flight** or **Mobile · Book a flight** prototype starting point. Two additional starting points open booking management. PNGs are full root-frame renders, not the archive thumbnail; long content is intentionally shown at its initial scroll position.
+## Historical Atlas delivery — December 22, 2026
 
-## Actual MCP connection
+[NusaWing.figcraft](/home/kiki/Projects/projectKelompok/NusaWing.figcraft) is the
+editable native design source. This section supersedes the older November/December
+prototype notes and reader-failure reports. The exact delivered hash, sizes, coverage,
+and remaining limits are recorded in
+[REPORT.md](../artifacts/design/atlas-delivery-20261222/REPORT.md) and
+[manifest.json](../artifacts/design/atlas-delivery-20261222/manifest.json).
 
-The tools initially exposed to this Codex session did not include Figcraft. Inspection of configuration, with credentials excluded from output, found:
+The work was performed through **FigCraft 0.20.0's headless MCP server**, using
+JSON-RPC stdio after the live server's tool schemas were inspected. MCP writes were
+limited to `.figcraft-mcp-output/`; the native original was replaced only after
+verification. The previous revision is preserved as
+`NusaWing.figcraft.before-upgrade-2026-12-22.bak`, SHA-256:
 
-- `/home/kiki/.codex/config.toml`: `openbot_figcraft` is configured with `enabled = false`.
-- `/home/kiki/.claude.json`: `figcraft` uses `/home/kiki/.local/bin/figcraft-mcp-lazy`, argument `7979`.
-- The configured lazy proxy launches `/home/kiki/.local/bin/figcraft-cli.real mcp` as its headless engine and can attach to the installed Flatpak application.
-- `flatpak info ai.storyteller.figcraft` confirmed installation. No listener was present on local port 7979 at discovery time.
+```text
+9d6da55739c1b5a3e5f15544f966c7eb191e4af78753125fd90a8ae458d6f9ae
+```
 
-The existing native executable was started directly as an MCP stdio server. JSON-RPC `initialize` succeeded with `serverInfo.name = figcraft`, version `0.12.1`, and protocol `2024-11-05`. `tools/list`, `inspect_document`, `create_node`, `batch`, `run_command`, `get_node`, `screenshot`, and `save_file` were used against that real server. No MCP configuration or credentials were changed. There is no remaining connection blocker.
+FigCraft 0.12.1's earlier `missing field name` error was a reader/schema
+compatibility problem, not ZIP corruption. It does not describe this delivery's
+successful 0.20.0 reopen. No desktop application was launched in this refinement.
 
-## Coverage
+## Design inventory
 
-The document has three pages: **00 · Design system**, **01 · Desktop · 1440 × 1024**, and **02 · Mobile · 393 × 852**. Each device page contains these same 44 root frames:
+| Page | Top-level roots |
+| --- | ---: |
+| 05 · NusaWing / Atlas brand & components | 7 |
+| 00 · Design system | 2 |
+| 01 · EN · Desktop | 54 |
+| 03 · ID · Desktop | 54 |
+| 02 · EN · Mobile | 54 |
+| 04 · ID · Mobile | 54 |
 
-| Journey | Screen keys on each device |
-| --- | --- |
-| Search and selectors | `search`, `search-roundtrip`, `origin-picker`, `destination-picker`, `date-picker`, `travellers` |
-| Results and details | `results`, `filters`, `results-filtered`, `results-empty`, `details`, `details-batik` |
-| Authentication | `login`, `register`, `auth-error` |
-| Booking and passengers | `passengers`, `passengers-error`, `seats`, `seats-selected` |
-| Payment simulation | `payment`, `payment-methods`, `payment-promo`, `payment-invalid`, `payment-processing`, `payment-error`, `success` |
-| Booking management | `bookings`, `bookings-empty`, `ticket`, `ticket-print`, `reschedule`, `rescheduled`, `cancel`, `cancelled` |
-| Promotions | `promos`, `promo-detail`, `promo-east`, `promo-weekend`, `promo-copied` |
-| Help | `help`, `help-faq`, `help-baggage`, `support`, `support-sent` |
+There are **10,991 serialized nodes**, **216 journey frames**, **9 library roots**,
+7 text styles, 24 variables in three collections, and 11 image members. Most
+journey frames are 1440 × 1024 or 393 × 852; the four `discovery-full` review
+specimens are taller. Frame names use `<Desktop|Mobile> / <EN|ID> / <screen-key>`.
 
-Frame names use `Desktop / <key>` and `Mobile / <key>`. Exact IDs and destinations are in [screen-manifest.json](/home/kiki/Prototypes/NusaWing-review/screen-manifest.json).
+The 54 keys cover discovery/search/selectors, results/filters/comparison, saved
+destinations, account/validation, passengers/seats, simulated payment and errors,
+booking management, original and rescheduled tickets/print previews,
+promotions/help/support, and three aircraft artwork views. See
+[roots.json](../artifacts/design/atlas-delivery-20261222/roots.json) for every ID
+and viewport.
 
-The seat map contains all 12 rows × 6 seats, with the ten occupied seats from the source fixture. The selected example is 2A. All five source payment methods are represented. The three promo offers, nine domestic airports, passenger limits, add-on amounts, and booking management actions were derived from `index.html` and `project.js`.
+## Shared brand and component refinements
 
-## Visual system
+- **32px wing badge:** full silhouette contained at x=2, y=7.49, 28 × 17.02 inside
+  the 32 × 32 badge. The shared fix reaches 108 mobile-header instances, including
+  the four added mobile ticket/print states. Logo targets and glyph size remain
+  distinct concerns.
+- **Semantic color variables:** muted text is `#555F51`; functional borders are
+  `#737D6C`. Existing raw discovery text fills and the muted swatch were bound to
+  the semantic variable instead of remaining detached copies. The frontend CSS
+  uses these same roles; its lighter decorative separator stays separate.
+- **Seat headers:** component `15178`, `Travel / Seat column headers`, is a
+  304 × 20 horizontal auto-layout row of six 44px cells with 8px gaps. Its eight
+  instances replace manually spaced text. Native measured centers align with
+  every seat in all 12 rows in EN/ID desktop/mobile, selected and unselected states.
+- **Rescheduling:** the original December 3, 2026 fixture remains intact. Four
+  `ticket-rescheduled` and four `ticket-print-rescheduled` roots display December
+  5, 2026. Rescheduled ticket/print/back, locale, and booking-return destinations
+  stay in that branch. These are past demonstration dates as of December 22, 2026.
 
-The source's dark charcoal and gold palette is preserved: canvas `#0D0E0C`, panel `#20231D`, gold `#D6B56A`, text `#F2EEE4`, muted text `#AAA99E`. Functional borders use `#73766A` to meet contrast requirements. Status colors are semantic success and error indicators.
+The Atlas palette otherwise retains parchment `#E9E3D7`, paper `#FFFCF5`, sage
+`#DDE3D6`, forest ink `#24352E`, Nusa red `#AF352B`, and deep red `#922B24`.
 
-There are 12 color variables, 9 spacing variables, 7 named text styles, 6 reusable components, and 1,214 component instances. The components cover primary and secondary buttons, fields, and primary hover/pressed/disabled appearances. Typography uses DejaVu Sans throughout all 2,012 text layers and all 7 text styles as a locally available substitute for the application's Manrope. Headings use bold sans-serif type for a modern, formal hierarchy. No serif font families remain in the native document; exact font matching is not claimed.
+Native text uses **Geist 1.800**, with all four saved style records resolving
+exactly on this host. No fonts are embedded in the archive. The web application
+bundles Syne, Plus Jakarta Sans, and IBM Plex Mono; exact native/web font matching
+is not claimed.
 
-Screens and content stacks use auto layout. Desktop uses a main task column and a fixed journey-summary column within 1200 px of content. Mobile uses 24 px side padding, a 59 px system safe area, fixed navigation, and fixed primary actions. Navigation transitions dissolve over 240 ms with ease-out easing.
+## Native verification actually performed
 
-## Final visual correction
+- Fresh MCP open, document inspection, per-root audit, and **225/225 full-size
+  native exports** at scale 1.
+- Zero native `color.contrast`, `layout.text-overflow`, or `type.too-small`
+  findings in the final per-root checks; no audit truncation or skipped measures.
+- 14 contact sheets reviewed for composition. Full-size seat, ticket, print,
+  rescheduled, header/logo, and representative discovery/payment specimens were
+  reviewed separately; contact sheets do not establish small-text readability.
+- All hierarchy/source/destination references valid; no hierarchy cycles or
+  unreachable hierarchy nodes. **2,492 saved interactions**, **432 locale
+  controls**, and eight configured starting flows checked structurally.
+- **208/216 journey roots** are reachable from those starts. Four `scrolled` and
+  four `discovery-full` review roots remain outside the saved navigation graph;
+  no artificial links were added to inflate coverage.
+- Same-name no-op save/reopen preserved semantic document data and all
+  non-document ZIP member payloads. All 225 re-exported roots retained identical
+  dimensions and RGBA pixels. The final copied delivery was hash-checked and
+  reopened separately.
 
-The mobile payment total originally fell below the visible summary area. This was corrected on `payment`, `payment-promo`, and `payment-invalid`: the total now sits in a fixed 112 px action bar directly above the 48 px confirm button. The voucher example displays **Total Rp 1.227.000** and **Bayar & terbitkan e-ticket** together at 393 × 852. Summary spacing and field heights were compacted; the updated payment PNG includes all four cost rows above the fixed total.
+Full renders are retained in
+[native-renders.zip](../artifacts/design/atlas-delivery-20261222/native-renders.zip).
+The report and coverage ledger distinguish native structure, font resolution,
+rendered pixels, and package integrity from runtime behavior.
 
-The example arithmetic is Rp 1.200.000 base fare + Rp 132.000 simulated tax + Rp 45.000 NusaSafe − Rp 150.000 NUSAWING50 = Rp 1.227.000. These are demonstration amounts, not a live fare quote or tax statement.
+## Explicit limits and unresolved review areas
 
-Additional result cards and lower seat rows intentionally continue below the viewport. The saved native content containers have `overflow: vertical` and clipping enabled; fixed navigation and mobile primary actions stay outside the scrolling container. Static screenshots therefore show partial next cards. These are scroll affordances rather than accidentally discarded layers.
-
-## Verification and evidence
-
-The final native archive was reopened independently with `figcraft-cli.real info`, ZIP integrity was checked, MCP document structure was inspected, and ten root-frame PNGs were rendered. The final report records:
-
-| Check | Result |
-| --- | --- |
-| Native file | 183,956 bytes; valid ZIP with native document and thumbnail |
-| Pages / screen roots | 3 pages; 44 desktop + 44 mobile |
-| Node count | 3,944 |
-| Connected interactions | 963 |
-| Incorrect screen dimensions or dangling navigation destinations | 0 |
-| Interactive targets smaller than 44 × 44 | 0 |
-| Containers with children lacking auto layout | 0 |
-| Persisted vertical scroll containers | 88 |
-| Text / panel contrast | 13.74:1 |
-| Muted text / panel contrast | 6.73:1 |
-| Primary text / gold contrast | 9.84:1 |
-| Functional border / panel contrast | 3.43:1 |
-
-Evidence files:
-
-- [verification.json](/home/kiki/Prototypes/NusaWing-review/verification.json): archive hash, counts, geometry checks, contrast calculations, screenshot sizes, and starting points.
-- [document-inspection.json](/home/kiki/Prototypes/NusaWing-review/document-inspection.json): real MCP `inspect_document` output.
-- [native-info.txt](/home/kiki/Prototypes/NusaWing-review/native-info.txt): independent native-file reopen summary.
-- [mobile-payment-geometry.json](/home/kiki/Prototypes/NusaWing-review/mobile-payment-geometry.json): inspected fixed total and confirm-button geometry; coordinates are absolute page coordinates.
-- [verify-prototype.py](/home/kiki/Prototypes/NusaWing-review/verify-prototype.py): repeatable structural verification.
-
-The PNG contact sheet and individual mobile search, payment, and results renders were visually reviewed. Structural verification covers all 88 screens; pixel review covers the ten exported representative frames. Full interactive GUI clickthrough and accessibility assistive-technology testing were not performed.
-
-## Prototype limits
-
-- This is a connected design prototype with scripted example states. Fields are prefilled design specimens; free-form entry, arbitrary selections, and reactive calculations are not implemented in the design file.
-- Selectors demonstrate navigation while preserving the CGK → DPS, 26 November 2026 fixture. Other airport/date choices do not produce independent result sets. Return-date and passenger selections do not persist as application state across the entire prototype.
-- The selected seat state demonstrates 2A. Other available-seat clicks lead to that example state. Payment-method choices return to the payment fixture displaying QRIS; independent method-specific payment screens are not simulated.
-- Promo copy, account creation, payment, support submission, refund, printing, and download are represented by screens and transitions. They do not access the clipboard, authenticate, submit network requests, move funds, or generate a real ticket/PDF.
-- The rescheduled screen demonstrates 28 November, while the shared e-ticket fixture still shows 26 November. Cancellation does not mutate all linked booking screens. These states are review examples, not shared persistent data.
-- Processing success/failure uses explicit review controls rather than a timed backend response. Alternate failure examples are intentionally accessible from the prototype.
-- Menus, details, and confirmations are dedicated device-sized frames rather than fully implemented application modals or sheets. Hover/pressed/disabled appearances are component specimens; universal interactive hover behavior is not claimed.
-- Some longer content requires vertical scrolling. PNGs capture the initial viewport, not a long-page export. Typography falls back to the explicitly named locally installed fonts.
-
-These limits concern the design prototype only; the running application's separately completed behavior and tests are not replaced by this artifact.
+- **84 clipping candidates remain:** 52 declared scroll-content frames, 28
+  aircraft-art frames, and four pre-positioned scrolled snapshots. These were
+  not erased by disabling clipping. Static rendering does not establish actual
+  scrolling, unclipped runtime hit areas, or lower-control reachability.
+- Actual prototype playback, transition timing, keyboard/focus operation,
+  screen-reader behavior, reduced motion, wheel/touch scrolling, desktop-UI
+  save/reopen, cross-machine font fallback, arbitrary-width reflow, and text
+  enlargement were **not verified by the headless native checks**.
+- This is a linked **preset simulation**, not a reactive booking application.
+  Form input, arbitrary seat/date/airport choices, repeated rescheduling and
+  cancellation, and global navigation do not share persistent application state.
+  Leaving the tested rescheduled ticket/print/booking-return branch can return
+  to another fixture. The real web application's state is separate.
+- Payment, ticket, support, authentication, print/download, and clipboard
+  actions are example states, not real airline/payment/provider effects.
+- Some library specimens remain only partially adopted: spacing/motion bindings
+  and complete typography-style adoption were not expanded as part of these
+  bounded repairs. Saved metadata is not proof of live scrolling/blur behavior.
+- Native design acceptance is therefore **not an assertion of complete runtime
+  accessibility, interactive presenter readiness, or production readiness**.

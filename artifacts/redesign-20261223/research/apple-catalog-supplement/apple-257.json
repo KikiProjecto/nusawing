@@ -1,0 +1,26 @@
+{
+  "id": "apple-257",
+  "url": "https://kenney.nl/support",
+  "catalog_title": "Kenney terms",
+  "category": "asset terms",
+  "current_consultation": true,
+  "capture_complete": true,
+  "attempts": [
+    {
+      "access_url": "https://kenney.nl/support",
+      "checked_at_utc": "2026-12-22T22:39:50.575790+00:00",
+      "http_status": 200,
+      "final_url": "https://kenney.nl/support",
+      "content_type": "text/html; charset=UTF-8",
+      "redirect_count": 0,
+      "curl_exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 0.925,
+      "representation": "HTML text",
+      "title": "Support · Kenney",
+      "text_characters": 1721,
+      "text_truncated": false,
+      "text": "Support · Kenney Kenney Game Assets All-in-1 is now available on Steam!\nGames\nTools\nAssets\nStarters\nDonate\nGames\nTools\nAssets\nStarters\nSupport\nKnowledge Base\nDonate\nAppearance\nCommon questions\nCan I use the game assets in a (commercial) project?\nYes, all game assets on the asset pages are public domain licensed (CC0). You’re free to use them, even in commercial projects. For full details, see the included license file or visit the asset page.\nIs attribution required when using the game assets?\nAttribution is not required. If you want to support us mention \"Kenney\" or use one of the badges. Refrain from using the 'Kenney' logo seen on top of the page separately.\nHow can I use the game assets in my game engine?\nUnfortunately, we’re unable to provide support for importing assets into specific game engines. We recommend consulting the knowledge base or the documentation/community of your chosen engine.\nI have an idea for new game assets, can I share it?\nAbsolutely! We're happy to hear suggestions. Feel free to share your idea with us on social media. Please don't use the contact form or send an email, as those messages won't be read.\nI've lost the download or e-mail for a purchased product\nYou can recover lost downloads or purchases through Itch.io support, Steam support or Epic Games Store support.\nI have a question that isn’t listed\nYour question might already be answered in the knowledge base. If you still need help, feel free to reach out to Kenney using the contact form below.\nContact\nWebsite *\nSubject Customer service Bug report Game asset(s) Press Job/internship applications Other inquiries\nCopyright © 2010 - 2026 · All rights reserved\nSupport Knowledge Base Privacy Policy Terms of Service"
+    }
+  ]
+}
