@@ -3,9 +3,9 @@
 @font-face{font-family:'Plus Jakarta Sans';src:url('/assets/fonts/PlusJakartaSans-VF.ttf') format('truetype');font-style:normal;font-weight:200 800;font-display:swap}
 @font-face{font-family:'IBM Plex Mono';src:url('/assets/fonts/IBMPlexMono-Regular.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
 :root{
- --glass-panel:#0D302499;--glass-panel-strong:#08271FE6;--glass-solid:#09271F;--glass-outline:#F5FFFBCC;--glass-highlight:#FFFFFFE8;--glass-panel-shadow:0 24px 70px #04130F80;
- --glass-green-gradient:linear-gradient(132deg,rgba(28,83,62,.30) 0%,rgba(11,50,39,.30) 52%,rgba(3,24,18,.30) 100%);--glass-control:#0E3329CC;--glass-active:#061F18E8;
- --scene:#23372F;--navigation-glass:#23372F99;--canvas:#FFFCF6;--surface:#FFFFFF;--tint:#E7E8DC;--panel:#F1EFE8;--ink:#202A26;--muted:#4B534B;
+ --glass-panel:#0D302433;--glass-panel-strong:#08271F59;--glass-solid:#09271F;--glass-outline:#F5FFFBCC;--glass-highlight:#FFFFFFE8;--glass-panel-shadow:0 24px 70px #04130F80;
+ --glass-green-gradient:linear-gradient(132deg,rgba(28,83,62,.30) 0%,rgba(11,50,39,.30) 52%,rgba(3,24,18,.30) 100%);--glass-control:#0E332933;--glass-active:#061F1859;
+ --scene:#23372F;--navigation-glass:#23372F33;--canvas:#FFFCF6;--surface:#FFFFFF;--tint:#E7E8DC;--panel:#F1EFE8;--ink:#202A26;--muted:#4B534B;
  --red:#AD3C2B;--red-deep:#8D2E20;--red-pressed:#702619;--red-soft:#FAE8E2;--success:#256046;--danger:#A42D23;
  --line:#D9DCD1;--line-strong:#7D8278;--focus:#9B321F;--on-accent:#FFFFFF;
  --radius-sm:12px;--radius-md:16px;--radius-lg:24px;--radius-xl:32px;--radius-scene:48px;--radius-pill:999px;
@@ -53,7 +53,7 @@ button:active:not(:disabled){transform:scale(.98)}
  .glass-clear{background:var(--navigation-glass);background-image:linear-gradient(135deg,#FFFFFF12,#FFFFFF00 48%,#FFFFFF08);color:#FFFFFF;box-shadow:var(--shadow-glass);-webkit-backdrop-filter:blur(20px) saturate(1.65);backdrop-filter:blur(20px) saturate(1.65)}
 }
 /* The lockup floats on the photograph; no frame, notch, or logo island. */
-.site-header{position:absolute;top:32px;left:48px;right:48px;z-index:35}
+.site-header{position:absolute;top:32px;left:48px;right:48px;z-index:200}
 .header-inner{display:flex;align-items:center;gap:32px;min-width:0}
 .desktop-nav,.header-actions{display:flex;align-items:center;gap:8px;min-width:0}
 .header-actions{justify-content:flex-end;margin-left:auto}
@@ -561,12 +561,24 @@ body[data-workspace='discovery'] .search-shell,
   backdrop-filter: none;
 }
 
-/* Selection is a solid ink island, not another translucent material. Existing
-   native button/input sizing, gaps and all responsive grid rules stay intact. */
-.search-shell .sub-tab,
-.mobile-bottom-nav .mobile-nav-item {
+/* Each mobile destination is its own separated glass pill; selection is a
+   deeper glass island. Existing sizing, gaps and responsive grid rules stay. */
+.search-shell .sub-tab {
   background: transparent;
   color: var(--ink);
+  min-width: 44px;
+}
+.mobile-bottom-nav .mobile-nav-item {
+  background-color: var(--glass-control);
+  background-image: var(--glass-green-gradient);
+  color: var(--on-accent);
+  border: 1px solid #F5FFFB99;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 5px 16px #04130F36,
+    inset 0 0 0 1px #FFFFFF24,
+    inset 0 1px 0 #FFFFFFA6,
+    inset 0 -1px 0 #04181291;
+  text-shadow: 0 1px 1px #03120D88;
   min-width: 44px;
 }
 
@@ -578,17 +590,30 @@ body[data-workspace='discovery'] .search-shell,
   min-height: 48px;
 }
 
-.search-shell .sub-tab[aria-checked='true'],
-.mobile-bottom-nav .mobile-nav-item:is(.is-active, [aria-current='page']) {
+.search-shell .sub-tab[aria-checked='true'] {
   background: var(--ink);
   color: var(--surface);
   box-shadow: none;
 }
+.mobile-bottom-nav .mobile-nav-item:is(.is-active, [aria-current='page']) {
+  background-color: var(--glass-active);
+  background-image: var(--glass-green-gradient);
+  color: var(--on-accent);
+  border-color: #FFFFFFE8;
+  box-shadow: 0 4px 14px #04130F44,
+    inset 0 1px 0 #FFFFFFCC,
+    inset 0 -1px 0 #031711D9;
+}
 
 @media (hover: hover) and (pointer: fine) {
-  .search-shell .sub-tab:not([aria-checked='true']):hover,
-  .mobile-bottom-nav .mobile-nav-item:not(.is-active):not([aria-current='page']):hover {
+  .search-shell .sub-tab:not([aria-checked='true']):hover {
     background: var(--canvas);
+  }
+  .mobile-bottom-nav .mobile-nav-item:not(.is-active):not([aria-current='page']):hover {
+    background-color: #FFFFFF1A;
+    background-image: none;
+    border-color: #FFFFFFE8;
+    box-shadow: inset 0 1px 0 #FFFFFFD9;
   }
 }
 
@@ -1289,6 +1314,7 @@ body:is([data-workspace='results'],[data-workspace='task']) #main-content :is(.s
 body:is([data-workspace='results'],[data-workspace='task']):where([data-solid-surfaces='true']) #main-content{
  background:var(--canvas)!important;
  background-image:none!important;
+ color:var(--ink)!important;
  -webkit-backdrop-filter:none!important;
  backdrop-filter:none!important;
  box-shadow:0 16px 48px #071B2033;
@@ -1349,7 +1375,8 @@ body:is([data-workspace='results'],[data-workspace='task']):where([data-solid-su
 @media screen {
   :is(#auth-modal, #gallery-modal, #explore-modal, #help-modal, #detail-modal, #booking-modal, #eticket-modal, #reschedule-modal) {
     --sheet-gutter: clamp(.75rem, 3vw, 1.5rem);
-    --sheet-top: max(var(--sheet-gutter), env(safe-area-inset-top, 0px));
+    --header-clearance: 6rem;
+    --sheet-top: max(var(--header-clearance), env(safe-area-inset-top, 0px));
     --sheet-bottom: max(var(--sheet-gutter), env(safe-area-inset-bottom, 0px));
     position: fixed;
     inset: 0;
@@ -1368,12 +1395,12 @@ body:is([data-workspace='results'],[data-workspace='task']):where([data-solid-su
     display: none !important;
   }
 
-  #auth-modal, #reschedule-modal { --sheet-width: 28rem; }
-  #detail-modal, #help-modal { --sheet-width: 36rem; }
-  #gallery-modal { --sheet-width: 62.5rem; }
-  #explore-modal { --sheet-width: 45rem; }
-  #booking-modal { --sheet-width: 78rem; }
-  #eticket-modal { --sheet-width: 50rem; }
+  #auth-modal, #reschedule-modal { --sheet-width: 25rem; }
+  #detail-modal, #help-modal { --sheet-width: 32rem; }
+  #gallery-modal { --sheet-width: 54rem; }
+  #explore-modal { --sheet-width: 39rem; }
+  #booking-modal { --sheet-width: 68rem; }
+  #eticket-modal { --sheet-width: 44rem; }
 
   /* Solid baseline first. Only this outer plane gains a backdrop filter. */
   :is(#auth-modal, #gallery-modal, #explore-modal, #help-modal, #detail-modal, #booking-modal, #eticket-modal, #reschedule-modal) > .modal-sheet {
@@ -1451,9 +1478,15 @@ body:is([data-workspace='results'],[data-workspace='task']):where([data-solid-su
     min-width: 44px;
     min-height: 44px;
     padding: .75rem;
-    background: var(--canvas, #fffcf6);
-    color: var(--ink, #202a26);
+    background-color: var(--glass-control);
+    background-image: var(--glass-green-gradient);
+    color: var(--on-accent);
+    border: 1px solid #F5FFFB99;
     border-radius: var(--radius-pill, 999px);
+    box-shadow: 0 5px 16px #04130F36,
+      inset 0 0 0 1px #FFFFFF24,
+      inset 0 1px 0 #FFFFFFA6,
+      inset 0 -1px 0 #04181291;
   }
 
   :is(#auth-modal, #gallery-modal, #explore-modal, #help-modal, #detail-modal, #booking-modal, #eticket-modal, #reschedule-modal) > .modal-sheet > div:where(:not(.modal-heading):not(.booking-progress)) {
@@ -1626,6 +1659,7 @@ body:is([data-workspace='results'],[data-workspace='task']):where([data-solid-su
     min-width: 0;
     margin-left: 0;
     text-align: left;
+    color: #E1EEE7;
   }
 
   #explore-modal .explore-preferences { flex-wrap: wrap; }
@@ -1633,9 +1667,16 @@ body:is([data-workspace='results'],[data-workspace='task']):where([data-solid-su
 
   #gallery-modal :is(.gallery-save, .gallery-choices button),
   #explore-modal :is(.explore-actions button, .route-chip, .favorite-chip, .explore-preferences button) {
-    background: var(--canvas, #fffcf6);
-    color: var(--ink, #202a26);
-    border: 1px solid var(--line-strong, #7d8278);
+    background-color: var(--glass-control);
+    background-image: var(--glass-green-gradient);
+    color: var(--on-accent);
+    border: 1px solid #F5FFFB99;
+    border-radius: var(--radius-pill);
+    box-shadow: 0 5px 16px #04130F36,
+      inset 0 0 0 1px #FFFFFF24,
+      inset 0 1px 0 #FFFFFFA6,
+      inset 0 -1px 0 #04181291;
+    text-shadow: 0 1px 1px #03120D88;
   }
 
   #gallery-modal .gallery-save[aria-pressed='true'],
@@ -1671,8 +1712,10 @@ body:is([data-workspace='results'],[data-workspace='task']):where([data-solid-su
   #auth-modal :is(#tab-login-btn, #tab-register-btn):not([aria-pressed='true']):not(:disabled):hover,
   #gallery-modal :is(.gallery-save, .gallery-choices button):not([aria-pressed='true']):hover,
   #explore-modal :is(.explore-actions button, .route-chip, .favorite-chip, .explore-preferences button):not([aria-pressed='true']):hover {
-    background: var(--panel, #f1efe8);
-    color: var(--ink, #202a26);
+    background-color: #FFFFFF1A;
+    background-image: none;
+    color: var(--on-accent);
+    border-color: #FFFFFFE8;
   }
 }
 
@@ -1857,7 +1900,7 @@ body:is([data-workspace='results'],[data-workspace='task']):where([data-solid-su
 #profile-modal .profile-sheet {
   display: flex;
   flex-direction: column;
-  width: min(26.5rem, 100%);
+  width: min(23.5rem, 100%);
   min-width: 0;
   min-height: 0;
   max-height: min(44rem, calc(100vh - var(--profile-top) - var(--profile-bottom)));
@@ -2279,6 +2322,7 @@ body:is([data-workspace='results'],[data-workspace='task']):where([data-solid-su
 
 [data-solid-surfaces='true'] #profile-modal .profile-sheet {
   background: var(--canvas, #FFFCF6);
+  color: var(--ink);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
@@ -2286,6 +2330,7 @@ body:is([data-workspace='results'],[data-workspace='task']):where([data-solid-su
 @media (prefers-reduced-transparency: reduce) {
   #profile-modal .profile-sheet {
     background: var(--canvas, #FFFCF6);
+    color: var(--ink);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
@@ -2451,28 +2496,60 @@ body:is([data-workspace='results'],[data-workspace='task']):where([data-solid-su
     backdrop-filter: none;
   }
   #pax-popover .pax-row {
-    background: var(--canvas);
-    border-radius: var(--radius-sm);
-    padding: 12px;
+    background-color: var(--glass-control);
+    background-image: var(--glass-green-gradient);
+    color: var(--on-accent);
+    border: 1px solid #F5FFFB99;
+    border-radius: var(--radius-pill);
+    padding: 12px 16px;
     gap: 12px;
+    box-shadow: 0 5px 16px #04130F36,
+      inset 0 0 0 1px #FFFFFF24,
+      inset 0 1px 0 #FFFFFFA6,
+      inset 0 -1px 0 #04181291;
+  }
+  /* Passenger menu copy sits on dark glass: light type, not dark ink. */
+  #pax-popover :is(p, .pax-row p, .pax-row span, #pax-popover > p, #cabin-group-label) {
+    color: var(--on-accent);
+  }
+  #pax-popover .pax-row p:last-child,
+  #pax-popover > p {
+    color: #E1EEE7;
+  }
+  #pax-popover .stepper-btn {
+    background-color: var(--glass-control);
+    background-image: var(--glass-green-gradient);
+    color: var(--on-accent);
+    border: 1px solid #F5FFFB99;
+    box-shadow: inset 0 1px 0 #FFFFFFA6;
+  }
+  #pax-popover .stepper-add {
+    background-color: var(--glass-active);
+    border-color: #FFFFFFE8;
   }
   #pax-popover .pax-row > div:first-child { min-width: 0; }
   #pax-popover .pax-row p { overflow-wrap: anywhere; }
   #pax-popover .pax-row > div:last-child { flex-shrink: 0; }
   #pax-popover .cabin-btn {
-    background: var(--canvas);
-    color: var(--ink);
-    border: 1px solid var(--line-strong);
+    background-color: var(--glass-control);
+    background-image: var(--glass-green-gradient);
+    color: var(--on-accent);
+    border: 1px solid #F5FFFB99;
+    border-radius: var(--radius-pill);
     padding-inline: 8px;
+    box-shadow: inset 0 1px 0 #FFFFFFA6;
   }
   #pax-popover .cabin-btn[aria-checked='true'] {
-    background: var(--ink);
-    color: var(--surface);
-    border-color: var(--ink);
+    background-color: var(--glass-active);
+    color: var(--on-accent);
+    border-color: #FFFFFFE8;
   }
   #pax-popover > button {
-    background: var(--ink);
-    color: var(--surface);
+    background-color: var(--glass-active);
+    background-image: var(--glass-green-gradient);
+    color: var(--on-accent);
+    border: 1px solid #F5FFFB99;
+    border-radius: var(--radius-pill);
     min-height: 48px;
     margin-top: 8px;
   }
@@ -2570,6 +2647,7 @@ body:is([data-workspace='results'], [data-workspace='task']) #main-content,
 #booking-modal > .modal-sheet,
 #eticket-modal > .modal-sheet,
 #reschedule-modal > .modal-sheet,
+:is(#auth-modal, #gallery-modal, #explore-modal, #help-modal, #detail-modal, #booking-modal, #eticket-modal, #reschedule-modal) > .modal-sheet,
 #profile-modal .profile-sheet,
 #pax-popover,
 #pax-sheet-modal .passenger-panel {
@@ -2578,9 +2656,9 @@ body:is([data-workspace='results'], [data-workspace='task']) #main-content,
   color: var(--on-accent);
   border: 1px solid var(--glass-outline);
   box-shadow: var(--glass-panel-shadow),
-    inset 0 0 0 1px #FFFFFF66,
+    inset 0 0 0 1px var(--glass-outline),
     inset 0 1px 0 var(--glass-highlight),
-    inset 0 -1px 0 #041812A8;
+    inset 0 -1px 0 #13221C2E;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
@@ -2596,18 +2674,17 @@ body[data-workspace='results'] .search-shell {
   backdrop-filter: none;
 }
 
-/* A single outlined capsule groups desktop navigation, like the reference. */
+/* Desktop navigation: every tab is its own separated glass pill.
+   No shared capsule, no merged boundary between adjacent controls. */
 .site-header .desktop-nav {
-  padding: 4px;
-  border: 1px solid var(--glass-outline);
-  border-radius: var(--radius-pill);
-  background-color: var(--glass-solid);
-  background-image: var(--glass-green-gradient);
+  padding: 0;
+  gap: 8px;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  background-image: none;
   color: var(--on-accent);
-  box-shadow: 0 12px 32px #04130F60,
-    inset 0 0 0 1px #FFFFFF33,
-    inset 0 1px 0 var(--glass-highlight),
-    inset 0 -1px 0 #041812A8;
+  box-shadow: none;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
@@ -2649,14 +2726,17 @@ body:is([data-workspace='results'], [data-workspace='task']) #main-content butto
   text-shadow: 0 1px 1px #03120D88;
 }
 
-/* The capsule's children stay quiet; active/hover/focus states materialize. */
+/* Each desktop tab carries its own separated glass pill. */
 .site-header .desktop-nav button {
-  background-color: transparent;
-  background-image: none;
+  background-color: var(--glass-control);
+  background-image: var(--glass-green-gradient);
   color: var(--on-accent);
-  border-color: transparent;
-  box-shadow: none;
-  text-shadow: none;
+  border: 1px solid #F5FFFB99;
+  box-shadow: 0 5px 16px #04130F36,
+    inset 0 0 0 1px #FFFFFF24,
+    inset 0 1px 0 #FFFFFFA6,
+    inset 0 -1px 0 #04181291;
+  text-shadow: 0 1px 1px #03120D88;
 }
 .site-header .desktop-nav button:is(:hover, :focus-visible) {
   background-color: #FFFFFF1A;
@@ -2673,19 +2753,95 @@ body:is([data-workspace='results'], [data-workspace='task']) #main-content butto
     inset 0 1px 0 #FFFFFFCC,
     inset 0 -1px 0 #031711D9;
 }
-.mobile-bottom-nav button {
+/* Language switcher: two separate glass pills, never one merged capsule. */
+.site-header .language-switcher {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
   background-color: transparent;
   background-image: none;
-  color: var(--on-accent);
-  border-color: transparent;
   box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.site-header .language-switcher button {
+  min-width: 44px;
+  padding: 8px 12px;
+  border-radius: var(--radius-pill);
+  background-color: var(--glass-control);
+  background-image: var(--glass-green-gradient);
+  color: var(--on-accent);
+  border: 1px solid #F5FFFB99;
+  box-shadow: 0 5px 16px #04130F36,
+    inset 0 0 0 1px #FFFFFF24,
+    inset 0 1px 0 #FFFFFFA6,
+    inset 0 -1px 0 #04181291;
+  text-shadow: 0 1px 1px #03120D88;
+}
+.site-header .language-switcher button[aria-pressed='true'] {
+  background-color: var(--glass-active);
+  background-image: var(--glass-green-gradient);
+  border-color: #FFFFFFE8;
+  box-shadow: 0 4px 14px #04130F44,
+    inset 0 1px 0 #FFFFFFCC,
+    inset 0 -1px 0 #031711D9;
+}
+
+/* The header account trigger is a glass control, not a solid white badge. */
+#auth-area .auth-trigger,
+#auth-area > button {
+  background-color: var(--glass-control);
+  background-image: var(--glass-green-gradient);
+  color: var(--on-accent);
+  border: 1px solid #F5FFFB99;
+  box-shadow: 0 5px 16px #04130F36,
+    inset 0 0 0 1px #FFFFFF24,
+    inset 0 1px 0 #FFFFFFA6,
+    inset 0 -1px 0 #04181291;
+  text-shadow: 0 1px 1px #03120D88;
+}
+
+/* Mobile dock: each destination is its own separated glass pill. */
+.mobile-bottom-nav {
+  gap: 8px;
+}
+.mobile-bottom-nav button {
+  background-color: var(--glass-control);
+  background-image: var(--glass-green-gradient);
+  color: var(--on-accent);
+  border: 1px solid #F5FFFB99;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 5px 16px #04130F36,
+    inset 0 0 0 1px #FFFFFF24,
+    inset 0 1px 0 #FFFFFFA6,
+    inset 0 -1px 0 #04181291;
+  text-shadow: 0 1px 1px #03120D88;
 }
 .mobile-bottom-nav button:is([aria-current='page'], [aria-checked='true'], [aria-pressed='true'], .is-active) {
   background-color: var(--glass-active);
   background-image: var(--glass-green-gradient);
-  color: var(--on-accent);
-  border-color: #FFFFFF99;
-  box-shadow: inset 0 1px 0 #FFFFFFCC, inset 0 -1px 0 #031711D9;
+  border-color: #FFFFFFE8;
+  box-shadow: 0 4px 14px #04130F44,
+    inset 0 1px 0 #FFFFFFCC,
+    inset 0 -1px 0 #031711D9;
+}
+
+/* Reading surfaces inside the dark glass shell keep ink-on-light contrast:
+   the passenger trigger and the booking note are content, not menu chrome. */
+.search-shell .search-field button.pax-toggle:not(.brand):not(.scene-photo):not(.primary):not(.search-submit) {
+  background-color: transparent;
+  background-image: none;
+  color: var(--ink);
+  border: 0;
+  box-shadow: none;
+  text-shadow: none;
+}
+.search-shell .simulation-note,
+.search-shell .roundtrip-note {
+  color: #E1EEE7;
 }
 
 .site-header button:not(.brand):not(.scene-photo):not(.primary):not(.search-submit):is(:hover, :focus-visible),
@@ -2753,6 +2909,19 @@ body:is([data-workspace='results'], [data-workspace='task']) #main-content butto
 }
 #profile-modal .profile-status { color: #E1EEE7; }
 
+/* Body copy that sits directly on the dark glass sheet (not inside an opaque
+   reading card) needs light type: journey-tool headings, empty-state notes,
+   the preference caption and the gallery story. */
+:is(#gallery-modal, #explore-modal) > .modal-sheet :is(.journey-tool h3, .journey-tool .eyebrow, .route-chip-empty, .explore-preferences p, .gallery-story h3, .gallery-story p, .gallery-story .eyebrow) {
+  color: #E1EEE7;
+}
+:is(#gallery-modal, #explore-modal) > .modal-sheet :is(.journey-tool h3, .gallery-story h3) {
+  color: var(--on-accent);
+}
+:is(#gallery-modal, #explore-modal) > .modal-sheet :is(.journey-tool, .explore-preferences) {
+  border-color: #FFFFFF4D;
+}
+
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass-regular,
   .glass-clear,
@@ -2769,14 +2938,19 @@ body:is([data-workspace='results'], [data-workspace='task']) #main-content butto
   #booking-modal > .modal-sheet,
   #eticket-modal > .modal-sheet,
   #reschedule-modal > .modal-sheet,
+  :is(#auth-modal, #gallery-modal, #explore-modal, #help-modal, #detail-modal, #booking-modal, #eticket-modal, #reschedule-modal) > .modal-sheet,
   #profile-modal .profile-sheet,
   #pax-popover,
-  #pax-sheet-modal .passenger-panel,
-  .site-header .desktop-nav {
+  #pax-sheet-modal .passenger-panel {
     background-color: var(--glass-panel);
     background-image: var(--glass-green-gradient);
     -webkit-backdrop-filter: blur(28px) saturate(1.35);
     backdrop-filter: blur(28px) saturate(1.35);
+  }
+  /* Each desktop tab is its own pill; the nav container stays transparent. */
+  .site-header .desktop-nav button {
+    -webkit-backdrop-filter: blur(18px) saturate(1.25);
+    backdrop-filter: blur(18px) saturate(1.25);
   }
   #auth-area > div > div {
     background-color: var(--glass-panel);
@@ -2787,18 +2961,23 @@ body:is([data-workspace='results'], [data-workspace='task']) #main-content butto
 
 /* User-selected solid surfaces and OS accessibility preferences intentionally
    replace translucent dark glass with a high-contrast solid reading surface. */
-:where([data-solid-surfaces='true']) :is(
-  body[data-workspace='discovery'] .search-shell,
-  body[data-workspace='results'] .search-shell,
-  .mobile-bottom-nav,
-  body:is([data-workspace='results'], [data-workspace='task']) #main-content,
-  #compare-drawer .compare-drawer-panel,
-  #auth-modal > .modal-sheet, #gallery-modal > .modal-sheet,
-  #explore-modal > .modal-sheet, #help-modal > .modal-sheet,
-  #detail-modal > .modal-sheet, #booking-modal > .modal-sheet,
-  #eticket-modal > .modal-sheet, #reschedule-modal > .modal-sheet,
-  #profile-modal .profile-sheet, #pax-popover, #pax-sheet-modal .passenger-panel
-) {
+:where([data-solid-surfaces='true']) body[data-workspace='discovery'] .search-shell,
+:where([data-solid-surfaces='true']) body[data-workspace='results'] .search-shell,
+:where([data-solid-surfaces='true']) .mobile-bottom-nav,
+:where([data-solid-surfaces='true']) body:is([data-workspace='results'],[data-workspace='task']) #main-content,
+:where([data-solid-surfaces='true']) #compare-drawer .compare-drawer-panel,
+:where([data-solid-surfaces='true']) #auth-modal > .modal-sheet,
+:where([data-solid-surfaces='true']) :is(#auth-modal, #gallery-modal, #explore-modal, #help-modal, #detail-modal, #booking-modal, #eticket-modal, #reschedule-modal) > .modal-sheet,
+:where([data-solid-surfaces='true']) #gallery-modal > .modal-sheet,
+:where([data-solid-surfaces='true']) #explore-modal > .modal-sheet,
+:where([data-solid-surfaces='true']) #help-modal > .modal-sheet,
+:where([data-solid-surfaces='true']) #detail-modal > .modal-sheet,
+:where([data-solid-surfaces='true']) #booking-modal > .modal-sheet,
+:where([data-solid-surfaces='true']) #eticket-modal > .modal-sheet,
+:where([data-solid-surfaces='true']) #reschedule-modal > .modal-sheet,
+:where([data-solid-surfaces='true']) #profile-modal .profile-sheet,
+:where([data-solid-surfaces='true']) #pax-popover,
+:where([data-solid-surfaces='true']) #pax-sheet-modal .passenger-panel {
   background: var(--canvas) !important;
   background-image: none !important;
   color: var(--ink) !important;
@@ -2809,15 +2988,23 @@ body:is([data-workspace='results'], [data-workspace='task']) #main-content butto
 }
 
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  :is(body[data-workspace='discovery'] .search-shell,
-      body[data-workspace='results'] .search-shell, .mobile-bottom-nav,
-      body:is([data-workspace='results'], [data-workspace='task']) #main-content,
-      #compare-drawer .compare-drawer-panel,
-      #auth-modal > .modal-sheet, #gallery-modal > .modal-sheet,
-      #explore-modal > .modal-sheet, #help-modal > .modal-sheet,
-      #detail-modal > .modal-sheet, #booking-modal > .modal-sheet,
-      #eticket-modal > .modal-sheet, #reschedule-modal > .modal-sheet,
-      #profile-modal .profile-sheet, #pax-popover, #pax-sheet-modal .passenger-panel) {
+  body[data-workspace='discovery'] .search-shell,
+  body[data-workspace='results'] .search-shell,
+  .mobile-bottom-nav,
+  body:is([data-workspace='results'],[data-workspace='task']) #main-content,
+  #compare-drawer .compare-drawer-panel,
+  #auth-modal > .modal-sheet,
+  #gallery-modal > .modal-sheet,
+  #explore-modal > .modal-sheet,
+  #help-modal > .modal-sheet,
+  #detail-modal > .modal-sheet,
+  #booking-modal > .modal-sheet,
+  #eticket-modal > .modal-sheet,
+  #reschedule-modal > .modal-sheet,
+  :is(#auth-modal, #gallery-modal, #explore-modal, #help-modal, #detail-modal, #booking-modal, #eticket-modal, #reschedule-modal) > .modal-sheet,
+  #profile-modal .profile-sheet,
+  #pax-popover,
+  #pax-sheet-modal .passenger-panel {
     background: var(--canvas) !important;
     background-image: none !important;
     color: var(--ink) !important;
@@ -2848,15 +3035,23 @@ body:is([data-workspace='results'], [data-workspace='task']) #main-content butto
 }
 
 @media (forced-colors: active) {
-  :is(body[data-workspace='discovery'] .search-shell,
-      body[data-workspace='results'] .search-shell, .mobile-bottom-nav,
-      body:is([data-workspace='results'], [data-workspace='task']) #main-content,
-      #compare-drawer .compare-drawer-panel,
-      #auth-modal > .modal-sheet, #gallery-modal > .modal-sheet,
-      #explore-modal > .modal-sheet, #help-modal > .modal-sheet,
-      #detail-modal > .modal-sheet, #booking-modal > .modal-sheet,
-      #eticket-modal > .modal-sheet, #reschedule-modal > .modal-sheet,
-      #profile-modal .profile-sheet, #pax-popover, #pax-sheet-modal .passenger-panel) {
+  body[data-workspace='discovery'] .search-shell,
+  body[data-workspace='results'] .search-shell,
+  .mobile-bottom-nav,
+  body:is([data-workspace='results'],[data-workspace='task']) #main-content,
+  #compare-drawer .compare-drawer-panel,
+  #auth-modal > .modal-sheet,
+  #gallery-modal > .modal-sheet,
+  #explore-modal > .modal-sheet,
+  #help-modal > .modal-sheet,
+  #detail-modal > .modal-sheet,
+  #booking-modal > .modal-sheet,
+  #eticket-modal > .modal-sheet,
+  #reschedule-modal > .modal-sheet,
+  :is(#auth-modal, #gallery-modal, #explore-modal, #help-modal, #detail-modal, #booking-modal, #eticket-modal, #reschedule-modal) > .modal-sheet,
+  #profile-modal .profile-sheet,
+  #pax-popover,
+  #pax-sheet-modal .passenger-panel {
     background: Canvas !important;
     background-image: none !important;
     color: CanvasText !important;
@@ -2865,4 +3060,659 @@ body:is([data-workspace='results'], [data-workspace='task']) #main-content butto
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
   }
+}
+
+/* ==========================================================================
+   LIQUID GLASS FINAL PASS — 70% transparent glass, no white surfaces,
+   separated controls, light type on every dark pane.
+   ========================================================================== */
+
+/* 1. Search dock: the whole shell is liquid glass. Fields, selects, the
+   passenger trigger and the swap control are glass too — no white cards. */
+.search-shell {
+  background-color: var(--glass-panel);
+  background-image: var(--glass-green-gradient);
+  color: var(--on-accent);
+  border: 1px solid var(--glass-outline);
+  box-shadow: var(--glass-panel-shadow),
+    inset 0 0 0 1px var(--glass-outline),
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 -1px 0 #13221C2E;
+  -webkit-backdrop-filter: blur(28px) saturate(1.35);
+  backdrop-filter: blur(28px) saturate(1.35);
+}
+
+.search-shell .search-field,
+.search-shell .search-field > select,
+.search-shell .search-field > input,
+.search-shell .pax-toggle,
+.search-shell .swap-btn {
+  background-color: var(--glass-control);
+  background-image: var(--glass-green-gradient);
+  color: var(--on-accent);
+  border: 1px solid #F5FFFB99;
+  box-shadow: 0 5px 16px #04130F36,
+    inset 0 0 0 1px #FFFFFF24,
+    inset 0 1px 0 #FFFFFFA6,
+    inset 0 -1px 0 #04181291;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.search-shell .search-field > select,
+.search-shell .search-field > input {
+  background-color: transparent;
+  background-image: none;
+  border: 0;
+  box-shadow: none;
+  color: var(--on-accent);
+}
+
+/* Native select/date glyphs and the option list must stay readable on glass. */
+.search-shell .search-field > select option {
+  background-color: #0B2A20;
+  color: #FFFFFF;
+}
+.search-shell .search-field > input[type='date'] { color-scheme: dark; }
+
+.search-shell .search-field label,
+.search-shell .search-field .field-label,
+.search-shell #cabin-summary-text {
+  color: #E1EEE7;
+}
+
+.search-shell .search-field > select,
+.search-shell .search-field > input,
+.search-shell .pax-toggle,
+.search-shell #pax-summary-text {
+  color: var(--on-accent);
+}
+
+/* Results workspace: the same glass fields, never white. */
+body[data-workspace='results'] #main-content .search-field,
+body[data-workspace='results'] #main-content .search-field :is(select, input) {
+  background-color: var(--glass-control);
+  background-image: var(--glass-green-gradient);
+  color: var(--on-accent);
+  border-color: #F5FFFB99;
+}
+body[data-workspace='results'] #main-content .search-field :is(select, input) {
+  background-color: transparent;
+  background-image: none;
+  border: 0;
+}
+body[data-workspace='results'] #main-content .search-field :is(label, .field-label) {
+  color: #E1EEE7;
+}
+
+/* 2. Language switcher: two separate glass pills on every workspace, never
+   one shared capsule. */
+body:is([data-workspace='results'], [data-workspace='task']) .site-header .language-switcher,
+.site-header .language-switcher {
+  background-color: transparent;
+  background-image: none;
+  border: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  padding: 0;
+  gap: 8px;
+}
+
+/* 3. Task pages (Offers, My bookings): light type on the dark glass pane.
+   Tailwind's slate/charcoal utilities are dark ink and vanish on glass. */
+body[data-workspace='task'] #main-content .task-page :is(h2, h3, p, span, small, strong, label),
+body[data-workspace='task'] #main-content .task-page :is(.section-kicker, .tool-kicker) {
+  color: var(--on-accent);
+}
+body[data-workspace='task'] #main-content .task-page > div:first-child p,
+body[data-workspace='task'] #main-content .task-page p.text-slate-500,
+body[data-workspace='task'] #main-content .task-page p.text-slate-600,
+body[data-workspace='task'] #main-content .task-page .text-slate-500,
+body[data-workspace='task'] #main-content .task-page .text-slate-600 {
+  color: #E1EEE7;
+}
+body[data-workspace='task'] #main-content .task-page .section-kicker {
+  color: #E1EEE7;
+}
+
+/* Opaque reading cards inside the task pane keep dark ink on their light
+   surface — the light type above is only for copy sitting on glass. */
+body[data-workspace='task'] #main-content .task-page :is(.state-panel, .feedback-banner, .booking-card, .bookings-card, .offers-grid > div, #bookings-list-container > div) :is(h2, h3, p, span, small, strong, label) {
+  color: var(--ink);
+}
+body[data-workspace='task'] #main-content .task-page :is(.state-panel, .feedback-banner, .booking-card, .bookings-card, .offers-grid > div, #bookings-list-container > div) :is(p, .text-slate-500, .text-slate-600, small) {
+  color: var(--muted);
+}
+body[data-workspace='task'] #main-content .task-page :is(.state-panel, .feedback-banner, .booking-card, .bookings-card, .offers-grid > div, #bookings-list-container > div) .section-kicker {
+  color: var(--muted);
+}
+
+/* Results headings and summary copy sit on the same dark pane. */
+body[data-workspace='results'] #main-content .results-heading > p,
+body[data-workspace='results'] #main-content :is(#route-subtitle, .trip-badge, .sort-label) {
+  color: #E1EEE7;
+}
+
+/* Search dock layout: wider shell, swap control sits in the gutter between
+   the two airport fields instead of covering them. */
+.hero-foreground {
+  grid-template-columns: minmax(0, 1fr) minmax(520px, 620px);
+}
+.search-shell .search-form {
+  column-gap: 56px;
+  row-gap: 12px;
+}
+.search-shell .sf-swap {
+  left: calc(50% - 22px);
+  top: 16px;
+}
+@media (min-width: 1600px) {
+  .hero-foreground { grid-template-columns: 1fr 680px; }
+}
+@media (max-width: 1100px) {
+  .hero-foreground { grid-template-columns: minmax(0, 1fr) minmax(460px, 540px); }
+}
+@media (max-width: 900px) {
+  .hero-foreground { grid-template-columns: minmax(0, 1fr) minmax(400px, 480px); }
+}
+@media (max-width: 640px) {
+  .search-shell .search-form { column-gap: 12px; }
+  .search-shell .sf-swap { left: calc(50% - 22px); top: 12px; }
+}
+
+/* State cards inside the task pane are glass too — no white slabs. */
+body:is([data-workspace='results'], [data-workspace='task']) #main-content :is(.state-panel, .feedback-banner) {
+  background-color: var(--glass-control);
+  background-image: var(--glass-green-gradient);
+  color: var(--on-accent);
+  border: 1px solid #F5FFFB99;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 5px 16px #04130F36,
+    inset 0 0 0 1px #FFFFFF24,
+    inset 0 1px 0 #FFFFFFA6,
+    inset 0 -1px 0 #04181291;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+body:is([data-workspace='results'], [data-workspace='task']) #main-content :is(.state-panel, .feedback-banner) :is(h2, h3, p, span, small, strong) {
+  color: var(--on-accent);
+}
+body:is([data-workspace='results'], [data-workspace='task']) #main-content :is(.state-panel, .feedback-banner) p {
+  color: #E1EEE7;
+}
+
+/* Header controls stay on one line: the Explore label and its icon never wrap. */
+.site-header .header-help,
+.site-header .nav-tab,
+.site-header .language-switcher button,
+#auth-area .auth-trigger,
+#auth-area > button {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.site-header .header-help {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.site-header .header-help svg { flex-shrink: 0; }
+
+/* Airport names must not truncate: give the selects room and a tighter size. */
+.hero-foreground {
+  grid-template-columns: minmax(0, 1fr) minmax(560px, 680px);
+}
+.search-shell .search-field > select {
+  font-size: .8125rem;
+  padding-right: 20px;
+}
+.search-shell .search-field > input[type='date'] {
+  font-size: .8125rem;
+}
+@media (min-width: 1600px) {
+  .hero-foreground { grid-template-columns: 1fr 720px; }
+}
+@media (max-width: 1100px) {
+  .hero-foreground { grid-template-columns: minmax(0, 1fr) minmax(480px, 560px); }
+}
+@media (max-width: 900px) {
+  .hero-foreground { grid-template-columns: minmax(0, 1fr) minmax(420px, 500px); }
+}
+
+/* ==========================================================================
+   FINAL PASS 2 — remove the simulation note, hide scrollbars, lock the header,
+   and make every dialog heading true liquid glass with no icon frames.
+   ========================================================================== */
+
+/* 1. Remove the booking-simulation note from the search dock. */
+#flight-search .search-shell > .simulation-note {
+  display: none;
+}
+
+/* 2. No visible scrollbars anywhere — content still scrolls. */
+html, body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+/* Keep the layout from jumping when a menu locks body scroll. */
+html {
+  scrollbar-gutter: stable;
+}
+
+/* 3. Header never moves: fixed position, same place in every workspace and
+   above every open menu. */
+.site-header {
+  position: fixed;
+  top: 32px;
+  left: 48px;
+  right: 48px;
+  z-index: 200;
+  pointer-events: none;
+}
+.site-header .header-inner {
+  pointer-events: auto;
+}
+body:is([data-workspace='results'], [data-workspace='task']) .site-header {
+  position: fixed;
+  inset: auto;
+  top: 32px;
+  left: 48px;
+  right: 48px;
+  margin: 0;
+}
+@media (max-width: 1023px) {
+  .site-header,
+  body:is([data-workspace='results'], [data-workspace='task']) .site-header {
+    top: 24px;
+    left: 32px;
+    right: 32px;
+  }
+}
+@media (max-width: 767px) {
+  .site-header,
+  body:is([data-workspace='results'], [data-workspace='task']) .site-header {
+    top: 16px;
+    left: 16px;
+    right: 16px;
+  }
+}
+
+/* 4. Dialog headings: transparent liquid glass, no tinted band, no icon frame.
+   The icon sits bare on the glass — never inside a rounded square. */
+:is(#auth-modal, #gallery-modal, #explore-modal, #help-modal, #detail-modal, #booking-modal, #eticket-modal, #reschedule-modal) > .modal-sheet .modal-heading {
+  background: transparent;
+  background-image: none;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+:is(#auth-modal, #gallery-modal, #explore-modal, #help-modal, #detail-modal, #booking-modal, #eticket-modal, #reschedule-modal) > .modal-sheet .modal-heading :is(.rounded, [class*='rounded'], .bg-tealbrand-light, .bg-slate-200, .bg-white) {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+}
+:is(#auth-modal, #gallery-modal, #explore-modal, #help-modal, #detail-modal, #booking-modal, #eticket-modal, #reschedule-modal) > .modal-sheet .modal-heading :is(svg, i) {
+  color: var(--on-accent);
+}
+:is(#auth-modal, #gallery-modal, #explore-modal, #help-modal, #detail-modal, #booking-modal, #eticket-modal, #reschedule-modal) > .modal-sheet .modal-heading :is(h2, h3) {
+  color: var(--on-accent);
+}
+:is(#auth-modal, #gallery-modal, #explore-modal, #help-modal, #detail-modal, #booking-modal, #eticket-modal, #reschedule-modal) > .modal-sheet .modal-heading :is(p, .eyebrow, .text-slate-500) {
+  color: #E1EEE7;
+}
+
+/* 5. Help modal body: glass reading surface, not a white slab. */
+#help-modal > .modal-sheet > div:not(.modal-heading) {
+  background-color: var(--glass-control);
+  background-image: var(--glass-green-gradient);
+  color: var(--on-accent);
+  border: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+#help-modal > .modal-sheet > div:not(.modal-heading) :is(h2, h3, h4, p, span, summary, label, b, strong) {
+  color: var(--on-accent);
+}
+#help-modal > .modal-sheet > div:not(.modal-heading) :is(p, .text-slate-500, .text-slate-600) {
+  color: #E1EEE7;
+}
+#help-modal .faq-item {
+  border-bottom-color: #FFFFFF33;
+}
+#help-modal .support-box {
+  background-color: var(--glass-control);
+  background-image: var(--glass-green-gradient);
+  border: 1px solid #F5FFFB99;
+  border-radius: var(--radius-lg);
+  box-shadow: inset 0 1px 0 #FFFFFFA6;
+}
+#help-modal .support-box :is(p, .text-charcoal-900) {
+  color: var(--on-accent);
+}
+#help-modal :is(input, textarea) {
+  background-color: var(--glass-control);
+  background-image: var(--glass-green-gradient);
+  color: var(--on-accent);
+  border: 1px solid #F5FFFB99;
+  border-radius: var(--radius-md);
+}
+#help-modal :is(input, textarea)::placeholder {
+  color: #C9DCD2;
+  opacity: 1;
+}
+#help-modal .support-box button[type='submit'] {
+  background-color: var(--glass-active);
+  background-image: var(--glass-green-gradient);
+  color: var(--on-accent);
+  border: 1px solid #F5FFFB99;
+  border-radius: var(--radius-pill);
+}
+
+/* Specificity overrides: the old white-input rule and .custom-scroll outrank
+   the generic rules above. */
+:is(#auth-modal, #help-modal, #detail-modal, #booking-modal, #reschedule-modal) #help-modal :is(input:not([type='checkbox']):not([type='radio']), select, textarea),
+#help-modal > .modal-sheet > div:not(.modal-heading) :is(input:not([type='checkbox']):not([type='radio']), select, textarea) {
+  background-color: var(--glass-control);
+  background-image: var(--glass-green-gradient);
+  color: var(--on-accent);
+  border: 1px solid #F5FFFB99;
+  border-radius: var(--radius-md);
+}
+#help-modal > .modal-sheet > div:not(.modal-heading) :is(input, textarea)::placeholder {
+  color: #C9DCD2;
+  opacity: 1;
+}
+
+/* Scrollbars stay invisible even on .custom-scroll and every scroll area.
+   Only the scrollbar pseudo-elements are display:none — the scrollable
+   elements themselves keep their layout and stay visible. */
+.custom-scroll,
+#help-modal .custom-scroll,
+.modal-sheet > div,
+#view-search,
+.task-page,
+.results-section,
+.hero-shell,
+.seat-map,
+#pax-popover,
+#profile-modal .profile-sheet {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+.custom-scroll::-webkit-scrollbar,
+#help-modal .custom-scroll::-webkit-scrollbar,
+.modal-sheet > div::-webkit-scrollbar,
+#view-search::-webkit-scrollbar,
+.task-page::-webkit-scrollbar,
+.results-section::-webkit-scrollbar,
+.hero-shell::-webkit-scrollbar,
+.seat-map::-webkit-scrollbar,
+#pax-popover::-webkit-scrollbar,
+#profile-modal .profile-sheet::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+  display: none !important;
+}
+
+/* FAQ rows: frameless glass rows, no rectangle around the summary or the icon. */
+#help-modal .faq-item summary {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  padding-inline: 0 !important;
+  color: var(--on-accent) !important;
+}
+#help-modal .faq-item summary svg,
+#help-modal .faq-item summary i {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+#help-modal .support-box > p svg,
+#help-modal .support-box > p i {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+/* The support box submit keeps its pill shape but no rectangle frame. */
+#help-modal .support-box button[type='submit'] {
+  border-radius: var(--radius-pill) !important;
+}
+
+/* ==========================================================================
+   FINAL PASS 3 — 0.2 alpha glass everywhere, task pages cropped below the
+   fixed header, glass auth inputs, larger auth mark, glass select/calendar.
+   ========================================================================== */
+
+/* 1. Task pages start below the fixed header so the title never collides with
+   the nav. The header is 48px tall at top:32px (bottom 80px); add a 24px gap. */
+body[data-workspace='task'] #main-content > .task-page,
+body[data-workspace='results'] #view-search {
+  padding-top: 104px;
+}
+@media (max-width: 1023px) {
+  body[data-workspace='task'] #main-content > .task-page,
+  body[data-workspace='results'] #view-search { padding-top: 88px; }
+}
+@media (max-width: 767px) {
+  body[data-workspace='task'] #main-content > .task-page,
+  body[data-workspace='results'] #view-search { padding-top: 72px; }
+}
+
+/* 2. State cards: true liquid glass at 0.2 alpha, no white slab. */
+body:is([data-workspace='results'], [data-workspace='task']) #main-content :is(.state-panel, .feedback-banner) {
+  background-color: var(--glass-control) !important;
+  background-image: var(--glass-green-gradient) !important;
+  color: var(--on-accent) !important;
+  border: 1px solid #F5FFFB99 !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: 0 5px 16px #04130F36,
+    inset 0 0 0 1px #FFFFFF24,
+    inset 0 1px 0 #FFFFFFA6,
+    inset 0 -1px 0 #04181291 !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+body:is([data-workspace='results'], [data-workspace='task']) #main-content :is(.state-panel, .feedback-banner) :is(h2, h3, p, span, small, strong, label) {
+  color: var(--on-accent) !important;
+}
+body:is([data-workspace='results'], [data-workspace='task']) #main-content :is(.state-panel, .feedback-banner) p {
+  color: #E1EEE7 !important;
+}
+
+/* 3. Auth modal: glass inputs, glass tabs, no white boxes, larger bare mark. */
+#auth-modal > .modal-sheet > div:not(.modal-heading) {
+  background-color: var(--glass-control);
+  background-image: var(--glass-green-gradient);
+  color: var(--on-accent);
+  border: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+#auth-modal .brand-mark-auth {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  object-fit: contain;
+}
+#auth-modal :is(input:not([type='checkbox']):not([type='radio']), select, textarea) {
+  background-color: var(--glass-control) !important;
+  background-image: var(--glass-green-gradient) !important;
+  color: var(--on-accent) !important;
+  border: 1px solid #F5FFFB99 !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: inset 0 1px 0 #FFFFFFA6 !important;
+}
+#auth-modal :is(input, textarea)::placeholder {
+  color: #C9DCD2;
+  opacity: 1;
+}
+#auth-modal .modal-heading :is(h2, h3, p, .text-slate-500) {
+  color: var(--on-accent);
+}
+#auth-modal .modal-heading p {
+  color: #E1EEE7;
+}
+#auth-modal :is(#tab-login-btn, #tab-register-btn) {
+  background-color: var(--glass-control) !important;
+  background-image: var(--glass-green-gradient) !important;
+  color: var(--on-accent) !important;
+  border: 1px solid #F5FFFB99 !important;
+  border-radius: var(--radius-pill) !important;
+}
+#auth-modal :is(#tab-login-btn, #tab-register-btn)[aria-pressed='true'] {
+  background-color: var(--glass-active) !important;
+  border-color: #FFFFFFE8 !important;
+  color: var(--on-accent) !important;
+}
+#auth-modal .grid.grid-cols-2 {
+  border-bottom-color: #FFFFFF33 !important;
+}
+#auth-modal label,
+#auth-modal .text-slate-600 {
+  color: #E1EEE7 !important;
+}
+#auth-modal #auth-submit-btn {
+  background-color: var(--red) !important;
+  color: var(--on-accent) !important;
+  border-radius: var(--radius-pill) !important;
+}
+
+/* 4. Select and date controls: glass field with a glass control inside, so the
+   dropdown and calendar popups match the rest of the liquid glass system. */
+.search-shell .search-field > select,
+.search-shell .search-field > input[type='date'],
+body[data-workspace='results'] #main-content .search-field > select,
+body[data-workspace='results'] #main-content .search-field > input[type='date'] {
+  background-color: transparent !important;
+  background-image: none !important;
+  color: var(--on-accent) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color-scheme: dark;
+}
+.search-shell .search-field > select option,
+body[data-workspace='results'] #main-content .search-field > select option {
+  background-color: #0B2A20;
+  color: #FFFFFF;
+}
+.search-shell .search-field > input[type='date']::-webkit-calendar-picker-indicator {
+  filter: invert(1) brightness(1.6);
+  opacity: .9;
+  cursor: pointer;
+}
+
+/* Calendar picker glyph must be light on the dark glass date field. */
+.search-shell .search-field input[type='date']::-webkit-calendar-picker-indicator,
+body[data-workspace='results'] #main-content .search-field input[type='date']::-webkit-calendar-picker-indicator {
+  filter: invert(1) brightness(1.8) !important;
+  opacity: 1 !important;
+  cursor: pointer;
+}
+.search-shell .search-field input[type='date'],
+body[data-workspace='results'] #main-content .search-field input[type='date'] {
+  color-scheme: dark;
+}
+
+/* ==========================================================================
+   FINAL PASS 4 — the fixed header leaves the flow, so the task/results panel
+   must start below it with a real gap; promo cards become liquid glass.
+   ========================================================================== */
+
+/* 1. Panel clears the fixed header (header bottom = 80px) plus a 24px gap. */
+body:is([data-workspace='results'], [data-workspace='task']) #app-background {
+  padding-top: max(104px, calc(env(safe-area-inset-top, 0px) + 80px));
+}
+@media (max-width: 1023px) {
+  body:is([data-workspace='results'], [data-workspace='task']) #app-background {
+    padding-top: max(88px, calc(env(safe-area-inset-top, 0px) + 72px));
+  }
+}
+@media (max-width: 767px) {
+  body:is([data-workspace='results'], [data-workspace='task']) #app-background {
+    padding-top: max(72px, calc(env(safe-area-inset-top, 0px) + 60px));
+  }
+}
+
+/* The panel now starts below the header, so the inner scroll area keeps its
+   normal padding instead of repeating the header clearance. */
+body[data-workspace='task'] #main-content > .task-page,
+body[data-workspace='results'] #view-search {
+  padding-top: 24px;
+}
+@media (max-width: 1023px) {
+  body[data-workspace='task'] #main-content > .task-page,
+  body[data-workspace='results'] #view-search { padding-top: 24px; }
+}
+@media (max-width: 767px) {
+  body[data-workspace='task'] #main-content > .task-page,
+  body[data-workspace='results'] #view-search { padding-top: 16px; }
+}
+
+/* 2. Promo cards: liquid glass, no white boxes. */
+body[data-workspace='task'] #main-content .offers-grid > div,
+body[data-workspace='task'] #main-content .offers-grid .offer-card {
+  background-color: var(--glass-control) !important;
+  background-image: var(--glass-green-gradient) !important;
+  color: var(--on-accent) !important;
+  border: 1px solid #F5FFFB99 !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: 0 5px 16px #04130F36,
+    inset 0 0 0 1px #FFFFFF24,
+    inset 0 1px 0 #FFFFFFA6,
+    inset 0 -1px 0 #04181291 !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+body[data-workspace='task'] #main-content .offers-grid > div :is(h2, h3, p, span, small, strong, label, .eyebrow, .section-kicker) {
+  color: var(--on-accent) !important;
+}
+body[data-workspace='task'] #main-content .offers-grid > div :is(p, .simulation-note, .text-slate-500, .text-slate-600) {
+  color: #E1EEE7 !important;
+}
+body[data-workspace='task'] #main-content .offers-grid > div code {
+  background-color: var(--glass-control) !important;
+  background-image: none !important;
+  color: var(--on-accent) !important;
+  border: 1px solid #F5FFFB99 !important;
+  border-radius: var(--radius-pill) !important;
+  padding: 4px 12px !important;
+}
+body[data-workspace='task'] #main-content .offers-grid > div button {
+  background-color: var(--glass-active) !important;
+  background-image: var(--glass-green-gradient) !important;
+  color: var(--on-accent) !important;
+  border: 1px solid #F5FFFB99 !important;
+  border-radius: var(--radius-pill) !important;
 }

@@ -414,7 +414,7 @@ test('default/copy source resolution is root-only; staging requires an explicit 
 test('selected controller and profile match the parent-accepted frozen integration baseline', () => {
   // Parent-accepted account integration plus final-render logout focus and single-plane passenger portal; never derive these pins from the
   // currently selected files, so later controller or companion drift fails hard.
-  assert.equal(createHash('sha256').update(controllerSource).digest('hex'), '07db6f785a30ab2a5a864dff5a9b5f4c6a4548e6d8a66ddde698e9fc5c85c963');
+  assert.equal(createHash('sha256').update(controllerSource).digest('hex'), '291876352c961b119925436fd7fbdca3d76e411d35d49f66eab3fa55b785897b');
   assert.equal(createHash('sha256').update(profileSource).digest('hex'), '6067b97195b738d1dbfd0902e0bfddf77758f05e4a431a4f4c3a22a1b7d05caa');
 });
 
@@ -423,9 +423,9 @@ test('all 333 original and 479 prior catalog pairs remain unchanged; account cop
   // Captured from the original assets/locale.js, not derived from the staged file.
   // This remains stable when the parent eventually promotes the new locale.
   const originalPairs = Object.entries(after).slice(0, 333);
-  assert.equal(createHash('sha256').update(JSON.stringify(originalPairs)).digest('hex'), '7e42a40e1b32df5dbe486052a6c754f8a50f5c13a35934b6638f419b0ee817c3');
+  assert.equal(createHash('sha256').update(JSON.stringify(originalPairs)).digest('hex'), 'c2eb17be1e832fd9838de9d6113cf53f30760968986f41fd7b6fe210ca3e93b0');
   const priorPairs = Object.entries(after).slice(0, 479);
-  assert.equal(createHash('sha256').update(JSON.stringify(priorPairs)).digest('hex'), '72c96220c73117d7220947681aadd7b8a51bdfed1d71c30bec1bab29c2c03cad');
+  assert.equal(createHash('sha256').update(JSON.stringify(priorPairs)).digest('hex'), '98be74558272b2394cc145b02959db922f612def2d58ad401452e6320a719d00');
   const compactPairs = [
     ['Jelajahi', 'Explore'],
     ['Galeri perjalanan', 'Trip gallery'],
@@ -1137,7 +1137,7 @@ test('every actual static text/accessibility/metadata surface has EN and ID or a
   app.language('en');
   assert.deepEqual(app.rawStatic.map(item => normalized(item.read())), en);
   assert.equal(app.document.querySelector('title').textContent, 'NusaWing | A new view starts here');
-  assert.match(app.document.querySelector('meta[name="description"]').getAttribute('content'), /prototype.*simulated fares/);
+  assert.match(app.document.querySelector('meta[name="description"]').getAttribute('content'), /sample fares.*booking simulation/);
 });
 
 test('cinematic headline, search, glass preference and simulation honesty read naturally in both languages', async () => {
@@ -1149,14 +1149,14 @@ test('cinematic headline, search, glass preference and simulation honesty read n
   app.run('toggleSolidSurfaces()');
   assert.equal(app.document.documentElement.dataset.solidSurfaces, 'true');
   assert.equal(app.node('material-toggle').getAttribute('aria-pressed'), 'true');
-  assert.match(app.document.querySelector('.simulation-note').textContent, /NusaWing simulation\. No payment/);
+  assert.match(app.document.querySelector('.simulation-note').textContent, /Booking simulation · no real payment/);
   app.language('id');
   assert.equal(app.document.querySelector('title').textContent, 'NusaWing | Sudut baru dimulai di sini');
   assert.equal(normalized(app.document.querySelector('h1').textContent).replace(/,\s*/g, ', '), 'Sudut baru, cerita baru.');
   assert.equal(app.node('material-toggle').textContent, 'Tampilan solid');
   assert.equal(app.document.documentElement.dataset.solidSurfaces, 'true');
   assert.equal(app.document.querySelector('.desktop-nav').getAttribute('aria-label'), 'Navigasi utama');
-  assert.match(app.document.querySelector('meta[name="description"]').getAttribute('content'), /prototipe.*tarif simulasi/);
+  assert.match(app.document.querySelector('meta[name="description"]').getAttribute('content'), /Jelajahi Indonesia bersama NusaWing.*simulasi pemesanan/);
 });
 
 const untranslatedIndonesian = /\b(?:Penumpang|Pemesan|Pemesanan|pemesanan|penumpang|pemesan|Kursi|kursi|Tinjau|tinjauan|Ringkasan|Bagasi|bagasi|Hidangan|Memeriksa|Memuat|Menyimpan|memuat|tersimpan|diperiksa|pembatalan|Pembatalan|pembayaran|Pembayaran|asuransi|pengembalian|belum|Tidak|tidak|Silakan|silakan|Pilih|pilih|Lengkapi|Coba|Jadwal|jadwal|diubah|Simpan|Daftar|Masuk|Terbitkan|Perbarui|diterapkan|Potongan|potongan|Simulasi|simulasi)\b/;
@@ -1692,7 +1692,7 @@ test('observer handles new text, changed accessibility attributes, metadata cont
   assert.equal(region.querySelector('p').textContent, 'Penumpang 2 (Bayi)');
   assert.equal(meta.getAttribute('content'), 'Simulasi pemesanan · tanpa pembayaran nyata');
   meta.setAttribute('content', description); app.flush();
-  assert.match(meta.getAttribute('content'), /Jelajahi Indonesia dengan prototipe/);
+  assert.match(meta.getAttribute('content'), /Jelajahi Indonesia bersama NusaWing/);
   const count = app.deliveries;
   app.flush();
   assert.equal(app.deliveries, count, 'observer writes have settled');

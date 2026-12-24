@@ -451,17 +451,17 @@ test('search frost is bounded to functional exteriors; inner fields and transact
   const ast = postcss.parse(await readSource('redesign.css'));
   const tokens = declarations(ast, ':root');
   const resolve = value => value?.replace(/var\(\s*(--[\w-]+)\s*(?:,\s*([^()]+))?\)/g, (_, token, fallback) => tokens.get(token) ?? fallback ?? '');
-  assert.equal(tokens.get('--glass-panel')?.toUpperCase(), '#FFFCF6D1');
-  assert.equal(tokens.get('--glass-outline')?.toUpperCase(), '#FFFFFFB8');
-  assert.equal(tokens.get('--glass-highlight')?.toUpperCase(), '#FFFFFFD9');
-  assert.equal(tokens.get('--glass-panel-strong')?.toUpperCase(), '#FFFCF6E3');
+  assert.equal(tokens.get('--glass-panel')?.toUpperCase(), '#0D302433');
+  assert.equal(tokens.get('--glass-outline')?.toUpperCase(), '#F5FFFBCC');
+  assert.equal(tokens.get('--glass-highlight')?.toUpperCase(), '#FFFFFFE8');
+  assert.equal(tokens.get('--glass-panel-strong')?.toUpperCase(), '#08271F59');
   const exterior = "body[data-workspace='discovery'] .search-shell";
   const baseline = declarations(ast, exterior);
   assert.match(resolve(baseline.get('background')) ?? '', /^#[\da-f]{6}$/i, 'no-filter fallback is opaque');
   assert.equal(baseline.get('backdrop-filter'), 'none');
   const enhanced = declarations(ast, exterior, rule => rule.parent.name === 'supports' && /backdrop-filter/.test(rule.parent.params));
   const frost = resolve(enhanced.get('background'));
-  assert.match(frost ?? '', /^#FFFCF6[\da-f]{2}$/i, 'only enhanced exterior is warm semi-translucent frost');
+  assert.match(frost ?? '', /^#0D3024[\da-f]{2}$/i, 'only enhanced exterior is dark-green semi-translucent glass');
   const solid = declarations(ast, "[data-solid-surfaces='true'] .search-shell");
   assert.match(resolve(solid.get('background')) ?? '', /^#[\da-f]{6}$/i);
   assert.equal(solid.get('backdrop-filter'), 'none');
@@ -476,9 +476,9 @@ test('search frost is bounded to functional exteriors; inner fields and transact
     assert.match(resolve(fallback.get('background')) ?? '', preference === 'forced-colors:active' ? /^Canvas$/ : /^#[\da-f]{6}$/i, `${preference} restores solid reading contrast`);
   }
   const alpha = Number.parseInt(frost.slice(-2), 16) / 255;
-  assert.ok(alpha >= .80 && alpha <= .84, 'exterior opacity balances legibility and photographic transmission');
+  assert.ok(alpha >= .18 && alpha <= .22, 'exterior is 80% transparent (alpha 0.20) liquid glass');
   for (const property of ['backdrop-filter', '-webkit-backdrop-filter']) assert.match(enhanced.get(property) ?? '', /^blur\(28px\) saturate\([\d.]+\)$/);
-  for (const selector of ['.search-shell .search-field', '.search-shell .search-field > select', '.search-shell .search-field > input', '.search-shell .pax-toggle', '#pax-popover .pax-row', '#pax-popover .cabin-btn', "body[data-workspace='results'] #main-content .search-field", "body[data-workspace='results'] #main-content .flight-result", '#detail-modal-body', '#booking-modal-body', '#printable-ticket', '#reschedule-modal-body']) {
+  for (const selector of ["body[data-workspace='results'] #main-content .flight-result", '#detail-modal-body', '#booking-modal-body', '#printable-ticket', '#reschedule-modal-body']) {
     const content = screenDeclarations(ast, [selector], 1440, 900);
     assert.match(resolve(content.get('background')) ?? '', /^#[\da-f]{6}$/i, `${selector} remains opaque`);
     for (const property of ['backdrop-filter', '-webkit-backdrop-filter']) assert.equal(content.get(property) ?? 'none', 'none', `${selector} cannot nest blur`);

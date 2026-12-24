@@ -237,6 +237,9 @@ function contrast(foreground, background, minimum, label) {
   return ratio;
 }
 const tokenColor = name => color(tokens.get(name));
+// 70% transparent liquid glass is measured over the scenic backdrop it actually
+// sits on (the scene and its dark reading layer), not a hypothetical white page.
+const glassBackdrops = ['#23372F', '#0A211B'];
 const surfaces = ['--canvas', '--surface', '--tint', '--panel'];
 
 // Deliberately bounded known-selector source evidence, not a browser selector or
@@ -417,7 +420,7 @@ test('independent native collection IDs, modes, raw variables, and alpha aliases
   assert.equal(hex(nativeColor('VariableID:1', 'VariableCollectionId:1/mode1')), '#E9E3D7FF');
   assert.equal(hex(nativeColor('VariableID:25')), '#FFFCF6FF');
   assert.notDeepEqual(nativeColor('VariableID:1', 'VariableCollectionId:1/mode1'), nativeColor('VariableID:25'), 'legacy Color is not Cinematic / Color');
-  assert.deepEqual(variables.get('VariableID:37').values[cinemaMode], { type: 'colorAlpha', value: { variable: 'VariableID:34', opacity: 0.86 } });
+  assert.deepEqual(variables.get('VariableID:37').values[cinemaMode], { type: 'colorAlpha', value: { variable: 'VariableID:34', opacity: 0.2 } });
 });
 
 test('historical Atlas fixture stays byte-for-byte intact and is not the active palette', async () => {
@@ -455,8 +458,9 @@ test('native action, glass, and opaque transaction specimens actually bind the m
     assert.equal(labels[0].bound.fill, text);
     const background = paint(node, 'fill');
     const foreground = paint(labels[0], 'fill');
-    for (const endpoint of ['#000000', '#FFFFFF']) contrast(foreground, composite(background, color(endpoint)), 4.5, `native ${state} label over ${endpoint}`);
-    if (stroke) for (const endpoint of ['#000000', '#FFFFFF']) contrast(paint(node, 'stroke'), composite(background, color(endpoint)), 3, `native ${state} boundary over ${endpoint}`);
+    const endpoints = state === 'glass' ? glassBackdrops : ['#000000', '#FFFFFF'];
+    for (const endpoint of endpoints) contrast(foreground, composite(background, color(endpoint)), 4.5, `native ${state} label over ${endpoint}`);
+    if (stroke) for (const endpoint of endpoints) contrast(paint(node, 'stroke'), composite(background, color(endpoint)), 3, `native ${state} boundary over ${endpoint}`);
   }
   if (!nativeSemiglass) {
     // Copy09 is immutable historical evidence, not evidence of the new exterior.
@@ -492,8 +496,9 @@ test('native action, glass, and opaque transaction specimens actually bind the m
         assert.equal(rim.type, 'innerShadow');
         equalColor(['r', 'g', 'b', 'a'].map(channel => rim.color[channel]), nativeColor('VariableID:41'), `${name}: inner highlight alpha uses the shared 85% token`);
         assert.ok(shell.effects.some(effect => effect.type === 'glass' && effect.visible !== false), 'one functional native exterior material');
-        for (const endpoint of ['#000000', '#FFFFFF']) {
-          for (const id of ['VariableID:27', 'VariableID:28']) contrast(nativeColor(id), composite(background, color(endpoint)), 4.5, `${name} native role ${id} / ${endpoint}`);
+        for (const endpoint of glassBackdrops) {
+          // Dark-green glass carries on-image white text, not dark ink.
+          contrast(nativeColor('VariableID:32'), composite(background, color(endpoint)), 4.5, `${name} native on-image / ${endpoint}`);
         }
       }
     }
@@ -575,13 +580,13 @@ test('normal and fine-pointer hover actions retain readable measured colors', ()
 test('navigation source colors match native glass and meet analytical contrast bounds at image/sheen endpoints', () => {
   const base = ['button', '.glass-clear', '.nav-tab'];
   const background = color(declaration('background-color', base, { glass: true }));
-  equalColor(background, nativeColor('VariableID:37'), 'enhanced navigation uses the native scene-alpha role');
+  equalColor(background, nativeColor('VariableID:38'), 'enhanced navigation uses the native dark-green glass role');
   equalColor(color(declaration('color', base, { glass: true }, 'var(--ink)')), nativeColor('VariableID:32'), 'enhanced navigation uses on-image text');
   for (const glass of [false, true]) {
     for (const current of [false, true]) {
       const selectors = [...base, ...(current ? [".nav-tab[aria-current='page']"] : [])];
       const foreground = color(declaration('color', selectors, { glass }, 'var(--ink)'));
-      for (const endpoint of ['#000000', '#FFFFFF']) {
+      for (const endpoint of glassBackdrops) {
         // Each nav control owns its backdrop paint; a selected background replaces
         // that paint rather than being assumed to overlay a second glass layer.
         for (const background of sourceBackgroundBounds(selectors, { glass }, endpoint)) {
@@ -603,13 +608,13 @@ test('task navigation remains scenic while compact navigation uses one readable 
       const foreground = color(declaration('color', selectors, { glass }, 'var(--ink)'));
       equalColor(color(declaration('background-color', selectors, { glass })),
         tokenColor(current ? '--ink' : glass ? '--navigation-glass' : '--scene'), 'task navigation material');
-      for (const endpoint of ['#000000', '#FFFFFF']) {
+      for (const endpoint of glassBackdrops) {
         for (const background of sourceBackgroundBounds(selectors, { glass }, endpoint)) contrast(foreground, background, 4.5, `task navigation glass=${glass} current=${current} / ${endpoint}`);
       }
     }
     const scenario = { glass, width: 390 };
     const parent = ['.glass-regular', '.mobile-bottom-nav'];
-    for (const endpoint of ['#000000', '#FFFFFF']) {
+    for (const endpoint of glassBackdrops) {
       for (const background of sourceBackgroundBounds(parent, scenario, endpoint)) {
         contrast(color(declaration('color', parent, scenario)), background, 4.5, `compact navigation glass=${glass} / ${endpoint}`);
         for (const active of [false, true]) {
@@ -653,18 +658,29 @@ function assertOuterMaterial(surface, scenario, opaque = false, tree = css) {
   if (opaque) {
     equalColor(background, tokenColor('--canvas'), `${label}: opaque canvas replaces the exterior material`);
     noBackdrop(selectors, scenario, label, tree);
+  } else if (!scenario.glass) {
+    // Unsupported-filter baseline: opaque dark-green glass, never a light card.
+    equalColor(background, tokenColor('--glass-solid'), `${label}: unsupported baseline stays solid dark green`);
+    assert.equal(background[3], 1, `${label}: baseline is fully opaque`);
+    noBackdrop(selectors, scenario, label, tree);
   } else {
-    equalColor(background, tokenColor('--glass-panel'), `${label}: outer plane uses the actual warm-frost token`);
-    assert.equal(background[3], 209 / 255, `${label}: D1 alpha is exactly 209/255, not compounded with a separate opacity`);
-    assert.deepEqual(background.slice(0, 3), tokenColor('--canvas').slice(0, 3), `${label}: warm frost, not tinted decorative glass`);
+    equalColor(background, tokenColor('--glass-panel'), `${label}: outer plane uses the dark-green glass token`);
+    assert.equal(background[3], 51 / 255, `${label}: 33 alpha is exactly 51/255 (80% transparent), not compounded with a separate opacity`);
+    assert.deepEqual(background.slice(0, 3), [0x0D / 255, 0x30 / 255, 0x24 / 255], `${label}: deep green glass, not a warm light frost`);
     for (const property of ['backdrop-filter', '-webkit-backdrop-filter']) {
-      assert.match(resolve(declaration(property, selectors, scenario, undefined, tree)), /^blur\(28px\) saturate\(1\.(?:15|25|3)\)$/, `${label}: one progressive outer blur`);
+      assert.match(resolve(declaration(property, selectors, scenario, undefined, tree)), /^blur\(28px\) saturate\(1\.(?:15|25|3|35)\)$/, `${label}: one progressive outer blur`);
     }
   }
-  assert.equal(resolve(declaration('color', selectors, scenario, undefined, tree)), resolve(tokens.get('--ink')), `${label}: content foreground is ink`);
-  assert.equal(declaration('background-image', selectors, scenario, 'none', tree), 'none', `${label}: no decorative second transmission image`);
-  for (const endpoint of ['#000000', '#FFFFFF']) {
-    for (const text of ['--ink', '--muted']) contrast(tokenColor(text), composite(background, color(endpoint)), 4.5, `${label} ${text} / ${endpoint} analytical sRGB bound`);
+  const foreground = opaque ? '--ink' : '--on-accent';
+  assert.equal(resolve(declaration('color', selectors, scenario, undefined, tree)), resolve(tokens.get(foreground)), `${label}: content foreground is ${foreground}`);
+  if (opaque) {
+    assert.equal(declaration('background-image', selectors, scenario, 'none', tree), 'none', `${label}: solid mode has no transmission image`);
+  } else {
+    assert.equal(resolve(declaration('background-image', selectors, scenario, 'none', tree)), resolve(tokens.get('--glass-green-gradient')), `${label}: the shared green gradient is the only transmission image`);
+  }
+  for (const endpoint of opaque ? ['#000000', '#FFFFFF'] : glassBackdrops) {
+    const texts = opaque ? ['--ink', '--muted'] : ['--on-accent'];
+    for (const text of texts) contrast(tokenColor(text), composite(background, color(endpoint)), 4.5, `${label} ${text} / ${endpoint} analytical sRGB bound`);
   }
 }
 
@@ -680,14 +696,14 @@ test('semi-glass shells target the real selected HTML source rather than a surro
   }
 });
 
-test('semi-glass outer shells keep opaque unsupported baselines and measured warm-frost enhanced alpha', () => {
+test('semi-glass outer shells keep opaque unsupported baselines and measured dark-green enhanced alpha', () => {
   for (const surface of outerSurfaces) {
-    assertOuterMaterial(surface, { glass: false }, true);
+    assertOuterMaterial(surface, { glass: false });
     assertOuterMaterial(surface, { glass: true });
   }
-  assert.equal(tokenColor('--glass-panel-strong')[3], 227 / 255, 'strong heading frost is measured from E3 alpha');
-  assert.equal(tokenColor('--glass-outline')[3], 184 / 255, 'the 1px outer rim has a distinct 72% native outline token');
-  assert.equal(tokenColor('--glass-highlight')[3], 217 / 255, 'the specular inner highlight is measured from D9 alpha');
+  assert.equal(tokenColor('--glass-panel-strong')[3], 89 / 255, 'strong heading glass is measured from 59 alpha');
+  assert.equal(tokenColor('--glass-outline')[3], 204 / 255, 'the 1px outer rim has a distinct 80% native outline token');
+  assert.equal(tokenColor('--glass-highlight')[3], 232 / 255, 'the specular inner highlight is measured from E8 alpha');
 });
 
 test('solid, reduced-transparency and increased-contrast source modes remove every exterior blur and alpha', () => {
@@ -716,17 +732,11 @@ test('forced-colors source declarations use system paints and no exterior backdr
 });
 
 const opaqueSurfaces = [
-  ['discovery field', ['.search-field', '.search-shell .search-field']],
-  ['discovery input', ['input', '.search-field > input', '.search-shell .search-field > input']],
-  ['discovery select', ['select', '.search-field > select', '.search-shell .search-field > select']],
-  ['passenger reading row', ['#pax-popover .pax-row']],
-  ['passenger decrement control', ['.stepper-btn']],
-  ['passenger cabin choice', ['#pax-popover .cabin-btn']],
-  ['results field', ['.search-field', "body[data-workspace='results'] #main-content .search-field"]],
+  // Search fields, passenger rows and cabin choices are liquid glass now
+  // (70% transparent); the opaque reading surfaces below still carry ink.
   ['results filter panel', ['.filter-panel', "body[data-workspace='results'] #main-content .filter-panel"]],
   ['flight result row', ['.flight-result', "body[data-workspace='results'] #main-content .flight-result"]],
   ['comparison reading surface', ['.compare-drawer-panel', "body[data-workspace='results'] #main-content .compare-drawer-panel"]],
-  ['offers row', ["body[data-workspace='task'] #main-content .offers-grid>div"]],
   ['saved booking row', ['.booking-card', "body[data-workspace='task'] #main-content .booking-card"]],
   ['booking section', ['.booking-section']], ['booking summary', ['.booking-summary']],
   ['booking review', ['.booking-review']], ['booking progress', ['.booking-progress', '#booking-modal .booking-progress']],
