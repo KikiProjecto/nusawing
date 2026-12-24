@@ -37,6 +37,11 @@ export function createApp({ database, databaseFactory = createDatabase, env = pr
   app.disable('x-powered-by');
   app.use((req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader('X-Frame-Options', 'DENY');
+    // The UI is a static page whose controls use inline onclick handlers, so
+    // script-src must allow inline. Everything else stays locked to self.
+    res.setHeader('Content-Security-Policy', "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'");
     if (/^\/api(?:\/|$)/i.test(req.path)) {
       res.setHeader('Cache-Control', 'no-store');
       req.externalOrigin = externalOrigin(req, env);
@@ -64,6 +69,28 @@ export function createApp({ database, databaseFactory = createDatabase, env = pr
     next();
   });
 
+  // Bounded in-memory throttle for credential endpoints. Keyed by client IP;
+  // resets on restart, which is acceptable for a single-process deployment.
+  const authAttempts = new Map();
+  const AUTH_WINDOW_MS = 15 * 60 * 1000;
+  const AUTH_MAX_ATTEMPTS = 20;
+  const authThrottle = (req, res, next) => {
+    const key = req.ip || req.socket.remoteAddress || 'unknown';
+    const now = Date.now();
+    const entry = authAttempts.get(key);
+    if (!entry || now - entry.start > AUTH_WINDOW_MS) {
+      authAttempts.set(key, { start: now, count: 1 });
+      if (authAttempts.size > 5000) authAttempts.clear();
+      return next();
+    }
+    entry.count += 1;
+    if (entry.count > AUTH_MAX_ATTEMPTS) {
+      res.setHeader('Retry-After', String(Math.ceil((AUTH_WINDOW_MS - (now - entry.start)) / 1000)));
+      return res.status(429).json({ error: 'Terlalu banyak percobaan. Coba lagi nanti.' });
+    }
+    next();
+  };
+
   const normalizeEmail = email => String(email || '').trim().toLowerCase();
   const publicUser = user => ({ name: user.name, email: user.email, phone: user.phone });
   const safeJson = value => { try { return JSON.parse(value); } catch { return null; } };
@@ -84,7 +111,7 @@ export function createApp({ database, databaseFactory = createDatabase, env = pr
 
   app.get('/api/health', (_req, res) => res.json({ ok: true, service: 'nusawing', database: 'sqlite' }));
 
-  app.post('/api/auth/register', asyncRoute(async (req, res) => {
+  app.post('/api/auth/register', authThrottle, asyncRoute(async (req, res) => {
     const { name, email, phone, password } = req.body || {};
     const normalizedEmail = normalizeEmail(email);
     if (typeof name !== 'string' || !name.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail) || typeof password !== 'string' || password.length < 6 || password.length > 256) {
@@ -102,7 +129,7 @@ export function createApp({ database, databaseFactory = createDatabase, env = pr
     }
   }));
 
-  app.post('/api/auth/login', asyncRoute(async (req, res) => {
+  app.post('/api/auth/login', authThrottle, asyncRoute(async (req, res) => {
     if (typeof req.body?.password !== 'string' || req.body.password.length > 256) return res.status(400).json({ error: 'Data login tidak valid.' });
     const normalizedEmail = normalizeEmail(req.body?.email);
     const user = await db.get('SELECT * FROM users WHERE email = ?', [normalizedEmail]);
@@ -168,6 +195,9 @@ export function createApp({ database, databaseFactory = createDatabase, env = pr
   app.post('/api/support', asyncRoute(async (req, res) => {
     const { email, bookingCode, message } = req.body || {};
     if (typeof message !== 'string' || !message.trim() || message.length > 5000) return res.status(400).json({ error: 'Pesan bantuan wajib diisi.' });
+    const supportEmail = normalizeEmail(email);
+    if (supportEmail && (supportEmail.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(supportEmail))) return res.status(400).json({ error: 'Alamat email tidak valid.' });
+    if (typeof bookingCode === 'string' && bookingCode.length > 64) return res.status(400).json({ error: 'Kode booking tidak valid.' });
     await db.run('INSERT INTO support_tickets (email, booking_code, message) VALUES (?, ?, ?)',
       [normalizeEmail(email), String(bookingCode || ''), String(message).trim()]);
     res.status(201).json({ ok: true });

@@ -361,6 +361,9 @@
     "Menu ini belum tersedia. Tutup lalu coba lagi.": "This menu is not available yet. Close it and try again.",
     "Pilihan bahasa belum tersedia. Tutup lalu coba lagi.": "Language options are not available yet. Close this menu and try again.",
     "Kembali ke pencarian": "Back to search",
+    "Terlalu banyak percobaan. Coba lagi nanti.": "Too many attempts. Please try again later.",
+    "Alamat email tidak valid.": "The email address is not valid.",
+    "Kode booking tidak valid.": "The booking code is not valid.",
   };
   let language = 'en';
   try { if (window.localStorage.getItem('nusawing_language') === 'id') language = 'id'; } catch { /* Optional preference. */ }

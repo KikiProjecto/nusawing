@@ -414,8 +414,8 @@ test('default/copy source resolution is root-only; staging requires an explicit 
 test('selected controller and profile match the parent-accepted frozen integration baseline', () => {
   // Parent-accepted account integration plus final-render logout focus and single-plane passenger portal; never derive these pins from the
   // currently selected files, so later controller or companion drift fails hard.
-  assert.equal(createHash('sha256').update(controllerSource).digest('hex'), '291876352c961b119925436fd7fbdca3d76e411d35d49f66eab3fa55b785897b');
-  assert.equal(createHash('sha256').update(profileSource).digest('hex'), '6067b97195b738d1dbfd0902e0bfddf77758f05e4a431a4f4c3a22a1b7d05caa');
+  assert.equal(createHash('sha256').update(controllerSource).digest('hex'), '88d7472ce7988c96cd94861161851782f27b429eaaad9771942db7cb2a6a9c54');
+  assert.equal(createHash('sha256').update(profileSource).digest('hex'), '4fec87298c65946ddb0952d3437a5da56498897510afd3e9c5bb4a21477e612c');
 });
 
 test('all 333 original and 479 prior catalog pairs remain unchanged; account copy is appended explicitly', () => {
@@ -464,6 +464,9 @@ test('all 333 original and 479 prior catalog pairs remain unchanged; account cop
     ["Menu ini belum tersedia. Tutup lalu coba lagi.", "This menu is not available yet. Close it and try again."],
     ["Pilihan bahasa belum tersedia. Tutup lalu coba lagi.", "Language options are not available yet. Close this menu and try again."],
     ["Kembali ke pencarian", "Back to search"],
+    ["Terlalu banyak percobaan. Coba lagi nanti.", "Too many attempts. Please try again later."],
+    ["Alamat email tidak valid.", "The email address is not valid."],
+    ["Kode booking tidak valid.", "The booking code is not valid."],
   ];
   assert.equal(Object.keys(after).length, 479 + accountPairs.length);
   assert.deepEqual(Object.entries(after).slice(479), accountPairs);
@@ -554,7 +557,6 @@ test('all compact gallery/explore labels and accessible names switch through act
     ["#explore-modal button[onclick=\"navigateExplore('promo')\"]", null, 'Promo', 'Offers'],
     ["#explore-modal button[onclick=\"navigateExplore('bookings')\"]", null, 'Pesanan Saya', 'My bookings'],
     ['#explore-modal button[onclick="openHelpModal()"]', null, 'Bantuan', 'Help'],
-    ['#material-toggle', null, 'Tampilan solid', 'Solid surfaces'],
     ['.explore-preferences p', null, 'Simulasi pemesanan · tanpa pembayaran nyata', 'Booking simulation · no real payment'],
     ['#recent-routes .route-chip-empty', null, 'Belum ada rute tersimpan. Cari penerbangan untuk memulainya.', 'No recent routes yet. Search for a flight to get started.'],
     ['.scene-caption button', null, 'Tentang NusaWing', 'About NusaWing'],
@@ -618,7 +620,6 @@ test('all compact gallery/explore labels and accessible names switch through act
         assert.equal(favorites[index].querySelector('small').textContent, photo.note[language]);
         assert.equal(favorites[index].getAttribute('aria-pressed'), 'false');
       });
-      assert.equal(app.node('material-toggle').getAttribute('aria-pressed'), 'false');
       assert.equal(app.node('gallery-save').getAttribute('aria-pressed'), 'false');
       assert.equal(parsedControl(app, '.gallery-choices').getAttribute('role'), 'group');
       assertGalleryPhoto(app, galleryPhotos[1], language);
@@ -733,16 +734,10 @@ test('explore favorites/recent routes and display preference stay bilingual, can
     // boolean after changing the favorite from the separate explore control.
     assert.equal(app.node('gallery-save').getAttribute('aria-pressed'), 'true');
     assert.deepEqual(app.data('state'), state);
-    app.click(app.node('material-toggle'));
-    assert.equal(app.document.documentElement.dataset.solidSurfaces, 'true');
-    assert.equal(app.node('material-toggle').getAttribute('aria-pressed'), 'true');
-    assert.equal(app.values.get('nusawing_solid_surfaces'), 'true');
     app.click(parsedControl(app, '#explore-modal .modal-close'));
     assert.equal(app.document.activeElement, trigger);
     app.click(parsedControl(app, `[data-language="${initial}"]`));
     app.click(trigger);
-    assert.equal(app.node('material-toggle').textContent, initial === 'id' ? 'Tampilan solid' : 'Solid surfaces');
-    assert.equal(app.node('material-toggle').getAttribute('aria-pressed'), 'true');
     assert.equal(app.node('favorite-destinations').querySelectorAll('button')[1].getAttribute('aria-pressed'), 'true');
     app.click(parsedControl(app, '#explore-modal button[onclick="openTripGallery(1)"]'));
     assertGalleryPhoto(app, galleryPhotos[1], initial);
@@ -825,7 +820,6 @@ test('floating profile labels, accessible names and real language/material contr
     ['#profile-language-label', null, 'Bahasa', 'Language'],
     ['[data-profile-language="en"]', 'aria-label', 'Gunakan bahasa Inggris', 'Use English'],
     ['[data-profile-language="id"]', 'aria-label', 'Gunakan bahasa Indonesia', 'Use Indonesian'],
-    ['#profile-material-toggle .profile-action-label', null, 'Tampilan solid', 'Solid surfaces'],
     ['#profile-logout .profile-action-label', null, 'Keluar', 'Log out']
   ];
   for (const initial of ['en', 'id']) {
@@ -866,22 +860,10 @@ test('floating profile labels, accessible names and real language/material contr
       for (const { node, action } of controls) { assert.equal(node.isConnected, true); assert.equal(node.getAttribute('onclick'), action); }
       assert.deepEqual(app.data('state'), state);
     }
-    const material = app.node('profile-material-toggle');
-    for (const solid of [true, false]) {
-      app.click(material);
-      assert.equal(app.document.documentElement.dataset.solidSurfaces, String(solid));
-      assert.equal(material.getAttribute('aria-pressed'), String(solid));
-      assert.equal(material.classList.contains('is-active'), solid);
-      assert.equal(app.node('material-toggle').getAttribute('aria-pressed'), String(solid));
-      assert.equal(app.values.get('nusawing_solid_surfaces'), String(solid));
-      assert.equal(app.document.activeElement, material);
-    }
     app.click(parsedControl(app, '#profile-modal .modal-close'));
     assert.equal(app.document.activeElement, app.node('profile-trigger'));
     app.click(parsedControl(app, 'button[aria-controls="explore-modal"]'));
-    app.click(app.node('material-toggle'));
     app.click(parsedControl(app, '#explore-modal button[onclick="openProfileMenu()"]'));
-    assert.equal(app.node('profile-material-toggle').getAttribute('aria-pressed'), 'true', 'a change from Explore must update the real profile preference');
     assert.equal(app.server.requests.length, requestCount, 'locale, profile and material preferences must not issue API requests');
   }
 });
@@ -1145,16 +1127,10 @@ test('cinematic headline, search, glass preference and simulation honesty read n
   assert.equal(normalized(app.document.querySelector('h1').textContent).replace(/,\s*/g, ', '), 'A new view, a new story.');
   assert.match(app.document.querySelector('.hero-description').textContent, /Find flights across Indonesia\./);
   assert.match(app.document.querySelector('.hero-description').textContent, /Leave room for a new story\./);
-  assert.equal(app.node('material-toggle').textContent, 'Solid surfaces');
-  app.run('toggleSolidSurfaces()');
-  assert.equal(app.document.documentElement.dataset.solidSurfaces, 'true');
-  assert.equal(app.node('material-toggle').getAttribute('aria-pressed'), 'true');
   assert.match(app.document.querySelector('.simulation-note').textContent, /Booking simulation · no real payment/);
   app.language('id');
   assert.equal(app.document.querySelector('title').textContent, 'NusaWing | Sudut baru dimulai di sini');
   assert.equal(normalized(app.document.querySelector('h1').textContent).replace(/,\s*/g, ', '), 'Sudut baru, cerita baru.');
-  assert.equal(app.node('material-toggle').textContent, 'Tampilan solid');
-  assert.equal(app.document.documentElement.dataset.solidSurfaces, 'true');
   assert.equal(app.document.querySelector('.desktop-nav').getAttribute('aria-label'), 'Navigasi utama');
   assert.match(app.document.querySelector('meta[name="description"]').getAttribute('content'), /Jelajahi Indonesia bersama NusaWing.*simulasi pemesanan/);
 });

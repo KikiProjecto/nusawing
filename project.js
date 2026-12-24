@@ -403,23 +403,6 @@ function setWorkspace(workspace) {
   state.workspace = workspace;
   document.body.dataset.workspace = workspace;
 }
-function readSolidSurfaces() {
-  try { return window.localStorage?.getItem('nusawing_solid_surfaces') === 'true'; }
-  catch { return false; }
-}
-function applySolidSurfaces(solid) {
-  document.documentElement.dataset.solidSurfaces = String(solid);
-  const button = document.getElementById('material-toggle');
-  button?.setAttribute('aria-pressed', String(solid));
-  button?.classList.toggle('is-active', solid);
-  window.renderProfileMenu?.();
-}
-function toggleSolidSurfaces() {
-  const solid = document.documentElement.dataset.solidSurfaces !== 'true';
-  applySolidSurfaces(solid);
-  try { window.localStorage?.setItem('nusawing_solid_surfaces', String(solid)); }
-  catch { /* The display preference is optional, never a form-data dependency. */ }
-}
 function syncChoice(button, active, radio = false) {
   if (!button) return;
   button.classList.toggle('is-active', active);
@@ -451,7 +434,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('return-date').min = state.departDate;
 
   setWorkspace('discovery');
-  applySolidSurfaces(readSolidSurfaces());
   syncChoice(document.getElementById('trip-oneway'), true, true);
   syncChoice(document.getElementById('trip-roundtrip'), false, true);
   document.querySelectorAll('.cabin-btn').forEach(button => syncChoice(button, button.dataset.cabin === state.cabin, true));
@@ -508,8 +490,22 @@ function switchMainTab(tab) {
   if (tab === 'bookings') renderBookingsList();
   lucide.createIcons();
 }
+function toggleSearchDock(force) {
+  const dock = document.getElementById('flight-search');
+  const reveal = document.getElementById('search-reveal');
+  const hero = document.querySelector('.hero-shell');
+  if (!dock) return;
+  const open = typeof force === 'boolean' ? force : dock.classList.contains('is-collapsed');
+  dock.classList.toggle('is-collapsed', !open);
+  hero?.classList.toggle('is-search-open', open);
+  reveal?.setAttribute('aria-expanded', String(open));
+  if (open) {
+    document.getElementById('origin-select')?.focus({ preventScroll: true });
+  }
+}
 function focusFlightSearch() {
   switchMainTab('search');
+  toggleSearchDock(true);
   document.getElementById('flight-search')?.scrollIntoView({
     behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'
   });

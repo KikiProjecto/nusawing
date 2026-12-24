@@ -507,7 +507,6 @@ button.bg-tealbrand,button.bg-coral,button.bg-charcoal-900{border-radius:var(--r
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}button:active:not(:disabled){transform:none}.destination-card:hover>img{transform:none}}
 @media(prefers-reduced-transparency:reduce){.glass-clear,.glass-regular,.modal-backdrop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.glass-clear,.glass-regular{background:var(--canvas)!important;background-image:none!important;color:var(--ink)!important;border:1px solid var(--line-strong)!important;box-shadow:none!important}.modal-backdrop{background:#12261DEF}}
-[data-solid-surfaces='true'] .glass-clear,[data-solid-surfaces='true'] .glass-regular{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:var(--canvas)!important;background-image:none!important;color:var(--ink)!important;border:1px solid var(--line-strong)!important;box-shadow:none!important}
 @media(prefers-contrast:more){.glass-clear,.glass-regular{background:var(--canvas)!important;background-image:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:var(--ink)!important;border:2px solid var(--ink)!important}.search-field,.flight-result,.modal-sheet{border:2px solid var(--ink)}.hero-reading-layer{background:#0A211BCF}}
 @media(forced-colors:active){button,input,select,textarea,.glass-clear,.glass-regular,.search-field,.seat-btn{border:1px solid ButtonText;background:Canvas!important;color:CanvasText!important;box-shadow:none;backdrop-filter:none!important}.hero-reading-layer{background:Canvas}.hero-copy,.place-context{color:CanvasText}.sub-tab[aria-checked='true'],.sort-pill[aria-pressed='true'],.mobile-nav-item.is-active,.seat-btn[aria-pressed='true']{outline:3px solid Highlight;outline-offset:-3px}.brand-mark{forced-color-adjust:none}*:focus-visible{outline-color:Highlight}}
 @media print{
@@ -625,18 +624,6 @@ body[data-workspace='discovery'] .search-shell,
 
 /* Outlines provide an accessible edge without growing the fixed-height dock.
    !important deliberately matches the base .glass-regular preference rules. */
-[data-solid-surfaces='true'] .search-shell,
-[data-solid-surfaces='true'] .mobile-bottom-nav {
-  background: var(--canvas) !important;
-  background-image: none !important;
-  color: var(--ink) !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  outline: 1px solid var(--line-strong);
-  outline-offset: -1px;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-}
 
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   body[data-workspace='discovery'] .search-shell,
@@ -671,9 +658,7 @@ body[data-workspace='discovery'] .search-shell,
 
 @media (forced-colors: active) {
   body[data-workspace='discovery'] .search-shell,
-  [data-solid-surfaces='true'] .search-shell,
   .mobile-bottom-nav,
-  [data-solid-surfaces='true'] .mobile-bottom-nav,
   .search-shell .search-field,
   .search-shell .passenger-panel,
   #pax-sheet-modal .passenger-panel {
@@ -1310,15 +1295,6 @@ body:is([data-workspace='results'],[data-workspace='task']) #main-content :is(.s
 
 /* A solid preference applies to the outer material, not just its fields.
    The destination remains visible around it; there is no opaque page takeover. */
-:where([data-solid-surfaces='true']) body:is([data-workspace='results'],[data-workspace='task']) #main-content,
-body:is([data-workspace='results'],[data-workspace='task']):where([data-solid-surfaces='true']) #main-content{
- background:var(--canvas)!important;
- background-image:none!important;
- color:var(--ink)!important;
- -webkit-backdrop-filter:none!important;
- backdrop-filter:none!important;
- box-shadow:0 16px 48px #071B2033;
-}
 @media(prefers-reduced-transparency:reduce){
  body:is([data-workspace='results'],[data-workspace='task']) #main-content{
   background:var(--canvas)!important;
@@ -1690,20 +1666,6 @@ body:is([data-workspace='results'],[data-workspace='task']):where([data-solid-su
   #gallery-modal .gallery-choices button[aria-pressed='true'] {
     outline: 2px solid var(--red, #ad3c2b);
     outline-offset: 2px;
-  }
-
-  #explore-modal #material-toggle[aria-pressed='true'] {
-    background: var(--ink, #202a26);
-    color: var(--surface, #ffffff);
-  }
-
-  :where([data-solid-surfaces='true']) :is(#auth-modal, #gallery-modal, #explore-modal, #help-modal, #detail-modal, #booking-modal, #eticket-modal, #reschedule-modal) > .modal-sheet {
-    --sheet-sticky-heading: var(--canvas, #fffcf6);
-    background: var(--canvas, #fffcf6) !important;
-    background-image: none !important;
-    box-shadow: var(--glass-panel-shadow, 0 20px 64px #071b2033);
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
   }
 }
 
@@ -2207,16 +2169,6 @@ body:is([data-workspace='results'],[data-workspace='task']):where([data-solid-su
   background: var(--muted, #5B625B);
 }
 
-#profile-modal #profile-material-toggle[aria-pressed='true'] .profile-switch {
-  border-color: var(--ink, #202A26);
-  background: var(--ink, #202A26);
-}
-
-#profile-modal #profile-material-toggle[aria-pressed='true'] .profile-switch::after {
-  inset-inline-start: 15px;
-  background: var(--canvas, #FFFCF6);
-}
-
 #profile-modal .profile-footer {
   margin-top: .75rem;
   padding-top: .75rem;
@@ -2318,13 +2270,6 @@ body:is([data-workspace='results'],[data-workspace='task']):where([data-solid-su
     grid-template-columns: minmax(0, 1fr);
     gap: .5rem;
   }
-}
-
-[data-solid-surfaces='true'] #profile-modal .profile-sheet {
-  background: var(--canvas, #FFFCF6);
-  color: var(--ink);
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
 }
 
 @media (prefers-reduced-transparency: reduce) {
@@ -2434,18 +2379,13 @@ body:is([data-workspace='results'],[data-workspace='task']):where([data-solid-su
     color: CanvasText;
   }
 
-  #profile-modal .profile-switch,
-  #profile-modal #profile-material-toggle[aria-pressed='true'] .profile-switch {
+  #profile-modal .profile-switch {
     border-color: ButtonText;
     background: ButtonFace;
   }
 
   #profile-modal .profile-switch::after {
     background: ButtonText;
-  }
-
-  #profile-modal #profile-material-toggle[aria-pressed='true'] .profile-switch::after {
-    background: Highlight;
   }
 
   #profile-modal button:focus-visible {
@@ -2568,17 +2508,6 @@ body:is([data-workspace='results'],[data-workspace='task']):where([data-solid-su
   #pax-sheet-modal .passenger-panel {
     box-shadow: var(--glass-panel-shadow), inset 0 0 0 1px var(--glass-outline), inset 0 1px 0 var(--glass-highlight), inset 0 -1px 0 #13221C2E;
   }
-  :where([data-solid-surfaces='true']) #pax-popover,
-  :where([data-solid-surfaces='true']) #pax-sheet-modal .passenger-panel {
-    background: var(--canvas) !important;
-    background-image: none !important;
-    color: var(--ink) !important;
-    box-shadow: none !important;
-    outline: 1px solid var(--line-strong);
-    outline-offset: -1px;
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-  }
 }
 @media (max-width: 380px) {
   #pax-popover .pax-row { padding: 8px; gap: 8px; }
@@ -2620,10 +2549,6 @@ body:is([data-workspace='results'],[data-workspace='task']):where([data-solid-su
 }
 /* Preference rules outrank the specular rim, including combined OS + in-app
    preferences. Keep all earlier system colors and stronger focus outlines. */
-[data-solid-surfaces='true'] :is(.search-shell, .mobile-bottom-nav, .modal-sheet, #pax-popover),
-body[data-solid-surfaces='true']:is([data-workspace='results'],[data-workspace='task']) #main-content {
-  box-shadow: none !important;
-}
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
   .search-shell, .mobile-bottom-nav, .modal-sheet, #pax-popover,
   body:is([data-workspace='results'],[data-workspace='task']) #main-content { box-shadow: none !important; }
@@ -2961,31 +2886,6 @@ body:is([data-workspace='results'], [data-workspace='task']) #main-content butto
 
 /* User-selected solid surfaces and OS accessibility preferences intentionally
    replace translucent dark glass with a high-contrast solid reading surface. */
-:where([data-solid-surfaces='true']) body[data-workspace='discovery'] .search-shell,
-:where([data-solid-surfaces='true']) body[data-workspace='results'] .search-shell,
-:where([data-solid-surfaces='true']) .mobile-bottom-nav,
-:where([data-solid-surfaces='true']) body:is([data-workspace='results'],[data-workspace='task']) #main-content,
-:where([data-solid-surfaces='true']) #compare-drawer .compare-drawer-panel,
-:where([data-solid-surfaces='true']) #auth-modal > .modal-sheet,
-:where([data-solid-surfaces='true']) :is(#auth-modal, #gallery-modal, #explore-modal, #help-modal, #detail-modal, #booking-modal, #eticket-modal, #reschedule-modal) > .modal-sheet,
-:where([data-solid-surfaces='true']) #gallery-modal > .modal-sheet,
-:where([data-solid-surfaces='true']) #explore-modal > .modal-sheet,
-:where([data-solid-surfaces='true']) #help-modal > .modal-sheet,
-:where([data-solid-surfaces='true']) #detail-modal > .modal-sheet,
-:where([data-solid-surfaces='true']) #booking-modal > .modal-sheet,
-:where([data-solid-surfaces='true']) #eticket-modal > .modal-sheet,
-:where([data-solid-surfaces='true']) #reschedule-modal > .modal-sheet,
-:where([data-solid-surfaces='true']) #profile-modal .profile-sheet,
-:where([data-solid-surfaces='true']) #pax-popover,
-:where([data-solid-surfaces='true']) #pax-sheet-modal .passenger-panel {
-  background: var(--canvas) !important;
-  background-image: none !important;
-  color: var(--ink) !important;
-  border: 1px solid var(--line-strong) !important;
-  box-shadow: none !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-}
 
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   body[data-workspace='discovery'] .search-shell,
@@ -3715,4 +3615,971 @@ body[data-workspace='task'] #main-content .offers-grid > div button {
   color: var(--on-accent) !important;
   border: 1px solid #F5FFFB99 !important;
   border-radius: var(--radius-pill) !important;
+}
+
+/* ==========================================================================
+   MOBILE PASS — single-column search form, no capsule around the dock pills,
+   header on one row, swap control in the gap between the airport fields.
+   ========================================================================== */
+@media (max-width: 640px) {
+  /* 1. Header: brand and actions on one row, no wrap, no overlap. */
+  .site-header .header-inner {
+    flex-wrap: nowrap;
+    gap: 8px;
+    min-height: 44px;
+  }
+  .site-header .brand {
+    min-width: 0;
+    flex: 0 1 auto;
+  }
+  .site-header .brand-wordmark { font-size: 1.125rem; }
+  .site-header .header-actions {
+    gap: 6px;
+    flex: 0 0 auto;
+  }
+  .site-header .language-switcher { min-width: 0; gap: 6px; }
+  .site-header .language-switcher button {
+    min-width: 44px;
+    padding: 8px 4px;
+    font-size: .6875rem;
+  }
+  .site-header .header-help {
+    padding: 8px 12px;
+    font-size: .75rem;
+    gap: 6px;
+  }
+  .site-header .header-help svg { width: 16px; height: 16px; }
+  #auth-area > button,
+  #auth-area .auth-trigger {
+    width: 44px !important;
+    min-width: 44px;
+    padding: 8px !important;
+    min-height: 44px;
+  }
+
+  /* 2. Mobile dock: the container is transparent, each destination is its own
+     separated glass pill — no outer capsule. */
+  .mobile-bottom-nav {
+    background-color: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+    gap: 8px !important;
+    height: auto !important;
+    border-radius: 0 !important;
+  }
+  .mobile-bottom-nav .mobile-nav-item {
+    border-radius: var(--radius-pill);
+    min-height: 56px;
+  }
+
+  /* 3. Search form: one column so airport names fit; swap sits in the gap. */
+  .search-shell .search-form {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .search-shell .sf-origin,
+  .search-shell .sf-dest,
+  .search-shell .sf-dates,
+  .search-shell .sf-pax,
+  .search-shell .sf-submit {
+    grid-column: 1 / -1;
+  }
+  .search-shell .sf-dates {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .search-shell .sf-dates:has(#return-date-wrap.hidden) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .search-shell .sf-swap {
+    position: absolute;
+    top: 76px;
+    left: auto;
+    right: 12px;
+    z-index: 4;
+  }
+  .search-shell .swap-btn {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+  }
+  .search-shell .search-field {
+    min-height: 64px;
+  }
+  .search-shell .search-field > select,
+  .search-shell .search-field > input {
+    font-size: .8125rem;
+    padding-right: 16px;
+  }
+  .search-shell .search-field > select {
+    padding-right: 36px;
+  }
+}
+
+/* ==========================================================================
+   MOBILE PASS 2 — swap control in the gap (not over the chevron), light
+   calendar glyph, gallery clears the dock, hero copy keeps its spacing.
+   ========================================================================== */
+@media (max-width: 640px) {
+  /* Swap sits centred in the 8px gap between the two airport fields. */
+  .search-shell .sf-swap {
+    top: 70px;
+    left: 50%;
+    right: auto;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 40px;
+  }
+  .search-shell .sf-swap:active { transform: translate(-50%, -50%) scale(.96); }
+  .search-shell .swap-btn { width: 40px; height: 40px; min-width: 40px; min-height: 40px; }
+
+  /* Calendar glyph light on dark glass. */
+  .search-shell .search-field input[type='date']::-webkit-calendar-picker-indicator {
+    filter: invert(1) brightness(1.8) !important;
+    opacity: 1 !important;
+  }
+
+  /* Gallery and hero clear the fixed dock (dock is 56px tall + 8px bottom). */
+  .hero-shell { padding-bottom: 96px; }
+  .scene-gallery { padding-bottom: 8px; }
+
+  /* Hero description keeps a real space between its two sentences. */
+  .hero-description br { display: none; }
+  .hero-description { text-wrap: pretty; }
+}
+
+/* ==========================================================================
+   MOBILE PASS 3 — the dark-mode date field already renders a light calendar
+   glyph, so the invert filter was turning it dark. Remove it, and restore the
+   space that hiding <br> collapsed between the two hero sentences.
+   ========================================================================== */
+.search-shell .search-field input[type='date']::-webkit-calendar-picker-indicator,
+.search-shell .search-field > input[type='date']::-webkit-calendar-picker-indicator,
+body[data-workspace='results'] #main-content .search-field input[type='date']::-webkit-calendar-picker-indicator {
+  filter: none !important;
+  opacity: 1 !important;
+  cursor: pointer;
+}
+@media (max-width: 640px) {
+  .hero-description br {
+    display: inline;
+    content: ' ';
+  }
+}
+
+/* ==========================================================================
+   RESULTS GLASS PASS — flight cards, filter panel, sort pills, time buttons,
+   compare drawer and the back control all join the liquid glass system.
+   ========================================================================== */
+
+/* 1. Flight result cards: glass, no white slabs. */
+body[data-workspace='results'] #main-content .flight-result {
+  background-color: var(--glass-control) !important;
+  background-image: var(--glass-green-gradient) !important;
+  color: var(--on-accent) !important;
+  border: 1px solid #F5FFFB99 !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: 0 5px 16px #04130F36,
+    inset 0 0 0 1px #FFFFFF24,
+    inset 0 1px 0 #FFFFFFA6,
+    inset 0 -1px 0 #04181291 !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+body[data-workspace='results'] #main-content .flight-result :is(h2, h3, h4, p, span, small, strong, b, .text-charcoal-900, .text-slate-500, .text-slate-400, .text-slate-600, .text-emerald-600) {
+  color: var(--on-accent) !important;
+}
+body[data-workspace='results'] #main-content .flight-result :is(.text-slate-400, .text-slate-500, .text-slate-600) {
+  color: #C9DCD2 !important;
+}
+body[data-workspace='results'] #main-content .flight-result .airline-mark {
+  background-color: var(--glass-control) !important;
+  background-image: var(--glass-green-gradient) !important;
+  border: 1px solid #F5FFFB99 !important;
+  border-radius: var(--radius-md) !important;
+}
+body[data-workspace='results'] #main-content .flight-result .flight-schedule {
+  border-color: #FFFFFF33 !important;
+}
+body[data-workspace='results'] #main-content .flight-result .flight-price {
+  border-top-color: #FFFFFF33 !important;
+}
+body[data-workspace='results'] #main-content .flight-result .bg-slate-200 {
+  background-color: #FFFFFF4D !important;
+}
+body[data-workspace='results'] #main-content .flight-result .text-coral,
+body[data-workspace='results'] #main-content .flight-result .text-tealbrand-dark {
+  color: #FFB4A2 !important;
+}
+body[data-workspace='results'] #main-content .flight-result .flight-actions button {
+  background-color: var(--glass-control) !important;
+  background-image: var(--glass-green-gradient) !important;
+  color: var(--on-accent) !important;
+  border: 1px solid #F5FFFB99 !important;
+  border-radius: var(--radius-pill) !important;
+  box-shadow: inset 0 1px 0 #FFFFFFA6 !important;
+}
+body[data-workspace='results'] #main-content .flight-result .flight-actions button.primary,
+body[data-workspace='results'] #main-content .flight-result .flight-actions button[aria-pressed='true'] {
+  background-color: var(--glass-active) !important;
+  border-color: #FFFFFFE8 !important;
+}
+
+/* 2. Filter panel: glass, light type, glass controls. */
+body[data-workspace='results'] #main-content .filter-panel {
+  background-color: var(--glass-control) !important;
+  background-image: var(--glass-green-gradient) !important;
+  color: var(--on-accent) !important;
+  border: 1px solid #F5FFFB99 !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: 0 5px 16px #04130F36,
+    inset 0 0 0 1px #FFFFFF24,
+    inset 0 1px 0 #FFFFFFA6,
+    inset 0 -1px 0 #04181291 !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+body[data-workspace='results'] #main-content .filter-panel :is(h2, h3, h4, p, span, label, .filter-group-label, .text-charcoal-900, .text-slate-500, .text-slate-600, .text-slate-700) {
+  color: var(--on-accent) !important;
+}
+body[data-workspace='results'] #main-content .filter-panel :is(.filter-group-label, .text-slate-500, .text-slate-600) {
+  color: #C9DCD2 !important;
+}
+body[data-workspace='results'] #main-content .filter-panel .border-b,
+body[data-workspace='results'] #main-content .filter-panel .border-slate-100 {
+  border-color: #FFFFFF33 !important;
+}
+body[data-workspace='results'] #main-content .filter-panel .time-btn {
+  background-color: var(--glass-control) !important;
+  background-image: var(--glass-green-gradient) !important;
+  color: var(--on-accent) !important;
+  border: 1px solid #F5FFFB99 !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: inset 0 1px 0 #FFFFFFA6 !important;
+}
+body[data-workspace='results'] #main-content .filter-panel .time-btn[aria-pressed='true'] {
+  background-color: var(--glass-active) !important;
+  border-color: #FFFFFFE8 !important;
+}
+body[data-workspace='results'] #main-content .filter-panel .time-btn :is(p, span) {
+  color: var(--on-accent) !important;
+}
+body[data-workspace='results'] #main-content .filter-panel .time-btn p:last-child {
+  color: #C9DCD2 !important;
+}
+body[data-workspace='results'] #main-content .filter-panel .text-coral {
+  color: #FFB4A2 !important;
+}
+
+/* 3. Sort pills and the back control: glass. */
+body[data-workspace='results'] #main-content .sort-pill {
+  background-color: var(--glass-control) !important;
+  background-image: var(--glass-green-gradient) !important;
+  color: var(--on-accent) !important;
+  border: 1px solid #F5FFFB99 !important;
+  border-radius: var(--radius-pill) !important;
+  box-shadow: inset 0 1px 0 #FFFFFFA6 !important;
+}
+body[data-workspace='results'] #main-content .sort-pill[aria-pressed='true'] {
+  background-color: var(--glass-active) !important;
+  border-color: #FFFFFFE8 !important;
+  color: var(--on-accent) !important;
+}
+body:is([data-workspace='results'], [data-workspace='task']) #main-content .workspace-return {
+  background-color: var(--glass-control) !important;
+  background-image: var(--glass-green-gradient) !important;
+  color: var(--on-accent) !important;
+  border: 1px solid #F5FFFB99 !important;
+  border-radius: var(--radius-pill) !important;
+  box-shadow: inset 0 1px 0 #FFFFFFA6 !important;
+}
+
+/* 4. Compare drawer: glass panel. */
+body[data-workspace='results'] #main-content .compare-drawer-panel {
+  background-color: var(--glass-control) !important;
+  background-image: var(--glass-green-gradient) !important;
+  color: var(--on-accent) !important;
+  border: 1px solid #F5FFFB99 !important;
+  box-shadow: 0 5px 16px #04130F36, inset 0 1px 0 #FFFFFFA6 !important;
+}
+body[data-workspace='results'] #main-content .compare-drawer-panel :is(h2, h3, h4, p, span, dt, dd, strong) {
+  color: var(--on-accent) !important;
+}
+
+/* 5. The results section is a scroll container, not a control: no outline
+   when focus lands there after a search. */
+body[data-workspace='results'] #main-content #flight-results:focus,
+body[data-workspace='results'] #main-content #flight-results:focus-visible,
+body[data-workspace='results'] #main-content #view-search:focus,
+body[data-workspace='results'] #main-content #view-search:focus-visible {
+  outline: none !important;
+}
+
+/* Results detail pass: tier badge, airline code chip and the plane glyph must
+   read on glass — no white pills with light text. */
+body[data-workspace='results'] #main-content .flight-result .bg-surface,
+body[data-workspace='results'] #main-content .flight-result [class*='bg-surface'] {
+  background-color: var(--glass-control) !important;
+  background-image: var(--glass-green-gradient) !important;
+  color: var(--on-accent) !important;
+  border: 1px solid #F5FFFB99 !important;
+  box-shadow: inset 0 1px 0 #FFFFFFA6 !important;
+}
+body[data-workspace='results'] #main-content .flight-result .bg-surface :is(span, p, small) {
+  color: var(--on-accent) !important;
+}
+body[data-workspace='results'] #main-content .flight-result .bg-white,
+body[data-workspace='results'] #main-content .flight-result i.bg-white,
+body[data-workspace='results'] #main-content .flight-result svg.bg-white {
+  background-color: transparent !important;
+  background-image: none !important;
+  color: var(--on-accent) !important;
+}
+body[data-workspace='results'] #main-content .flight-result .text-tealbrand,
+body[data-workspace='results'] #main-content .flight-result .text-coral {
+  color: #FFB4A2 !important;
+}
+body[data-workspace='results'] #main-content .flight-result .border-slate-100,
+body[data-workspace='results'] #main-content .flight-result .border-slate-200 {
+  border-color: #FFFFFF33 !important;
+}
+/* Filter Reset control: a glass pill, not a rectangle frame. */
+body[data-workspace='results'] #main-content .filter-panel .text-coral {
+  background-color: transparent !important;
+  border: 0 !important;
+  border-radius: var(--radius-pill) !important;
+  padding: 6px 12px !important;
+  color: #FFB4A2 !important;
+}
+
+/* Filter panel airline chips: light-on-light is invisible — make them glass
+   pills with white type, and give the checkboxes a glass treatment. */
+body[data-workspace='results'] #main-content .filter-panel .bg-slate-100,
+body[data-workspace='results'] #main-content .filter-panel .bg-slate-50,
+body[data-workspace='results'] #main-content .filter-panel [class*='bg-slate-'] {
+  background-color: var(--glass-control) !important;
+  background-image: var(--glass-green-gradient) !important;
+  color: var(--on-accent) !important;
+  border: 1px solid #F5FFFB99 !important;
+  border-radius: var(--radius-pill) !important;
+  box-shadow: inset 0 1px 0 #FFFFFFA6 !important;
+}
+body[data-workspace='results'] #main-content .filter-panel [class*='bg-slate-'] :is(span, p, small) {
+  color: var(--on-accent) !important;
+}
+body[data-workspace='results'] #main-content .filter-panel input[type='checkbox'] {
+  accent-color: #AD3C2B;
+  background-color: var(--glass-control) !important;
+  border: 1px solid #F5FFFB99 !important;
+}
+
+/* The passenger trigger sits inside its own glass field: no second border or
+   box inside it. It is a transparent hit area, not a nested control frame. */
+.search-shell .search-field .pax-toggle,
+body[data-workspace='results'] #main-content .search-field .pax-toggle,
+body[data-workspace='results'] #main-content .pax-toggle {
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  color: var(--on-accent) !important;
+}
+
+/* Mobile dock clearance: the trip gallery must end above the fixed dock so
+   its captions are never covered. Dock is 56px + 8px bottom = 64px; add 16px. */
+@media (max-width: 640px) {
+  .hero-shell { padding-bottom: 88px; }
+  .scene-gallery { padding-bottom: 8px; }
+  .scene-photo span { bottom: 8px; }
+}
+
+/* Mobile hero must fit above the fixed dock at rest: trim the top padding and
+   the row gaps so the gallery captions never sit under the dock. */
+@media (max-width: 640px) {
+  .hero-shell {
+    padding-bottom: 88px;
+    gap: 8px;
+  }
+  .hero-copy h1 { font-size: clamp(1.75rem, 5.2svh, 2.75rem); }
+  .hero-description { margin-top: 6px; }
+}
+
+/* Header symmetry: brand and action buttons share one vertical centre and one
+   height on every breakpoint, so the lockup never drifts when a menu opens. */
+.site-header .header-inner {
+  align-items: center;
+}
+.site-header .brand,
+.site-header .header-actions,
+.site-header .desktop-nav {
+  align-items: center;
+}
+.site-header .brand {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+}
+.site-header .header-actions {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+}
+@media (max-width: 640px) {
+  .site-header .brand,
+  .site-header .header-actions {
+    min-height: 48px;
+  }
+  .site-header .header-inner {
+    min-height: 48px;
+  }
+}
+
+/* ==========================================================================
+   FINAL POLISH PASS — profile sheet glass, header name white, booking modal
+   heading glass, gallery layout, hero search collapsed by default.
+   ========================================================================== */
+
+/* 1. Profile sheet: identity card and details are glass, light type. */
+#profile-modal .profile-identity-heading,
+#profile-modal .profile-details {
+  background-color: var(--glass-control) !important;
+  background-image: var(--glass-green-gradient) !important;
+  color: var(--on-accent) !important;
+  border: 1px solid #F5FFFB99 !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: 0 5px 16px #04130F36,
+    inset 0 0 0 1px #FFFFFF24,
+    inset 0 1px 0 #FFFFFFA6,
+    inset 0 -1px 0 #04181291 !important;
+}
+#profile-modal .profile-identity-heading :is(#profile-name, h2, h3, span, p),
+#profile-modal .profile-details :is(dt, dd, span, p, small, strong) {
+  color: var(--on-accent) !important;
+}
+#profile-modal .profile-caption,
+#profile-modal .profile-details dt,
+#profile-modal .profile-detail-empty {
+  color: #C9DCD2 !important;
+}
+#profile-modal .profile-avatar {
+  background-color: var(--glass-active) !important;
+  background-image: var(--glass-green-gradient) !important;
+  color: var(--on-accent) !important;
+  border: 1px solid #F5FFFB99 !important;
+  box-shadow: inset 0 1px 0 #FFFFFFA6 !important;
+}
+#profile-modal .profile-action,
+#profile-modal .profile-language-row {
+  background-color: var(--glass-control) !important;
+  background-image: var(--glass-green-gradient) !important;
+  color: var(--on-accent) !important;
+  border: 1px solid #F5FFFB99 !important;
+  box-shadow: inset 0 1px 0 #FFFFFFA6 !important;
+}
+#profile-modal .profile-action :is(span, i, svg),
+#profile-modal .profile-language-row :is(span, i, svg) {
+  color: var(--on-accent) !important;
+}
+#profile-modal .profile-language-switch button {
+  background-color: var(--glass-control) !important;
+  background-image: var(--glass-green-gradient) !important;
+  color: var(--on-accent) !important;
+  border: 1px solid #F5FFFB99 !important;
+  border-radius: var(--radius-pill) !important;
+}
+#profile-modal .profile-language-switch button[aria-pressed='true'] {
+  background-color: var(--glass-active) !important;
+  border-color: #FFFFFFE8 !important;
+}
+
+/* 2. Header account name must be white on the glass trigger. */
+#auth-area #profile-trigger-name,
+#auth-area [data-i18n-ignore],
+#auth-area .auth-trigger span {
+  color: var(--on-accent) !important;
+}
+#auth-area .auth-trigger,
+#auth-area > button {
+  color: var(--on-accent) !important;
+}
+
+/* 3. Booking modal heading: transparent glass with light type, no tinted band. */
+#booking-modal > .modal-sheet > .modal-heading,
+#eticket-modal > .modal-sheet > .modal-heading,
+#detail-modal > .modal-sheet > .modal-heading,
+#reschedule-modal > .modal-sheet > .modal-heading {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+#booking-modal > .modal-sheet > .modal-heading :is(h2, h3, p, span, small, strong),
+#eticket-modal > .modal-sheet > .modal-heading :is(h2, h3, p, span, small, strong),
+#detail-modal > .modal-sheet > .modal-heading :is(h2, h3, p, span, small, strong),
+#reschedule-modal > .modal-sheet > .modal-heading :is(h2, h3, p, span, small, strong) {
+  color: var(--on-accent) !important;
+}
+#booking-modal > .modal-sheet > .modal-heading :is(p, small, .eyebrow),
+#eticket-modal > .modal-sheet > .modal-heading :is(p, small, .eyebrow),
+#detail-modal > .modal-sheet > .modal-heading :is(p, small, .eyebrow),
+#reschedule-modal > .modal-sheet > .modal-heading :is(p, small, .eyebrow) {
+  color: #C9DCD2 !important;
+}
+
+/* ==========================================================================
+   HERO + GALLERY PASS — search dock collapsed by default with a reveal
+   button, larger headline, and a rebuilt gallery layout.
+   ========================================================================== */
+
+/* 1. Search dock hidden by default on discovery; revealed by the button. */
+body[data-workspace='discovery'] #flight-search.is-collapsed {
+  display: none;
+}
+.search-reveal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 24px auto 0;
+  padding: 14px 28px;
+  min-height: 52px;
+  border-radius: var(--radius-pill);
+  background-color: var(--glass-control);
+  background-image: var(--glass-green-gradient);
+  color: var(--on-accent);
+  border: 1px solid #F5FFFB99;
+  box-shadow: 0 5px 16px #04130F36,
+    inset 0 0 0 1px #FFFFFF24,
+    inset 0 1px 0 #FFFFFFA6,
+    inset 0 -1px 0 #04181291;
+  font-size: .9375rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.search-reveal svg { width: 18px; height: 18px; flex-shrink: 0; }
+.search-reveal:hover { border-color: #FFFFFFE8; }
+body:not([data-workspace='discovery']) .search-reveal { display: none; }
+
+/* 2. Headline far bigger. */
+.hero-copy h1 {
+  font-size: clamp(3.25rem, 9.5svh, 7.5rem);
+  line-height: 1.02;
+  letter-spacing: -.065em;
+}
+@media (max-width: 640px) {
+  .hero-copy h1 { font-size: clamp(2.25rem, 8.5svh, 3.5rem); }
+  .search-reveal { margin-top: 16px; padding: 12px 22px; min-height: 48px; font-size: .875rem; }
+}
+
+/* 3. Gallery rebuild: one clean column, photo as the hero, story below,
+   choices as a compact strip. No cramped two-column squeeze. */
+#gallery-modal > .gallery-sheet {
+  width: min(720px, 100%);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+#gallery-modal .modal-heading {
+  position: static;
+  padding: 1.25rem 1.5rem 0.75rem !important;
+  background: transparent !important;
+}
+#gallery-modal .gallery-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 0 1.5rem 1.25rem;
+  overflow-y: auto;
+  min-height: 0;
+}
+#gallery-modal .gallery-main-photo {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--glass-control);
+}
+#gallery-modal .gallery-main-photo > img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+#gallery-modal .gallery-main-photo figcaption {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  max-width: calc(100% - 24px);
+  background: #0A211BD9;
+  color: #FFFFFF;
+  font-size: .6875rem;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+}
+#gallery-modal .gallery-story {
+  display: flex;
+  flex-direction: column;
+  gap: .625rem;
+  align-items: flex-start;
+  min-width: 0;
+}
+#gallery-modal .gallery-story .eyebrow {
+  font-size: .6875rem;
+  letter-spacing: .1em;
+  color: #C9DCD2;
+}
+#gallery-modal .gallery-story h3 {
+  font-size: 2rem;
+  line-height: 1.1;
+  letter-spacing: -.045em;
+  color: var(--on-accent);
+  margin: 0;
+}
+#gallery-modal .gallery-story p {
+  font-size: .875rem;
+  line-height: 1.6;
+  color: #E1EEE7;
+  margin: 0;
+}
+#gallery-modal .gallery-story .primary,
+#gallery-modal .gallery-story .gallery-save {
+  width: auto;
+  min-height: 44px;
+  padding: 10px 20px;
+  font-size: .8125rem;
+  border-radius: var(--radius-pill);
+}
+#gallery-modal .gallery-story .primary {
+  background-color: var(--red);
+  color: var(--on-accent);
+  border: 1px solid #F5FFFB99;
+  box-shadow: inset 0 1px 0 #FFFFFFA6;
+}
+#gallery-modal .gallery-story .gallery-save {
+  background-color: var(--glass-control);
+  background-image: var(--glass-green-gradient);
+  color: var(--on-accent);
+  border: 1px solid #F5FFFB99;
+  box-shadow: inset 0 1px 0 #FFFFFFA6;
+}
+#gallery-modal .gallery-choices {
+  display: flex;
+  gap: .625rem;
+  padding: 0 1.5rem 1.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+#gallery-modal .gallery-choices::-webkit-scrollbar { display: none; }
+#gallery-modal .gallery-choices button {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 56px;
+  padding: 6px;
+  gap: .625rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--glass-control);
+  background-image: var(--glass-green-gradient);
+  color: var(--on-accent);
+  border: 1px solid #F5FFFB99;
+  box-shadow: inset 0 1px 0 #FFFFFFA6;
+  font-size: .8125rem;
+  font-weight: 600;
+}
+#gallery-modal .gallery-choices button[aria-pressed='true'] {
+  background-color: var(--glass-active);
+  border-color: #FFFFFFE8;
+  outline: none;
+}
+#gallery-modal .gallery-choices img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+#gallery-modal .gallery-choices span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  #gallery-modal > .gallery-sheet { width: 100%; }
+  #gallery-modal .gallery-content { padding: 0 1rem 1rem; gap: 1rem; }
+  #gallery-modal .gallery-choices { padding: 0 1rem 1rem; }
+  #gallery-modal .gallery-story h3 { font-size: 1.5rem; }
+  #gallery-modal .gallery-story .primary,
+  #gallery-modal .gallery-story .gallery-save { width: 100%; justify-content: center; }
+}
+
+/* The reveal button toggles both ways: it stays visible and closes the dock
+   on a second press. */
+.search-reveal[aria-expanded='true'] {
+  background-color: var(--glass-active);
+  border-color: #FFFFFFE8;
+}
+
+/* Gallery sheet: bounded height; the story scrolls, the choice strip stays
+   pinned at the bottom so nothing is clipped. */
+#gallery-modal > .gallery-sheet {
+  max-height: calc(100dvh - 48px);
+  overflow: hidden;
+}
+#gallery-modal .gallery-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+#gallery-modal .gallery-choices {
+  flex: 0 0 auto;
+}
+#gallery-modal .gallery-main-photo > img {
+  max-height: 42dvh;
+  object-fit: cover;
+}
+@media (max-width: 640px) {
+  #gallery-modal > .gallery-sheet { max-height: calc(100dvh - 24px); }
+  #gallery-modal .gallery-main-photo > img { max-height: 32dvh; }
+}
+
+/* Gallery sheet must respect the modal's own padding (header clearance), so
+   use 100% of the available box rather than a viewport calc that overflows. */
+#gallery-modal > .gallery-sheet {
+  max-height: 100%;
+}
+#gallery-modal .gallery-content {
+  align-items: stretch;
+}
+#gallery-modal .gallery-story {
+  width: 100%;
+  align-items: flex-start;
+  text-align: left;
+}
+#gallery-modal .gallery-story > * {
+  max-width: 100%;
+}
+
+/* Gallery sheet: same bounded height as the other sheets, so the choice strip
+   is never clipped by the modal's padding. */
+#gallery-modal > .gallery-sheet {
+  max-height: calc(100vh - var(--sheet-top) - var(--sheet-bottom));
+  max-height: calc(100dvh - var(--sheet-top) - var(--sheet-bottom));
+}
+
+/* The gallery content must actually shrink and scroll inside the bounded
+   sheet, otherwise it pushes the choice strip out of the sheet. */
+#gallery-modal > .gallery-sheet > .gallery-content {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+#gallery-modal > .gallery-sheet > .gallery-choices {
+  flex: 0 0 auto !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+}
+
+/* Mobile: the profile sheet must end above the fixed dock (56px + 8px bottom
+   = 64px) so the Log out action is never covered. */
+@media (max-width: 640px) {
+  #profile-modal {
+    --profile-bottom: max(80px, calc(env(safe-area-inset-bottom, 0px) + 72px));
+  }
+}
+
+/* The enlarged headline must never ride up under the fixed header: the hero
+   copy keeps a top guard and the headline scales to the space it has. */
+.hero-copy {
+  padding-top: 8px;
+}
+.hero-copy h1 {
+  font-size: clamp(3rem, 8.4svh, 6.5rem);
+}
+@media (max-width: 640px) {
+  .hero-copy h1 { font-size: clamp(2.25rem, 8.5svh, 3.5rem); }
+}
+
+@media (min-width: 641px) {
+/* ==========================================================================
+   HERO MOTION PASS — headline and subline are big and centred when the search
+   dock is closed; on open they shrink and rise smoothly to sit above the dock
+   with a maintained gap. The reveal button lives at the bottom of the hero and
+   toggles the dock both ways.
+   ========================================================================== */
+
+/* The hero becomes a three-row column: copy (flexible), dock, bottom button. */
+.hero-shell {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  align-items: stretch;
+  gap: 0;
+}
+.hero-copy {
+  grid-row: 1;
+  align-self: center;
+  justify-self: center;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: transform 420ms var(--ease), opacity 320ms var(--ease);
+  will-change: transform;
+}
+.hero-copy h1 {
+  font-size: clamp(3.5rem, 11svh, 8.5rem);
+  line-height: 1;
+  letter-spacing: -.07em;
+  font-weight: 400;
+  transition: font-size 420ms var(--ease), letter-spacing 420ms var(--ease);
+}
+.hero-description {
+  font-size: clamp(1rem, 2.1svh, 1.375rem);
+  line-height: 1.55;
+  max-width: 560px;
+  margin: 20px auto 0;
+  transition: font-size 420ms var(--ease), margin 420ms var(--ease);
+}
+
+/* Search dock occupies its own row above the button. */
+.hero-shell > .hero-foreground { grid-row: 2; }
+.hero-shell > .search-dock { grid-row: 2; }
+.hero-shell > .scene-caption { grid-row: 3; }
+
+/* Reveal button pinned to the bottom of the hero. */
+.search-reveal {
+  position: relative;
+  z-index: 4;
+  grid-row: 3;
+  justify-self: center;
+  align-self: end;
+  margin: 0 0 8px;
+}
+
+/* Open state: copy shrinks and rises to sit above the dock with a real gap. */
+.hero-shell.is-search-open {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  align-items: start;
+}
+.hero-shell.is-search-open .hero-copy {
+  align-self: start;
+  justify-content: flex-start;
+  padding-top: 8px;
+  padding-bottom: 20px;
+  transform: translateY(0);
+}
+.hero-shell.is-search-open .hero-copy h1 {
+  font-size: clamp(2rem, 5.2svh, 3.75rem);
+  letter-spacing: -.055em;
+}
+.hero-shell.is-search-open .hero-description {
+  font-size: clamp(.8125rem, 1.5svh, 1rem);
+  margin-top: 10px;
+}
+.hero-shell.is-search-open .search-dock {
+  align-self: start;
+  width: 100%;
+  max-width: 680px;
+  justify-self: center;
+}
+
+@media (max-width: 640px) {
+  .hero-copy { padding: 0 16px; }
+  .hero-copy h1 { font-size: clamp(2.5rem, 10svh, 4rem); }
+  .hero-description { font-size: .9375rem; margin-top: 14px; }
+  .hero-shell.is-search-open .hero-copy h1 { font-size: clamp(1.5rem, 5.4svh, 2.25rem); }
+  .hero-shell.is-search-open .hero-description { font-size: .8125rem; margin-top: 8px; }
+  .hero-shell.is-search-open .search-dock { max-width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy,
+  .hero-copy h1,
+  .hero-description { transition: none; }
+}
+
+/* The hero grid must have exactly one column; auto-placement was creating a
+   second implicit column and squeezing the sidebar. */
+.hero-shell {
+  grid-template-columns: minmax(0, 1fr);
+}
+.hero-shell > .hero-foreground,
+.hero-shell > .search-dock,
+.hero-shell > .scene-caption,
+.hero-shell > .search-reveal {
+  grid-column: 1;
+}
+
+/* When the search dock is open it owns the middle row: the sidebar and gallery
+   step aside so nothing overlaps the form. */
+.hero-shell.is-search-open > .hero-foreground {
+  display: none;
+}
+.hero-shell.is-search-open > .search-dock {
+  grid-row: 2;
+  align-self: start;
+  margin-top: 4px;
+}
+
+}
+
+/* Mobile hero: give the reveal button its own row below the gallery so it
+   never overlaps the photo strip, and keep it at the bottom of the hero. */
+@media (max-width: 640px) {
+  .hero-shell {
+    grid-template-areas: 'copy' 'form' 'gallery' 'reveal';
+    grid-template-rows: minmax(max-content, 1fr) max-content max-content auto;
+  }
+  .hero-shell > .search-reveal {
+    grid-area: reveal;
+    justify-self: center;
+    align-self: end;
+    margin: 4px 0 0;
+  }
+  .hero-shell.is-search-open {
+    grid-template-areas: 'copy' 'form' 'gallery' 'reveal';
+    grid-template-rows: max-content minmax(0, 1fr) max-content auto;
+  }
+  .hero-shell.is-search-open > .hero-copy {
+    align-self: start;
+    padding-top: 8px;
+    padding-bottom: 12px;
+  }
+  .hero-shell.is-search-open > .hero-foreground { display: contents; }
+  .hero-shell.is-search-open .scene-gallery { display: none; }
+  .hero-shell.is-search-open > .search-dock {
+    grid-area: form;
+    align-self: start;
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+/* Mobile open state: the headline and subline shrink and rise so the search
+   dock gets the room, matching the desktop transition. */
+@media (max-width: 640px) {
+  .hero-shell.is-search-open .hero-copy h1 {
+    font-size: clamp(1.5rem, 5.4svh, 2.25rem);
+    line-height: 1.1;
+    letter-spacing: -.05em;
+    transition: font-size 420ms var(--ease), letter-spacing 420ms var(--ease);
+  }
+  .hero-shell.is-search-open .hero-description {
+    font-size: .8125rem;
+    margin-top: 8px;
+    transition: font-size 420ms var(--ease), margin 420ms var(--ease);
+  }
+  .hero-shell.is-search-open .hero-copy {
+    transition: padding 420ms var(--ease);
+  }
 }

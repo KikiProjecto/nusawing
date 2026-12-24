@@ -158,10 +158,6 @@ test('real profile inline handlers load the packaged companion and reuse discove
     assert.equal(locale.language, language);
     assert.deepEqual(profileLanguages.map(item => item.getAttribute('aria-pressed')), ['en', 'id'].map(value => String(value === language)));
   }
-  action('profileToggleSurfaces()');
-  assert.equal(app.context.document.documentElement.dataset.solidSurfaces, 'true');
-  assert.equal(app.node('material-toggle').getAttribute('aria-pressed'), 'true', 'profile uses the controller shared with Explore');
-  assert.equal(app.node('profile-material-toggle').getAttribute('aria-pressed'), 'true');
   action('profileOpenGallery()');
   assert.equal(app.node('profile-modal').classList.contains('hidden'), true);
   assert.equal(app.node('gallery-modal').classList.contains('hidden'), false, 'profile opens actual gallery markup/controller');

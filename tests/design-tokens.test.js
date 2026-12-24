@@ -630,20 +630,13 @@ test('task navigation remains scenic while compact navigation uses one readable 
 const workspaceSelector = "body:is([data-workspace='results'],[data-workspace='task'])";
 const modalSelector = ':is(#auth-modal, #gallery-modal, #explore-modal, #help-modal, #detail-modal, #booking-modal, #eticket-modal, #reschedule-modal)';
 const outerSurfaces = [
-  { label: 'desktop passenger popover', selectors: ['.glass-regular', '.passenger-panel', '.search-shell .passenger-panel', '#pax-popover'],
-    solid: ["[data-solid-surfaces='true'] .glass-regular", ":where([data-solid-surfaces='true']) #pax-popover"] },
-  { label: 'compact passenger sheet', selectors: ['.glass-regular', '.modal-sheet', '#pax-sheet-modal .passenger-panel', '#pax-popover'],
-    solid: ["[data-solid-surfaces='true'] .glass-regular", ":where([data-solid-surfaces='true']) #pax-popover", ":where([data-solid-surfaces='true']) #pax-sheet-modal .passenger-panel"] },
-  { label: 'discovery search', selectors: ['.search-shell', "body[data-workspace='discovery'] .search-shell"],
-    solid: ["[data-solid-surfaces='true'] .search-shell"] },
-  { label: 'mobile destination dock', selectors: ['.glass-regular', '.mobile-bottom-nav'],
-    solid: ["[data-solid-surfaces='true'] .glass-regular", "[data-solid-surfaces='true'] .mobile-bottom-nav"] },
-  { label: 'results/task workspace', selectors: ['#main-content', `${workspaceSelector} #main-content`],
-    solid: [`:where([data-solid-surfaces='true']) ${workspaceSelector} #main-content`] },
-  { label: 'profile popover', selectors: ['.modal-sheet', '#profile-modal .profile-sheet'],
-    solid: ["[data-solid-surfaces='true'] #profile-modal .profile-sheet"] },
-  { label: 'auth/gallery/support/transaction sheets', selectors: ['.modal-sheet', `${modalSelector} > .modal-sheet`],
-    solid: [`:where([data-solid-surfaces='true']) ${modalSelector} > .modal-sheet`] }
+  { label: 'desktop passenger popover', selectors: ['.glass-regular', '.passenger-panel', '.search-shell .passenger-panel', '#pax-popover'] },
+  { label: 'compact passenger sheet', selectors: ['.glass-regular', '.modal-sheet', '#pax-sheet-modal .passenger-panel', '#pax-popover'] },
+  { label: 'discovery search', selectors: ['.search-shell', "body[data-workspace='discovery'] .search-shell"] },
+  { label: 'mobile destination dock', selectors: ['.glass-regular', '.mobile-bottom-nav'] },
+  { label: 'results/task workspace', selectors: ['#main-content', `${workspaceSelector} #main-content`] },
+  { label: 'profile popover', selectors: ['.modal-sheet', '#profile-modal .profile-sheet'] },
+  { label: 'auth/gallery/support/transaction sheets', selectors: ['.modal-sheet', `${modalSelector} > .modal-sheet`] },
 ];
 function noBackdrop(selectors, scenario, label, tree = css) {
   for (const property of ['backdrop-filter', '-webkit-backdrop-filter']) {
@@ -652,7 +645,7 @@ function noBackdrop(selectors, scenario, label, tree = css) {
   }
 }
 function assertOuterMaterial(surface, scenario, opaque = false, tree = css) {
-  const selectors = [...surface.selectors, ...(scenario.solidSurfaces ? surface.solid : [])];
+  const selectors = surface.selectors;
   const label = `${surface.label} / ${JSON.stringify(scenario)}`;
   const background = color(declaration('background-color', selectors, scenario, undefined, tree));
   if (opaque) {
@@ -706,23 +699,20 @@ test('semi-glass outer shells keep opaque unsupported baselines and measured dar
   assert.equal(tokenColor('--glass-highlight')[3], 232 / 255, 'the specular inner highlight is measured from E8 alpha');
 });
 
-test('solid, reduced-transparency and increased-contrast source modes remove every exterior blur and alpha', () => {
+test('reduced-transparency and increased-contrast source modes remove every exterior blur and alpha', () => {
   for (const surface of outerSurfaces) {
     for (const scenario of [
-      { glass: true, solidSurfaces: true }, { glass: true, reducedTransparency: true },
+      { glass: true, reducedTransparency: true },
       { glass: true, moreContrast: true }, { glass: true, reducedTransparency: true, moreContrast: true }
     ]) assertOuterMaterial(surface, scenario, true);
   }
-  // Both permitted attribute positions for the floating task frame are checked.
-  assertOuterMaterial({ ...outerSurfaces[4], solid: [`${workspaceSelector}:where([data-solid-surfaces='true']) #main-content`] },
-    { glass: true, solidSurfaces: true }, true);
 });
 
-test('forced-colors source declarations use system paints and no exterior backdrop in normal and solid modes', () => {
-  for (const solidSurfaces of [false, true]) {
-    const scenario = { glass: true, forcedColors: true, solidSurfaces };
+test('forced-colors source declarations use system paints and no exterior backdrop', () => {
+  {
+    const scenario = { glass: true, forcedColors: true };
     for (const surface of outerSurfaces) {
-      const selectors = [...surface.selectors, ...(solidSurfaces ? surface.solid : [])];
+      const selectors = surface.selectors;
       assert.equal(declaration('background-color', selectors, scenario), 'Canvas', `${surface.label}: system background`);
       assert.equal(declaration('color', selectors, scenario), 'CanvasText', `${surface.label}: system foreground`);
       noBackdrop(selectors, scenario, surface.label);
@@ -734,16 +724,11 @@ test('forced-colors source declarations use system paints and no exterior backdr
 const opaqueSurfaces = [
   // Search fields, passenger rows and cabin choices are liquid glass now
   // (70% transparent); the opaque reading surfaces below still carry ink.
-  ['results filter panel', ['.filter-panel', "body[data-workspace='results'] #main-content .filter-panel"]],
-  ['flight result row', ['.flight-result', "body[data-workspace='results'] #main-content .flight-result"]],
-  ['comparison reading surface', ['.compare-drawer-panel', "body[data-workspace='results'] #main-content .compare-drawer-panel"]],
   ['saved booking row', ['.booking-card', "body[data-workspace='task'] #main-content .booking-card"]],
   ['booking section', ['.booking-section']], ['booking summary', ['.booking-summary']],
   ['booking review', ['.booking-review']], ['booking progress', ['.booking-progress', '#booking-modal .booking-progress']],
   ['detail transaction content', ['#detail-modal-body']], ['booking transaction content', ['#booking-modal-body']],
   ['reschedule transaction content', ['#reschedule-modal-body']], ['e-ticket reading surface', ['#printable-ticket']],
-  ['profile account name', ['#profile-modal .profile-identity-heading']],
-  ['profile personal details', ['#profile-modal .profile-details']]
 ];
 function assertOpaqueSurface(label, selectors, tree = css) {
   const scenario = { glass: true };

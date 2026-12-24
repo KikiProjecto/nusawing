@@ -100,7 +100,7 @@ function assertDocumentContract(html) {
     assert.equal(control.tag, tag, id);
     assert.ok(within(control, searchForms[0]), `${id} is in the live search form`);
   }
-  for (const id of ['pax-popover', 'count-adult', 'count-child', 'count-infant', 'trip-oneway', 'trip-roundtrip', 'flight-results', 'route-title', 'route-subtitle', 'trip-badge', 'airline-filters', 'flight-list-container', 'compare-drawer', 'view-search', 'view-promo', 'view-bookings', 'promo-cards-grid', 'bookings-list-container', 'auth-area', 'material-toggle']) mount(id);
+  for (const id of ['pax-popover', 'count-adult', 'count-child', 'count-infant', 'trip-oneway', 'trip-roundtrip', 'flight-results', 'route-title', 'route-subtitle', 'trip-badge', 'airline-filters', 'flight-list-container', 'compare-drawer', 'view-search', 'view-promo', 'view-bookings', 'promo-cards-grid', 'bookings-list-container', 'auth-area']) mount(id);
   for (const view of ['search', 'promo', 'bookings']) for (const prefix of ['nav-', 'm-nav-']) {
     const control = mount(`${prefix}${view}`);
     assert.equal(control.tag, 'button');
@@ -320,7 +320,7 @@ test('compact discovery keeps the three real photo controls and recent/favorite 
   const hasClass = (node, name) => node.attributes.get('class')?.split(/\s+/).includes(name);
   const explore = mount('explore-modal');
   const gallery = mount('gallery-modal');
-  for (const id of ['recent-routes', 'favorite-destinations', 'material-toggle']) {
+  for (const id of ['recent-routes', 'favorite-destinations']) {
     assert.ok(within(mount(id), explore), `${id} is in the live Explore menu, not a below-fold or duplicate mount`);
   }
   for (const id of ['recent-routes', 'favorite-destinations']) assert.equal(mount(id).attributes.get('aria-live'), 'polite');
@@ -378,12 +378,12 @@ test('profile is a named read-only floating dialog with real account actions and
   assert.equal(content.some(node => ['form', 'input', 'select', 'textarea'].includes(node.tag) || node.attributes.has('contenteditable')), false, 'profile does not invent account edit/save controls');
   const actions = content.filter(node => node.tag === 'button');
   for (const action of actions) assert.equal(action.attributes.get('type'), 'button');
-  for (const handler of ["closeModal('profile-modal')", "navigateProfile('bookings')", 'profileOpenExplore()', 'profileOpenGallery()', 'profileOpenHelp()', "profileSetLanguage('en')", "profileSetLanguage('id')", 'profileToggleSurfaces()', 'profileLogout()']) {
+  for (const handler of ["closeModal('profile-modal')", "navigateProfile('bookings')", 'profileOpenExplore()', 'profileOpenGallery()', 'profileOpenHelp()', "profileSetLanguage('en')", "profileSetLanguage('id')", 'profileLogout()']) {
     assert.equal(actions.filter(node => node.attributes.get('onclick') === handler).length, 1, `${handler} is declared exactly once in the actual sheet`);
   }
   const languages = actions.filter(node => node.attributes.has('data-profile-language'));
   assert.deepEqual(languages.map(node => node.attributes.get('data-profile-language')), ['en', 'id']);
-  for (const button of [...languages, mount('profile-material-toggle')]) assert.equal(button.attributes.get('aria-pressed'), 'false');
+  for (const button of languages) assert.equal(button.attributes.get('aria-pressed'), 'false');
   const status = mount('profile-status');
   assert.ok(within(status, profile));
   assert.equal(status.attributes.get('role'), 'status');
@@ -462,9 +462,6 @@ test('search frost is bounded to functional exteriors; inner fields and transact
   const enhanced = declarations(ast, exterior, rule => rule.parent.name === 'supports' && /backdrop-filter/.test(rule.parent.params));
   const frost = resolve(enhanced.get('background'));
   assert.match(frost ?? '', /^#0D3024[\da-f]{2}$/i, 'only enhanced exterior is dark-green semi-translucent glass');
-  const solid = declarations(ast, "[data-solid-surfaces='true'] .search-shell");
-  assert.match(resolve(solid.get('background')) ?? '', /^#[\da-f]{6}$/i);
-  assert.equal(solid.get('backdrop-filter'), 'none');
   for (const preference of ['prefers-reduced-transparency:reduce', 'prefers-contrast:more', 'forced-colors:active']) {
     const fallback = declarations(ast, exterior, rule => {
       for (let parent = rule.parent; parent; parent = parent.parent) {
@@ -597,9 +594,6 @@ test('reduced transparency, solid display preference, contrast, forced colors an
     const reduced = declarations(ast, selector, rule => underMedia(rule, '(prefers-reduced-transparency:reduce)'));
     assert.equal(reduced.get('background'), 'var(--canvas)');
     assert.equal(reduced.get('backdrop-filter'), 'none');
-    const solid = declarations(ast, `[data-solid-surfaces='true'] ${selector}`);
-    assert.equal(solid.get('background'), 'var(--canvas)');
-    assert.equal(solid.get('backdrop-filter'), 'none');
     assert.equal(declarations(ast, selector, rule => underMedia(rule, '(prefers-contrast:more)')).get('background'), 'var(--canvas)');
   }
   const forced = declarations(ast, 'button', rule => underMedia(rule, '(forced-colors:active)'));

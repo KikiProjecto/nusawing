@@ -369,19 +369,6 @@ test('trip/cabin/sort preserve structural classes, canonical values, ARIA, and r
   assert.equal(app.data('state.cabin'), 'Ekonomi');
 });
 
-test('solid material preference persists without changing draft, selection, or focus; denied storage is optional', async () => {
-  const app = await fixture({ saved: { nusawing_solid_surfaces: 'true' } });
-  assert.equal(app.document.documentElement.dataset.solidSurfaces, 'true');
-  assert.equal(app.node('material-toggle').getAttribute('aria-pressed'), 'true');
-  startDraft(app); const input = app.node('contact-name'); input.focus(); input.value = 'Edited';
-  const before = app.data('state.activeBookingDraft');
-  app.run('toggleSolidSurfaces()');
-  assert.equal(app.values.get('nusawing_solid_surfaces'), 'false');
-  assert.deepEqual(app.data('state.activeBookingDraft'), before); assert.equal(app.document.activeElement, input);
-  const blocked = await fixture({ blockedStorage: true });
-  assert.doesNotThrow(() => blocked.run("toggleSolidSurfaces(); rememberRoute('CGK','DPS'); toggleFavoriteDestination('DPS')"));
-});
-
 test('preference sanitization and escaping survive the controller replacement', async () => {
   const app = await fixture({ saved: {
     nusawing_recent_routes: JSON.stringify([null, { origin: 'cgk', dest: 'dps' }, { origin: 'CGK', dest: 'DPS' }, { origin: "CGK');alert(1)//", dest: 'DPS' }]),
@@ -960,19 +947,11 @@ test('profile EN and ID controls synchronize with header controls and preserve p
     assert.deepEqual(privateIDs.map(id => app.node(id).textContent), personal);
     assert.equal(app.run('getTopDialog().id'), 'profile-modal');
   }
-  for (const solid of [true, false]) {
-    activateProfile(app, 'profileToggleSurfaces()');
-    assert.equal(app.node('profile-material-toggle').getAttribute('aria-pressed'), String(solid));
-    assert.equal(app.node('material-toggle').getAttribute('aria-pressed'), String(solid));
-    assert.equal(app.document.documentElement.dataset.solidSurfaces, String(solid));
-    assert.equal(app.values.get('nusawing_solid_surfaces'), String(solid));
-  }
   app.run("closeModal('profile-modal')");
   app.click(app.document.querySelector('[data-language="en"]'));
-  app.run('openExploreMenu()'); app.click(app.node('material-toggle'));
+  app.run('openExploreMenu()');
   app.run("closeModal('explore-modal'); openProfileMenu()");
   assert.equal(app.node('profile-modal').querySelector('[data-profile-language="en"]').getAttribute('aria-pressed'), 'true');
-  assert.equal(app.node('profile-material-toggle').getAttribute('aria-pressed'), 'true');
   assert.deepEqual(privateIDs.map(id => app.node(id).textContent), personal);
   assert.equal(app.server.requests.length, requests, 'presentation actions must not create profile/network writes');
   assert.equal(app.values.has('nusawing_user'), false);
@@ -1067,10 +1046,6 @@ test('profile controls use real navigation, gallery, help, language and material
   assert.equal(app.data('window.NusaWingLocale.language'), 'id');
   assert.equal(app.node('profile-modal').querySelector('[data-profile-language="id"]').getAttribute('aria-pressed'), 'true');
   assert.equal(app.node('profile-name').textContent, 'Nama <Traveler>');
-  app.click(app.node('profile-material-toggle'));
-  assert.equal(app.node('profile-material-toggle').getAttribute('aria-pressed'), 'true');
-  assert.equal(app.node('material-toggle').getAttribute('aria-pressed'), 'true');
-  assert.equal(app.values.get('nusawing_solid_surfaces'), 'true');
 });
 
 test('profile booking badge is honest across loading, error, ready and identity scrub states', async () => {
@@ -1184,7 +1159,6 @@ test('actual profile logout button blocks duplicate POSTs, keeps translated retr
   assert.equal(app.node('profile-logout').disabled, false);
   assert.equal(app.node('profile-logout').getAttribute('aria-busy'), 'false');
   activateProfile(app, "profileSetLanguage('id')");
-  activateProfile(app, 'profileToggleSurfaces()');
   assert.equal(app.node('profile-status').textContent, 'Keluar akun belum dapat dipastikan. Coba lagi.');
   activateProfile(app, 'profileLogout()');
   assert.equal(app.node('profile-status').textContent, 'Sedang keluar…');

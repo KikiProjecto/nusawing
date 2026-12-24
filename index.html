@@ -68,7 +68,12 @@
         <button type="button" class="scene-photo" aria-haspopup="dialog" aria-controls="gallery-modal" onclick="openTripGallery(2)"><img src="/assets/raja-ampat.jpg" width="180" height="100" alt=""><span>Raja Ampat</span></button>
        </div>
       </section></div>
-      <div id="flight-search" class="search-dock" tabindex="-1">
+     </div>
+      <button type="button" id="search-reveal" class="search-reveal glass-clear" aria-expanded="false" aria-controls="flight-search" onclick="toggleSearchDock()">
+        <i data-lucide="plane" aria-hidden="true"></i>
+        <span>Cari penerbangan</span>
+      </button>
+      <div id="flight-search" class="search-dock is-collapsed" tabindex="-1">
        <div class="search-shell">
         <div class="search-panel-heading"><span class="eyebrow">PERJALANAN BERIKUTNYA</span><button type="button" class="text-link edit-search-link" onclick="focusFlightSearch()">Ubah pencarian</button></div>
         <div class="trip-toggle" role="radiogroup" aria-label="Jenis perjalanan">
@@ -146,7 +151,6 @@
         <p class="roundtrip-note">Pulang-pergi menggunakan estimasi tarif, tanpa pemilihan penerbangan pulang terpisah.</p>
        </div>
       </div>
-     </div>
      <div class="scene-caption"><span data-i18n-ignore>Photo · Ash Edmonds / Unsplash</span><button type="button" onclick="openHelpModal()">Tentang NusaWing</button></div>
     </div>
     <section id="flight-results" class="results-section content-width" tabindex="-1" aria-labelledby="route-title">
@@ -255,7 +259,7 @@
       <article class="journey-tool"><span class="eyebrow">RUTE TERAKHIR</span><h3>Mulai lagi dari tempat terakhir.</h3><div id="recent-routes" class="route-chip-list" aria-live="polite"></div></article>
       <article class="journey-tool"><span class="eyebrow">DESTINASI TERSIMPAN</span><h3>Daftar singkat tujuan pilihanmu.</h3><div id="favorite-destinations" class="favorite-list" aria-live="polite"></div></article>
      </div>
-    <div class="explore-preferences"><button type="button" id="material-toggle" aria-pressed="false" onclick="toggleSolidSurfaces()">Tampilan solid</button><p>Simulasi pemesanan · tanpa pembayaran nyata</p></div>
+    <div class="explore-preferences"><p>Simulasi pemesanan · tanpa pembayaran nyata</p></div>
    </div>
   </div>
  </div>
@@ -328,11 +332,6 @@
             <button type="button" data-profile-language="id" aria-pressed="false" aria-label="Gunakan bahasa Indonesia" onclick="profileSetLanguage('id')"><span lang="id" data-i18n-ignore>ID</span></button>
           </div>
         </div>
-        <button type="button" id="profile-material-toggle" class="profile-action profile-material-toggle" aria-pressed="false" onclick="profileToggleSurfaces()">
-          <i data-lucide="contrast" aria-hidden="true"></i>
-          <span class="profile-action-label">Tampilan solid</span>
-          <span class="profile-switch" aria-hidden="true"></span>
-        </button>
       </div>
 
       <div class="profile-footer">

@@ -73,11 +73,6 @@
       button.setAttribute('aria-pressed', String(selected));
       button.classList.toggle('is-active', selected);
     });
-    const solid = document.documentElement.dataset.solidSurfaces === 'true';
-    const material = document.getElementById('profile-material-toggle');
-    material?.setAttribute('aria-pressed', String(solid));
-    material?.classList.toggle('is-active', solid);
-
     const status = !authenticated ? '' : state.logoutPending ? 'signingOut' : feedback
       || (state.sessionStatus === 'loading' ? 'checkingSession' : state.sessionStatus === 'error' ? 'sessionError'
         : state.bookingsStatus === 'loading' ? 'loadingBookings' : state.bookingsStatus === 'error' ? 'bookingsError'
@@ -89,13 +84,19 @@
   }
 
   function openProfileMenu() {
+    const dialog = document.getElementById('profile-modal');
+    // The header trigger toggles: a second press closes the sheet it opened.
+    if (dialog && !dialog.classList.contains('hidden')) {
+      closeModal('profile-modal');
+      return false;
+    }
     if (!signedIn()) {
       renderProfileMenu();
       closeModal('profile-modal', false);
       openAuthModal('login');
       return false;
     }
-    if (!document.getElementById('profile-modal')) {
+    if (!dialog) {
       showToast(text('actionUnavailable'), 'info');
       return false;
     }
@@ -158,10 +159,6 @@
     renderProfileMenu();
     return changed;
   }
-  function profileToggleSurfaces() {
-    toggleSolidSurfaces();
-    renderProfileMenu();
-  }
   async function profileLogout() {
     if (!requireProfileUser() || state.logoutPending || state.authPending) return false;
     const epoch = state.identityEpoch;
@@ -175,7 +172,7 @@
 
   Object.assign(window, {
     openProfileMenu, renderProfileMenu, navigateProfile, profileOpenExplore,
-    profileOpenGallery, profileOpenHelp, profileSetLanguage, profileToggleSurfaces, profileLogout
+    profileOpenGallery, profileOpenHelp, profileSetLanguage, profileLogout
   });
   window.addEventListener('nusawing:languagechange', renderProfileMenu);
   document.addEventListener('DOMContentLoaded', renderProfileMenu);
