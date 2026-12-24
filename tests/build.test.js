@@ -420,7 +420,7 @@ test('trip and cabin choices expose radio state and a single tab stop; sorting r
 test('cinematic semantic colors, opaque transaction surfaces, footer contrast and font fallbacks are explicit', async () => {
   const ast = postcss.parse(await readSource('redesign.css'));
   const tokens = declarations(ast, ':root');
-  for (const [token, color] of Object.entries({ '--canvas': '#FFFCF6', '--surface': '#FFFFFF', '--ink': '#202A26', '--muted': '#5B625B', '--red': '#AD3C2B', '--red-deep': '#8D2E20', '--line-strong': '#7D8278' })) {
+  for (const [token, color] of Object.entries({ '--canvas': '#FFFCF6', '--surface': '#FFFFFF', '--ink': '#202A26', '--muted': '#4B534B', '--red': '#AD3C2B', '--red-deep': '#8D2E20', '--line-strong': '#7D8278' })) {
     assert.equal(tokens.get(token)?.toUpperCase(), color, token);
   }
   const resolve = value => value?.replace(/var\((--[\w-]+)\)/g, (_, token) => tokens.get(token));
@@ -451,8 +451,10 @@ test('search frost is bounded to functional exteriors; inner fields and transact
   const ast = postcss.parse(await readSource('redesign.css'));
   const tokens = declarations(ast, ':root');
   const resolve = value => value?.replace(/var\(\s*(--[\w-]+)\s*(?:,\s*([^()]+))?\)/g, (_, token, fallback) => tokens.get(token) ?? fallback ?? '');
-  assert.equal(tokens.get('--glass-panel')?.toUpperCase(), '#FFFCF6E8');
-  assert.equal(tokens.get('--glass-panel-strong')?.toUpperCase(), '#FFFCF6F5');
+  assert.equal(tokens.get('--glass-panel')?.toUpperCase(), '#FFFCF6D1');
+  assert.equal(tokens.get('--glass-outline')?.toUpperCase(), '#FFFFFFB8');
+  assert.equal(tokens.get('--glass-highlight')?.toUpperCase(), '#FFFFFFD9');
+  assert.equal(tokens.get('--glass-panel-strong')?.toUpperCase(), '#FFFCF6E3');
   const exterior = "body[data-workspace='discovery'] .search-shell";
   const baseline = declarations(ast, exterior);
   assert.match(resolve(baseline.get('background')) ?? '', /^#[\da-f]{6}$/i, 'no-filter fallback is opaque');
@@ -474,12 +476,52 @@ test('search frost is bounded to functional exteriors; inner fields and transact
     assert.match(resolve(fallback.get('background')) ?? '', preference === 'forced-colors:active' ? /^Canvas$/ : /^#[\da-f]{6}$/i, `${preference} restores solid reading contrast`);
   }
   const alpha = Number.parseInt(frost.slice(-2), 16) / 255;
-  assert.ok(alpha >= .88 && alpha <= .96, 'exterior opacity balances legibility and photographic transmission');
+  assert.ok(alpha >= .80 && alpha <= .84, 'exterior opacity balances legibility and photographic transmission');
   for (const property of ['backdrop-filter', '-webkit-backdrop-filter']) assert.match(enhanced.get(property) ?? '', /^blur\(28px\) saturate\([\d.]+\)$/);
   for (const selector of ['.search-shell .search-field', '.search-shell .search-field > select', '.search-shell .search-field > input', '.search-shell .pax-toggle', '#pax-popover .pax-row', '#pax-popover .cabin-btn', "body[data-workspace='results'] #main-content .search-field", "body[data-workspace='results'] #main-content .flight-result", '#detail-modal-body', '#booking-modal-body', '#printable-ticket', '#reschedule-modal-body']) {
     const content = screenDeclarations(ast, [selector], 1440, 900);
     assert.match(resolve(content.get('background')) ?? '', /^#[\da-f]{6}$/i, `${selector} remains opaque`);
     for (const property of ['backdrop-filter', '-webkit-backdrop-filter']) assert.equal(content.get(property) ?? 'none', 'none', `${selector} cannot nest blur`);
+  }
+});
+
+test('compact swap wrapper resets the retired stacked-field transform and cannot cover passenger controls', async () => {
+  const ast = postcss.parse(await readSource('redesign.css'));
+  for (const width of [320, 390, 640]) {
+    const wrapper = screenDeclarations(ast, ['.sf-swap'], width, 844);
+    assert.equal(wrapper.get('width'), '44px', `swap wrapper remains one target at ${width}px`);
+    assert.equal(wrapper.get('height'), '44px');
+    assert.equal(wrapper.get('right'), 'auto', 'retired right offset cannot stretch the wrapper');
+    assert.equal(wrapper.get('transform'), 'none', 'two-column chooser must not retain the stacked-field quarter turn');
+    const pressed = screenDeclarations(ast, ['.sf-swap', '.sf-swap:active'], width, 844);
+    assert.equal(pressed.get('transform'), 'none', 'press cannot reintroduce the retired rotation');
+  }
+});
+
+test('compact flight actions wrap as whole controls rather than splitting their labels', async () => {
+  const ast = postcss.parse(await readSource('redesign.css'));
+  const selector = "body[data-workspace='results'] #main-content .flight-actions button";
+  for (const width of [320, 390, 640]) {
+    const action = screenDeclarations(ast, [selector], width, 844);
+    assert.equal(action.get('white-space'), 'nowrap', `action labels stay whole at ${width}px`);
+    assert.equal(action.get('min-width'), 'max-content', 'a narrow action moves to the next flex line instead of crushing its text');
+  }
+});
+
+test('compact discovery yields real content tracks and header wrapping under text enlargement and short screens', async () => {
+  const ast = postcss.parse(await readSource('redesign.css'));
+  for (const [width, height] of [[320, 568], [320, 844], [390, 740], [640, 844]]) {
+    const screen = (...selectors) => screenDeclarations(ast, selectors, width, height);
+    const hero = screen('.hero-shell');
+    assert.match(hero.get('grid-template-rows'), /max-content/, 'the copy track cannot collapse below its text');
+    assert.match(hero.get('overflow-y') ?? hero.get('overflow'), /auto/, 'content growth gets a bounded vertical scroller');
+    assert.match(hero.get('padding'), /max\(80px,\s*5rem\)/, 'the compact padding shorthand reserves room for a wrapped header');
+    if (height <= 760) assert.match(hero.get('padding-top'), /max\(76px,\s*5rem\)/, 'the short-screen longhand retains the text-aware reserve');
+    assert.equal(screen('.header-inner').get('flex-wrap'), 'wrap');
+    assert.equal(screen('.header-actions').get('flex-shrink'), '0');
+    const passengerText = screen('.sf-pax .pax-toggle>span');
+    assert.equal(passengerText.get('min-width'), '0');
+    assert.equal(passengerText.get('overflow-wrap'), 'anywhere', 'passenger text reflows instead of pushing its chevron out of the field');
   }
 });
 

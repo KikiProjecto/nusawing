@@ -533,7 +533,7 @@ test('full pre-save review and printable simulation retain actual itinerary/cont
   app.context.fixtureBooking = savedFrom(snapshot); app.run("state.bookings=[fixtureBooking]; openETicketModal(fixtureBooking.bookingCode)");
   const ticket = app.node('printable-ticket');
   assert.equal(ticket.querySelectorAll('.ticket-passenger').length, 2);
-  assert.match(ticket.textContent, /BUKAN DOKUMEN PERJALANAN/); assert.match(ticket.textContent, /Tidak berlaku untuk check-in/);
+  assert.match(ticket.textContent, /(?:NOT A TRAVEL DOCUMENT|BUKAN DOKUMEN PERJALANAN)/); assert.match(ticket.textContent, /(?:Not valid for check-in|Tidak berlaku untuk check-in)/);
   assert.doesNotMatch(ticket.innerHTML, /<barcode|qr-code|width:1px/);
 });
 

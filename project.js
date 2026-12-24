@@ -1122,7 +1122,7 @@ function renderBookingSummary(draft, totals, final = false) {
       ${totals.discount ? `<div><dt>Diskon Promo <code data-i18n-ignore>${escapeHTML(draft.promoCode)}</code></dt><dd>−${formatIDR(totals.discount)}</dd></div>` : ''}
       <div><dt>Total simulasi</dt><dd class="booking-total">${formatIDR(totals.grandTotal)}</dd></div>
     </dl>
-    <p class="simulation-note">Simulasi akademik. Tidak ada pembayaran, asuransi, atau reservasi maskapai yang diproses.</p>
+    <p class="simulation-note">Simulasi NusaWing. Tidak ada pembayaran, asuransi, atau reservasi maskapai yang diproses.</p>
     ${final ? `<div class="booking-actions"><button type="button" id="finalize-booking" class="primary" onclick="finalizeBooking()" ${isDraftLocked(draft) ? 'disabled' : ''} aria-busy="${['pending', 'checking'].includes(draft.saveState)}">${draft.saveState === 'pending' ? 'Menyimpan simulasi…' : draft.saveState === 'checking' ? 'Memeriksa status…' : draft.saveState === 'saved' ? 'Simulasi tersimpan' : 'Simulasikan & Terbitkan E-Ticket'}</button></div>` : ''}
   </aside>`;
 }
@@ -1467,7 +1467,7 @@ function openETicketModal(bookingCode) {
         <div>${NUSAWING_BRAND_MARK}<p class="eyebrow">NusaWing · E-Ticket Simulasi</p><h4>${escapeHTML(booking.flight.airline.name)} · ${escapeHTML(booking.flight.flightNum)}</h4></div>
         <div><p>Kode Booking / PNR</p><strong data-i18n-ignore>${escapeHTML(booking.bookingCode)} / ${escapeHTML(booking.pnr)}</strong></div>
       </div></section>
-      <p class="feedback-banner"><strong>SIMULASI AKADEMIK — BUKAN DOKUMEN PERJALANAN</strong><br>Tidak berlaku untuk check-in atau naik pesawat. Tidak ada pembayaran nyata.</p>
+      <p class="feedback-banner"><strong>SIMULASI NUSAWING — BUKAN DOKUMEN PERJALANAN</strong><br>Tidak berlaku untuk check-in atau naik pesawat. Tidak ada pembayaran nyata.</p>
       ${renderItineraryReview(booking)}
       <section class="booking-section"><h4>Daftar Penumpang & Nomor Kursi</h4><div class="space-y-4">
         ${booking.paxList.map((person, index) => `<div class="ticket-passenger"><div><p>${index + 1}. <span>${escapeHTML(person.title)}</span> <strong data-i18n-ignore>${escapeHTML(person.name)}</strong></p><p>${escapeHTML(person.type)}</p></div><span>${person.type === 'Bayi' ? 'Bayi tanpa kursi terpisah' : `Kursi: ${escapeHTML(booking.seats[seatIndex++] || '—')}`}</span></div>`).join('')}

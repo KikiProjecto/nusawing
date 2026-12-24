@@ -121,7 +121,11 @@ const roleIDs = {
   '--line': ['VariableID:36', 'cinema/soft-line'], '--line-strong': ['VariableID:29', 'cinema/border'],
   '--red': ['VariableID:30', 'cinema/accent'], '--red-deep': ['VariableID:31', 'cinema/accent-hover'],
   '--on-accent': ['VariableID:32', 'cinema/on-image'],
-  '--scene': ['VariableID:34', 'cinema/scene'], '--navigation-glass': ['VariableID:37', 'cinema/navigation-glass']
+  '--scene': ['VariableID:34', 'cinema/scene'], '--navigation-glass': ['VariableID:37', 'cinema/navigation-glass'],
+  '--glass-panel': ['VariableID:38', 'cinema/glass-panel'],
+  '--glass-panel-strong': ['VariableID:39', 'cinema/glass-panel-strong'],
+  '--glass-outline': ['VariableID:40', 'cinema/glass-outline'],
+  '--glass-highlight': ['VariableID:41', 'cinema/glass-highlight']
 };
 function nativeColor(id, mode = cinemaMode, seen = new Set()) {
   assert.ok(!seen.has(id), `acyclic native reference: ${id}`);
@@ -429,8 +433,10 @@ test('native action, glass, and opaque transaction specimens actually bind the m
     const item = paints[0];
     assert.equal(item.type, 'solid');
     const rgba = ['r', 'g', 'b', 'a'].map(channel => item.color[channel]);
-    rgba[3] *= item.opacity;
-    equalColor(rgba, nativeColor(node.bound[property]), `${node.name} applied ${property} matches its bound variable`);
+    rgba[3] *= item.opacity ?? 1;
+    const binding = node.bound?.[property] ?? node.bound?.[`${property === 'fill' ? 'fills' : 'strokes'}/0/color`];
+    assert.ok(binding, `${node.name} has an explicit native ${property} binding`);
+    equalColor(rgba, nativeColor(binding), `${node.name} applied ${property} matches its bound variable`);
     return rgba;
   }
   for (const [state, fill, text, stroke] of [
@@ -464,21 +470,30 @@ test('native action, glass, and opaque transaction specimens actually bind the m
     const specs = [
       ['Semi-glass foreground search shell / opaque fields', 8],
       ['Floating auth shell / semi-glass', 12],
-      ['Complete results workspace / semi-glass', 20]
+      ['Complete results workspace / semi-glass', 20],
+      ['read-only profile', 4, /^(Desktop|Mobile) \/ (EN|ID) \/ Sample account \/ Read-only profile$/],
+      ['floating gallery and Explore menus', 16, /^(Desktop|Mobile) \/ (EN|ID) \/ (Floating trip gallery|Floating explore menu|Trip gallery \/ (Bali|Raja Ampat))$/],
+      ['traveler material specimens', 2, /^(EN \/ Traveler chooser \/ material specification|ID \/ Penumpang \/ spesifikasi material)$/]
     ];
-    for (const [name, count] of specs) {
-      const shells = nodes.filter(node => node.name === name);
+    for (const [name, count, pattern] of specs) {
+      const shells = nodes.filter(node => pattern ? pattern.test(node.name) : node.name === name);
       assert.equal(shells.length, count, `native EN/ID desktop/mobile outer shells: ${name}`);
       for (const shell of shells) {
         const fills = shell.fills.filter(item => item.visible !== false);
         assert.equal(fills.length, 1);
         assert.equal(fills[0].type, 'solid');
-        const rgba = ['r', 'g', 'b', 'a'].map(channel => fills[0].color[channel]);
-        rgba[3] *= fills[0].opacity;
-        equalColor(rgba, color('#FFFCF6E8'), `native outer ${name} uses actual warm-frost alpha`);
+        assert.equal(shell.bound?.['fills/0/color'], 'VariableID:38', `${name}: panel alpha is a semantic variable, not duplicated paint opacity`);
+        assert.equal(shell.bound?.['strokes/0/color'], 'VariableID:40', `${name}: outline is bound to the shared rim role`);
+        assert.equal(shell.bound?.['effects/2/color'], 'VariableID:41', `${name}: inner highlight is bound to the shared liquid rim role`);
+        const background = paint(shell, 'fill');
+        equalColor(background, nativeColor('VariableID:38'), `native outer ${name} uses the actual 82% warm frost without opacity multiplication`);
+        equalColor(paint(shell, 'stroke'), nativeColor('VariableID:40'), `native outer ${name} uses the 72% light-catching outline`);
+        const rim = shell.effects[2];
+        assert.equal(rim.type, 'innerShadow');
+        equalColor(['r', 'g', 'b', 'a'].map(channel => rim.color[channel]), nativeColor('VariableID:41'), `${name}: inner highlight alpha uses the shared 85% token`);
         assert.ok(shell.effects.some(effect => effect.type === 'glass' && effect.visible !== false), 'one functional native exterior material');
         for (const endpoint of ['#000000', '#FFFFFF']) {
-          for (const id of ['VariableID:27', 'VariableID:28']) contrast(nativeColor(id), composite(rgba, color(endpoint)), 4.5, `${name} native role ${id} / ${endpoint}`);
+          for (const id of ['VariableID:27', 'VariableID:28']) contrast(nativeColor(id), composite(background, color(endpoint)), 4.5, `${name} native role ${id} / ${endpoint}`);
         }
       }
     }
@@ -640,7 +655,7 @@ function assertOuterMaterial(surface, scenario, opaque = false, tree = css) {
     noBackdrop(selectors, scenario, label, tree);
   } else {
     equalColor(background, tokenColor('--glass-panel'), `${label}: outer plane uses the actual warm-frost token`);
-    assert.equal(background[3], 232 / 255, `${label}: E8 alpha is 232/255, not rounded .91 or an opaque alias`);
+    assert.equal(background[3], 209 / 255, `${label}: D1 alpha is exactly 209/255, not compounded with a separate opacity`);
     assert.deepEqual(background.slice(0, 3), tokenColor('--canvas').slice(0, 3), `${label}: warm frost, not tinted decorative glass`);
     for (const property of ['backdrop-filter', '-webkit-backdrop-filter']) {
       assert.match(resolve(declaration(property, selectors, scenario, undefined, tree)), /^blur\(28px\) saturate\(1\.(?:15|25|3)\)$/, `${label}: one progressive outer blur`);
@@ -670,8 +685,9 @@ test('semi-glass outer shells keep opaque unsupported baselines and measured war
     assertOuterMaterial(surface, { glass: false }, true);
     assertOuterMaterial(surface, { glass: true });
   }
-  assert.equal(tokenColor('--glass-panel-strong')[3], 245 / 255, 'strong heading frost is measured from F5 alpha');
-  assert.equal(tokenColor('--glass-highlight')[3], 112 / 255, 'specular edge token is not an invented opaque paint');
+  assert.equal(tokenColor('--glass-panel-strong')[3], 227 / 255, 'strong heading frost is measured from E3 alpha');
+  assert.equal(tokenColor('--glass-outline')[3], 184 / 255, 'the 1px outer rim has a distinct 72% native outline token');
+  assert.equal(tokenColor('--glass-highlight')[3], 217 / 255, 'the specular inner highlight is measured from D9 alpha');
 });
 
 test('solid, reduced-transparency and increased-contrast source modes remove every exterior blur and alpha', () => {
@@ -716,6 +732,7 @@ const opaqueSurfaces = [
   ['booking review', ['.booking-review']], ['booking progress', ['.booking-progress', '#booking-modal .booking-progress']],
   ['detail transaction content', ['#detail-modal-body']], ['booking transaction content', ['#booking-modal-body']],
   ['reschedule transaction content', ['#reschedule-modal-body']], ['e-ticket reading surface', ['#printable-ticket']],
+  ['profile account name', ['#profile-modal .profile-identity-heading']],
   ['profile personal details', ['#profile-modal .profile-details']]
 ];
 function assertOpaqueSurface(label, selectors, tree = css) {
@@ -762,8 +779,9 @@ test('transaction panels and labels remain opaque, separate from navigation glas
 test('every functional menu exterior declares a complete inset liquid rim without resizing its boundary', () => {
   for (const surface of outerSurfaces) {
     const shadow = declaration('box-shadow', surface.selectors, { glass: true });
-    assert.match(shadow, /inset 0 0 0 1px var\(--glass-highlight\)/, `${surface.label}: complete specular rim`);
-    assert.match(shadow, /inset 0 1px 0/, `${surface.label}: restrained top-light reflection`);
+    assert.match(shadow, /inset 0 0 0 1px var\(--glass-outline\)/, `${surface.label}: complete 1px liquid-glass outline`);
+    assert.match(shadow, /inset 0 1px 0 var\(--glass-highlight\)/, `${surface.label}: restrained tokenized top-light reflection`);
+    assert.match(shadow, /inset 0 -1px 0 #13221C2E/i, `${surface.label}: restrained lower light absorption`);
   }
   const desktop = ["#pax-popover[data-pax-floating='true']"];
   assert.equal(declaration('position', desktop), 'fixed');

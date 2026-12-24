@@ -3,16 +3,16 @@
   "source": {
     "file": "NusaWing.figcraft",
     "stagedFile": ".figcraft-mcp-output/cinematic/11-liquid-glass-menus.figcraft",
-    "sha256": "d1c658fab3871f49e4c770bf36f24fa4b7273c8f9a72ab68a5c8996cd98cf2f9",
+    "sha256": "9b24069a9b8ab44efd42b266ec7b31eb6b277de940ce754c132a33a17a030639",
     "documentMember": "document.json",
-    "documentSha256": "98e78ef5c08764549986e25c4041bc177915ce3308dc440cf90865f361f18a9d"
+    "documentSha256": "119d493a801d87a37ae5c48edd4c4e1b73aee8ecafda62bdde2538a875f6bfef"
   },
   "archive": {
     "members": [
       {
         "name": "document.json",
-        "size": 16655553,
-        "sha256": "98e78ef5c08764549986e25c4041bc177915ce3308dc440cf90865f361f18a9d"
+        "size": 16659540,
+        "sha256": "119d493a801d87a37ae5c48edd4c4e1b73aee8ecafda62bdde2538a875f6bfef"
       },
       {
         "name": "images/0618b5a8e33d15b5c8191d77ece3a3e5d0c933eb23319a59844a365225dc070a",
@@ -713,9 +713,9 @@
             "VariableCollectionId:4/mode1": {
               "type": "color",
               "value": {
-                "r": 0.35686275,
-                "g": 0.38431373,
-                "b": 0.35686275,
+                "r": 0.29411766,
+                "g": 0.3254902,
+                "b": 0.29411766,
                 "a": 1.0
               }
             }
@@ -723,12 +723,12 @@
           "resolvedColors": {
             "VariableCollectionId:4/mode1": {
               "rgba": [
-                0.35686275,
-                0.38431373,
-                0.35686275,
+                0.29411766,
+                0.3254902,
+                0.29411766,
                 1.0
               ],
-              "hex": "#5B625BFF"
+              "hex": "#4B534BFF"
             }
           }
         },
@@ -981,6 +981,118 @@
               "hex": "#23372FDB"
             }
           }
+        },
+        {
+          "id": "VariableID:38",
+          "name": "cinema/glass-panel",
+          "collection": "VariableCollectionId:4",
+          "resolvedType": "color",
+          "values": {
+            "VariableCollectionId:4/mode1": {
+              "type": "color",
+              "value": {
+                "r": 1.0,
+                "g": 0.9882353,
+                "b": 0.9647059,
+                "a": 0.81960785
+              }
+            }
+          },
+          "resolvedColors": {
+            "VariableCollectionId:4/mode1": {
+              "rgba": [
+                1.0,
+                0.9882353,
+                0.9647059,
+                0.81960785
+              ],
+              "hex": "#FFFCF6D1"
+            }
+          }
+        },
+        {
+          "id": "VariableID:39",
+          "name": "cinema/glass-panel-strong",
+          "collection": "VariableCollectionId:4",
+          "resolvedType": "color",
+          "values": {
+            "VariableCollectionId:4/mode1": {
+              "type": "color",
+              "value": {
+                "r": 1.0,
+                "g": 0.9882353,
+                "b": 0.9647059,
+                "a": 0.8901961
+              }
+            }
+          },
+          "resolvedColors": {
+            "VariableCollectionId:4/mode1": {
+              "rgba": [
+                1.0,
+                0.9882353,
+                0.9647059,
+                0.8901961
+              ],
+              "hex": "#FFFCF6E3"
+            }
+          }
+        },
+        {
+          "id": "VariableID:40",
+          "name": "cinema/glass-outline",
+          "collection": "VariableCollectionId:4",
+          "resolvedType": "color",
+          "values": {
+            "VariableCollectionId:4/mode1": {
+              "type": "color",
+              "value": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 0.72156864
+              }
+            }
+          },
+          "resolvedColors": {
+            "VariableCollectionId:4/mode1": {
+              "rgba": [
+                1.0,
+                1.0,
+                1.0,
+                0.72156864
+              ],
+              "hex": "#FFFFFFB8"
+            }
+          }
+        },
+        {
+          "id": "VariableID:41",
+          "name": "cinema/glass-highlight",
+          "collection": "VariableCollectionId:4",
+          "resolvedType": "color",
+          "values": {
+            "VariableCollectionId:4/mode1": {
+              "type": "color",
+              "value": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 0.8509804
+              }
+            }
+          },
+          "resolvedColors": {
+            "VariableCollectionId:4/mode1": {
+              "rgba": [
+                1.0,
+                1.0,
+                1.0,
+                0.8509804
+              ],
+              "hex": "#FFFFFFD9"
+            }
+          }
         }
       ]
     }
@@ -1062,6 +1174,30 @@
       "collection": "VariableCollectionId:4",
       "variable": "VariableID:37",
       "name": "cinema/navigation-glass",
+      "mode": "VariableCollectionId:4/mode1"
+    },
+    "--glass-panel": {
+      "collection": "VariableCollectionId:4",
+      "variable": "VariableID:38",
+      "name": "cinema/glass-panel",
+      "mode": "VariableCollectionId:4/mode1"
+    },
+    "--glass-panel-strong": {
+      "collection": "VariableCollectionId:4",
+      "variable": "VariableID:39",
+      "name": "cinema/glass-panel-strong",
+      "mode": "VariableCollectionId:4/mode1"
+    },
+    "--glass-outline": {
+      "collection": "VariableCollectionId:4",
+      "variable": "VariableID:40",
+      "name": "cinema/glass-outline",
+      "mode": "VariableCollectionId:4/mode1"
+    },
+    "--glass-highlight": {
+      "collection": "VariableCollectionId:4",
+      "variable": "VariableID:41",
+      "name": "cinema/glass-highlight",
       "mode": "VariableCollectionId:4/mode1"
     }
   },

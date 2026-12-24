@@ -38,6 +38,10 @@ CSS_NAMES = {
     "--on-accent": "cinema/on-image",
     "--scene": "cinema/scene",
     "--navigation-glass": "cinema/navigation-glass",
+    "--glass-panel": "cinema/glass-panel",
+    "--glass-panel-strong": "cinema/glass-panel-strong",
+    "--glass-outline": "cinema/glass-outline",
+    "--glass-highlight": "cinema/glass-highlight",
 }
 SELECTOR_ROLES = {
     "on-image": "cinema/on-image",

@@ -436,7 +436,7 @@ test('all 333 original and 479 prior catalog pairs remain unchanged; account cop
     ['NUSANTARA, DALAM BINGKAI', 'THE ISLANDS, IN FOCUS'],
     ['DALAM SATU TEMPAT', 'EVERYTHING, IN ONE PLACE'],
     ['Unsplash · foto destinasi', 'Unsplash · destination photography'],
-    ['Prototipe akademik', 'Academic prototype'],
+    ['Tentang NusaWing', 'About NusaWing'],
     ['Ruang untuk ritme pulau.', 'Make room for island time.'],
     ['Gugusan pulau, sejauh mata memandang.', 'Islands, as far as the eye can see.']
   ];
@@ -557,7 +557,7 @@ test('all compact gallery/explore labels and accessible names switch through act
     ['#material-toggle', null, 'Tampilan solid', 'Solid surfaces'],
     ['.explore-preferences p', null, 'Simulasi pemesanan · tanpa pembayaran nyata', 'Booking simulation · no real payment'],
     ['#recent-routes .route-chip-empty', null, 'Belum ada rute tersimpan. Cari penerbangan untuk memulainya.', 'No recent routes yet. Search for a flight to get started.'],
-    ['.scene-caption button', null, 'Prototipe akademik', 'Academic prototype'],
+    ['.scene-caption button', null, 'Tentang NusaWing', 'About NusaWing'],
     ['.language-switcher', 'aria-label', 'Bahasa', 'Language'],
     ['[data-language="en"]', 'aria-label', 'Gunakan bahasa Inggris', 'Use English'],
     ['[data-language="id"]', 'aria-label', 'Gunakan bahasa Indonesia', 'Use Indonesian']
@@ -1149,7 +1149,7 @@ test('cinematic headline, search, glass preference and simulation honesty read n
   app.run('toggleSolidSurfaces()');
   assert.equal(app.document.documentElement.dataset.solidSurfaces, 'true');
   assert.equal(app.node('material-toggle').getAttribute('aria-pressed'), 'true');
-  assert.match(app.document.querySelector('.simulation-note').textContent, /no real payment/);
+  assert.match(app.document.querySelector('.simulation-note').textContent, /NusaWing simulation\. No payment/);
   app.language('id');
   assert.equal(app.document.querySelector('title').textContent, 'NusaWing | Sudut baru dimulai di sini');
   assert.equal(normalized(app.document.querySelector('h1').textContent).replace(/,\s*/g, ', '), 'Sudut baru, cerita baru.');
@@ -1384,7 +1384,7 @@ test('saved ticket/booking views retain identity and show simulation/print warni
   const app = await fixture();
   startDraft(app, { infant: true, roundtrip: true }); review(app); saveDraftAsBooking(app);
   app.run("openETicketModal('NW-SERVER123')");
-  assert.match(copy(app, 'printable-ticket'), /ACADEMIC SIMULATION — NOT A TRAVEL DOCUMENT/);
+  assert.match(copy(app, 'printable-ticket'), /NUSAWING SIMULATION — NOT A TRAVEL DOCUMENT/);
   assert.match(copy(app, 'printable-ticket'), /Not valid for check-in or boarding. No real payment has been made/);
   assert.match(copy(app, 'printable-ticket'), /Seat: 1B/);
   assert.match(copy(app, 'printable-ticket'), /Infant without a separate seat/);
