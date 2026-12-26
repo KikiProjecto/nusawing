@@ -1,16 +1,30 @@
-# NusaWing
+<p align="center">
+  <img src="assets/nusawing-mark.svg" alt="NusaWing three-feather wing logo" width="80">
+</p>
 
-A responsive prototype for booking domestic flights around Indonesia. Search, compare routes, choose seats, and try the simulated payment and e-ticket flow in English or Indonesian.
+<h1 align="center">NusaWing</h1>
 
-The interface pairs the wing identity and Padar Island photography with translucent forest-green controls. Search opens over the scene, then becomes an inline editor beside the results. The checkout and ticket panels use solid reading surfaces. The site supports English and Indonesian, reduced motion, reduced transparency and increased contrast. Booking dates follow the Jakarta calendar used by the API.
+<p align="center">Many islands. One direction.</p>
 
-The editable design is in `NusaWing.figcraft`. The application is built from the root sources into `public/`. For historical context, see the [December 23 delivery and verification record](docs/redesign-20261223/liquid-glass-delivery.md).
+NusaWing is a flight-booking prototype for exploring routes around Indonesia. Search flights, compare options, choose seats, and follow a sample booking through checkout and an e-ticket—in English or Indonesian.
 
-![Cinematic desktop design rendered from the delivered FigCraft master, not a browser screenshot](docs/redesign-20261223/liquid-glass-discovery.png)
+Bookings, fares, payments, and tickets are simulated. The app is not connected to an airline or payment provider.
 
-*Native visual specification; web behavior is tested separately. The [earlier animated Atlas preview](docs/ui-preview.svg) is retained as historical artwork, not the current interface.*
+## Previews
 
-## Run
+**Desktop**
+
+![NusaWing desktop home screen](docs/previews/nusawing-desktop.jpg)
+
+**Mobile**
+
+<p>
+  <img src="docs/previews/nusawing-mobile.jpg" alt="NusaWing mobile home screen" width="31%">
+  <img src="docs/previews/nusawing-search.jpg" alt="NusaWing mobile flight search" width="31%">
+  <img src="docs/previews/nusawing-results.jpg" alt="NusaWing mobile flight results" width="31%">
+</p>
+
+## Run locally
 
 Requires Node.js 26.
 
@@ -19,32 +33,14 @@ npm ci --include=dev --ignore-scripts --omit=optional
 npm run dev
 ```
 
-Open `http://localhost:3000`.
+Open <http://localhost:3000>.
 
-## Verification
+## Project
 
-Run `npm run check` for syntax checks and `npm test` for the build, API, controller, locale and design tests. For browser coverage, install the Chromium headless shell once, then run:
+- `index.html`, `redesign.css`, and `project.js` — interface and booking experience
+- `server.js` and `lib/` — local API and database
+- `assets/` — NusaWing logo, fonts, and destination images
+- `NusaWing.figcraft` — editable design prototype
+- [`BRAND_GUIDELINES.md`](BRAND_GUIDELINES.md) — logo and visual identity
 
-```sh
-npx playwright install --only-shell chromium
-npm run test:browser
-```
-
-Alternatively, set `CHROMIUM_PATH` to a compatible local Chromium executable. The browser suite starts a loopback server on a free port with an in-memory SQLite database. It uses synthetic passenger details and never connects to your configured database. It checks English and Indonesian layouts from 320px phones through desktop, including keyboard focus, dialog scrolling and unobstructed controls on short landscape screens. It also follows a guest from flight selection through registration, checkout, seat assignment, e-ticket printing, reload, rescheduling and cancellation.
-
-The API tests use temporary databases or test doubles. Schedule checks cover all 110 directed routes, seven departure slots per route, local arrival dates and the 72-seat map. Controller tests also cover late responses after an account switch and interrupted saves.
-
-## Project files
-
-- `index.html`, `redesign.css`, `project.js` — interface, brand system, and booking flows.
-- `assets/nusawing-mark.svg`, `assets/nusawing-mark-badge.svg`, and `assets/nusawing-routes.svg` — the original wing mark and route artwork from the FigCraft brand library.
-- `assets/locale.js`, `assets/discovery.js`, `assets/profile.js`, local fonts, and destination photography — active supporting interface assets. Historical artwork remains in source but is excluded from the build.
-- `server.js`, `lib/` — local API and database adapter.
-- `NusaWing.figcraft` — editable cinematic design, preserved Atlas library, and EN/ID desktop/mobile prototype; see [native design verification](docs/figcraft-prototype.md).
-- `docs/` — animated preview, credits, and deployment notes.
-
-Bookings, fares, payments, and tickets are simulations; no airline or payment provider is connected.
-
-## Configuration
-
-`PORT` sets the local server port. `DATABASE_PATH` sets the SQLite file. Vercel uses `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN`; see [deployment notes](docs/vercel-deployment.md).
+The app builds from the root files into `public/` with `npm run build`.

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#152B24"/><stop offset=".56" stop-color="#203B30"/><stop offset="1" stop-color="#172C25"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#8CAE91" stop-opacity=".31"/><stop offset="1" stop-color="#8CAE91" stop-opacity="0"/></radialGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9FC4A8" stop-opacity=".47"/><stop offset=".48" stop-color="#5D8B6C" stop-opacity=".27"/><stop offset="1" stop-color="#294B3A" stop-opacity=".63"/></linearGradient>
+ <linearGradient id="glint" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#fff" stop-opacity=".66"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-35%" width="160%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="14"/><feOffset dy="12"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 .04 0 0 0 0 .02 0 0 0 .46 0"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="25"/></filter>
+</defs>
+<rect width="1280" height="640" fill="url(#bg)"/>
+<ellipse cx="965" cy="310" rx="390" ry="290" fill="url(#glow)"/>
+<path d="M0 534C240 474 403 581 630 536s417-40 650-135v239H0z" fill="#11251E" opacity=".35"/>
+<path d="M0 554C240 494 410 601 635 558s424-45 645-134" fill="none" stroke="#B3CBB2" stroke-opacity=".11" stroke-width="2"/>
+<!-- fine archipelago paths -->
+<g fill="none" stroke="#D7E6D5" stroke-opacity=".21" stroke-width="2.2" stroke-dasharray="3 12" stroke-linecap="round">
+ <path d="M810 215C875 258 918 273 965 299s91 73 171 95"/><path d="M804 426c59-60 102-78 154-74s102 35 163 20"/>
+</g>
+<g fill="#D6E4D3" fill-opacity=".35">
+ <path d="M837 171q20-13 34-2l-6 15-21 5-13-8z"/><path d="M902 204q15-12 26-2l-4 13-19 6-11-7z"/>
+ <path d="M1075 177q18-9 29 1l-5 12-19 4-10-7z"/><path d="M1135 227q15-11 25-2l-4 12-17 6-10-7z"/>
+ <path d="M842 434q19-12 30-2l-6 13-19 6-12-8z"/><path d="M1095 449q20-12 32-1l-6 14-21 5-13-8z"/>
+</g>
+<!-- broad translucent glass route panel -->
+<ellipse cx="983" cy="327" rx="240" ry="142" fill="#79A884" fill-opacity=".13" filter="url(#soft)"/>
+<g filter="url(#shadow)" transform="rotate(-3 978 327)">
+ <rect x="770" y="251" width="416" height="153" rx="34" fill="url(#glass)" stroke="#F3FFF2" stroke-opacity=".58" stroke-width="1.7"/>
+ <path d="M805 253h330q27 0 40 22c-89-15-258-15-365 8-5-13-7-23-5-30z" fill="url(#glint)" opacity=".46"/>
+ <path d="M793 383q185 28 373-4" fill="none" stroke="#fff" stroke-opacity=".23" stroke-width="1.5"/>
+ <circle cx="822" cy="328" r="23" fill="#fff" fill-opacity=".15" stroke="#fff" stroke-opacity=".42"/>
+ <path d="M813 328h17m-7-8 8 8-8 8" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="863" y="313" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600" letter-spacing="2.4" fill="#fff" fill-opacity=".79">A WAY TO THE ISLANDS</text>
+ <text x="863" y="354" font-family="Plus Jakarta Sans, sans-serif" font-size="28" font-weight="600" letter-spacing="-.4" fill="#fff">Jakarta</text>
+ <path d="M1003 345h44m-13-12 13 12-13 12" fill="none" stroke="#E7F0E5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="1067" y="354" font-family="Plus Jakarta Sans, sans-serif" font-size="28" font-weight="600" letter-spacing="-.4" fill="#fff">Bali</text>
+ <circle cx="1148" cy="328" r="6.5" fill="#B14D3B" stroke="#fff" stroke-width="2.4"/>
+</g>
+<!-- glass droplets -->
+<g stroke="#F5FFF4" stroke-opacity=".55" stroke-width="1.6">
+ <circle cx="1159" cy="206" r="22" fill="#6F9D7A" fill-opacity=".28"/><path d="M1149 201q5-9 15-5" fill="none" stroke-linecap="round"/>
+ <circle cx="757" cy="435" r="14" fill="#6F9D7A" fill-opacity=".22"/><path d="M751 431q3-6 9-4" fill="none" stroke-linecap="round"/>
+</g>
+<!-- NusaWing signature lockup -->
+<g transform="translate(126 157) scale(2.15)"><path d="M0 17.575C5.764 15.413 11.528 11.811 16.571 6.767L20.894.283c.721-.721 1.441 0 1.441 1.441l-.72 5.043L25.938.283c.72-.721 1.441 0 1.441 1.441l-1.441 5.764 5.043-4.323c.721-.721 1.441 0 .721 1.441-2.882 5.764-7.205 10.087-13.69 12.969-5.764 2.162-11.528 2.162-16.571 1.441z" fill="#B14D3B"/></g>
+<text x="204" y="202" font-family="Plus Jakarta Sans, sans-serif" font-size="50" font-weight="700" letter-spacing="-2.2" fill="#F7F4EC">NusaWing</text>
+<text x="126" y="309" font-family="Plus Jakarta Sans, sans-serif" font-size="59" font-weight="600" letter-spacing="-2.4" fill="#F7F4EC">Many islands.</text>
+<text x="126" y="378" font-family="Plus Jakarta Sans, sans-serif" font-size="59" font-weight="600" letter-spacing="-2.4" fill="#F7F4EC">One direction.</text>
+<path d="M129 420h55" stroke="#C86C56" stroke-width="4" stroke-linecap="round"/>
+<text x="126" y="463" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="600" letter-spacing="2.2" fill="#B7C7B8">FLIGHT BOOKING · INDONESIA</text>
+</svg>

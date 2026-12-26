@@ -1,40 +1,58 @@
-# Dependencies and generated build output
 node_modules/
 public/
 .vercel/
-
-# Local databases
 *.db
 *.db-shm
 *.db-wal
 *.sqlite
 *.sqlite3
-
-# Secrets and local configuration
 .env
 .env.*
 !.env.example
-
-# Test output and logs
 coverage/
 .nyc_output/
 .playwright-mcp/
 *.log
 npm-debug.log*
-
-# Operating system and editor files
 .DS_Store
 Thumbs.db
 .idea/
 .vscode/
 *.swp
 *.swo
-
-# Temporary design and local runtime files
 .tmp/
 *.tmp
 *.sqlite-journal
 /nusawing-*.png
-
-# Headless FigCraft staging and intermediate render/round-trip output
 /.figcraft-mcp-output/
+
+# Private keys, credentials, and machine-local configuration
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.der
+*.jks
+*.keystore
+credentials.*
+secrets.*
+
+# FigCraft and other local design documents/backups
+*.figcraft
+*.figcraft.*
+*.fig
+*.sketch
+*.xd
+
+# Local resource stores and downloaded resource bundles
+resources/
+resource/
+.resources/
+.resource/
+*.resource
+*.resources
+
+# Local resource queue files
+**/resource-queue.json
