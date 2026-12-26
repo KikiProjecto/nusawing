@@ -5117,3 +5117,34 @@ html body[data-workspace='discovery'] #explore-modal .explore-actions button {
     #gallery-modal :is(.gallery-story, .gallery-choices span, .gallery-controls, #gallery-credit) { background: Canvas !important; color: CanvasText !important; }
   }
 }
+
+/* Keep discovery copy and every menu in the visual center on phones. */
+@media screen and (max-width: 640px) {
+  body[data-workspace='discovery'] .hero-copy {
+    align-items: center;
+    text-align: center;
+  }
+
+  body[data-workspace='discovery'] .hero-description {
+    margin-inline: auto;
+  }
+
+  body[data-workspace='discovery'] .scene-caption {
+    justify-content: center;
+    text-align: center;
+  }
+
+  :is(#auth-modal, #gallery-modal, #explore-modal, #help-modal, #detail-modal, #booking-modal, #eticket-modal, #reschedule-modal, #profile-modal) {
+    align-items: center !important;
+    justify-content: center !important;
+    padding-block: max(1rem, env(safe-area-inset-top, 0px)) max(1rem, env(safe-area-inset-bottom, 0px)) !important;
+    padding-inline: max(1rem, env(safe-area-inset-left, 0px)) max(1rem, env(safe-area-inset-right, 0px)) !important;
+  }
+
+  :is(#gallery-modal, #explore-modal) > .modal-sheet,
+  #profile-modal .profile-sheet {
+    width: min(var(--sheet-width, 39rem), 100%);
+    max-height: calc(100dvh - 2rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    margin: 0;
+  }
+}
