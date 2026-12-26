@@ -305,7 +305,9 @@ function mediaApplies(query, scenario) {
 function conditionsApply(rule, scenario = {}) {
   for (let parent = rule.parent; parent?.type !== 'root'; parent = parent.parent) {
     assert.equal(parent.type, 'atrule');
-    if (parent.name === 'supports') {
+    if (parent.name === 'layer') {
+      assert.equal(parent.params, 'accessible-material', 'only the single named accessibility layer is modeled');
+    } else if (parent.name === 'supports') {
       assert.match(parent.params.replace(/\s+/g, ''), /^\(\(backdrop-filter:blur\(1px\)\)or\(-webkit-backdrop-filter:blur\(1px\)\)\)$/, 'only explicit backdrop-filter support is modeled');
       if (!scenario.glass) return false;
     } else {
@@ -334,9 +336,17 @@ function declaration(property, selectors, scenario = {}, fallback, tree = css) {
         value = /(?:var\([^)]*\)|rgba?\([^)]*\)|#[\da-f]+|transparent)\s*$/i.exec(item.value)?.[0];
       }
       if (value === undefined) continue;
-      const rank = [Number(Boolean(item.important)), weight, order];
-      if (!winner || rank[0] > winner.rank[0] || (rank[0] === winner.rank[0]
-        && (rank[1] > winner.rank[1] || (rank[1] === winner.rank[1] && rank[2] > winner.rank[2])))) winner = { value, rank };
+      // A single named author layer outranks unlayered styles for important
+      // declarations; that order reverses for normal declarations, before specificity.
+      let layered = false;
+      for (let parent = rule.parent; parent.type !== 'root'; parent = parent.parent) {
+        if (parent.name === 'layer') layered = true;
+      }
+      const priority = item.important ? (layered ? 3 : 2) : (layered ? 0 : 1);
+      if (!winner || priority > winner.priority || (priority === winner.priority &&
+        (weight > winner.weight || (weight === winner.weight && order > winner.order)))) {
+        winner = { value, priority, weight, order };
+      }
     }
   });
   const value = winner?.value ?? fallback;
@@ -706,6 +716,23 @@ test('reduced-transparency and increased-contrast source modes remove every exte
       { glass: true, moreContrast: true }, { glass: true, reducedTransparency: true, moreContrast: true }
     ]) assertOuterMaterial(surface, scenario, true);
   }
+});
+
+test('single-layer priority precedes specificity and reverses for important paints', () => {
+  const tree = postcss.parse(`
+    @layer accessible-material {
+      @media screen and (forced-colors: active) {
+        .surface { color: CanvasText !important; }
+      }
+      #surface { background-color: red; }
+    }
+    .surface { background-color: white; }
+    #surface { color: black !important; }
+  `);
+  const select = ['.surface', '#surface'];
+  assert.equal(declaration('background-color', select, {}, undefined, tree), 'white');
+  assert.equal(declaration('color', select, {}, undefined, tree), 'black');
+  assert.equal(declaration('color', select, { forcedColors: true }, undefined, tree), 'CanvasText');
 });
 
 test('forced-colors source declarations use system paints and no exterior backdrop', () => {

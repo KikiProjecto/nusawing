@@ -2,9 +2,9 @@
 
 A responsive prototype for booking domestic flights around Indonesia. Search, compare routes, choose seats, and try the simulated payment and e-ticket flow in English or Indonesian.
 
-The cinematic interface pairs the original wing identity and Padar Island photography with warm, semi-transparent liquid-glass menu shells and restrained light-catching outlines. Fields, passenger rows, personal details, prices, payment records, and tickets keep opaque reading surfaces. English and Indonesian, solid-surface preferences, reduced motion, and system contrast fallbacks remain supported.
+The interface pairs the wing identity and Padar Island photography with translucent forest-green controls. Search opens over the scene, then becomes an inline editor beside the results. The checkout and ticket panels use solid reading surfaces. The site supports English and Indonesian, reduced motion, reduced transparency and increased contrast. Booking dates follow the Jakarta calendar used by the API.
 
-The editable design is in `NusaWing.figcraft`; the actual application source and generated `public/` output use the same material system. See the [December 23 delivery and verification record](docs/redesign-20261223/liquid-glass-delivery.md).
+The editable design is in `NusaWing.figcraft`. The application is built from the root sources into `public/`. For historical context, see the [December 23 delivery and verification record](docs/redesign-20261223/liquid-glass-delivery.md).
 
 ![Cinematic desktop design rendered from the delivered FigCraft master, not a browser screenshot](docs/redesign-20261223/liquid-glass-discovery.png)
 
@@ -20,6 +20,19 @@ npm run dev
 ```
 
 Open `http://localhost:3000`.
+
+## Verification
+
+Run `npm run check` for syntax checks and `npm test` for the build, API, controller, locale and design tests. For browser coverage, install the Chromium headless shell once, then run:
+
+```sh
+npx playwright install --only-shell chromium
+npm run test:browser
+```
+
+Alternatively, set `CHROMIUM_PATH` to a compatible local Chromium executable. The browser suite starts a loopback server on a free port with an in-memory SQLite database. It uses synthetic passenger details and never connects to your configured database. It checks English and Indonesian layouts from 320px phones through desktop, including keyboard focus, dialog scrolling and unobstructed controls on short landscape screens. It also follows a guest from flight selection through registration, checkout, seat assignment, e-ticket printing, reload, rescheduling and cancellation.
+
+The API tests use temporary databases or test doubles. Schedule checks cover all 110 directed routes, seven departure slots per route, local arrival dates and the 72-seat map. Controller tests also cover late responses after an account switch and interrupted saves.
 
 ## Project files
 

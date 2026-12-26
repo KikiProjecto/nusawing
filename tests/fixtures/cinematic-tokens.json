@@ -3,16 +3,16 @@
   "source": {
     "file": "NusaWing.figcraft",
     "stagedFile": ".figcraft-mcp-output/cinematic/11-liquid-glass-menus.figcraft",
-    "sha256": "299e814f037892ff5107d189da44d1c5137ea7d75a90f041d9b916dd8f96502f",
+    "sha256": "1c12397c5f163d48b787a1da194c95b902a18bffed08573e53ce65bca6845779",
     "documentMember": "document.json",
-    "documentSha256": "4d5a2f95b1e5d71b9b0b1d3513bf0dee4ed1569ba123e73946111b6a7173906f"
+    "documentSha256": "e45b5709dc96e8894aca1a60700bf36949e88e7714c3f6d9e7a08350a3e3db3e"
   },
   "archive": {
     "members": [
       {
         "name": "document.json",
-        "size": 16663469,
-        "sha256": "4d5a2f95b1e5d71b9b0b1d3513bf0dee4ed1569ba123e73946111b6a7173906f"
+        "size": 16660062,
+        "sha256": "e45b5709dc96e8894aca1a60700bf36949e88e7714c3f6d9e7a08350a3e3db3e"
       },
       {
         "name": "images/0618b5a8e33d15b5c8191d77ece3a3e5d0c933eb23319a59844a365225dc070a",
@@ -81,15 +81,15 @@
       },
       {
         "name": "thumbnail.png",
-        "size": 12896,
-        "sha256": "f30ea6232572df758fd48436147cd20f22a4cc47168882ffb7c0fdc95c12baff"
+        "size": 12702,
+        "sha256": "eb97d88b01a702dac20ca61e302c08337b9232d90dd8498c7d68d91260c10fbb"
       }
     ]
   },
   "document": {
     "format": "figcraft",
     "version": 1,
-    "name": "11-liquid-glass-menus",
+    "name": "NusaWing-branding-update",
     "pageCount": 13,
     "nodeCount": 26334
   },
@@ -991,9 +991,9 @@
             "VariableCollectionId:4/mode1": {
               "type": "color",
               "value": {
-                "r": 0.050980392156862744,
-                "g": 0.18823529411764706,
-                "b": 0.1411764705882353,
+                "r": 0.050980393,
+                "g": 0.1882353,
+                "b": 0.14117648,
                 "a": 0.2
               }
             }
@@ -1001,9 +1001,9 @@
           "resolvedColors": {
             "VariableCollectionId:4/mode1": {
               "rgba": [
-                0.050980392156862744,
-                0.18823529411764706,
-                0.1411764705882353,
+                0.050980393,
+                0.1882353,
+                0.14117648,
                 0.2
               ],
               "hex": "#0D302433"
@@ -1019,9 +1019,9 @@
             "VariableCollectionId:4/mode1": {
               "type": "color",
               "value": {
-                "r": 0.03137254901960784,
-                "g": 0.15294117647058825,
-                "b": 0.12156862745098039,
+                "r": 0.03137255,
+                "g": 0.15294118,
+                "b": 0.12156863,
                 "a": 0.35
               }
             }
@@ -1029,9 +1029,9 @@
           "resolvedColors": {
             "VariableCollectionId:4/mode1": {
               "rgba": [
-                0.03137254901960784,
-                0.15294117647058825,
-                0.12156862745098039,
+                0.03137255,
+                0.15294118,
+                0.12156863,
                 0.35
               ],
               "hex": "#08271F59"
@@ -1047,9 +1047,9 @@
             "VariableCollectionId:4/mode1": {
               "type": "color",
               "value": {
-                "r": 0.9607843137254902,
+                "r": 0.9607843,
                 "g": 1.0,
-                "b": 0.984313725490196,
+                "b": 0.9843137,
                 "a": 0.8
               }
             }
@@ -1057,9 +1057,9 @@
           "resolvedColors": {
             "VariableCollectionId:4/mode1": {
               "rgba": [
-                0.9607843137254902,
+                0.9607843,
                 1.0,
-                0.984313725490196,
+                0.9843137,
                 0.8
               ],
               "hex": "#F5FFFBCC"
@@ -1078,7 +1078,7 @@
                 "r": 1.0,
                 "g": 1.0,
                 "b": 1.0,
-                "a": 0.9098039215686274
+                "a": 0.9098039
               }
             }
           },
@@ -1088,7 +1088,7 @@
                 1.0,
                 1.0,
                 1.0,
-                0.9098039215686274
+                0.9098039
               ],
               "hex": "#FFFFFFE8"
             }

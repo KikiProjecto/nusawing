@@ -15,7 +15,7 @@
 </head>
 <body data-workspace="discovery">
  <div id="app-background">
-  <a class="skip-link" href="#flight-search">Langsung ke pencarian</a>
+  <a class="skip-link" href="#main-content">Langsung ke konten utama</a>
   <header class="site-header">
    <div class="header-inner">
     <nav class="desktop-nav" aria-label="Navigasi utama">
@@ -23,10 +23,10 @@
      <button type="button" id="nav-promo" class="nav-tab glass-clear" onclick="switchMainTab('promo')">Promo</button>
      <button type="button" id="nav-bookings" class="nav-tab glass-clear" onclick="switchMainTab('bookings')">Pesanan Saya <span id="booking-badge">0</span></button>
     </nav>
-    <button type="button" class="brand" aria-label="NusaWing, beranda" onclick="switchMainTab('search')">
-      <img src="/assets/nusawing-mark-inverse.svg" alt="" width="32" height="24" class="brand-mark brand-mark-inverse">
-      <img src="/assets/nusawing-mark-ink.svg" alt="" width="32" height="24" class="brand-mark brand-mark-ink">
-      <span class="brand-wordmark" data-i18n-ignore>NusaWing</span>
+    <button type="button" class="brand brand-lockup" aria-label="NusaWing, beranda" onclick="switchMainTab('search')">
+      <img src="/assets/nusawing-mark-inverse.svg" alt="" width="64" height="39" class="brand-mark brand-mark-inverse">
+      <img src="/assets/nusawing-mark-ink.svg" alt="" width="64" height="39" class="brand-mark brand-mark-ink">
+      <span class="brand-wordmark" aria-hidden="true" data-i18n-ignore>NusaWing</span>
     </button>
     <div class="header-actions">
      <div class="language-switcher glass-clear" role="group" aria-label="Bahasa">
@@ -38,7 +38,7 @@
     </div>
    </div>
   </header>
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
    <section id="view-search">
     <button type="button" class="workspace-return" onclick="switchMainTab('search')"><i data-lucide="arrow-left" aria-hidden="true"></i><span>Kembali ke pencarian</span></button>
     <div class="hero-shell">
@@ -67,15 +67,15 @@
         <button type="button" class="scene-photo" aria-haspopup="dialog" aria-controls="gallery-modal" onclick="openTripGallery(1)"><img src="/assets/labuan-bajo.jpg" width="180" height="100" alt=""><span>Labuan Bajo</span></button>
         <button type="button" class="scene-photo" aria-haspopup="dialog" aria-controls="gallery-modal" onclick="openTripGallery(2)"><img src="/assets/raja-ampat.jpg" width="180" height="100" alt=""><span>Raja Ampat</span></button>
        </div>
-      </section></div>
-     </div>
-      <button type="button" id="search-reveal" class="search-reveal glass-clear" aria-expanded="false" aria-controls="flight-search" onclick="toggleSearchDock()">
-        <i data-lucide="plane" aria-hidden="true"></i>
-        <span>Cari penerbangan</span>
-      </button>
-      <div id="flight-search" class="search-dock is-collapsed" tabindex="-1">
+       </section>
+       <button type="button" id="search-reveal" class="search-reveal glass-clear" aria-haspopup="dialog" aria-expanded="false" aria-controls="flight-search" onclick="toggleSearchDock()">
+         <i data-lucide="plane" aria-hidden="true"></i>
+         <span>Cari penerbangan</span>
+       </button></div>
+      </div>
+       <div id="flight-search" class="search-dock search-modal-backdrop is-collapsed hidden" role="dialog" aria-modal="false" aria-hidden="true" aria-labelledby="flight-search-title" tabindex="-1">
        <div class="search-shell">
-        <div class="search-panel-heading"><span class="eyebrow">PERJALANAN BERIKUTNYA</span><button type="button" class="text-link edit-search-link" onclick="focusFlightSearch()">Ubah pencarian</button></div>
+        <div class="search-panel-heading"><span id="flight-search-title" class="eyebrow">PERJALANAN BERIKUTNYA</span><button type="button" class="text-link edit-search-link" onclick="focusFlightSearch()">Ubah pencarian</button><button type="button" class="search-dismiss glass-clear" aria-label="Tutup dialog" onclick="toggleSearchDock(false)"><i data-lucide="x" aria-hidden="true"></i></button></div>
         <div class="trip-toggle" role="radiogroup" aria-label="Jenis perjalanan">
          <button type="button" id="trip-oneway" class="sub-tab" role="radio" aria-checked="true" tabindex="0" onclick="setTripType('oneway')">Sekali Jalan</button>
          <button type="button" id="trip-roundtrip" class="sub-tab" role="radio" aria-checked="false" tabindex="-1" onclick="setTripType('roundtrip')">Pulang-Pergi</button>
@@ -158,7 +158,12 @@
      <div class="results-summary-bar"><div><p id="route-subtitle"></p><span id="trip-badge" class="trip-badge">Sekali Jalan</span></div>
       <div class="sort-controls" role="group" aria-labelledby="sort-group-label"><span id="sort-group-label" class="sort-label">Urutkan:</span><button type="button" id="sort-cheapest" aria-pressed="true" class="sort-pill" onclick="setSortBy('cheapest')">Termurah</button><button type="button" id="sort-earliest" aria-pressed="false" class="sort-pill" onclick="setSortBy('earliest')">Paling Awal</button><button type="button" id="sort-fastest" aria-pressed="false" class="sort-pill" onclick="setSortBy('fastest')">Tercepat</button></div>
      </div>
-     <div class="results-workspace"><aside class="results-filters">            <div class="filter-panel bg-white p-5">
+     <div class="results-workspace"><aside class="results-filters">
+       <button type="button" id="filter-toggle" aria-expanded="false" aria-controls="flight-filters" onclick="toggleFilterPanel()">
+        <i data-lucide="sliders-horizontal" aria-hidden="true"></i><span>Filter Jadwal</span>
+        <span id="filter-count" data-i18n-ignore></span><i data-lucide="chevron-down" aria-hidden="true"></i>
+       </button>
+       <div id="flight-filters" class="filter-panel bg-white p-5">
               <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
                 <h3 class="text-sm font-bold text-charcoal-900 flex items-center gap-2">
                   <i data-lucide="sliders-horizontal" class="w-4 h-4 text-tealbrand" aria-hidden="true"></i> Filter Jadwal

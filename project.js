@@ -223,6 +223,7 @@ function adoptSession(user) {
     state.bookingsStatus = 'idle';
     state.bookingsError = '';
     state.activeBookingDraft = null;
+    state.savingBooking = false;
     state.bookingChanges = {};
     state.cancelConfirmation = null;
     state.rescheduleCode = null;
@@ -329,8 +330,17 @@ function escapeHTML(value) {
   return String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 }
 
+const bookingCalendar = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Asia/Jakarta', year: 'numeric', month: '2-digit', day: '2-digit'
+});
 function localDate(date = new Date()) {
-  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+  return bookingCalendar.format(date);
+}
+function shiftDate(iso, days) {
+  const date = new Date(`${iso}T00:00:00Z`);
+  if (!Number.isFinite(date.getTime())) return iso;
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
 }
 
 const surfaceAnimations = new WeakMap();
@@ -400,6 +410,23 @@ function renderTravelTools() {
 
 function setWorkspace(workspace) {
   if (!['discovery', 'results', 'task'].includes(workspace)) return;
+  // One live form, with exactly two presentations: an inline results editor
+  // or a closed discovery dialog. Never carry a visible editor back home.
+  const dock = document.getElementById('flight-search');
+  if (dock) {
+    if (isPaxPopoverFloating() || getTopDialog()?.id === 'pax-sheet-modal') togglePaxPopover(false, false);
+    if (modalStack.includes(dock)) closeModal('flight-search');
+    const inline = workspace === 'results';
+    dock.classList.toggle('hidden', !inline);
+    dock.classList.toggle('is-collapsed', !inline);
+    dock.classList.toggle('search-modal-backdrop', !inline);
+    dock.setAttribute('role', inline ? 'search' : 'dialog');
+    if (inline) dock.removeAttribute('aria-modal');
+    else dock.setAttribute('aria-modal', 'false');
+    dock.setAttribute('aria-hidden', String(!inline));
+    dock.inert = false;
+    dock.scrollTop = 0;
+  }
   state.workspace = workspace;
   document.body.dataset.workspace = workspace;
 }
@@ -420,16 +447,12 @@ function syncChoice(button, active, radio = false) {
 // 3. INITIALIZATION
 // ==========================================
 document.addEventListener('DOMContentLoaded', async () => {
-  const tomorrow = new Date();
-  tomorrow.setDate(tomorrow.getDate() + 1);
-  const nextWeek = new Date();
-  nextWeek.setDate(nextWeek.getDate() + 4);
-
-  state.departDate = localDate(tomorrow);
-  state.returnDate = localDate(nextWeek);
+  const today = localDate();
+  state.departDate = shiftDate(today, 1);
+  state.returnDate = shiftDate(today, 4);
 
   document.getElementById('depart-date').value = state.departDate;
-  document.getElementById('depart-date').min = localDate();
+  document.getElementById('depart-date').min = today;
   document.getElementById('return-date').value = state.returnDate;
   document.getElementById('return-date').min = state.departDate;
 
@@ -461,7 +484,7 @@ function showToast(message, type = 'success') {
 
   const el = document.createElement('div');
   el.id = id;
-  el.className = `${bg} text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-xs sm:text-sm font-bold animate-fade pointer-events-auto`;
+  el.className = `${bg} text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-xs sm:text-sm font-bold animate-fade pointer-events-none`;
   el.innerHTML = `<i data-lucide="${icon}" class="w-4 h-4 shrink-0"></i><span>${escapeHTML(message)}</span>`;
   container.appendChild(el);
   lucide.createIcons();
@@ -476,6 +499,7 @@ function showToast(message, type = 'success') {
 // ==========================================
 function switchMainTab(tab) {
   if (!['search', 'promo', 'bookings'].includes(tab)) return;
+  const returning = tab === 'search' && document.activeElement?.classList?.contains('workspace-return');
   state.currentView = tab;
   ['search', 'promo', 'bookings'].forEach(view => {
     document.getElementById(`view-${view}`)?.classList.toggle('hidden', view !== tab);
@@ -487,6 +511,7 @@ function switchMainTab(tab) {
   });
   document.querySelectorAll('.dock-tab').forEach(button => syncChoice(button, button.dataset.view === tab));
   setWorkspace(tab === 'search' ? 'discovery' : 'task');
+  if (returning) document.getElementById('search-reveal')?.focus();
   if (tab === 'bookings') renderBookingsList();
   lucide.createIcons();
 }
@@ -494,22 +519,23 @@ function toggleSearchDock(force) {
   const dock = document.getElementById('flight-search');
   const reveal = document.getElementById('search-reveal');
   const hero = document.querySelector('.hero-shell');
-  if (!dock) return;
-  const open = typeof force === 'boolean' ? force : dock.classList.contains('is-collapsed');
-  dock.classList.toggle('is-collapsed', !open);
-  hero?.classList.toggle('is-search-open', open);
-  reveal?.setAttribute('aria-expanded', String(open));
+  if (!dock || state.workspace !== 'discovery') return;
+  const open = typeof force === 'boolean'
+    ? force
+    : dock.classList.contains('is-collapsed') || dock.classList.contains('hidden');
   if (open) {
+    dock.scrollTop = 0;
+    openModal('flight-search');
+    hero?.classList.add('is-search-open');
+    reveal?.setAttribute('aria-expanded', 'true');
     document.getElementById('origin-select')?.focus({ preventScroll: true });
+  } else {
+    closeModal('flight-search');
   }
 }
 function focusFlightSearch() {
   switchMainTab('search');
   toggleSearchDock(true);
-  document.getElementById('flight-search')?.scrollIntoView({
-    behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'
-  });
-  document.getElementById('origin-select')?.focus({ preventScroll: true });
 }
 
 function populateAirportSelects() {
@@ -552,6 +578,7 @@ function exploreDestination(destination) {
 }
 function revealFlightResults() {
   if (state.currentView !== 'search') switchMainTab('search');
+  if (getTopDialog()?.id === 'explore-modal') closeModal('explore-modal');
   setWorkspace('results');
   rememberRoute();
   const results = document.getElementById('flight-results');
@@ -566,6 +593,7 @@ function restorePaxHome(popover) {
   if (paxOriginalStyle === null) popover.removeAttribute('style');
   else popover.setAttribute('style', paxOriginalStyle);
   popover.removeAttribute('data-pax-floating');
+  document.getElementById('flight-search')?.removeAttribute('aria-owns');
   if (paxHome.next?.parentElement === paxHome.parent) paxHome.parent.insertBefore(popover, paxHome.next);
   else paxHome.parent.appendChild(popover);
   paxHome = null;
@@ -616,11 +644,26 @@ function togglePaxPopover(force, restoreFocus = true) {
     // already-frosted search surface. Keep the very same live controls.
     document.body.appendChild(popover);
     popover.setAttribute('data-pax-floating', 'true');
+    document.getElementById('flight-search')?.setAttribute('aria-owns', popover.id);
   } else restorePaxHome(popover);
   popover.classList.toggle('hidden', !open);
   document.getElementById('pax-toggle')?.setAttribute('aria-expanded', String(open));
   if (open) { animateSurface(popover); focusableControls(popover)[0]?.focus({ preventScroll: true }); }
   else if (wasOpen && restoreFocus) document.getElementById('pax-toggle')?.focus({ preventScroll: true });
+}
+function isPaxPopoverFloating() {
+  const popover = document.getElementById('pax-popover');
+  return Boolean(popover && popover.hasAttribute('data-pax-floating') && !popover.classList.contains('hidden'));
+}
+function dialogOwnsFocusSurface(dialog, node) {
+  if (dialog.contains(node)) return true;
+  if (dialog.id !== 'flight-search' || !isPaxPopoverFloating()) return false;
+  return Boolean(document.getElementById('pax-popover')?.contains(node));
+}
+function dialogFocusableControls(dialog) {
+  const controls = focusableControls(dialog);
+  if (dialog.id !== 'flight-search' || !isPaxPopoverFloating()) return controls;
+  return [...controls, ...focusableControls(document.getElementById('pax-popover'))];
 }
 
 function updatePax(type, delta) {
@@ -676,7 +719,8 @@ function calculateDistanceKm(a1, a2) {
 function triggerFlightSearch() {
   const departInput = document.getElementById('depart-date');
   const returnInput = document.getElementById('return-date');
-  if (!departInput.value || departInput.value < localDate()) departInput.value = localDate();
+  departInput.min = localDate();
+  if (!departInput.value || departInput.value < departInput.min) departInput.value = departInput.min;
   returnInput.min = departInput.value;
   if (!returnInput.value || returnInput.value < departInput.value) returnInput.value = departInput.value;
   if (!AIRPORT_CODES.has(document.getElementById('origin-select').value)) document.getElementById('origin-select').value = state.origin;
@@ -703,6 +747,8 @@ function triggerFlightSearch() {
   const basePrice = Math.round((distKm * 820 + 380000) / 5000) * 5000;
   const cabinMult = state.cabin === 'Bisnis' ? 2.15 : state.cabin === 'First Class' ? 3.2 : 1;
 
+  const hubCode = ['SUB', 'UPG', 'DPS'].find(code => code !== origObj.code && code !== destObj.code);
+  const hub = AIRPORTS.find(airport => airport.code === hubCode);
   const departureSlots = [
     { h: 6, m: 15, transit: 0 },
     { h: 8, m: 40, transit: 0 },
@@ -745,7 +791,7 @@ function triggerFlightSearch() {
       durationMins: totalDuration,
       durationText: `${Math.floor(totalDuration / 60)}j ${totalDuration % 60}m`,
       transit: slot.transit,
-      transitCity: slot.transit === 1 ? (origObj.code !== 'SUB' && destObj.code !== 'SUB' ? 'Surabaya (SUB)' : 'Makassar (UPG)') : null,
+      transitCity: slot.transit === 1 ? `${hub.city} (${hub.code})` : null,
       pricePerAdult,
       seatsLeft: 4 + ((idx * 3) % 11)
     };
@@ -778,6 +824,11 @@ function renderAirlineFilters() {
       <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500">${a.id}</span>
     </label>
   `).join('');
+}
+
+function toggleFilterPanel() {
+  const button = document.getElementById('filter-toggle');
+  button.setAttribute('aria-expanded', String(button.getAttribute('aria-expanded') !== 'true'));
 }
 
 function toggleAirlineFilter(id) {
@@ -852,7 +903,7 @@ function renderCompareDrawer() {
     <div class="compare-item">
       <div>
         <strong>${escapeHTML(flight.airline.name)}</strong>
-        <small>${escapeHTML(flight.flightNum)} · ${escapeHTML(flight.depTime)}–${escapeHTML(flight.arrTime)} · ${escapeHTML(flight.durationText)}</small>
+        <small>${escapeHTML(flight.flightNum)} · ${escapeHTML(flight.depTime)}–${arrivalClock(flight)} · ${escapeHTML(flight.durationText)}</small>
       </div>
       <button type="button" class="compare-remove" aria-label="Hapus ${escapeHTML(flight.flightNum)} dari perbandingan" onclick="toggleCompareFlight('${escapeHTML(flight.id)}')"><i data-lucide="x" aria-hidden="true"></i></button>
     </div>`).join('');
@@ -862,7 +913,7 @@ function renderCompareDrawer() {
       <thead><tr><th scope="col">Detail</th>${state.compareFlights.map(flight => `<th scope="col">${escapeHTML(flight.airline.name)}</th>`).join('')}</tr></thead>
       <tbody>
         <tr><th scope="row">Rute</th>${state.compareFlights.map(flight => `<td>${escapeHTML(flight.origin.code)} → ${escapeHTML(flight.dest.code)}</td>`).join('')}</tr>
-        <tr><th scope="row">Waktu</th>${state.compareFlights.map(flight => `<td>${escapeHTML(flight.depTime)}–${escapeHTML(flight.arrTime)}</td>`).join('')}</tr>
+        <tr><th scope="row">Waktu</th>${state.compareFlights.map(flight => `<td>${escapeHTML(flight.depTime)}–${arrivalClock(flight)}</td>`).join('')}</tr>
         <tr><th scope="row">Durasi</th>${state.compareFlights.map(flight => `<td>${escapeHTML(flight.durationText)}</td>`).join('')}</tr>
         <tr><th scope="row">Transit</th>${state.compareFlights.map(flight => `<td>${flight.transit === 0 ? 'Langsung' : '1 transit'}</td>`).join('')}</tr>
         <tr><th scope="row">Harga simulasi</th>${state.compareFlights.map(flight => `<td><strong>${formatIDR(state.tripType === 'roundtrip' ? flight.pricePerAdult * 1.92 : flight.pricePerAdult)}</strong></td>`).join('')}</tr>
@@ -893,12 +944,14 @@ function renderFlightsList(restoreComparisonFocus = false) {
     return matchAirline && matchTransit && matchTime;
   });
 
+  const filterCount = document.getElementById('filter-count');
+  if (filterCount) filterCount.textContent = `${list.length} / ${state.generatedFlights.length}`;
   if (state.sortBy === 'cheapest') list.sort((a, b) => a.pricePerAdult - b.pricePerAdult);
   if (state.sortBy === 'earliest') list.sort((a, b) => a.depHour - b.depHour);
   if (state.sortBy === 'fastest') list.sort((a, b) => a.durationMins - b.durationMins);
 
   if (list.length === 0) {
-    container.innerHTML = `<div class="state-panel"><h3>Tidak Ada Jadwal yang Cocok</h3><p>Coba ubah filter maskapai, waktu terbang, atau jumlah transit.</p><div class="booking-actions"><button type="button" class="primary" onclick="resetFilters()">Reset Semua Filter</button></div></div>`;
+    container.innerHTML = `<div class="state-panel flight-empty-state"><img class="flight-empty-wayfinder" src="/assets/nusawing-wayfinder.svg" alt="" width="72" height="72"><div><h3>Tidak Ada Jadwal yang Cocok</h3><p>Coba ubah filter maskapai, waktu terbang, atau jumlah transit.</p><div class="booking-actions"><button type="button" class="primary" onclick="resetFilters()">Reset Semua Filter</button></div></div></div>`;
     lucide.createIcons();
     renderCompareDrawer();
     restoreComparisonControl(activeAction);
@@ -906,6 +959,7 @@ function renderFlightsList(restoreComparisonFocus = false) {
   }
 
   container.innerHTML = list.map(f => {
+    const changeReturn = returnBeforeArrival(f);
     const roundTripNote = state.tripType === 'roundtrip' ? ' / org (PP)' : ' / org';
     const displayPrice = state.tripType === 'roundtrip' ? f.pricePerAdult * 1.92 : f.pricePerAdult;
 
@@ -941,7 +995,7 @@ function renderFlightsList(restoreComparisonFocus = false) {
             </div>
 
             <div class="text-center">
-              <p class="text-lg sm:text-xl font-extrabold text-charcoal-900">${f.arrTime}</p>
+              <p class="text-lg sm:text-xl font-extrabold text-charcoal-900">${arrivalClock(f)}</p>
               <p class="text-xs font-bold text-slate-500">${f.dest.code} <span class="text-[10px] text-slate-400">${f.dest.tz}</span></p>
             </div>
           </div>
@@ -956,10 +1010,11 @@ function renderFlightsList(restoreComparisonFocus = false) {
             <div class="flight-actions flex items-center gap-2">
               <button onclick="openFlightDetail('${f.id}')" class="px-3 py-2 rounded-xl bg-surface hover:bg-slate-200 text-charcoal-900 text-xs font-bold transition">Detail</button>
               <button type="button" onclick="toggleCompareFlight('${f.id}')" aria-controls="compare-drawer" aria-pressed="${state.compareFlights.some(item => item.id === f.id)}" class="compare-toggle ${state.compareFlights.some(item => item.id === f.id) ? 'is-selected' : ''}"><i data-lucide="${state.compareFlights.some(item => item.id === f.id) ? 'check' : 'columns-2'}" aria-hidden="true"></i>${state.compareFlights.some(item => item.id === f.id) ? 'Dipilih' : 'Bandingkan'}</button>
-              <button onclick="startBookingFlow('${f.id}')" class="px-4 py-2 rounded-xl bg-tealbrand hover:bg-tealbrand-dark text-white text-xs font-extrabold shadow-sm transition">Pilih</button>
+              <button onclick="startBookingFlow('${f.id}')" class="px-4 py-2 rounded-xl bg-tealbrand hover:bg-tealbrand-dark text-white text-xs font-extrabold shadow-sm transition">${changeReturn ? 'Ubah tanggal pulang' : 'Pilih'}</button>
             </div>
           </div>
         </div>
+        ${changeReturn ? `<p class="return-date-notice">${RETURN_BEFORE_ARRIVAL}</p>` : ''}
       </div>
     `;
   }).join('');
@@ -991,7 +1046,8 @@ function openFlightDetail(flightId) {
         <div><dt>Hidangan</dt><dd>${flight.airline.meal ? 'Termasuk Makanan' : 'Tersedia Dibeli'}</dd></div>
       </dl></section>
       <p class="feedback-banner">Jadwal, tarif, kursi, dan fasilitas adalah simulasi. Tidak ada reservasi maskapai atau pembayaran nyata.</p>
-      <div class="booking-actions"><button type="button" class="primary" onclick="closeModal('detail-modal'); startBookingFlow('${escapeHTML(flight.id)}')">Lanjut Pesan Tiket Ini</button></div>
+      ${returnBeforeArrival(flight) ? `<p class="feedback-banner">${RETURN_BEFORE_ARRIVAL}</p>` : ''}
+      <div class="booking-actions"><button type="button" class="primary" onclick="closeModal('detail-modal'); startBookingFlow('${escapeHTML(flight.id)}')">${returnBeforeArrival(flight) ? 'Ubah tanggal pulang' : 'Lanjut Pesan Tiket Ini'}</button></div>
     </div>`;
   openModal('detail-modal');
   lucide.createIcons();
@@ -1009,13 +1065,22 @@ function startBookingFlow(flightId) {
     renderBookingStep(state.activeBookingDraft?.step || 3);
     return;
   }
-  if (!state.currentUser || state.sessionStatus === 'signed-out') {
-    showToast('Silakan masuk sebelum melanjutkan pemesanan.', 'info');
-    openAuthModal('login');
-    return;
-  }
   const flight = state.generatedFlights.find(item => item.id === flightId);
   if (!flight) return;
+  // Keep earlier flights bookable on a same-day return. Never move the
+  // traveler's date silently or start sign-in for an impossible itinerary.
+  if (returnBeforeArrival(flight)) {
+    const input = document.getElementById('return-date');
+    input?.scrollIntoView?.({ block: 'center' });
+    input?.focus({ preventScroll: true });
+    showToast(RETURN_BEFORE_ARRIVAL, 'info');
+    return;
+  }
+  if (!state.currentUser || state.sessionStatus === 'signed-out') {
+    showToast('Silakan masuk sebelum melanjutkan pemesanan.', 'info');
+    openAuthModal('login', flight);
+    return;
+  }
   const existing = state.activeBookingDraft;
   const samePassengers = existing && ['Dewasa', 'Anak', 'Bayi'].every((type, index) => existing.paxList.filter(person => person.type === type).length === state.pax[['adult', 'child', 'infant'][index]]);
   if (existing && currentDraftOwner(existing) && existing.saveState !== 'saved' && existing.flight.id === flightId && existing.departDate === state.departDate && existing.tripType === state.tripType && existing.cabin === state.cabin && (state.tripType !== 'roundtrip' || existing.returnDate === state.returnDate) && samePassengers) {
@@ -1075,16 +1140,33 @@ function draftValidationError(draft) {
   if (draft.paxList.some(person => !person.name.trim() || !person.idNum.trim())) return 'Lengkapi nama dan identitas setiap penumpang.';
   return '';
 }
+function arrivalDayOffsetFor(flight) {
+  if (Number.isInteger(flight.arrivalDayOffset)) return flight.arrivalDayOffset;
+  // Older bookings can have duration or just the two local clocks. Compare
+  // both in destination time, as the API does when validating a reschedule.
+  const minutes = value => {
+    const clock = /^(\d{2}):(\d{2})$/.exec(value);
+    return clock ? Number(clock[1]) * 60 + Number(clock[2]) : NaN;
+  };
+  const localStart = minutes(flight.depTime) + (flight.dest?.offset - flight.origin?.offset) * 60;
+  if (!Number.isFinite(localStart)) return 0;
+  return Number.isFinite(flight.durationMins)
+    ? Math.floor((localStart + flight.durationMins) / 1440)
+    : Number(minutes(flight.arrTime) < localStart);
+}
 function arrivalDateFor(draft) {
-  const flight = draft.flight;
-  const departureMinutes = /^(\d{2}):(\d{2})$/.exec(flight.depTime || '');
-  const offset = Number.isInteger(flight.arrivalDayOffset) ? flight.arrivalDayOffset
-    : departureMinutes && Number.isFinite(flight.durationMins)
-      ? Math.floor((Number(departureMinutes[1]) * 60 + Number(departureMinutes[2]) + flight.durationMins + (flight.dest.offset - flight.origin.offset) * 60) / 1440) : 0;
-  const date = new Date(draft.departDate + 'T12:00:00');
-  if (!Number.isFinite(date.getTime())) return draft.departDate;
-  date.setDate(date.getDate() + offset);
-  return localDate(date);
+  return shiftDate(draft.departDate, arrivalDayOffsetFor(draft.flight));
+}
+function latestDepartureFor(booking) {
+  return booking.tripType === 'roundtrip'
+    ? shiftDate(booking.returnDate, -arrivalDayOffsetFor(booking.flight)) : '';
+}
+const RETURN_BEFORE_ARRIVAL = 'Penerbangan ini tiba keesokan harinya. Pilih tanggal pulang pada atau setelah tanggal tiba.';
+function returnBeforeArrival(flight) {
+  return state.tripType === 'roundtrip' && state.returnDate < arrivalDateFor({ flight, departDate: state.departDate });
+}
+function arrivalClock(flight) {
+  return escapeHTML(flight.arrTime) + (flight.arrivalDayOffset > 0 ? '<sup>+1</sup>' : '');
 }
 function renderItineraryReview(draft) {
   const flight = draft.flight;
@@ -1208,7 +1290,12 @@ function renderBookingStep(step, capture = true) {
   else if (getTopDialog()?.id === 'booking-modal') {
     body.tabIndex = -1;
     body.focus({ preventScroll: true });
-    if (oldStep !== step) body.scrollTop = 0;
+    if (oldStep !== step) {
+      // Wide screens scroll the content; short ones scroll the whole sheet.
+      body.scrollTop = 0;
+      const sheet = body.parentElement;
+      if (sheet) sheet.scrollTop = 0;
+    }
   }
 }
 function submitStep1(event) {
@@ -1232,11 +1319,17 @@ function renderSeatBtn(seatCode) {
 function toggleSeat(seatCode) {
   const draft = state.activeBookingDraft;
   if (isDraftLocked(draft) || !SEAT_CODES.includes(seatCode) || draft.occupiedSeats.includes(seatCode)) return;
-  draft.selectedSeats = draft.selectedSeats.filter(Boolean);
-  if (draft.selectedSeats.includes(seatCode)) draft.selectedSeats = draft.selectedSeats.filter(code => code !== seatCode);
+  // The array index is the passenger, not the order seats were clicked.
+  const selected = draft.selectedSeats.indexOf(seatCode);
+  if (selected !== -1) draft.selectedSeats[selected] = '';
   else {
-    if (draft.selectedSeats.length >= draft.seatCountNeeded) draft.selectedSeats.shift();
-    draft.selectedSeats.push(seatCode);
+    let index = 0;
+    while (index < draft.seatCountNeeded && draft.selectedSeats[index]) index++;
+    if (index === draft.seatCountNeeded && draft.seatCountNeeded > 1) {
+      showToast('Lepaskan satu kursi atau ubah pilihan di daftar penumpang.', 'info');
+      return;
+    }
+    draft.selectedSeats[draft.seatCountNeeded === 1 ? 0 : index] = seatCode;
   }
   renderBookingStep(2);
 }
@@ -1394,8 +1487,10 @@ async function finalizeBooking(retryAfterCheck = false) {
       ? 'Respons penyimpanan terputus. Pesanan mungkin sudah tersimpan; status akan diperiksa sebelum mencoba lagi.'
       : `Penyimpanan belum dimulai atau ditolak: ${error.message}` };
   } finally {
-    state.savingBooking = false;
-    if (state.activeBookingDraft === draft && currentDraftOwner(draft)) renderBookingStep(draft.step);
+    if (state.activeBookingDraft === draft && currentDraftOwner(draft)) {
+      state.savingBooking = false;
+      renderBookingStep(draft.step);
+    }
   }
   if (uncertain) await reconcilePendingBooking();
 }
@@ -1531,7 +1626,7 @@ function renderRescheduleForm(booking) {
     <p>Hanya tanggal keberangkatan yang diubah. Jadwal penerbangan, kursi, tarif simulasi, dan tanggal pulang tetap; tidak ada perubahan reservasi maskapai.</p>
     ${change.error ? `<p class="inline-error" role="alert">${escapeHTML(change.error)}</p>` : ''}
     ${change.pending ? '<p class="feedback-banner" role="status">Menyimpan perubahan jadwal…</p>' : ''}
-    <div><label for="new-reschedule-date">Pilih Tanggal Keberangkatan Baru</label><input class="w-full" type="date" id="new-reschedule-date" required value="${escapeHTML(change.newDate || booking.departDate)}" min="${localDate()}" ${booking.tripType === 'roundtrip' ? `max="${escapeHTML(booking.returnDate)}"` : ''} ${change.pending ? 'disabled' : ''}></div>
+    <div><label for="new-reschedule-date">Pilih Tanggal Keberangkatan Baru</label><input class="w-full" type="date" id="new-reschedule-date" required value="${escapeHTML(change.newDate || booking.departDate)}" min="${localDate()}" ${booking.tripType === 'roundtrip' ? `max="${escapeHTML(latestDepartureFor(booking))}"` : ''} ${change.pending ? 'disabled' : ''}></div>
     <div class="booking-actions"><button type="submit" class="primary" ${change.pending ? 'disabled' : ''} aria-busy="${Boolean(change.pending)}">Simpan Perubahan Jadwal</button></div>
   </form>`;
   const replacement = oldControl && document.getElementById(oldControl);
@@ -1549,8 +1644,12 @@ async function submitReschedule(event, bookingCode) {
   const booking = state.bookings.find(item => item.bookingCode === bookingCode);
   if (!booking || booking.status === 'CANCELLED' || state.bookingChanges[bookingCode]?.pending) return;
   const departDate = document.getElementById('new-reschedule-date').value;
-  if (!departDate || departDate < localDate() || (booking.tripType === 'roundtrip' && departDate > booking.returnDate)) {
-    state.bookingChanges[bookingCode] = { error: 'Tanggal keberangkatan harus valid dan tidak melewati tanggal pulang.', newDate: departDate };
+  const latest = latestDepartureFor(booking);
+  if (!departDate || departDate < localDate() || (latest && departDate > latest)) {
+    const error = latest && departDate > latest && arrivalDayOffsetFor(booking.flight) > 0
+      ? 'Pilih tanggal keberangkatan yang memungkinkan Anda tiba sebelum atau pada tanggal pulang.'
+      : 'Tanggal keberangkatan harus valid dan tidak melewati tanggal pulang.';
+    state.bookingChanges[bookingCode] = { error, newDate: departDate };
     renderRescheduleForm(booking);
     return;
   }
@@ -1578,14 +1677,14 @@ function cancelBooking(bookingCode) {
   if (!booking || booking.status === 'CANCELLED' || state.bookingChanges[bookingCode]?.pending) return;
   state.cancelConfirmation = bookingCode;
   renderBookingsList();
-  document.getElementById(`keep-${bookingCode}`)?.focus({ preventScroll: true });
+  document.getElementById(`keep-${bookingCode}`)?.focus();
 }
 function dismissCancellation() {
   const code = state.cancelConfirmation;
   if (state.bookingChanges[code]?.pending) return;
   state.cancelConfirmation = null;
   renderBookingsList();
-  [...document.getElementById('bookings-list-container').querySelectorAll('button[onclick]')].find(button => button.getAttribute('onclick') === `cancelBooking('${code}')`)?.focus({ preventScroll: true });
+  [...document.getElementById('bookings-list-container').querySelectorAll('button[onclick]')].find(button => button.getAttribute('onclick') === `cancelBooking('${code}')`)?.focus();
 }
 async function confirmCancellation(bookingCode) {
   const booking = state.bookings.find(item => item.bookingCode === bookingCode);
@@ -1631,6 +1730,9 @@ async function copyPromoCode(code) {
 }
 
 let authMode = 'login';
+// Only this opening of the sign-in dialog can continue a guest selection.
+// A new search replaces the flight objects, even for the same route and ID.
+let guestFlight = null;
 function formFeedback(form, id, message, type = 'error') {
   if (!form) return;
   let feedback = document.getElementById(id);
@@ -1654,7 +1756,8 @@ function setFormPending(form, pending) {
     }
   });
 }
-function openAuthModal(mode = 'login') {
+function openAuthModal(mode = 'login', flight = null) {
+  guestFlight = state.authPending ? null : flight;
   switchAuthTab(mode);
   openModal('auth-modal');
   lucide.createIcons();
@@ -1709,13 +1812,21 @@ async function handleAuthSubmit(event) {
     adoptSession(result.user);
     authenticated = true;
     const identity = userIdentity();
-    document.getElementById('auth-password').value = '';
+    for (const id of ['auth-name', 'auth-email', 'auth-phone', 'auth-password']) {
+      const input = document.getElementById(id);
+      input.value = '';
+      input.setCustomValidity?.('');
+    }
     updateAuthUI();
     await loadBookings();
     // History loading has its own error state; a successful account response stays successful.
     if (userIdentity() === identity) {
+      const selection = guestFlight;
+      const resume = selection && getTopDialog()?.id === 'auth-modal' &&
+        state.workspace === 'results' && state.generatedFlights.includes(selection);
       closeModal('auth-modal');
       showToast(`Selamat datang, ${state.currentUser?.name || ''}!`);
+      if (resume) startBookingFlow(selection.id);
     }
   } catch (error) {
     formFeedback(form, 'auth-feedback', error.message);
@@ -1824,7 +1935,12 @@ function focusableControls(surface) {
 function syncModalIsolation() {
   const top = getTopDialog();
   const background = document.getElementById('app-background');
-  if (background) background.inert = Boolean(top);
+  const searchOpen = top?.id === 'flight-search';
+  if (background) background.inert = Boolean(top && !searchOpen);
+  // Search lives inside the scenic hero. Disable its siblings, not its ancestors.
+  document.querySelectorAll('.skip-link, .site-header, .mobile-bottom-nav, .hero-copy, .hero-foreground, .scene-caption').forEach(element => {
+    element.inert = searchOpen;
+  });
   document.querySelectorAll('[role="dialog"]').forEach(dialog => {
     dialog.inert = Boolean(top && dialog !== top);
     dialog.setAttribute('aria-modal', String(dialog === top));
@@ -1848,7 +1964,7 @@ function openModal(id) {
   const dialog = document.getElementById(id);
   if (!dialog) return;
   if (getTopDialog() === dialog) return;
-  const wasHidden = dialog.classList.contains('hidden');
+  const wasHidden = dialog.classList.contains('hidden') || (id === 'flight-search' && dialog.classList.contains('is-collapsed'));
   if (!getTopDialog()) previousBodyOverflow = document.body.style.overflow || '';
   if (wasHidden) {
     const trigger = document.activeElement;
@@ -1857,14 +1973,27 @@ function openModal(id) {
   }
   modalStack = modalStack.filter(item => item !== dialog);
   modalStack.push(dialog);
-  dialog.classList.remove('hidden');
+  dialog.classList.remove('hidden', 'is-collapsed');
   syncModalIsolation();
+  if (wasHidden) {
+    const sheet = dialog.querySelector('.modal-sheet');
+    if (sheet) {
+      sheet.scrollTop = 0;
+      for (const panel of sheet.querySelectorAll(':scope > div')) panel.scrollTop = 0;
+    }
+  }
   focusDialog(dialog);
 }
 function closeModal(id, preserveInputs = true) {
   const dialog = document.getElementById(id);
   if (!dialog || dialog.classList.contains('hidden')) return;
   const wasTop = getTopDialog() === dialog;
+  if (id === 'auth-modal') {
+    guestFlight = null;
+    const password = document.getElementById('auth-password');
+    password.value = '';
+    password.setCustomValidity?.('');
+  }
   if (preserveInputs && id === 'booking-modal') captureBookingInputs();
   if (preserveInputs && id === 'reschedule-modal') {
     const date = document.getElementById('new-reschedule-date');
@@ -1873,7 +2002,12 @@ function closeModal(id, preserveInputs = true) {
       change.newDate = date.value;
     }
   }
-  dialog.classList.add('hidden');
+  if (id === 'flight-search') {
+    if (isPaxPopoverFloating()) togglePaxPopover(false, false);
+    dialog.classList.add('is-collapsed', 'hidden');
+    document.querySelector('.hero-shell')?.classList.remove('is-search-open');
+    document.getElementById('search-reveal')?.setAttribute('aria-expanded', 'false');
+  } else dialog.classList.add('hidden');
   modalStack = modalStack.filter(item => item !== dialog);
   if (id === 'pax-sheet-modal' && paxHome) {
     const popover = document.getElementById('pax-popover');
@@ -1893,14 +2027,17 @@ function closeModal(id, preserveInputs = true) {
   if (valid(trigger)) trigger.focus({ preventScroll: true });
   else if (valid(replacement)) replacement.focus({ preventScroll: true });
   else if (top) focusDialog(top);
-  else document.getElementById('origin-select')?.focus({ preventScroll: true });
+  else document.getElementById(state.workspace === 'discovery' ? 'search-reveal' : 'origin-select')?.focus({ preventScroll: true });
 }
 
 document.addEventListener('focusin', event => {
   const dialog = getTopDialog();
-  if (dialog && !dialog.contains(event.target)) focusDialog(dialog);
+  if (dialog && !dialogOwnsFocusSurface(dialog, event.target)) focusDialog(dialog);
 });
 document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && isPaxPopoverFloating()) {
+    togglePaxPopover(false); event.preventDefault(); return;
+  }
   const dialog = getTopDialog();
   if (dialog && event.key === 'Escape') {
     closeModal(dialog.id);
@@ -1908,13 +2045,16 @@ document.addEventListener('keydown', event => {
     return;
   }
   if (dialog && event.key === 'Tab') {
-    const controls = focusableControls(dialog);
+    const controls = dialogFocusableControls(dialog);
     const first = controls[0], last = controls.at(-1);
+    const active = document.activeElement;
     if (!first) { focusDialog(dialog); event.preventDefault(); }
-    else if (!dialog.contains(document.activeElement) || !controls.includes(document.activeElement)) {
-      (event.shiftKey ? last : first).focus({ preventScroll: true }); event.preventDefault();
-    } else if (event.shiftKey && document.activeElement === first) { last.focus({ preventScroll: true }); event.preventDefault(); }
-    else if (!event.shiftKey && document.activeElement === last) { first.focus({ preventScroll: true }); event.preventDefault(); }
+    else if (!dialogOwnsFocusSurface(dialog, active) || !controls.includes(active) ||
+      (event.shiftKey ? active === first : active === last)) {
+      // Let native focus scroll the wrapped target into a short dialog's viewport.
+      (event.shiftKey ? last : first).focus();
+      event.preventDefault();
+    }
     return;
   }
   if (event.key === 'Escape' && !document.getElementById('pax-popover')?.classList.contains('hidden')) {
@@ -1935,13 +2075,21 @@ document.addEventListener('keydown', event => {
 });
 document.addEventListener('click', event => {
   const popover = document.getElementById('pax-popover');
-  if (getTopDialog() || !popover || popover.classList.contains('hidden')) return;
-  if (!popover.contains(event.target) && !event.target.closest('#pax-toggle')) {
-    togglePaxPopover(false, false);
+  const dialog = getTopDialog();
+  // An inline handler can refresh Lucide icons before the click bubbles here.
+  // The original SVG may be detached, but the event path still owns the click.
+  const path = event.composedPath?.();
+  const inside = element => element && (path ? path.includes(element) : element.contains(event.target));
+  if (popover && !popover.classList.contains('hidden') && (isPaxPopoverFloating() || !dialog)) {
+    if (!inside(popover) && !inside(document.getElementById('pax-toggle')) && !event.target.closest?.('#pax-toggle')) {
+      togglePaxPopover(false, false);
+    }
+    return;
   }
+  if (dialog?.id === 'flight-search' && event.target === dialog) closeModal('flight-search');
 });
 window.addEventListener('resize', () => {
-  if (document.getElementById('pax-popover')?.hasAttribute('data-pax-floating')) togglePaxPopover(false, false);
+  if (isPaxPopoverFloating()) togglePaxPopover(false);
 });
 document.addEventListener('input', event => {
   if (event.target.closest?.('#booking-modal-body')) captureBookingInputs();

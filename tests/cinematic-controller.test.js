@@ -224,7 +224,17 @@ async function fixture({ saved = {}, blockedStorage = false, compact = false, lo
     return event;
   };
   document.createElement = tag => new Element(tag, document);
-  document.getElementById = id => document.querySelectorAll('[id]').find(node => node.id === id) || null;
+  // Match the first live element in tree order without parsing a CSS selector
+  // for every node on every lookup. Dynamic replacements must stay observable.
+  document.getElementById = function find(id, root = document) {
+    for (const node of root.childNodes) {
+      if (node.nodeType !== 1) continue;
+      if (node.id === id) return node;
+      const match = node.childNodes.length && find(id, node);
+      if (match) return match;
+    }
+    return null;
+  };
   parse(html, document, document);
   document.documentElement = document.querySelector('html'); document.body = document.querySelector('body'); document.activeElement = document.body;
   const server = { user: null, bookings: [], requests: [], handler };
@@ -335,6 +345,7 @@ test('actual staged DOM initializes discovery without focus theft or obsolete ai
 
 test('automatic control changes stay in discovery; explicit search/route enters results', async () => {
   const app = await fixture();
+  app.run('toggleSearchDock(true)');
   const origin = app.node('origin-select'); origin.focus();
   app.run("setTripType('roundtrip'); setCabinClass('Bisnis'); updatePax('child', 1); setSortBy('fastest')");
   assert.equal(app.document.body.dataset.workspace, 'discovery');
@@ -352,6 +363,7 @@ test('automatic control changes stay in discovery; explicit search/route enters 
 
 test('trip/cabin/sort preserve structural classes, canonical values, ARIA, and radio keys', async () => {
   const app = await fixture();
+  app.run('toggleSearchDock(true)');
   for (const id of ['trip-oneway', 'trip-roundtrip', 'sort-cheapest', 'sort-fastest']) app.node(id).classList.add('integration-sentinel');
   app.run("setTripType('roundtrip'); setTripType('oneway'); setSortBy('fastest'); setSortBy('cheapest')");
   for (const id of ['trip-oneway', 'trip-roundtrip', 'sort-cheapest', 'sort-fastest']) assert.ok(app.node(id).classList.contains('integration-sentinel'));
@@ -363,7 +375,7 @@ test('trip/cabin/sort preserve structural classes, canonical values, ARIA, and r
   assert.ok(app.document.emit('keydown', { target: trip, key: 'ArrowRight' }).defaultPrevented);
   assert.equal(app.data('state.tripType'), 'roundtrip');
   assert.equal(app.node('trip-roundtrip').getAttribute('aria-checked'), 'true');
-  assert.equal(app.document.activeElement, app.node('trip-roundtrip'));
+  assert.equal(app.document.activeElement === app.node('trip-roundtrip'), true);
   assert.equal(app.node('return-date').required, true);
   app.run("setTripType('bad'); setCabinClass('Economy'); setSortBy('arbitrary')");
   assert.equal(app.data('state.cabin'), 'Ekonomi');
@@ -435,6 +447,53 @@ test('modal isolation covers mobile navigation; Tab includes FAQ summary, Escape
   assert.equal(app.document.body.style.overflow, 'clip');
 });
 
+test('flight search opens as a trapped modal popup, closes on Escape, and restores its trigger', async () => {
+  const app = await fixture();
+  const trigger = app.node('search-reveal');
+  trigger.focus();
+  app.document.body.style.overflow = 'clip';
+  app.run('toggleSearchDock()');
+
+  const dialog = app.node('flight-search');
+  assert.equal(app.run('getTopDialog().id'), 'flight-search');
+  assert.equal(dialog.getAttribute('aria-modal'), 'true');
+  assert.equal(dialog.getAttribute('aria-hidden'), 'false');
+  assert.equal(dialog.inert, false);
+  assert.equal(app.node('app-background').inert, false, 'the dialog stays usable inside its visual backdrop');
+  assert.equal(trigger.getAttribute('aria-expanded'), 'true');
+  assert.equal(app.document.activeElement, app.node('origin-select'));
+
+  const controls = app.run("focusableControls(document.getElementById('flight-search'))");
+  controls.at(-1).focus();
+  assert.equal(app.document.emit('keydown', { key: 'Tab' }).defaultPrevented, true);
+  assert.equal(app.document.activeElement, controls[0]);
+  assert.equal(app.document.emit('keydown', { key: 'Tab', shiftKey: true }).defaultPrevented, true);
+  assert.equal(app.document.activeElement, controls.at(-1));
+
+  assert.equal(app.document.emit('keydown', { key: 'Escape' }).defaultPrevented, true);
+  assert.equal(app.run('getTopDialog()'), null);
+  assert.equal(dialog.classList.contains('is-collapsed'), true);
+  assert.equal(dialog.getAttribute('aria-modal'), 'false');
+  assert.equal(trigger.getAttribute('aria-expanded'), 'false');
+  assert.equal(app.document.activeElement, trigger);
+  assert.equal(app.document.body.style.overflow, 'clip');
+});
+
+test('submitting the floating search returns the same form to the results workspace', async () => {
+  const app = await fixture();
+  app.node('search-reveal').focus();
+  app.run('toggleSearchDock()');
+  app.run('handleSearchSubmit({preventDefault(){}})');
+
+  const dock = app.node('flight-search');
+  assert.equal(app.data('state.workspace'), 'results');
+  assert.equal(app.run('getTopDialog()'), null);
+  assert.equal(dock.classList.contains('hidden'), false);
+  assert.equal(dock.classList.contains('is-collapsed'), false);
+  assert.equal(app.node('search-reveal').getAttribute('aria-expanded'), 'false');
+  assert.equal(dock.querySelector('form')?.parentElement?.closest('#flight-search'), dock);
+});
+
 test('latest-opened modal owns focus even when earlier in DOM order; lower modal close cannot steal it', async () => {
   const app = await fixture(); app.run("openModal('help-modal'); openModal('detail-modal')");
   assert.equal(app.run('getTopDialog().id'), 'detail-modal');
@@ -447,6 +506,7 @@ test('latest-opened modal owns focus even when earlier in DOM order; lower modal
 
 test('compact passenger sheet moves outside inert background and returns intact; desktop is nonmodal', async () => {
   const app = await fixture({ compact: true });
+  app.run('toggleSearchDock(true)');
   const pop = app.node('pax-popover'); const parent = pop.parentElement;
   app.node('pax-toggle').focus(); app.run('togglePaxPopover(true)');
   assert.equal(pop.parentElement.id, 'pax-sheet-modal');
@@ -922,7 +982,7 @@ test('profile gallery route and task navigation reveal the workspace rather than
   assert.equal(app.run("navigateProfile('not-a-tab')"), false);
   assert.equal(app.run('getTopDialog().id'), 'profile-modal');
   assert.equal(app.run("navigateProfile('search')"), true);
-  assert.equal(app.run('getTopDialog()'), null);
+  assert.equal(app.run('getTopDialog().id'), 'flight-search');
   assert.equal(app.data('state.currentView'), 'search');
   assert.equal(app.document.activeElement === app.node('origin-select'), true);
 });
@@ -1427,6 +1487,7 @@ for (const language of ['en', 'id']) {
 
 test('desktop passenger portal keeps one exterior plane, preserves its controls and restores on every dismissal route', async () => {
   const app = await fixture();
+  app.run('toggleSearchDock(true)');
   const panel = app.node('pax-popover'), home = panel.parentElement;
   const adult = app.node('count-adult');
   const originalStyle = panel.getAttribute('style');
@@ -1434,10 +1495,11 @@ test('desktop passenger portal keeps one exterior plane, preserves its controls 
   app.run('togglePaxPopover(true)');
   assert.equal(panel.parentElement, app.document.body);
   assert.equal(panel.getAttribute('data-pax-floating'), 'true');
-  assert.equal(app.run('getTopDialog()'), null);
+  assert.equal(app.run('getTopDialog()?.id'), 'flight-search', 'the popover never stacks a second modal on the search dialog');
   assert.equal(app.node('app-background').inert, false);
   app.run("updatePax('adult', 1); setCabinClass('Bisnis')");
   app.document.emit('keydown', { key: 'Escape' });
+  assert.equal(app.run('getTopDialog()?.id'), 'flight-search', 'Escape closes only the popover before the search dialog');
   assert.equal(panel.parentElement, home);
   assert.equal(panel.getAttribute('style'), originalStyle);
   assert.equal(panel.hasAttribute('data-pax-floating'), false);
@@ -1463,3 +1525,151 @@ test('desktop passenger portal keeps one exterior plane, preserves its controls 
   assert.equal(app.node('app-background').inert, true);
   assert.equal(app.node('help-modal').contains(app.document.activeElement), true);
 });
+
+test('discovery, nested menus and the inline editor share one accessible search form across trips', async () => {
+  const app = await fixture();
+  const dock = app.node('flight-search'), trigger = app.node('search-reveal');
+  const nav = app.document.querySelector('.mobile-bottom-nav');
+  const header = app.document.querySelector('.site-header');
+  const form = dock.querySelector('form');
+  trigger.focus();
+  app.run('toggleSearchDock()');
+  assert.equal(nav.inert, true);
+  assert.equal(header.inert, true);
+  assert.equal(app.node('origin-select').closest('[inert]'), null);
+  app.run("setTripType('roundtrip'); handleSearchSubmit({preventDefault(){}})");
+  assert.equal(dock.getAttribute('role'), 'search');
+  assert.equal(dock.hasAttribute('aria-modal'), false);
+  assert.equal(dock.classList.contains('search-modal-backdrop'), false);
+  assert.equal(nav.inert, false);
+  assert.equal(header.inert, false);
+  app.run("openModal('detail-modal'); closeModal('detail-modal')");
+  assert.equal(dock.getAttribute('aria-hidden'), 'false');
+  assert.equal(dock.closest('[inert]'), null);
+  app.run('togglePaxPopover(true)');
+  assert.equal(dock.getAttribute('aria-owns'), 'pax-popover');
+  app.run("switchMainTab('promo'); switchMainTab('search')");
+  assert.equal(dock.hasAttribute('aria-owns'), false);
+  assert.equal(dock.contains(app.node('pax-popover')), true);
+  assert.equal(dock.classList.contains('hidden'), true);
+  assert.equal(dock.getAttribute('role'), 'dialog');
+  assert.equal(trigger.getAttribute('aria-expanded'), 'false');
+  app.run('toggleSearchDock()');
+  assert.equal(app.run('getTopDialog()'), dock);
+  assert.equal(dock.querySelector('form'), form);
+  assert.equal(app.node('return-date').required, true);
+  app.document.emit('keydown', { key: 'Escape' });
+  assert.equal(nav.inert, false);
+  assert.equal(app.run('getTopDialog()'), null);
+});
+
+
+test('overnight returns constrain only the affected flight and its reschedule window', async () => {
+  const app = await fixture(); startDraft(app, { dest: 'DJJ' });
+  app.run("closeModal('booking-modal'); state.activeBookingDraft = null");
+  app.node('return-date').value = '2099-12-01';
+  app.run("setTripType('roundtrip'); startBookingFlow(state.generatedFlights[6].id)");
+  assert.equal(app.data('state.activeBookingDraft'), null);
+  assert.equal(app.node('return-date').value, '2099-12-01');
+  app.run('startBookingFlow(state.generatedFlights[0].id)');
+  assert.equal(app.data('state.activeBookingDraft.returnDate'), '2099-12-01');
+  app.run("closeModal('booking-modal')");
+  app.node('return-date').value = '2099-12-02';
+  app.run('triggerFlightSearch(); startBookingFlow(state.generatedFlights[6].id)');
+  assert.equal(app.run('arrivalDateFor(state.activeBookingDraft)'), '2099-12-02');
+  const booking = savedFrom(app.data('({...state.activeBookingDraft,seats:[],totalPaid:calculateBookingTotals().grandTotal})'));
+  delete booking.flight.arrivalDayOffset; // Stored before explicit arrival offsets.
+  app.context.fixtureBooking = booking;
+  app.run("closeModal('booking-modal'); state.bookings=[fixtureBooking]; openRescheduleModal(fixtureBooking.bookingCode)");
+  assert.equal(app.node('new-reschedule-date').getAttribute('max'), '2099-12-01');
+  app.node('new-reschedule-date').value = '2099-12-02';
+  await app.run('submitReschedule({preventDefault(){}},fixtureBooking.bookingCode)');
+  assert.match(app.node('reschedule-modal-body').textContent, /tiba sebelum atau pada tanggal pulang/);
+  assert.equal(app.server.requests.filter(request => request.method === 'PATCH').length, 0);
+});
+
+test('guest flight survives a failed login and resumes once after successful sign-in, not as a booking write', async () => {
+  const app = await fixture();
+  const user = { name: 'Returning traveler', email: 'resume@example.test', phone: '08123456' };
+  app.run("applyQuickRoute('CGK', 'DJJ'); setCabinClass('Bisnis'); updatePax('child', 1); startBookingFlow(state.generatedFlights[2].id)");
+  assert.equal(app.run('getTopDialog().id'), 'auth-modal');
+  assert.equal(app.run('state.activeBookingDraft'), null);
+  app.node('auth-email').value = user.email;
+  app.node('auth-password').value = 'fixture-password';
+  app.server.handler = req => req.path === '/api/auth/login' ? response({ error: 'Try again' }, 401) : undefined;
+  await app.submit(app.node('auth-form'));
+  assert.equal(app.run('getTopDialog().id'), 'auth-modal');
+  app.server.handler = req => req.path === '/api/auth/login' ? response({ user }) : undefined;
+  await app.submit(app.node('auth-form'));
+  assert.equal(app.run('getTopDialog().id'), 'booking-modal');
+  const draft = app.data('state.activeBookingDraft');
+  assert.equal(draft.flight.id, 'QG-404-CGK-DJJ');
+  assert.equal(draft.cabin, 'Bisnis');
+  assert.equal(draft.seatCountNeeded, 2);
+  assert.deepEqual(draft.contact, user);
+  assert.equal(postCount(app), 0);
+  assert.equal(app.node('auth-email').value, '');
+});
+
+for (const action of ['dismiss', 'new search']) {
+  test(`a late sign-in cannot resume a stale flight after ${action}`, async () => {
+    const app = await fixture();
+    const user = { name: 'Test traveler', email: 'late@example.test', phone: '' };
+    const login = deferred();
+    app.server.handler = req => req.path === '/api/auth/login' ? login.promise : undefined;
+    app.run("applyQuickRoute('CGK', 'DPS'); startBookingFlow(state.generatedFlights[0].id)");
+    app.node('auth-email').value = user.email;
+    app.node('auth-password').value = 'fixture-password';
+    const pending = app.submit(app.node('auth-form'));
+    if (action === 'dismiss') {
+      app.run("closeModal('auth-modal'); openHelpModal()");
+      assert.equal(app.node('auth-password').value, '');
+    } else app.run("setCabinClass('First Class')");
+    login.resolve(response({ user }));
+    await pending;
+    assert.equal(app.run('getTopDialog()?.id'), action === 'dismiss' ? 'help-modal' : undefined);
+    assert.equal(app.run('state.activeBookingDraft'), null);
+    assert.equal(postCount(app), 0);
+  });
+}
+
+for (const outcome of ['success', 'failure']) {
+  test(`a late booking ${outcome} cannot release another account's pending save`, async () => {
+    const app = await fixture(); startDraft(app); review(app);
+    const first = deferred(), second = deferred();
+    const writes = [];
+    app.server.handler = request => {
+      if (request.path !== '/api/bookings' || request.method !== 'POST') return;
+      writes.push(request.body);
+      return writes.length === 1 ? first.promise : second.promise;
+    };
+    const oldSave = app.run('finalizeBooking()');
+    await until(() => writes.length === 1);
+    app.context.nextUser = app.server.user = { name: 'New passenger', email: 'new@example.test', phone: '08123456789' };
+    app.run('adoptSession(nextUser); startBookingFlow(state.generatedFlights[1].id)');
+    assert.equal(app.run('state.savingBooking'), false);
+    app.node('pax-id-0').value = 'NEW123456';
+    app.run('submitStep1({preventDefault(){}}); renderBookingStep(3)');
+    const newSave = app.run('finalizeBooking()');
+    await until(() => writes.length === 2);
+    const current = app.run('state.activeBookingDraft');
+    const notices = app.notices.length;
+    if (outcome === 'success') first.resolve(response({ booking: savedFrom(writes[0], 'NW-OLD') }, 201));
+    else first.reject(new Error('Old account offline'));
+    await oldSave;
+    assert.equal(app.run('state.activeBookingDraft'), current);
+    assert.equal(current.owner, app.server.user.email);
+    assert.equal(current.saveState, 'pending');
+    assert.equal(app.run('state.savingBooking'), true);
+    assert.deepEqual(app.data('state.bookings'), []);
+    assert.equal(app.notices.length, notices);
+    assert.equal(app.run('getTopDialog().id'), 'booking-modal');
+    second.resolve(response({ booking: savedFrom(writes[1], 'NW-NEW') }, 201));
+    await newSave;
+    assert.equal(app.run('state.savingBooking'), false);
+    assert.equal(current.saveState, 'saved');
+    assertHistory(app, ['NW-NEW'], 1);
+    assert.equal(app.run('getTopDialog().id'), 'eticket-modal');
+    assert.equal(postCount(app), 2);
+  });
+}

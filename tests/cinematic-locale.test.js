@@ -239,7 +239,17 @@ async function fixture({ saved, failure = '', controller = true, handler, compac
     return event;
   };
   document.createElement = tag => new Element(tag, document);
-  document.getElementById = id => document.querySelectorAll('[id]').find(node => node.id === id) || null;
+  // Match the first live element in tree order without parsing a CSS selector
+  // for every node on every lookup. Dynamic replacements must stay observable.
+  document.getElementById = function find(id, root = document) {
+    for (const node of root.childNodes) {
+      if (node.nodeType !== 1) continue;
+      if (node.id === id) return node;
+      const match = node.childNodes.length && find(id, node);
+      if (match) return match;
+    }
+    return null;
+  };
   parse(html, document, document);
   document.documentElement = document.querySelector('html'); document.body = document.querySelector('body'); document.activeElement = document.body;
   const rawStatic = surfaces(document.documentElement).map(item => ({ ...item, source: item.read() }));
@@ -411,10 +421,11 @@ test('default/copy source resolution is root-only; staging requires an explicit 
   assert.equal(sources.staged, process.env.NUSAWING_STAGED === '1');
 });
 
-test('selected controller and profile match the parent-accepted frozen integration baseline', () => {
-  // Parent-accepted account integration plus final-render logout focus and single-plane passenger portal; never derive these pins from the
-  // currently selected files, so later controller or companion drift fails hard.
-  assert.equal(createHash('sha256').update(controllerSource).digest('hex'), '88d7472ce7988c96cd94861161851782f27b429eaaad9771942db7cb2a6a9c54');
+test('selected controller and profile match the search and seat integration baseline', () => {
+  // Reviewed: Jakarta dates, legacy arrival clocks, transit stops, seat controls,
+  // guest checkout, identity-bound saves and short-dialog focus/scroll handling.
+  // Keep these pins independent of the selected sources to detect later drift.
+  assert.equal(createHash('sha256').update(controllerSource).digest('hex'), 'ed3902f20f6adf0d533c92302e84837d4c952653c8e9ad529e2b2700382b1ceb');
   assert.equal(createHash('sha256').update(profileSource).digest('hex'), '4fec87298c65946ddb0952d3437a5da56498897510afd3e9c5bb4a21477e612c');
 });
 
@@ -467,6 +478,11 @@ test('all 333 original and 479 prior catalog pairs remain unchanged; account cop
     ["Terlalu banyak percobaan. Coba lagi nanti.", "Too many attempts. Please try again later."],
     ["Alamat email tidak valid.", "The email address is not valid."],
     ["Kode booking tidak valid.", "The booking code is not valid."],
+    ["Lepaskan satu kursi atau ubah pilihan di daftar penumpang.", "Deselect a seat or change it in the passenger list."],
+    ["Langsung ke konten utama", "Skip to main content"],
+    ["Ubah tanggal pulang", "Change return date"],
+    ["Penerbangan ini tiba keesokan harinya. Pilih tanggal pulang pada atau setelah tanggal tiba.", "This flight arrives the next day. Choose a return date on or after arrival."],
+    ["Pilih tanggal keberangkatan yang memungkinkan Anda tiba sebelum atau pada tanggal pulang.", "Choose a departure date that lets you arrive on or before the return date."],
   ];
   assert.equal(Object.keys(after).length, 479 + accountPairs.length);
   assert.deepEqual(Object.entries(after).slice(479), accountPairs);

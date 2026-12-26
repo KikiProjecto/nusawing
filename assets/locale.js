@@ -364,6 +364,11 @@
     "Terlalu banyak percobaan. Coba lagi nanti.": "Too many attempts. Please try again later.",
     "Alamat email tidak valid.": "The email address is not valid.",
     "Kode booking tidak valid.": "The booking code is not valid.",
+    "Lepaskan satu kursi atau ubah pilihan di daftar penumpang.": "Deselect a seat or change it in the passenger list.",
+    "Langsung ke konten utama": "Skip to main content",
+    "Ubah tanggal pulang": "Change return date",
+    "Penerbangan ini tiba keesokan harinya. Pilih tanggal pulang pada atau setelah tanggal tiba.": "This flight arrives the next day. Choose a return date on or after arrival.",
+    "Pilih tanggal keberangkatan yang memungkinkan Anda tiba sebelum atau pada tanggal pulang.": "Choose a departure date that lets you arrive on or before the return date.",
   };
   let language = 'en';
   try { if (window.localStorage.getItem('nusawing_language') === 'id') language = 'id'; } catch { /* Optional preference. */ }

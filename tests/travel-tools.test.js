@@ -323,9 +323,7 @@ test('sort selection synchronizes pressed states without replacing the sort-cont
   assert.equal(app.data('state.sortBy'), 'cheapest');
 });
 
-// Retired with the aircraft/route-profile feature: route telemetry and the
-// initializeFlightScroll harness. Real search focus/reduced-motion tests remain.
-test('mobile Search action returns to the booking form and focuses origin', () => {
+test('mobile Search action opens the fixed booking modal and focuses origin without scrolling', () => {
   const app = fixture();
   const flightSearch = app.node('flight-search');
   const origin = app.node('origin-select');
@@ -339,13 +337,14 @@ test('mobile Search action returns to the booking form and focuses origin', () =
 
   app.run('focusFlightSearch()');
 
-  assert.equal(scrollOptions.behavior, 'smooth');
-  assert.equal(scrollOptions.block, 'start');
+  assert.equal(scrollOptions, undefined);
   assert.equal(focusOptions.preventScroll, true);
   assert.equal(app.context.document.activeElement, origin);
+  assert.equal(flightSearch.classList.contains('hidden'), false);
+  assert.equal(app.node('search-reveal').getAttribute('aria-expanded'), 'true');
 });
 
-test('mobile Search avoids smooth scrolling when reduced motion is requested', () => {
+test('mobile Search remains scroll-free when reduced motion is requested', () => {
   const app = fixture();
   app.context.matchMedia = query => ({ matches: query === '(prefers-reduced-motion: reduce)' });
   let scrollOptions;
@@ -353,8 +352,8 @@ test('mobile Search avoids smooth scrolling when reduced motion is requested', (
 
   app.run('focusFlightSearch()');
 
-  assert.equal(scrollOptions.behavior, 'auto');
-  assert.equal(scrollOptions.block, 'start');
+  assert.equal(scrollOptions, undefined);
+  assert.equal(app.node('search-reveal').getAttribute('aria-expanded'), 'true');
 });
 
 function search(app, origin = 'CGK', dest = 'DPS') {
@@ -524,9 +523,9 @@ test('seat lists reject occupied, unknown, duplicate and out-of-range assignment
 test('seat toggles respect the seat count and deselection, while locked saves reject seat, extra and payment changes', async () => {
   const app = await bookingFixture({ pax: { adult: 1, child: 1, infant: 0 } });
   app.run("toggleSeat('1B'); toggleSeat('1C'); toggleSeat('2A')");
-  assert.deepEqual(app.data('state.activeBookingDraft.selectedSeats'), ['1C', '2A']);
-  app.run("toggleSeat('1C'); selectSeatForPassenger(0, ''); toggleSeat('2B'); renderBookingStep(3)");
-  assert.deepEqual(app.data('state.activeBookingDraft.selectedSeats'), ['2B', '1B']);
+  assert.deepEqual(app.data('state.activeBookingDraft.selectedSeats'), ['1B', '1C'], 'a full map cannot evict another passenger');
+  app.run("toggleSeat('1B'); toggleSeat('2B'); renderBookingStep(3)");
+  assert.deepEqual(app.data('state.activeBookingDraft.selectedSeats'), ['2B', '1C']);
   app.run("state.activeBookingDraft.saveState = 'pending'; state.activeBookingDraft.feedback = {type:'info', message:'Menyimpan simulasi…'}; renderBookingStep(3)");
   const before = app.data('state.activeBookingDraft');
   const markup = app.node('booking-modal-body').innerHTML;
@@ -545,4 +544,64 @@ test('escaping preserves exact personal values without allowing text or attribut
   assert.equal(app.run('escapeHTML(hostileValue)'), '&lt;img src=x onerror=&quot;alert(1)&quot;&gt; &amp; &#39;Nama&#39;');
   assert.equal(app.run('escapeHTML(null)'), '');
   assert.equal(app.run('escapeHTML(0)'), '0');
+});
+
+test('mixing list and map choices keeps seats with their passengers, including gaps', async () => {
+  const app = await bookingFixture({ pax: { adult: 2, child: 1, infant: 1 } });
+  app.run("selectSeatForPassenger(2, '2A'); toggleSeat('1B'); toggleSeat('1C'); toggleSeat('1B')");
+  assert.deepEqual(app.data('state.activeBookingDraft.selectedSeats'), ['', '1C', '2A']);
+  app.run("toggleSeat('3A'); renderBookingStep(3)");
+  assert.deepEqual(app.data('state.activeBookingDraft.selectedSeats'), ['3A', '1C', '2A']);
+  const single = await bookingFixture({ pax: { adult: 1, child: 0, infant: 0 } });
+  single.run("toggleSeat('2B'); toggleSeat('1C')");
+  assert.deepEqual(single.data('state.activeBookingDraft.selectedSeats'), ['1C']);
+});
+
+test('booking dates follow Jakarta midnight, without moving date-only itineraries', () => {
+  const app = fixture();
+  assert.equal(app.run("localDate(new Date('2028-02-28T16:59:59Z'))"), '2028-02-28');
+  assert.equal(app.run("localDate(new Date('2028-02-28T17:00:00Z'))"), '2028-02-29');
+  assert.equal(app.run("shiftDate('2028-02-28', 2)"), '2028-03-01');
+  assert.equal(app.run("arrivalDateFor({ departDate: '2028-12-31', flight: { arrivalDayOffset: 1 } })"), '2029-01-01');
+});
+
+test('server accepts all simulated schedules and agrees with the seat map and local arrival days', async () => {
+  const { validBooking } = await import('../lib/booking.js');
+  const app = fixture();
+  const sample = {
+    contact: { name: 'Demo', email: 'demo@example.test', phone: '08123' },
+    paxList: [{ name: 'Demo' }], seats: ['1B'], totalPaid: 1000000,
+    tripType: 'roundtrip', departDate: '2099-12-31', returnDate: '2100-01-01'
+  };
+  const codes = app.data('[...AIRPORT_CODES]');
+  for (const from of codes) for (const to of codes) {
+    if (from === to) continue;
+    search(app, from, to);
+    for (const flight of app.data('state.generatedFlights')) {
+      if (flight.transit) {
+        const hub = /\(([A-Z]{3})\)$/.exec(flight.transitCity)?.[1];
+        assert.ok(codes.includes(hub) && hub !== from && hub !== to, `${flight.id} via ${flight.transitCity}`);
+      } else assert.equal(flight.transitCity, null);
+      assert.ok(validBooking({ ...sample, flight }), flight.id);
+      assert.equal(validBooking({ ...sample, flight, returnDate: sample.departDate }), flight.arrivalDayOffset === 0, flight.id);
+    }
+  }
+  const draft = (await bookingFixture()).data('state.activeBookingDraft');
+  for (const seat of app.data('SEAT_CODES')) {
+    assert.equal(validBooking({ ...sample, flight: draft.flight, seats: [seat] }), !draft.occupiedSeats.includes(seat), seat);
+  }
+});
+
+test('older tickets without duration distinguish westbound clock changes from overnight arrivals', () => {
+  const app = fixture();
+  for (const [from, to, depTime, arrTime, days] of [
+    ['DPS', 'SUB', '09:10', '09:00', 0], ['CGK', 'DJJ', '20:50', '04:30', 1]
+  ]) {
+    search(app, from, to);
+    const flight = app.data('state.generatedFlights[0]');
+    const legacy = { origin: flight.origin, dest: flight.dest, depTime, arrTime };
+    const booking = JSON.stringify({ flight: legacy, tripType: 'roundtrip', departDate: '2099-12-31', returnDate: '2100-01-01' });
+    assert.equal(app.run(`arrivalDateFor(${booking})`), days ? '2100-01-01' : '2099-12-31');
+    assert.equal(app.run(`latestDepartureFor(${booking})`), days ? '2099-12-31' : '2100-01-01');
+  }
 });

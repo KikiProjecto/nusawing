@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="88" viewBox="0 0 88 88" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Winglet, NusaWing wayfinder</title>
+  <desc id="desc">A three-feather wing follows a curved route toward a destination point.</desc>
+  <circle cx="44" cy="44" r="39" stroke="#24352E" stroke-opacity=".16" stroke-width="1.5"/>
+  <path d="M15 57c11-4 20-10 28-18l7-10c1-1 2 0 2 2l-1 8 7-10c1-1 2 0 2 2l-2 9 8-7c1-1 2 0 1 2-4 9-12 16-22 20-9 3-18 3-27 2v-1Z" fill="#24352E"/>
+  <path d="M23 69c13 7 31 6 42-3 5-4 8-9 9-15" stroke="#AD3C2B" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 6"/>
+  <circle cx="74" cy="48" r="4.5" fill="#AD3C2B" stroke="#FFFCF6" stroke-width="2"/>
+</svg>

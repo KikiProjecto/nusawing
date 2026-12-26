@@ -185,8 +185,9 @@ test('remote uniqueness error metadata keeps registration and booking conflict r
   assert.equal(registered.status, 409);
   assert.deepEqual(registered.json(), { error: 'Email sudah terdaftar.' });
   const booked = await request('/api/bookings', { method: 'POST', body: {
-    contact: { name: 'Fixture', email: 'fixture@example.test', phone: '123' }, flight: {},
-    departDate: '2099-12-01', tripType: 'oneway', paxList: [{ name: 'Fixture' }], seats: [], totalPaid: 1
+    contact: { name: 'Fixture', email: 'fixture@example.test', phone: '123' },
+    flight: { airline: { id: 'GA' }, origin: { code: 'CGK' }, dest: { code: 'DPS' } },
+    departDate: '2099-12-01', tripType: 'oneway', paxList: [{ name: 'Fixture' }], seats: ['2A'], totalPaid: 1
   } });
   assert.equal(booked.status, 409);
   assert.deepEqual(booked.json(), { error: 'Kode booking sudah digunakan.' });
@@ -271,4 +272,95 @@ test('only generated public files are served; backend source and SQLite stay pri
   const { request } = await isolatedApp(t, { publicDirectory });
   assert.match((await request('/')).text, /Generated public fixture/);
   for (const file of ['/server.js', '/lib/database.js', '/nusawing.db', '/package.json', '/private.txt', '/.env']) assert.equal((await request(file)).status, 404);
+});
+
+async function bookingClient(t) {
+  const { request, db } = await isolatedApp(t);
+  const registration = await request('/api/auth/register', { method: 'POST', body: {
+    name: 'Booking fixture', email: 'dates@example.test', password: 'test-only-password'
+  } });
+  assert.equal(registration.status, 201);
+  const cookie = registration.headers['set-cookie'][0].split(';')[0];
+  const flight = {
+    airline: { id: 'GA' }, origin: { code: 'CGK' }, dest: { code: 'DJJ' },
+    depTime: '20:50', durationMins: 340, arrTime: '04:30', arrivalDayOffset: 1
+  };
+  const booking = {
+    flight, contact: { name: 'Fixture', email: 'dates@example.test', phone: '123' },
+    departDate: '2099-12-31', returnDate: '2100-01-01', tripType: 'roundtrip', totalPaid: 1000000,
+    paxList: [{ name: 'Traveler', type: 'Dewasa' }, { name: 'Child', type: 'Anak' }, { name: 'Infant', type: 'Bayi' }],
+    seats: ['1B', '2A']
+  };
+  return {
+    db, flight, booking,
+    create: changes => request('/api/bookings', { cookie, method: 'POST', body: { ...booking, ...changes } }),
+    change: (code, departDate) => request(`/api/bookings/${code}`, { cookie, method: 'PATCH', body: { departDate } }),
+    list: async () => (await request('/api/bookings', { cookie })).json().bookings
+  };
+}
+
+test('overnight limits apply on both create and reschedule, including older saved flight data', async t => {
+  const { db, flight, booking, create, change, list } = await bookingClient(t);
+  const sameDay = { returnDate: booking.departDate };
+  const legacy = { ...flight };
+  delete legacy.arrivalDayOffset;
+  for (const changes of [sameDay, { ...sameDay, flight: legacy },
+    { ...sameDay, flight: { ...flight, arrivalDayOffset: 0, dest: { code: 'DJJ', offset: 7 } } },
+    { flight: { ...flight, arrivalDayOffset: -1 } }, { flight: { ...flight, arrTime: '25:15' } },
+    { returnDate: '2100-02-29' }, { departDate: '2099-02-30' }]) {
+    assert.equal((await create(changes)).status, 400);
+  }
+  assert.deepEqual(await list(), []);
+  const created = await create({});
+  assert.equal(created.status, 201);
+  const saved = created.json().booking;
+  assert.equal((await change(saved.bookingCode, booking.returnDate)).status, 400);
+  assert.deepEqual(await list(), [saved]);
+  await db.run('UPDATE bookings SET payload = ? WHERE booking_code = ?', [JSON.stringify({ ...saved, flight: legacy }), saved.bookingCode]);
+  assert.equal((await change(saved.bookingCode, booking.returnDate)).status, 400);
+  assert.equal((await change(saved.bookingCode, '2099-12-30')).status, 200);
+  assert.equal((await list())[0].returnDate, booking.returnDate);
+  assert.equal((await create({ ...sameDay, flight: { ...flight, depTime: '06:15', arrTime: '13:55', arrivalDayOffset: 0 } })).status, 201);
+  assert.equal((await create({ ...sameDay, tripType: 'oneway' })).status, 201);
+});
+
+test('only usable routes, passenger groups and unique available seats reach storage', async t => {
+  const { flight, booking, create, list } = await bookingClient(t);
+  for (const changes of [
+    { flight: {} }, { flight: { ...flight, airline: { id: 'XX' } } },
+    { flight: { ...flight, dest: flight.origin } }, { flight: { ...flight, origin: { code: 'XYZ' } } },
+    { seats: ['2A', '2A'] }, { seats: ['1A', '2A'] }, { seats: ['13B', '2A'] },
+    { seats: ['1B'] }, { seats: ['1B', '2A', '2B'] }, { seats: ['1B', ['2A']] },
+    { paxList: [{ name: 'Unaccompanied', type: 'Anak' }], seats: ['2A'] },
+    { paxList: [...booking.paxList, booking.paxList[2]] }, { paxList: [null] }
+  ]) assert.equal((await create(changes)).status, 400, JSON.stringify(changes));
+  assert.deepEqual(await list(), []);
+  const result = await create({});
+  assert.equal(result.status, 201);
+  assert.deepEqual((await list())[0].seats, booking.seats);
+});
+
+test('legacy local clocks use destination time for both booking and rescheduling', async t => {
+  const { flight, booking, create, change, list } = await bookingClient(t);
+  const west = { airline: flight.airline, origin: { code: 'DPS' }, dest: { code: 'SUB' }, depTime: '09:10', arrTime: '09:00' };
+  const east = { airline: flight.airline, origin: flight.origin, dest: flight.dest, depTime: '20:50', arrTime: '04:30' };
+  const sameDay = { returnDate: booking.departDate };
+  assert.equal((await create({ flight: west, ...sameDay })).status, 201);
+  assert.equal((await create({ flight: east, ...sameDay })).status, 400);
+  assert.equal((await create({ flight: { ...west, arrTime: '08:10' } })).status, 400);
+  assert.equal((await create({ flight: { ...west, arrivalDayOffset: 1 } })).status, 400);
+  const overnight = await create({ flight: east });
+  assert.equal(overnight.status, 201);
+  assert.equal((await change(overnight.json().booking.bookingCode, booking.returnDate)).status, 400);
+  assert.equal((await list()).length, 2);
+});
+
+test('rescheduling leaves malformed historical payloads untouched', async t => {
+  const { db, create, change } = await bookingClient(t);
+  const saved = (await create({})).json().booking;
+  for (const payload of ['{broken', 'null', '[]', '{}', '"text"', JSON.stringify({ ...saved, flight: null })]) {
+    await db.run('UPDATE bookings SET payload = ? WHERE booking_code = ?', [payload, saved.bookingCode]);
+    assert.equal((await change(saved.bookingCode, '2099-12-30')).status, 400, payload);
+    assert.equal((await db.get('SELECT payload FROM bookings WHERE booking_code = ?', [saved.bookingCode])).payload, payload);
+  }
 });

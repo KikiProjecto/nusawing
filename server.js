@@ -1,3 +1,4 @@
+import { validBooking, validDeparture } from './lib/booking.js';
 import express from 'express';
 import { randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
 import path from 'node:path';
@@ -156,9 +157,7 @@ export function createApp({ database, databaseFactory = createDatabase, env = pr
 
   app.post('/api/bookings', requireUser, asyncRoute(async (req, res) => {
     const booking = { ...req.body, bookingCode: `NW-${randomBytes(6).toString('hex').toUpperCase()}`, pnr: randomBytes(3).toString('hex').toUpperCase(), status: 'CONFIRMED', createdAt: new Date().toISOString(), simulation: true };
-    const validDate = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
-    const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Jakarta' });
-    if (!booking.contact || !['name', 'email', 'phone'].every(key => typeof booking.contact[key] === 'string' && booking.contact[key].trim()) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(booking.contact.email) || !booking.flight || !validDate(booking.departDate) || booking.departDate < today || !['oneway', 'roundtrip'].includes(booking.tripType) || (booking.tripType === 'roundtrip' && (!validDate(booking.returnDate) || booking.returnDate < booking.departDate)) || !Array.isArray(booking.paxList) || !booking.paxList.length || booking.paxList.length > 14 || booking.paxList.some(p => typeof p?.name !== 'string' || !p.name.trim()) || !Array.isArray(booking.seats) || !Number.isFinite(booking.totalPaid) || booking.totalPaid < 0) return res.status(400).json({ error: 'Data booking belum lengkap atau tidak valid.' });
+    if (!validBooking(booking)) return res.status(400).json({ error: 'Data booking belum lengkap atau tidak valid.' });
     try {
       await db.run('INSERT INTO bookings (booking_code, email, status, payload) VALUES (?, ?, ?, ?)',
         [booking.bookingCode, req.user.email, booking.status || 'CONFIRMED', JSON.stringify(booking)]);
@@ -173,13 +172,13 @@ export function createApp({ database, databaseFactory = createDatabase, env = pr
     const row = await db.get('SELECT id, payload FROM bookings WHERE booking_code = ? AND email = ?', [req.params.code, req.user.email]);
     if (!row) return res.status(404).json({ error: 'Booking tidak ditemukan.' });
     const booking = safeJson(row.payload);
+    if (!['CONFIRMED', 'CANCELLED'].includes(booking?.status)) return res.status(400).json({ error: 'Perubahan pesanan tidak valid.' });
     if (booking.status === 'CANCELLED') return res.status(409).json({ error: 'Pesanan yang dibatalkan tidak dapat diubah.' });
     const changes = req.body || {};
     if (!Object.keys(changes).length || Object.keys(changes).some(key => !['departDate', 'status'].includes(key)) || (changes.status !== undefined && changes.status !== 'CANCELLED')) return res.status(400).json({ error: 'Perubahan pesanan tidak valid.' });
     if (changes.departDate !== undefined) {
       const date = changes.departDate;
-      const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Jakarta' });
-      if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(Date.parse(date)) || new Date(date).toISOString().slice(0, 10) !== date || date < today || (booking.tripType === 'roundtrip' && date > booking.returnDate)) return res.status(400).json({ error: 'Tanggal keberangkatan tidak valid.' });
+      if (!validDeparture(booking, date)) return res.status(400).json({ error: 'Tanggal keberangkatan tidak valid.' });
       booking.departDate = date;
     }
     if (changes.status) booking.status = changes.status;

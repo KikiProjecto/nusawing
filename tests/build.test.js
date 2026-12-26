@@ -26,7 +26,8 @@ const sourceFile = file => {
 const builtOnly = { skip: staged ? 'NUSAWING_STAGED=1: generated-output checks await parent promotion/build' : false };
 const readSource = file => readFile(sourceFile(file), 'utf8');
 const photos = ['padar-landscape.webp', 'padar-portrait.webp', 'bali.jpg', 'labuan-bajo.jpg', 'raja-ampat.jpg'];
-const marks = ['nusawing-mark.svg', 'nusawing-mark-inverse.svg', 'nusawing-mark-ink.svg', 'nusawing-mark-badge.svg'];
+const marks = ['nusawing-mark.svg', 'nusawing-mark-inverse.svg', 'nusawing-mark-ink.svg', 'nusawing-mark-badge.svg',
+  'nusawing-mark-coral.svg', 'nusawing-mark-forest.svg', 'nusawing-mark-sand.svg', 'nusawing-wayfinder.svg'];
 const fontFiles = ['PlusJakartaSans-VF.ttf', 'plusjakartasans-OFL.txt', 'IBMPlexMono-Regular.ttf', 'ibmplexmono-OFL.txt'];
 
 function attributesOf(source) {
@@ -92,6 +93,11 @@ function assertDocumentContract(html) {
   const background = mount('app-background');
   const profile = mount('profile-modal');
   const search = mount('flight-search');
+  assert.equal(search.attributes.get('role'), 'dialog', 'the flight form opens as a named floating dialog');
+  assert.equal(search.attributes.get('aria-labelledby'), 'flight-search-title');
+  assert.equal(search.attributes.get('aria-modal'), 'false');
+  assert.ok(search.attributes.get('class').split(/\s+/).includes('hidden'), 'the search dialog starts closed');
+  assert.ok(within(search, background), 'the search dialog retains the single live form inside the app');
   const searchForms = nodes.filter(node => node.tag === 'form' && node.attributes.get('onsubmit') === 'handleSearchSubmit(event)');
   assert.equal(searchForms.length, 1, 'one working search form serves discovery and results');
   assert.ok(within(searchForms[0], search), 'the search form belongs to its actual mount');
@@ -101,6 +107,16 @@ function assertDocumentContract(html) {
     assert.ok(within(control, searchForms[0]), `${id} is in the live search form`);
   }
   for (const id of ['pax-popover', 'count-adult', 'count-child', 'count-infant', 'trip-oneway', 'trip-roundtrip', 'flight-results', 'route-title', 'route-subtitle', 'trip-badge', 'airline-filters', 'flight-list-container', 'compare-drawer', 'view-search', 'view-promo', 'view-bookings', 'promo-cards-grid', 'bookings-list-container', 'auth-area']) mount(id);
+  const reveal = mount('search-reveal');
+  assert.equal(reveal.attributes.get('aria-controls'), 'flight-search');
+  assert.equal(reveal.attributes.get('aria-expanded'), 'false');
+  assert.ok(within(reveal, mount('view-search')));
+  const skipLink = nodes.find(node => node.tag === 'a' && node.attributes.get('class')?.split(/\s+/).includes('skip-link'));
+  assert.ok(skipLink, 'keyboard users can skip to the main content');
+  assert.equal(skipLink.attributes.get('href'), '#main-content', 'skip link reaches the main region in every workspace');
+  assert.equal(mount('main-content').attributes.get('tabindex'), '-1', 'the main region can receive programmatic skip-link focus');
+  assert.equal(mount('flight-search-title').tag, 'span');
+  assert.equal(nodes.filter(node => within(node, search) && node.attributes.get('onclick') === 'toggleSearchDock(false)').length, 1, 'the popup includes its own close action');
   for (const view of ['search', 'promo', 'bookings']) for (const prefix of ['nav-', 'm-nav-']) {
     const control = mount(`${prefix}${view}`);
     assert.equal(control.tag, 'button');
@@ -271,7 +287,7 @@ test('production source copies and every HTML/srcset/CSS/runtime asset reference
   }
 });
 
-test('cinematic distribution contains only admitted photos, four marks, two font binaries and their notices', builtOnly, async () => {
+test('cinematic distribution contains only admitted photos, wing identity assets, two font binaries and their notices', builtOnly, async () => {
   const expectedAssets = [...photos, ...marks, 'ATTRIBUTION.md', 'locale.js', 'discovery.js', 'profile.js', 'tailwind.css', 'fonts', 'vendor'];
   assert.deepEqual((await readdir(path.join(output, 'assets'))).sort(), expectedAssets.sort());
   assert.deepEqual((await readdir(path.join(output, 'assets/fonts'))).sort(), [...fontFiles].sort());
