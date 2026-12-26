@@ -30,6 +30,74 @@ async function visit(t, width, height) {
   return page;
 }
 
+test('discovery keeps the enlarged heading, subline and About action on one right edge', async t => {
+  const page = await visit(t, 1440, 900);
+  for (const language of ['en', 'id']) {
+    await page.click(`[data-language="${language}"]`);
+    for (const [width, height] of [[1440, 900], [1023, 768], [844, 390], [640, 481], [568, 320], [390, 844], [320, 480]]) {
+      await page.setViewportSize({ width, height });
+      const layout = await page.evaluate(async () => {
+        await document.fonts.ready;
+        const box = selector => {
+          const el = document.querySelector(selector);
+          const { top, right, bottom, height, x, width } = el.getBoundingClientRect();
+          const style = getComputedStyle(el);
+          return { top, right, bottom, height, size: parseFloat(style.fontSize), align: style.textAlign,
+            hit: el.contains(document.elementFromPoint(x + width / 2, top + height / 2)) };
+        };
+        const dock = box('.mobile-bottom-nav');
+        return {
+          header: box('.site-header').bottom, limit: dock.height ? dock.top : innerHeight,
+          title: box('.hero-copy h1'), description: box('.hero-description'),
+          about: box('.hero-copy .scene-caption button'), search: box('#search-reveal')
+        };
+      });
+      const { title, description, about, search, header, limit } = layout;
+      const label = `${language} ${width} × ${height}`;
+      for (const item of [title, description, about]) {
+        assert.equal(item.align, 'right', label);
+        assert.ok(Math.abs(item.right - about.right) < 1, label);
+      }
+      if (width === 1440) assert.ok(title.size >= 110 && description.size >= 30, label);
+      if (width === 390) assert.ok(title.size >= 55 && description.size >= 18, label);
+      assert.ok(title.top >= header && title.bottom <= description.top && description.bottom <= about.top, label);
+      assert.ok(about.height >= 44 && about.bottom <= limit && about.hit, label);
+      assert.ok(search.bottom <= limit && search.hit, label);
+    }
+  }
+});
+
+test('About, Explore lists and nested controls stay frameless without losing focus or actions', async t => {
+  const page = await visit(t, 1440, 900);
+  async function checkFrameless(selector) {
+    const items = page.locator(selector);
+    assert.ok(await items.count(), selector);
+    const framed = await items.evaluateAll(nodes => nodes.filter(node => {
+      const s = getComputedStyle(node);
+      return s.borderWidth !== '0px' || s.boxShadow !== 'none' || s.backgroundImage !== 'none' ||
+        s.backgroundColor !== 'rgba(0, 0, 0, 0)' || s.backdropFilter !== 'none';
+    }).map(node => node.className));
+    assert.deepEqual(framed, [], selector);
+  }
+  const about = page.getByRole('button', { name: 'About NusaWing', exact: true });
+  await checkFrameless('.scene-caption button');
+  await about.press('Enter');
+  await page.locator('#help-modal').waitFor();
+  await checkFrameless('#help-modal .faq-item');
+  await checkFrameless('#help-modal summary');
+  await page.keyboard.press('Escape');
+  assert.ok(await about.evaluate(el => document.activeElement === el && getComputedStyle(el).outlineStyle !== 'none'));
+  await page.click('.header-help');
+  await checkFrameless('#explore-modal .journey-tool');
+  assert.equal(await page.locator('#explore-modal .explore-preferences').count(), 0);
+  await page.keyboard.press('Escape');
+  await page.click('#search-reveal');
+  await checkFrameless('#pax-toggle');
+  await page.click('.search-submit');
+  await page.locator('body[data-workspace="results"]').waitFor();
+  await checkFrameless('.search-shell');
+});
+
 for (const [width, height] of [[320, 568], [568, 320], [600, 320], [640, 360], [844, 390], [1440, 900]]) {
   test(`search, passenger controls, results and return at ${width} × ${height}`, async t => {
     const page = await visit(t, width, height);

@@ -78,7 +78,7 @@ body[data-workspace='discovery'] .scene-sidebar button:focus-visible{outline-col
 .hero-shell{position:relative;margin:0;border:0;border-radius:0;padding:112px 48px 16px;height:100%;min-height:0;display:flex;flex-direction:column;gap:clamp(16px,3vh,32px);background:var(--scene);color:#FFFFFF;isolation:isolate}
 .hero-landscape,.hero-reading-layer{position:absolute;inset:0;z-index:-2;border-radius:0;overflow:hidden;pointer-events:none}
 .hero-landscape img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
-.hero-reading-layer{z-index:-1;background:linear-gradient(180deg,#0A211B8C 0%,#14241B4D 40%,#10241AB8 70%,#0A2019F2 100%)}
+.hero-reading-layer{z-index:-1;background:radial-gradient(ellipse at right center,#031A1770,transparent 68%),linear-gradient(180deg,#0A211B8C 0%,#14241B4D 40%,#10241AB8 70%,#0A2019F2 100%)}
 .hero-copy{text-align:center;align-self:center;max-width:100%;margin-block:auto;flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
 .hero-eyebrow{margin-bottom:20px;color:#FFFFFFE6}
 .hero-copy h1{font-size:clamp(3rem,8.5svh,6.5rem);font-weight:400;line-height:1.06;letter-spacing:-.06em}
@@ -114,7 +114,6 @@ body[data-workspace='discovery'] .scene-sidebar button:focus-visible{outline-col
 .sf-submit{grid-column:1/-1}
 .primary,.search-submit{background:var(--red);color:var(--on-accent);border-radius:var(--radius-pill);padding:14px 24px;min-height:48px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:.875rem;font-weight:600}
 .search-submit{width:100%}
-.simulation-note{font-size:.75rem;line-height:1.5;color:var(--muted);text-align:center;margin-top:16px;text-wrap:balance}
 .roundtrip-note{display:none;font-size:.75rem;line-height:1.5;color:var(--muted);margin-top:12px}
 .search-shell:has(#trip-roundtrip[aria-checked='true']) .roundtrip-note{display:block}
 .passenger-panel{position:absolute;z-index:60;right:-1px;top:calc(100% + 12px);width:min(360px,calc(100vw - 40px));padding:24px;border-radius:var(--radius-lg);color:var(--ink);box-shadow:var(--shadow-sheet)}
@@ -136,29 +135,17 @@ body[data-workspace='discovery'] .scene-sidebar button:focus-visible{outline-col
 .scene-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform var(--motion) var(--ease)}
 .scene-photo::after{content:'';position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#10221CEF)}
 .scene-photo span{position:absolute;z-index:1;left:12px;bottom:8px;right:8px;font-size:.75rem;font-weight:500}
-.scene-caption{display:flex;align-items:center;justify-content:space-between;gap:16px;flex:none;font-size:.625rem;color:#FFFFFFE6}
-.scene-caption button{font-size:.75rem;min-width:44px;min-height:44px;padding:8px;text-decoration:underline}
+.scene-caption{display:flex;justify-content:flex-end;flex:none;max-width:100%}
+.scene-caption > span{display:none}
+.scene-caption button{min-width:44px;min-height:44px;padding:0;text-align:right;font-size:clamp(.875rem,1.15vw,1.25rem);text-decoration:underline;text-underline-offset:.28em}
+.scene-caption button:focus-visible{outline-color:currentColor}
 .scene-sidebar .place-context{max-width:none;gap:12px}
 .scene-sidebar .place-context h2{font-size:clamp(1.75rem,4svh,2.5rem)}
 .scene-sidebar .place-context .scene-link{padding:10px 20px;min-height:44px}
 .gallery-modal,.explore-modal{display:flex;align-items:center;justify-content:center;position:fixed;inset:0;padding:24px;background:#12261DB8}
-.gallery-sheet{width:min(1000px,100%);max-height:calc(100dvh - 48px);overflow:auto}
 .explore-sheet{width:min(720px,100%);max-height:calc(100dvh - 48px);display:flex;flex-direction:column}
 .gallery-sheet .modal-heading,.explore-sheet .modal-heading{padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .gallery-sheet h2,.explore-sheet h2{font-size:1.5rem;margin-top:4px}
-.gallery-content{padding:0 24px;display:grid;grid-template-columns:1.5fr 1fr;gap:32px;align-items:center}
-.gallery-main-photo{margin:0;min-width:0;position:relative;overflow:hidden;border-radius:24px;background:var(--ink)}
-.gallery-main-photo>img{display:block;width:100%;height:320px;object-fit:cover}
-.gallery-main-photo figcaption{position:absolute;bottom:12px;left:16px;color:#FFF;font-size:.75rem;background:#202A26D9;padding:4px 8px;border-radius:8px}
-.gallery-story{display:flex;flex-direction:column;gap:16px;align-items:flex-start;min-width:0}
-.gallery-story h3{font-size:2rem;line-height:1.2;letter-spacing:-.04em}
-.gallery-story p{font-size:.875rem;color:var(--muted)}
-.gallery-save{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:999px;font-size:.875rem}
-.gallery-save[aria-pressed='true']{background:var(--tint);border-color:var(--ink);text-decoration:underline}
-.gallery-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:24px}
-.gallery-choices button{display:flex;align-items:center;gap:12px;text-align:left;min-width:0;padding:8px;border:1px solid var(--line-strong);border-radius:16px;font-size:.875rem}
-.gallery-choices button[aria-pressed='true']{outline:2px solid var(--red);outline-offset:2px}
-.gallery-choices img{width:80px;height:56px;object-fit:cover;border-radius:8px}
 .explore-content{padding:0 24px 24px;min-height:0;overflow:auto;overscroll-behavior:contain}
 .explore-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:32px}
 .explore-actions button{display:flex;align-items:center;gap:12px;padding:16px;border:1px solid var(--line-strong);border-radius:16px;text-align:left;font-size:.875rem}
@@ -171,9 +158,6 @@ body[data-workspace='discovery'] .scene-sidebar button:focus-visible{outline-col
 .favorite-chip small{font-size:.75rem;margin-left:auto;color:var(--muted);text-align:right}
 .favorite-chip.is-favorite{border-color:var(--red);background:var(--red-soft)}
 .route-chip-empty{font-size:.875rem;color:var(--muted)}
-.explore-preferences{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--line);padding-top:16px}
-.explore-preferences button{border:1px solid var(--line-strong);border-radius:999px;padding:8px 16px;font-size:.875rem}
-.explore-preferences p{font-size:.75rem;color:var(--muted);max-width:240px}
 /* Task workspace reuses the exact search form, never a second hidden form. */
 body:not([data-workspace='discovery']) .site-header{position:relative;inset:auto;margin:16px 48px 0}
 body:not([data-workspace='discovery']) .header-inner{display:flex;align-items:center;justify-content:space-between;min-height:72px}
@@ -185,7 +169,7 @@ body:not([data-workspace='discovery']) .site-header .glass-clear{color:var(--ink
 body:not([data-workspace='discovery']) .nav-tab[aria-current='page']{background:var(--ink);color:var(--surface)}
 body[data-workspace='discovery'] #flight-results,body[data-workspace='discovery'] #compare-drawer{display:none}
 body[data-workspace='results'] #view-search{display:flex;flex-direction:column;overflow:auto;overscroll-behavior:contain}
-body[data-workspace='results'] .scene-sidebar,body[data-workspace='results'] .scene-caption{display:none}
+body[data-workspace='results'] .scene-sidebar{display:none}
 body[data-workspace='results'] .hero-shell{height:auto;flex-shrink:0;min-height:0;background:transparent;color:var(--ink);border:0;border-radius:0;padding:24px 0 0;margin:0 auto;width:min(1344px,calc(100% - 96px));display:block}
 body[data-workspace='results'] .hero-landscape,body[data-workspace='results'] .hero-reading-layer,body[data-workspace='results'] .hero-copy,body[data-workspace='results'] .place-context,body[data-workspace='results'] .discovery-followup,body[data-workspace='results'] .destinations{display:none}
 body[data-workspace='results'] .hero-foreground{display:block;margin:0}
@@ -197,7 +181,6 @@ body[data-workspace='results'] .search-form{grid-template-columns:1fr 1fr 1fr 1f
 body[data-workspace='results'] .sf-origin,body[data-workspace='results'] .sf-dest,body[data-workspace='results'] .sf-submit{grid-column:auto}
 body[data-workspace='results'] .sf-swap{display:none}
 body[data-workspace='results'] .search-field{min-height:76px}
-body[data-workspace='results'] .simulation-note{margin-top:8px;text-align:left}
 body[data-workspace='results'] .search-submit{padding-inline:24px}
 .results-section{min-height:0;overflow:auto;overscroll-behavior:contain;padding-block:40px 64px;scroll-margin-top:24px;outline-offset:8px}
 .results-heading{margin-bottom:32px}
@@ -303,7 +286,6 @@ body[data-workspace='results'] .search-submit{padding-inline:24px}
 .booking-actions{display:flex;justify-content:space-between;gap:16px;margin-top:24px;flex-wrap:wrap}
 .booking-actions button{min-height:48px;border-radius:var(--radius-pill);padding:12px 24px;font-size:.875rem}
 .booking-actions .primary{flex:1}
-.booking-summary .simulation-note{text-align:left}
 .booking-summary>button{width:100%;margin-top:16px}
 #booking-modal-body label{font-size:.8125rem;color:var(--muted);font-weight:500}
 #booking-modal-body h4{font-size:1.125rem;font-weight:600}
@@ -378,7 +360,7 @@ button.bg-tealbrand,button.bg-coral,button.bg-charcoal-900{border-radius:var(--r
 .footer-bottom{font-size:.75rem;color:var(--muted)}
 .footer-bottom nav{display:flex;gap:16px;flex-wrap:wrap}
 .footer-link{padding:8px 0;min-height:44px;font-size:.75rem;color:var(--muted);text-align:left}
-.mobile-bottom-nav{display:none}
+.mobile-bottom-nav{display:none;background:transparent;border:0;box-shadow:none;pointer-events:none}
 .custom-scroll{scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent}
 @media(hover:hover) and (pointer:fine){
  button,a{transition:background-color var(--motion) var(--ease),color var(--motion) var(--ease),border-color var(--motion) var(--ease)}
@@ -411,7 +393,7 @@ button.bg-tealbrand,button.bg-coral,button.bg-charcoal-900{border-radius:var(--r
  .destination-grid{grid-template-columns:1fr 1fr}.destination-card:last-child{grid-column:1/-1;min-height:300px}.destination-card:last-child img{object-position:center 45%}
  .results-workspace{grid-template-columns:200px minmax(0,1fr);gap:24px}.flight-row{grid-template-columns:1fr;padding:24px}.flight-price{grid-column:auto;flex-wrap:wrap}.flight-schedule{padding-block:16px;border-block:1px solid var(--line)}
  body:not([data-workspace='discovery']) .site-header{margin-inline:32px}body[data-workspace='results'] .hero-shell{width:calc(100% - 64px)}
- .mobile-bottom-nav{position:fixed;z-index:40;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:min(440px,calc(100% - 32px));padding:8px 12px;border-radius:var(--radius-xl);color:var(--ink)}
+ .mobile-bottom-nav{position:fixed;z-index:40;bottom:max(12px,env(safe-area-inset-bottom));left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.6vw,16px);max-width:760px;margin-inline:auto}
  .mobile-nav-item{min-height:48px;min-width:44px;padding:4px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;font-size:.6875rem;border-radius:var(--radius-md)}
  .mobile-nav-item.is-active{background:var(--ink);color:var(--surface)}
  .site-footer{padding-bottom:calc(112px + env(safe-area-inset-bottom))}.task-page{height:100%;min-height:0;overflow:auto;overscroll-behavior:contain}.results-section{min-height:0;overflow:auto;overscroll-behavior:contain;padding-bottom:40px}
@@ -423,7 +405,7 @@ button.bg-tealbrand,button.bg-coral,button.bg-charcoal-900{border-radius:var(--r
  .header-actions{gap:8px}.header-actions #auth-area>button{width:44px;height:44px;min-width:44px;padding:8px;font-size:0}.header-actions #auth-area>button svg{width:20px;height:20px}.header-actions #auth-area>button span{display:none}
  #auth-area>div>div{display:none}.language-switcher{padding:0}.language-switcher button{min-width:44px;padding:8px 4px}.language-switcher{min-width:88px}
  .hero-shell{margin:0;border:0;border-radius:0;padding:96px 24px 96px;gap:24px;min-height:0}.hero-landscape,.hero-reading-layer{border-radius:0}
- .hero-landscape img{object-position:center top}.hero-reading-layer{background:linear-gradient(180deg,#102A24B8 0%,#10241B47 30%,#11291F99 65%,#10251CF2 100%)}
+ .hero-landscape img{object-position:center top}.hero-reading-layer{background:linear-gradient(180deg,#102A24B8 0%,#10241B80 30%,#11291FA6 65%,#10251CF2 100%)}
  .hero-copy{padding:0;align-self:stretch}.hero-copy h1{font-size:clamp(2.25rem,9.7vw,3.5rem);line-height:1.13;letter-spacing:-.055em}
  .hero-description{font-size:.875rem;margin:16px auto 0;max-width:300px;line-height:1.6}.hero-foreground{display:flex;flex-direction:column;gap:32px;align-items:stretch}.search-dock{order:-1;width:100%}
  .search-shell{padding:16px;border-radius:24px}.search-panel-heading{display:none}.trip-toggle{gap:8px;margin-bottom:16px}.sub-tab{flex:1;padding:10px 8px;line-height:1.5;font-size:.8125rem;white-space:normal}
@@ -461,8 +443,7 @@ button.bg-tealbrand,button.bg-coral,button.bg-charcoal-900{border-radius:var(--r
  .header-help>i,.header-help>svg{display:none}
 }
 @media(max-width:1023px){
- .mobile-bottom-nav{position:fixed;inset:auto 16px max(12px,env(safe-area-inset-bottom));transform:none;flex:none;margin:0;width:auto;height:64px;border-radius:32px;display:flex;z-index:40}
- .mobile-bottom-nav button{flex:1}.hero-shell{padding-bottom:96px}.task-page{padding-bottom:112px}
+ .hero-shell{padding-bottom:96px}.task-page{padding-bottom:112px}
 }
 @media(max-width:900px){
  .desktop-nav{display:none}.header-inner{justify-content:space-between}.brand{order:-1;margin:0}.header-help{display:none}
@@ -470,7 +451,6 @@ button.bg-tealbrand,button.bg-coral,button.bg-charcoal-900{border-radius:var(--r
  .scene-sidebar .place-context h2{font-size:1.5rem}.place-context p{font-size:.75rem}
  .content-width{width:calc(100% - 32px)}
  body:not([data-workspace='discovery']) .site-header{margin:8px 16px 0;flex:none}
- .gallery-choices button{flex-direction:column;gap:4px}.gallery-choices img{width:100%;height:64px}
 }
 @media(max-width:640px){
  .site-header .brand.brand-mark-only{width:60px;min-width:60px}
@@ -478,9 +458,9 @@ button.bg-tealbrand,button.bg-coral,button.bg-charcoal-900{border-radius:var(--r
  .hero-shell{padding:max(80px,5rem) 16px 88px;display:grid;grid-template-areas:'copy' 'form' 'gallery';grid-template-rows:minmax(max-content,1fr) max-content max-content;overflow-y:auto;gap:12px}
  .hero-copy{grid-area:copy;margin:0;padding:0;width:100%;align-self:center}
  .hero-copy h1{font-size:clamp(2rem,5.6svh,3rem);line-height:1.08;letter-spacing:-.055em}
- .hero-description{font-size:.75rem;margin:8px auto 0;line-height:1.4}.hero-description br{display:none}
+ .hero-description{font-size:.75rem;margin:8px auto 0;line-height:1.4}
  .hero-foreground,.scene-sidebar{display:contents}.place-context,.scene-sidebar .place-context{display:none}
- .search-dock{grid-area:form;width:100%}.scene-gallery{grid-area:gallery;width:100%}.scene-caption{display:none}
+ .search-dock{grid-area:form;width:100%}.scene-gallery{grid-area:gallery;width:100%}
  .site-header{top:16px;left:16px;right:16px}.brand{margin:0;min-height:44px;padding:0}.brand-mark{width:28px;height:20px}.brand-wordmark{font-size:1.25rem;letter-spacing:-.06em}
  .header-inner{flex-wrap:wrap;gap:8px}.header-actions{gap:8px;flex-shrink:0}.language-switcher{padding:0;min-width:88px}.language-switcher button{min-width:44px;padding:8px 6px}
  #auth-area>button{width:44px!important;min-width:44px;padding:8px!important;min-height:44px}#auth-area>div{gap:4px}#auth-area>div>div{display:none}
@@ -489,26 +469,26 @@ button.bg-tealbrand,button.bg-coral,button.bg-charcoal-900{border-radius:var(--r
  .search-field{min-height:64px;padding:4px 8px 0;border-radius:12px}.search-field>select,.search-field>input{min-height:44px;font-size:.8125rem;padding:2px 16px 2px 0}.search-field label,.search-field .field-label{font-size:.6875rem}
  .sf-origin>select{padding-right:16px}.sf-swap{top:12px;left:calc(50% - 22px);right:auto;width:44px;height:44px;transform:none}.sf-swap:active{transform:none}.swap-btn{width:44px;min-width:44px;height:44px;border-radius:999px}.swap-btn svg{width:16px;height:16px}
  .sf-pax .pax-toggle{min-height:44px;padding:0;font-size:.8125rem}.sf-pax .pax-toggle>span{min-width:0;overflow-wrap:anywhere}#pax-summary-text{font-size:.8125rem}#cabin-summary-text{font-size:.6875rem}
- .search-submit{min-height:48px;padding:10px 12px;font-size:.875rem}.simulation-note{font-size:.6875rem;margin-top:8px;line-height:1.5}.roundtrip-note{font-size:.6875rem;line-height:1.5;margin-top:8px}
+ .search-submit{min-height:48px;padding:10px 12px;font-size:.875rem}.roundtrip-note{font-size:.6875rem;line-height:1.5;margin-top:8px}
  .sf-dates{gap:8px}.sf-dates:has(#return-date-wrap:not(.hidden)){grid-column:1/-1;grid-template-columns:1fr 1fr}.search-form:has(#return-date-wrap:not(.hidden)) .sf-pax{grid-column:1/-1}
  .scene-gallery-heading{margin-bottom:4px;min-height:44px}.scene-gallery-heading h2{font-size:.6875rem}.gallery-more{width:44px;height:44px;min-height:44px;padding:0}
  .scene-photo{height:80px;border-radius:16px}.scene-photo span{font-size:.6875rem;left:8px;bottom:6px}.scene-photo-strip{gap:8px}
- .mobile-bottom-nav{left:16px;right:16px;bottom:max(8px,env(safe-area-inset-bottom));height:64px;border-radius:32px}.mobile-nav-item{gap:2px;padding:4px;min-height:48px}.mobile-nav-item span{font-size:.6875rem}
+ .mobile-bottom-nav{bottom:max(8px,env(safe-area-inset-bottom))}.mobile-nav-item{gap:2px;padding:4px;min-height:48px}.mobile-nav-item span{font-size:.6875rem}
  .gallery-modal,.explore-modal{padding:12px;align-items:flex-end}.gallery-sheet,.explore-sheet{max-height:calc(100dvh - 24px);border-radius:24px}
- .gallery-sheet .modal-heading,.explore-sheet .modal-heading{padding:16px}.gallery-sheet h2,.explore-sheet h2{font-size:1.25rem}.gallery-content{padding:0 16px;grid-template-columns:1fr;gap:16px}.gallery-main-photo>img{height:200px}.gallery-story{gap:12px}.gallery-story h3{font-size:1.5rem}.gallery-story .primary{width:100%}.gallery-story .gallery-save{width:100%;justify-content:center}.gallery-choices{padding:16px;gap:8px}
- .explore-content{padding:0 16px 16px}.explore-actions{gap:8px;margin-bottom:24px}.explore-actions button{font-size:.75rem;padding:12px;gap:8px}.explore-actions button>svg:last-child{display:none}.journey-tools-grid{grid-template-columns:1fr;gap:16px}.explore-preferences{align-items:flex-start;flex-direction:column;gap:8px}
+ .gallery-sheet .modal-heading,.explore-sheet .modal-heading{padding:16px}.gallery-sheet h2,.explore-sheet h2{font-size:1.25rem}
+ .explore-content{padding:0 16px 16px}.explore-actions{gap:8px;margin-bottom:24px}.explore-actions button{font-size:.75rem;padding:12px;gap:8px}.explore-actions button>svg:last-child{display:none}.journey-tools-grid{grid-template-columns:1fr;gap:16px}
  body[data-workspace='results'] .hero-shell{display:block;height:auto;margin:0 16px;padding:8px 0;width:calc(100% - 32px)}
 }
 /* A compact but complete layout yields to a bounded viewport scroller under
    text enlargement or short landscape. Nothing is hidden to fake a fit. */
 @media(max-height:760px) and (min-width:641px){
- .hero-shell{padding-top:88px;gap:12px}.hero-copy h1{font-size:clamp(2.5rem,7svh,4rem)}.hero-description{margin-top:8px}.scene-sidebar{gap:12px}.scene-sidebar .place-context{gap:8px}.scene-sidebar .place-context h2{font-size:1.5rem}.scene-photo{height:72px}.scene-gallery-heading{margin:0}.search-shell{padding:16px}.trip-toggle{margin-bottom:8px}.search-form{gap:8px}.search-field{min-height:64px;padding-top:4px}.simulation-note{margin-top:8px}
+ .hero-shell{padding-top:88px;gap:12px}.hero-copy h1{font-size:clamp(2.5rem,7svh,4rem)}.hero-description{margin-top:8px}.scene-sidebar{gap:12px}.scene-sidebar .place-context{gap:8px}.scene-sidebar .place-context h2{font-size:1.5rem}.scene-photo{height:72px}.scene-gallery-heading{margin:0}.search-shell{padding:16px}.trip-toggle{margin-bottom:8px}.search-form{gap:8px}.search-field{min-height:64px;padding-top:4px}
 }
 @media(max-height:760px) and (max-width:640px){
  .hero-shell{padding-top:max(76px,5rem);gap:8px;grid-template-rows:minmax(max-content,1fr) max-content max-content}.hero-copy h1{font-size:1.875rem}.hero-description{display:none}.scene-photo{height:56px}.scene-gallery-heading{margin:0}
 }
 @media(max-height:680px) and (max-width:640px){
- .hero-shell{overflow:auto;overscroll-behavior:contain;grid-template-rows:max-content max-content max-content;align-content:start}.hero-copy h1{font-size:1.75rem}.hero-copy h1 span{display:inline}.hero-copy h1 span+span::before{content:' '}
+ .hero-shell{overflow:auto;overscroll-behavior:contain;grid-template-rows:max-content max-content max-content;align-content:start}.hero-copy h1{font-size:1.75rem}
 }
 @media(max-height:520px){
  .hero-shell{overflow:auto;overscroll-behavior:contain}.hero-copy{flex:none}.hero-foreground{flex-shrink:0}.scene-sidebar .place-context{display:none}
@@ -529,8 +509,7 @@ button.bg-tealbrand,button.bg-coral,button.bg-charcoal-900{border-radius:var(--r
    Append after the staged base stylesheet. This is a progressive CSS material,
    not native optical glass. Keep existing layout, scroll and safe-area rules.
    The results workspace owns its outer frost: never blur its search editor. */
-body[data-workspace='discovery'] .search-shell,
-.mobile-bottom-nav {
+body[data-workspace='discovery'] .search-shell {
   background: var(--canvas);
   background-image: none;
   color: var(--ink);
@@ -542,8 +521,7 @@ body[data-workspace='discovery'] .search-shell,
 }
 
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  body[data-workspace='discovery'] .search-shell,
-  .mobile-bottom-nav {
+  body[data-workspace='discovery'] .search-shell {
     /* #D1 is 209/255 opacity: about 18% scenic transmission before blur.
        Only these functional exterior planes receive a backdrop filter. */
     background: var(--glass-panel, #FFFCF6D1);
@@ -594,7 +572,10 @@ body[data-workspace='discovery'] .search-shell,
 }
 
 .mobile-bottom-nav .mobile-nav-item {
-  min-height: 48px;
+  pointer-events: auto;
+  position: relative;
+  min-height: 56px;
+  padding-inline: 2px;
 }
 
 .search-shell .sub-tab[aria-checked='true'] {
@@ -634,8 +615,7 @@ body[data-workspace='discovery'] .search-shell,
    !important deliberately matches the base .glass-regular preference rules. */
 
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  body[data-workspace='discovery'] .search-shell,
-  .mobile-bottom-nav {
+  body[data-workspace='discovery'] .search-shell {
     background: var(--canvas) !important;
     background-image: none !important;
     color: var(--ink) !important;
@@ -649,8 +629,7 @@ body[data-workspace='discovery'] .search-shell,
 }
 
 @media (prefers-contrast: more) {
-  body[data-workspace='discovery'] .search-shell,
-  .mobile-bottom-nav {
+  body[data-workspace='discovery'] .search-shell {
     outline: 2px solid var(--ink) !important;
     outline-offset: -2px;
   }
@@ -666,7 +645,6 @@ body[data-workspace='discovery'] .search-shell,
 
 @media (forced-colors: active) {
   body[data-workspace='discovery'] .search-shell,
-  .mobile-bottom-nav,
   .search-shell .search-field,
   .search-shell .passenger-panel,
   #pax-sheet-modal .passenger-panel {
@@ -708,66 +686,6 @@ body[data-workspace='discovery'] .search-shell,
   background: transparent;
   box-shadow: none;
 }
-.hero-shell > .scene-caption > span { display: none; }
-.hero-shell > .scene-caption > button {
-  width: auto;
-  min-height: 36px;
-  padding: 4px 0;
-  border: 0;
-  background: transparent;
-  box-shadow: none;
-}
-
-/* Explore becomes a compact command center with a distinct route activity rail. */
-#explore-modal .explore-content { padding: 4px 28px 28px; }
-#explore-modal .explore-actions {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 10px;
-  margin: 4px 0 28px;
-}
-#explore-modal .explore-actions button {
-  min-height: 104px;
-  display: grid;
-  grid-template-rows: 1fr auto;
-  align-content: space-between;
-  gap: 12px;
-  padding: 16px 14px;
-  border: 0;
-  border-radius: 16px;
-  background: #FFFFFF0A;
-  box-shadow: inset 0 0 0 1px #FFFFFF12;
-  color: #F4F7F4;
-}
-#explore-modal .explore-actions button > i:first-child,
-#explore-modal .explore-actions button > svg:first-child { color: #B9D8C5; }
-#explore-modal .explore-actions button > i:last-child,
-#explore-modal .explore-actions button > svg:last-child { display: none; }
-#explore-modal .journey-tools-grid {
-  grid-template-columns: 1fr 1fr;
-  gap: 0;
-  padding: 20px 0 4px;
-  border-top: 1px solid #FFFFFF22;
-}
-#explore-modal .journey-tool {
-  min-height: 150px;
-  padding: 10px 20px 16px 0;
-  border: 0;
-}
-#explore-modal .journey-tool + .journey-tool {
-  padding-left: 24px;
-  border-left: 1px solid #FFFFFF22;
-}
-#explore-modal .journey-tool h3 { margin: 8px 0 14px; font-size: 1.05rem; }
-#explore-modal .explore-preferences { margin-top: 12px; padding-top: 14px; border-top: 1px solid #FFFFFF18; }
-@media (max-width: 680px) {
-  #explore-modal .explore-content { padding: 0 16px 18px; }
-  #explore-modal .explore-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  #explore-modal .explore-actions button { min-height: 82px; }
-  #explore-modal .journey-tools-grid { grid-template-columns: 1fr; }
-  #explore-modal .journey-tool { min-height: 0; padding: 12px 0; }
-  #explore-modal .journey-tool + .journey-tool { padding-left: 0; border-left: 0; border-top: 1px solid #FFFFFF22; }
-}
-
 /* Floating travel workspace — append after the cinematic base and controls.
    A single warm-frost task plane sits over the existing destination photograph.
    Search controls, fares, comparisons, offers and saved tickets remain opaque.
@@ -1011,12 +929,6 @@ body[data-workspace='results'] #main-content .search-field :is(label,.field-labe
 body[data-workspace='results'] #main-content .pax-toggle{min-height:44px}
 body[data-workspace='results'] #main-content .sf-submit{flex:1 0 100%;width:100%;min-width:0}
 body[data-workspace='results'] #main-content .search-submit{min-height:48px}
-body[data-workspace='results'] #main-content .simulation-note{
- margin-top:8px;
- color:var(--muted);
- font-size:.75rem;
- text-align:left;
-}
 body[data-workspace='results'] #main-content .roundtrip-note{font-size:.75rem}
 
 /* The view itself scrolls; results and comparison have no second vertical
@@ -1209,7 +1121,6 @@ body[data-workspace='task'] #main-content .offers-grid>div{
  -webkit-backdrop-filter:none;
  backdrop-filter:none;
 }
-body[data-workspace='task'] #main-content .offers-grid .simulation-note{text-align:left;font-size:.75rem}
 body[data-workspace='task'] #main-content .offers-grid code{font-size:.875rem;font-weight:600}
 body[data-workspace='task'] #main-content #bookings-list-container{
  min-width:0;
@@ -1616,55 +1527,6 @@ body:is([data-workspace='results'],[data-workspace='task']) #main-content :is(.s
 
   #auth-modal #auth-submit-btn { min-height: 48px; }
 
-  /* One bounded gallery scroller keeps the photo, story and all destination
-     choices reachable together, even when their combined height grows. */
-  #gallery-modal > .gallery-sheet {
-    display: block;
-    overflow: auto;
-    overscroll-behavior: contain;
-    scrollbar-gutter: stable;
-    scroll-padding-block: 8rem 1rem;
-  }
-
-  #gallery-modal .modal-heading {
-    position: sticky;
-    top: 0;
-    z-index: 2;
-    background: var(--sheet-sticky-heading);
-  }
-
-  #gallery-modal > .gallery-sheet > :is(.gallery-content, .gallery-choices) {
-    min-height: auto;
-    overflow: visible;
-    scrollbar-gutter: auto;
-  }
-
-  #gallery-modal .gallery-content {
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    gap: 1.5rem;
-    padding: .5rem 1.5rem 0;
-  }
-
-  #gallery-modal .gallery-main-photo > img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 3 / 2;
-    object-fit: cover;
-  }
-
-  #gallery-modal .gallery-main-photo figcaption {
-    max-width: calc(100% - 2rem);
-    overflow-wrap: anywhere;
-    background: var(--ink, #202a26);
-    color: var(--surface, #ffffff);
-  }
-
-  #gallery-modal .gallery-story :is(h3, p, .eyebrow),
-  #gallery-modal .gallery-choices span { overflow-wrap: anywhere; }
-
-  #gallery-modal .gallery-choices { gap: .75rem; padding: 1.5rem; }
-  #gallery-modal .gallery-choices button { min-height: 64px; }
-
   /* Menus sit on the same complete frost plane, not isolated glass tiles. */
   #explore-modal .explore-content { padding: .5rem 1.5rem 1.5rem; }
   #explore-modal .explore-actions {
@@ -1713,11 +1575,9 @@ body:is([data-workspace='results'],[data-workspace='task']) #main-content :is(.s
     color: #E1EEE7;
   }
 
-  #explore-modal .explore-preferences { flex-wrap: wrap; }
-  #explore-modal .explore-preferences button { max-width: 100%; }
 
   #gallery-modal :is(.gallery-save, .gallery-choices button),
-  #explore-modal :is(.explore-actions button, .route-chip, .favorite-chip, .explore-preferences button) {
+  #explore-modal :is(.explore-actions button, .route-chip, .favorite-chip) {
     background-color: var(--glass-control);
     background-image: var(--glass-green-gradient);
     color: var(--on-accent);
@@ -1748,7 +1608,7 @@ body:is([data-workspace='results'],[data-workspace='task']) #main-content :is(.s
   :is(#auth-modal, #gallery-modal, #explore-modal, #help-modal, #detail-modal, #booking-modal, #eticket-modal, #reschedule-modal) .modal-close:hover,
   #auth-modal :is(#tab-login-btn, #tab-register-btn):not([aria-pressed='true']):not(:disabled):hover,
   #gallery-modal :is(.gallery-save, .gallery-choices button):not([aria-pressed='true']):hover,
-  #explore-modal :is(.explore-actions button, .route-chip, .favorite-chip, .explore-preferences button):not([aria-pressed='true']):hover {
+  #explore-modal :is(.explore-actions button, .route-chip, .favorite-chip):not([aria-pressed='true']):hover {
     background-color: #FFFFFF1A;
     background-image: none;
     color: var(--on-accent);
@@ -1773,27 +1633,6 @@ body:is([data-workspace='results'],[data-workspace='task']) #main-content :is(.s
 
   #auth-modal > .modal-sheet > div:not(.modal-heading),
   #help-modal > .modal-sheet > div:not(.modal-heading) { padding: 1rem; }
-
-  #gallery-modal .gallery-content {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1rem;
-    padding: .5rem 1rem 0;
-  }
-
-  #gallery-modal .gallery-story { gap: .75rem; }
-  #gallery-modal .gallery-story :is(.primary, .gallery-save) {
-    width: 100%;
-    justify-content: center;
-  }
-
-  #gallery-modal .gallery-choices { padding: 1rem; gap: .5rem; }
-  #gallery-modal .gallery-choices button {
-    flex-direction: column;
-    align-items: stretch;
-    gap: .5rem;
-    text-align: left;
-  }
-  #gallery-modal .gallery-choices img { width: 100%; height: 64px; }
 
   #explore-modal .explore-content { padding: .5rem 1rem 1rem; }
   #explore-modal :is(.explore-actions, .journey-tools-grid) {
@@ -2577,7 +2416,6 @@ body:is([data-workspace='results'],[data-workspace='task']) #main-content :is(.s
   /* A complete, restrained liquid rim, not a white card border. Inset shadows
      follow every shell's real radius without changing dimensions or hit areas. */
   body[data-workspace='discovery'] .search-shell,
-  .mobile-bottom-nav,
   body:is([data-workspace='results'],[data-workspace='task']) #main-content,
   :is(#auth-modal, #gallery-modal, #explore-modal, #help-modal, #detail-modal, #booking-modal, #eticket-modal, #reschedule-modal) > .modal-sheet,
   #profile-modal .profile-sheet,
@@ -2627,7 +2465,7 @@ body:is([data-workspace='results'],[data-workspace='task']) #main-content :is(.s
 /* Preference rules outrank the specular rim, including combined OS + in-app
    preferences. Keep all earlier system colors and stronger focus outlines. */
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
-  .search-shell, .mobile-bottom-nav, .modal-sheet, #pax-popover,
+  .search-shell, .modal-sheet, #pax-popover,
   body:is([data-workspace='results'],[data-workspace='task']) #main-content { box-shadow: none !important; }
 }
 
@@ -2638,7 +2476,6 @@ body:is([data-workspace='results'],[data-workspace='task']) #main-content :is(.s
 .glass-clear,
 body[data-workspace='discovery'] .search-shell,
 body[data-workspace='results'] .search-shell,
-.mobile-bottom-nav,
 body:is([data-workspace='results'], [data-workspace='task']) #main-content,
 #compare-drawer .compare-drawer-panel,
 #auth-modal > .modal-sheet,
@@ -2769,9 +2606,12 @@ body:is([data-workspace='results'], [data-workspace='task']) #main-content butto
   text-shadow: 0 1px 1px #03120D88;
 }
 
-/* Mobile dock: each destination is its own separated glass pill. */
-.mobile-bottom-nav {
-  gap: 8px;
+/* Leave the gaps between destinations clear and pass taps through them. */
+.mobile-bottom-nav .mobile-nav-item[aria-current='page'] { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.mobile-bottom-nav #m-booking-badge { position: absolute; top: 2px; left: calc(50% + 7px); padding: 1px 4px; min-width: 16px; font: 500 .625rem/1.4 var(--font-mono, monospace); border-radius: 12px; background: var(--red); color: #fff; }
+@media (min-width: 600px) {
+  .mobile-bottom-nav .mobile-nav-item { flex-direction: row; gap: 8px; font-size: .875rem; }
+  .mobile-bottom-nav #m-booking-badge { position: static; display: inline-block; }
 }
 .mobile-bottom-nav button {
   background-color: var(--glass-control);
@@ -2804,7 +2644,6 @@ body:is([data-workspace='results'], [data-workspace='task']) #main-content butto
   box-shadow: none;
   text-shadow: none;
 }
-.search-shell .simulation-note,
 .search-shell .roundtrip-note {
   color: #E1EEE7;
 }
@@ -2877,13 +2716,13 @@ body:is([data-workspace='results'], [data-workspace='task']) #main-content butto
 /* Body copy that sits directly on the dark glass sheet (not inside an opaque
    reading card) needs light type: journey-tool headings, empty-state notes,
    the preference caption and the gallery story. */
-:is(#gallery-modal, #explore-modal) > .modal-sheet :is(.journey-tool h3, .journey-tool .eyebrow, .route-chip-empty, .explore-preferences p, .gallery-story h3, .gallery-story p, .gallery-story .eyebrow) {
+:is(#gallery-modal, #explore-modal) > .modal-sheet :is(.journey-tool h3, .journey-tool .eyebrow, .route-chip-empty, .gallery-story h3, .gallery-story p, .gallery-story .eyebrow) {
   color: #E1EEE7;
 }
 :is(#gallery-modal, #explore-modal) > .modal-sheet :is(.journey-tool h3, .gallery-story h3) {
   color: var(--on-accent);
 }
-:is(#gallery-modal, #explore-modal) > .modal-sheet :is(.journey-tool, .explore-preferences) {
+:is(#gallery-modal, #explore-modal) > .modal-sheet .journey-tool {
   border-color: #FFFFFF4D;
 }
 
@@ -2892,7 +2731,6 @@ body:is([data-workspace='results'], [data-workspace='task']) #main-content butto
   .glass-clear,
   body[data-workspace='discovery'] .search-shell,
   body[data-workspace='results'] .search-shell,
-  .mobile-bottom-nav,
   body:is([data-workspace='results'], [data-workspace='task']) #main-content,
   #compare-drawer .compare-drawer-panel,
   #auth-modal > .modal-sheet,
@@ -2930,7 +2768,6 @@ body:is([data-workspace='results'], [data-workspace='task']) #main-content butto
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   body[data-workspace='discovery'] .search-shell,
   body[data-workspace='results'] .search-shell,
-  .mobile-bottom-nav,
   body:is([data-workspace='results'],[data-workspace='task']) #main-content,
   #compare-drawer .compare-drawer-panel,
   #auth-modal > .modal-sheet,
@@ -2977,7 +2814,6 @@ body:is([data-workspace='results'], [data-workspace='task']) #main-content butto
 @media (forced-colors: active) {
   body[data-workspace='discovery'] .search-shell,
   body[data-workspace='results'] .search-shell,
-  .mobile-bottom-nav,
   body:is([data-workspace='results'],[data-workspace='task']) #main-content,
   #compare-drawer .compare-drawer-panel,
   #auth-modal > .modal-sheet,
@@ -3206,14 +3042,11 @@ body:is([data-workspace='results'], [data-workspace='task']) #main-content :is(.
 }
 
 /* ==========================================================================
-   FINAL PASS 2 — remove the simulation note, hide scrollbars, lock the header,
+   FINAL PASS 2 — hide scrollbars, lock the header,
    and make every dialog heading true liquid glass with no icon frames.
    ========================================================================== */
 
-/* 1. Remove the booking-simulation note from the search dock. */
-#flight-search .search-shell > .simulation-note {
-  display: none;
-}
+
 
 /* 2. No visible scrollbars anywhere — content still scrolls. */
 html, body {
@@ -3623,7 +3456,7 @@ body[data-workspace='task'] #main-content .offers-grid .offer-card {
 body[data-workspace='task'] #main-content .offers-grid > div :is(h2, h3, p, span, small, strong, label, .eyebrow, .section-kicker) {
   color: var(--on-accent) !important;
 }
-body[data-workspace='task'] #main-content .offers-grid > div :is(p, .simulation-note, .text-slate-500, .text-slate-600) {
+body[data-workspace='task'] #main-content .offers-grid > div :is(p, .text-slate-500, .text-slate-600) {
   color: #E1EEE7 !important;
 }
 body[data-workspace='task'] #main-content .offers-grid > div code {
@@ -3680,25 +3513,6 @@ body[data-workspace='task'] #main-content .offers-grid > div button {
     min-width: 44px;
     padding: 8px !important;
     min-height: 44px;
-  }
-
-  /* 2. Mobile dock: the container is transparent, each destination is its own
-     separated glass pill — no outer capsule. */
-  .mobile-bottom-nav {
-    background-color: transparent !important;
-    background-image: none !important;
-    border: 0 !important;
-    box-shadow: none !important;
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-    padding: 0 !important;
-    gap: 8px !important;
-    height: auto !important;
-    border-radius: 0 !important;
-  }
-  .mobile-bottom-nav .mobile-nav-item {
-    border-radius: var(--radius-pill);
-    min-height: 56px;
   }
 
   /* 3. Search form: one column so airport names fit; swap sits in the gap. */
@@ -3771,16 +3585,11 @@ body[data-workspace='task'] #main-content .offers-grid > div button {
   /* Gallery and hero clear the fixed dock (dock is 56px tall + 8px bottom). */
   .hero-shell { padding-bottom: 96px; }
   .scene-gallery { padding-bottom: 8px; }
-
-  /* Hero description keeps a real space between its two sentences. */
-  .hero-description br { display: none; }
-  .hero-description { text-wrap: pretty; }
 }
 
 /* ==========================================================================
    MOBILE PASS 3 — the dark-mode date field already renders a light calendar
-   glyph, so the invert filter was turning it dark. Remove it, and restore the
-   space that hiding <br> collapsed between the two hero sentences.
+   glyph, so the invert filter was turning it dark.
    ========================================================================== */
 .search-shell .search-field input[type='date']::-webkit-calendar-picker-indicator,
 .search-shell .search-field > input[type='date']::-webkit-calendar-picker-indicator,
@@ -3789,13 +3598,6 @@ body[data-workspace='results'] #main-content .search-field input[type='date']::-
   opacity: 1 !important;
   cursor: pointer;
 }
-@media (max-width: 640px) {
-  .hero-description br {
-    display: inline;
-    content: ' ';
-  }
-}
-
 /* ==========================================================================
    RESULTS GLASS PASS — flight cards, filter panel, sort pills, time buttons,
    compare drawer and the back control all join the liquid glass system.
@@ -4031,8 +3833,6 @@ body[data-workspace='results'] #main-content .pax-toggle {
     padding-bottom: 88px;
     gap: 8px;
   }
-  .hero-copy h1 { font-size: clamp(1.75rem, 5.2svh, 2.75rem); }
-  .hero-description { margin-top: 6px; }
 }
 
 /* Header symmetry: brand and action buttons share one vertical centre and one
@@ -4099,8 +3899,7 @@ body[data-workspace='results'] #main-content .pax-toggle {
   border: 1px solid #F5FFFB99 !important;
   box-shadow: inset 0 1px 0 #FFFFFFA6 !important;
 }
-#profile-modal .profile-action,
-#profile-modal .profile-language-row {
+#profile-modal .profile-action {
   background-color: var(--glass-control) !important;
   background-image: var(--glass-green-gradient) !important;
   color: var(--on-accent) !important;
@@ -4238,17 +4037,6 @@ body:not([data-workspace='discovery']) .search-reveal { display: none; }
 
 /* 2. A larger display stays anchored to the hero instead of responding to the
    search dialog's open state. */
-.hero-copy h1 {
-  font-size: clamp(5rem, 18svh, 10rem);
-  line-height: 1.02;
-  letter-spacing: -.065em;
-}
-.hero-description {
-  font-size: clamp(1.5rem, 3.8svh, 2.25rem);
-  line-height: 1.45;
-  max-width: 680px;
-  margin-top: 20px;
-}
 @media (max-width: 640px) {
   body[data-workspace='discovery'] #flight-search:not(.is-collapsed) {
     padding: max(16px, env(safe-area-inset-top)) 12px max(16px, env(safe-area-inset-bottom));
@@ -4257,149 +4045,7 @@ body:not([data-workspace='discovery']) .search-reveal { display: none; }
     padding: 16px;
     border-radius: 24px;
   }
-  .hero-copy h1 { font-size: clamp(3.25rem, 12vw, 4.5rem); }
-  .hero-description { font-size: 1.125rem; line-height: 1.5; margin-top: 14px; }
   .search-reveal { min-height: 60px; padding: 16px 24px; font-size: 1rem; }
-}
-
-/* 3. Gallery rebuild: one clean column, photo as the hero, story below,
-   choices as a compact strip. No cramped two-column squeeze. */
-#gallery-modal > .gallery-sheet {
-  width: min(720px, 100%);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-#gallery-modal .modal-heading {
-  position: static;
-  padding: 1.25rem 1.5rem 0.75rem !important;
-  background: transparent !important;
-}
-#gallery-modal .gallery-content {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  padding: 0 1.5rem 1.25rem;
-  overflow-y: auto;
-  min-height: 0;
-}
-#gallery-modal .gallery-main-photo {
-  width: 100%;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  background: var(--glass-control);
-}
-#gallery-modal .gallery-main-photo > img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  display: block;
-}
-#gallery-modal .gallery-main-photo figcaption {
-  position: absolute;
-  bottom: 12px;
-  left: 12px;
-  max-width: calc(100% - 24px);
-  background: #0A211BD9;
-  color: #FFFFFF;
-  font-size: .6875rem;
-  padding: 5px 10px;
-  border-radius: var(--radius-pill);
-}
-#gallery-modal .gallery-story {
-  display: flex;
-  flex-direction: column;
-  gap: .625rem;
-  align-items: flex-start;
-  min-width: 0;
-}
-#gallery-modal .gallery-story .eyebrow {
-  font-size: .6875rem;
-  letter-spacing: .1em;
-  color: #C9DCD2;
-}
-#gallery-modal .gallery-story h3 {
-  font-size: 2rem;
-  line-height: 1.1;
-  letter-spacing: -.045em;
-  color: var(--on-accent);
-  margin: 0;
-}
-#gallery-modal .gallery-story p {
-  font-size: .875rem;
-  line-height: 1.6;
-  color: #E1EEE7;
-  margin: 0;
-}
-#gallery-modal .gallery-story .primary,
-#gallery-modal .gallery-story .gallery-save {
-  width: auto;
-  min-height: 44px;
-  padding: 10px 20px;
-  font-size: .8125rem;
-  border-radius: var(--radius-pill);
-}
-#gallery-modal .gallery-story .primary {
-  background-color: var(--red);
-  color: var(--on-accent);
-  border: 1px solid #F5FFFB99;
-  box-shadow: inset 0 1px 0 #FFFFFFA6;
-}
-#gallery-modal .gallery-story .gallery-save {
-  background-color: var(--glass-control);
-  background-image: var(--glass-green-gradient);
-  color: var(--on-accent);
-  border: 1px solid #F5FFFB99;
-  box-shadow: inset 0 1px 0 #FFFFFFA6;
-}
-#gallery-modal .gallery-choices {
-  display: flex;
-  gap: .625rem;
-  padding: 0 1.5rem 1.5rem;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-#gallery-modal .gallery-choices::-webkit-scrollbar { display: none; }
-#gallery-modal .gallery-choices button {
-  flex: 1 1 0;
-  min-width: 0;
-  min-height: 56px;
-  padding: 6px;
-  gap: .625rem;
-  border-radius: var(--radius-pill);
-  background-color: var(--glass-control);
-  background-image: var(--glass-green-gradient);
-  color: var(--on-accent);
-  border: 1px solid #F5FFFB99;
-  box-shadow: inset 0 1px 0 #FFFFFFA6;
-  font-size: .8125rem;
-  font-weight: 600;
-}
-#gallery-modal .gallery-choices button[aria-pressed='true'] {
-  background-color: var(--glass-active);
-  border-color: #FFFFFFE8;
-  outline: none;
-}
-#gallery-modal .gallery-choices img {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  object-fit: cover;
-  flex-shrink: 0;
-}
-#gallery-modal .gallery-choices span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-@media (max-width: 640px) {
-  #gallery-modal > .gallery-sheet { width: 100%; }
-  #gallery-modal .gallery-content { padding: 0 1rem 1rem; gap: 1rem; }
-  #gallery-modal .gallery-choices { padding: 0 1rem 1rem; }
-  #gallery-modal .gallery-story h3 { font-size: 1.5rem; }
-  #gallery-modal .gallery-story .primary,
-  #gallery-modal .gallery-story .gallery-save { width: 100%; justify-content: center; }
 }
 
 /* The reveal button toggles both ways: it stays visible and closes the dock
@@ -4407,67 +4053,6 @@ body:not([data-workspace='discovery']) .search-reveal { display: none; }
 .search-reveal[aria-expanded='true'] {
   background-color: var(--glass-active);
   border-color: #FFFFFFE8;
-}
-
-/* Gallery sheet: bounded height; the story scrolls, the choice strip stays
-   pinned at the bottom so nothing is clipped. */
-#gallery-modal > .gallery-sheet {
-  max-height: calc(100dvh - 48px);
-  overflow: hidden;
-}
-#gallery-modal .gallery-content {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow-y: auto;
-}
-#gallery-modal .gallery-choices {
-  flex: 0 0 auto;
-}
-#gallery-modal .gallery-main-photo > img {
-  max-height: 42dvh;
-  object-fit: cover;
-}
-@media (max-width: 640px) {
-  #gallery-modal > .gallery-sheet { max-height: calc(100dvh - 24px); }
-  #gallery-modal .gallery-main-photo > img { max-height: 32dvh; }
-}
-
-/* Gallery sheet must respect the modal's own padding (header clearance), so
-   use 100% of the available box rather than a viewport calc that overflows. */
-#gallery-modal > .gallery-sheet {
-  max-height: 100%;
-}
-#gallery-modal .gallery-content {
-  align-items: stretch;
-}
-#gallery-modal .gallery-story {
-  width: 100%;
-  align-items: flex-start;
-  text-align: left;
-}
-#gallery-modal .gallery-story > * {
-  max-width: 100%;
-}
-
-/* Gallery sheet: same bounded height as the other sheets, so the choice strip
-   is never clipped by the modal's padding. */
-#gallery-modal > .gallery-sheet {
-  max-height: calc(100vh - var(--sheet-top) - var(--sheet-bottom));
-  max-height: calc(100dvh - var(--sheet-top) - var(--sheet-bottom));
-}
-
-/* The gallery content must actually shrink and scroll inside the bounded
-   sheet, otherwise it pushes the choice strip out of the sheet. */
-#gallery-modal > .gallery-sheet > .gallery-content {
-  flex: 1 1 auto !important;
-  min-height: 0 !important;
-  overflow-y: auto !important;
-  overflow-x: hidden !important;
-}
-#gallery-modal > .gallery-sheet > .gallery-choices {
-  flex: 0 0 auto !important;
-  overflow-x: auto !important;
-  overflow-y: hidden !important;
 }
 
 /* Mobile: the profile sheet must end above the fixed dock (56px + 8px bottom
@@ -4478,59 +4063,52 @@ body:not([data-workspace='discovery']) .search-reveal { display: none; }
   }
 }
 
-/* The enlarged headline must never ride up under the fixed header: the hero
-   copy keeps a top guard and the headline scales to the space it has. */
-.hero-copy {
-  padding-top: 8px;
-}
-.hero-copy h1 {
-  font-size: clamp(3rem, 8.4svh, 6.5rem);
-}
-@media (max-width: 640px) {
-  .hero-copy h1 { font-size: clamp(2.25rem, 8.5svh, 3.5rem); }
-}
-
-/* Discovery: a free-standing heading and a single gallery rail. */
+/* Keep the two lines of copy and the About action on one right edge.
+   Separate tracks prevent the gallery from crossing the headline on resize. */
 body[data-workspace='discovery'] .hero-copy {
-  width: min(560px, 44%);
+  min-width: 0;
+  width: 100%;
+  margin: 0;
   padding: 0;
   align-items: flex-end;
   text-align: right;
-  pointer-events: none;
+  overflow-wrap: anywhere;
+  text-shadow: 0 2px 16px rgba(4, 19, 15, .35);
 }
 body[data-workspace='discovery'] .hero-copy h1 {
-  font-size: clamp(2.15rem, 4.6vw, 3.65rem);
-  line-height: 1.08;
-  letter-spacing: -.055em;
+  font-size: clamp(2.25rem, min(9vw, 15svh), 10rem);
+  line-height: 1.04;
+  letter-spacing: -.06em;
 }
 body[data-workspace='discovery'] .hero-description {
-  max-width: 420px;
-  margin: 12px 0 0;
-  font-size: clamp(.9rem, 1.15vw, 1.05rem);
-  line-height: 1.45;
+  display: block;
+  max-width: 100%;
+  margin: clamp(10px, 2svh, 24px) 0 0;
+  font-size: clamp(1rem, min(2.4vw, 4.5svh), 2.75rem);
+  line-height: 1.36;
+  letter-spacing: -.02em;
 }
 @media (min-width: 641px) {
   body[data-workspace='discovery'] .hero-shell {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr) auto auto;
-    gap: 0;
+    grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+    grid-template-rows: minmax(max-content, 1fr);
+    gap: clamp(16px, 3vw, 64px);
+    padding-inline-end: clamp(32px, 5.5vw, 104px);
     overflow-y: auto;
   }
   body[data-workspace='discovery'] .hero-copy {
-    position: absolute;
-    inset: max(37%, 160px) clamp(32px, 6vw, 104px) auto auto;
-    transform: translateY(-50%);
-    margin: 0;
+    grid-area: 1 / 2;
+    margin-bottom: clamp(0px, 18svh - 100px, 10rem);
   }
   .hero-shell > .hero-foreground {
-    grid-row: 2;
+    grid-area: 1 / 1;
+    align-self: end;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    width: min(540px, 46%);
+    width: min(540px, 100%);
     margin: 0;
   }
-  .hero-shell > .scene-caption { grid-row: 3; }
   .scene-sidebar > .search-reveal {
     align-self: center;
     width: min(100%, 400px);
@@ -4538,20 +4116,25 @@ body[data-workspace='discovery'] .hero-description {
     margin: 0;
   }
 }
+@media (min-width: 1024px) and (min-height: 651px) {
+  body[data-workspace='discovery'] .hero-shell { padding-bottom: clamp(32px, 6svh, 64px); }
+}
+@media (min-height: 651px) {
+  .hero-copy .scene-caption { margin-top: clamp(4px, 1svh, 16px); }
+}
 @media (max-width: 640px) {
   body[data-workspace='discovery'] .hero-shell {
+    grid-template-columns: minmax(0, 1fr);
     grid-template-areas: 'copy' 'gallery' 'reveal';
     grid-template-rows: minmax(max-content, 1fr) max-content auto;
     padding-bottom: calc(88px + env(safe-area-inset-bottom));
-    gap: 12px;
+    gap: clamp(8px, 2svh - 4px, 14px);
   }
-  body[data-workspace='discovery'] .hero-copy {
-    position: static;
-    width: 100%;
-    transform: none;
+  body[data-workspace='discovery'] .hero-copy h1 { font-size: clamp(2.25rem, min(16.5vw, 10svh), 6.5rem); }
+  body[data-workspace='discovery'] .hero-description {
+    font-size: clamp(1rem, min(5.1vw, 3svh), 2rem);
+    margin-top: clamp(8px, 3svh - 10px, 16px);
   }
-  body[data-workspace='discovery'] .hero-copy h1 { font-size: clamp(1.5rem, 6.1vw, 2rem); }
-  body[data-workspace='discovery'] .hero-description { display: block; font-size: .875rem; }
   .scene-sidebar > .search-reveal { grid-area: reveal; justify-self: center; margin: 0; }
 }
 
@@ -4668,7 +4251,6 @@ body:not([data-workspace='discovery']) .site-header .brand.brand-lockup .brand-m
     .glass-regular,
     .glass-clear,
     .search-shell,
-    .mobile-bottom-nav,
     body:is([data-workspace='results'], [data-workspace='task']) #main-content,
     #compare-drawer .compare-drawer-panel,
     #pax-popover,
@@ -4740,12 +4322,10 @@ body:not([data-workspace='discovery']) .site-header .brand.brand-lockup .brand-m
     .profile-identity-heading,
     .profile-details,
     .profile-action,
-    .profile-language-row,
     .explore-actions button,
     .gallery-choices button,
     .route-chip,
     .favorite-chip,
-    .journey-tool,
     .payment-method,
     .seat-map
   ) {
@@ -4784,12 +4364,11 @@ body:not([data-workspace='discovery']) .site-header .brand.brand-lockup .brand-m
   /* Interactive chips, except for the shared language control and photo thumbnails. */
   :is(
     .site-header button:not(.brand, .language-switcher button),
-    .search-shell button:not(.brand),
+    .search-shell button:not(.brand, .pax-toggle),
     .mobile-bottom-nav button:not(.brand),
     .modal-sheet button:not(.brand, .seat-btn),
-    .modal-sheet summary,
     #profile-modal button:not(.brand),
-    #main-content button:not(.brand, .scene-photo),
+    #main-content button:not(.brand, .scene-photo, .scene-caption button, .pax-toggle),
     #pax-popover button:not(.brand),
     #pax-sheet-modal .passenger-panel button:not(.brand)
   ) {
@@ -4804,12 +4383,11 @@ body:not([data-workspace='discovery']) .site-header .brand.brand-lockup .brand-m
 
   :is(
     .site-header button:not(.brand, .language-switcher button),
-    .search-shell button:not(.brand),
+    .search-shell button:not(.brand, .pax-toggle),
     .mobile-bottom-nav button:not(.brand),
     .modal-sheet button:not(.brand, .seat-btn),
-    .modal-sheet summary,
     #profile-modal button:not(.brand),
-    #main-content button:not(.brand, .scene-photo),
+    #main-content button:not(.brand, .scene-photo, .scene-caption button, .pax-toggle),
     #pax-popover button:not(.brand),
     #pax-sheet-modal .passenger-panel button:not(.brand)
   ):is([aria-current='page'], [aria-checked='true'], [aria-pressed='true'], .is-active, .primary, .search-submit) {
@@ -4837,11 +4415,6 @@ body:not([data-workspace='discovery']) .site-header .brand.brand-lockup .brand-m
 
   :is(input, textarea)::placeholder { color: #C9DCD2 !important; opacity: 1; }
 
-  /* Older Explore/Help layout rules are more specific; restate the material
-     here so those columns and FAQ rows cannot become flat transparent slabs. */
-  #explore-modal .journey-tool,
-  #explore-modal .explore-preferences,
-  #help-modal .faq-item,
   #help-modal .support-box {
     background-color: var(--liquid-glass-control) !important;
     background-image: var(--glass-green-gradient) !important;
@@ -4855,7 +4428,6 @@ body:not([data-workspace='discovery']) .site-header .brand.brand-lockup .brand-m
   }
 
   #explore-modal .journey-tool :is(h3, p, small, .eyebrow, .route-chip-empty),
-  #explore-modal .explore-preferences :is(p, button),
   #help-modal .faq-item :is(summary, p) {
     color: var(--on-accent) !important;
   }
@@ -4867,7 +4439,6 @@ body:not([data-workspace='discovery']) .site-header .brand.brand-lockup .brand-m
     .glass-regular,
     .glass-clear,
     .search-shell,
-    .mobile-bottom-nav,
     body:is([data-workspace='results'], [data-workspace='task']) #main-content,
     #compare-drawer .compare-drawer-panel,
     #pax-popover,
@@ -4896,7 +4467,6 @@ body:not([data-workspace='discovery']) .site-header .brand.brand-lockup .brand-m
     .profile-identity-heading,
     .profile-details,
     .profile-action,
-    .profile-language-row,
     .explore-actions button,
     .gallery-choices button,
     .route-chip,
@@ -4920,16 +4490,6 @@ body:not([data-workspace='discovery']) .site-header .brand.brand-lockup .brand-m
   background: transparent;
   box-shadow: none;
 }
-.hero-shell > .scene-caption > span { display: none; }
-.hero-shell > .scene-caption > button {
-  width: auto;
-  min-height: 36px;
-  padding: 4px 0;
-  border: 0;
-  background: transparent;
-  box-shadow: none;
-}
-
 /* Explore becomes a compact command center with a distinct route activity rail. */
 #explore-modal .explore-content { padding: 4px 28px 28px; }
 #explore-modal .explore-actions {
@@ -4955,29 +4515,20 @@ body:not([data-workspace='discovery']) .site-header .brand.brand-lockup .brand-m
 #explore-modal .explore-actions button > i:last-child,
 #explore-modal .explore-actions button > svg:last-child { display: none; }
 #explore-modal .journey-tools-grid {
-  grid-template-columns: 1fr 1fr;
-  gap: 0;
-  padding: 20px 0 4px;
-  border-top: 1px solid #FFFFFF22;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  padding: 4px 0;
 }
 #explore-modal .journey-tool {
-  min-height: 150px;
-  padding: 10px 20px 16px 0;
+  padding: 0;
   border: 0;
 }
-#explore-modal .journey-tool + .journey-tool {
-  padding-left: 24px;
-  border-left: 1px solid #FFFFFF22;
-}
 #explore-modal .journey-tool h3 { margin: 8px 0 14px; font-size: 1.05rem; }
-#explore-modal .explore-preferences { margin-top: 12px; padding-top: 14px; border-top: 1px solid #FFFFFF18; }
 @media (max-width: 680px) {
   #explore-modal .explore-content { padding: 0 16px 18px; }
   #explore-modal .explore-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #explore-modal .explore-actions button { min-height: 82px; }
-  #explore-modal .journey-tools-grid { grid-template-columns: 1fr; }
-  #explore-modal .journey-tool { min-height: 0; padding: 12px 0; }
-  #explore-modal .journey-tool + .journey-tool { padding-left: 0; border-left: 0; border-top: 1px solid #FFFFFF22; }
+  #explore-modal .journey-tools-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
 }
 
 
@@ -5102,7 +4653,7 @@ html body[data-workspace='discovery'] #explore-modal .explore-actions button {
   .sort-label { grid-column: 1 / -1; }
   body[data-workspace='results'] #main-content .sort-pill { padding: 6px 3px; font-size: .75rem; overflow-wrap: anywhere; }
 }
-/* Landscape phones: keep the simulation label alongside the route and the
+/* Landscape phones: keep the caption alongside the route and the
    three sort controls alongside the trip summary, not underneath the dock. */
 @media screen and (min-width: 520px) and (max-width: 900px) and (max-height: 500px) {
   body[data-workspace='results'] #main-content .results-summary-bar {
@@ -5169,18 +4720,48 @@ html body[data-workspace='discovery'] #explore-modal .explore-actions button {
 @media (max-width: 767px) {
   #auth-area #profile-trigger svg:last-child { display: none; }
 }
-@media (max-width: 640px) and (max-height: 480px) {
+/* Short phones: keep the gallery, 44px actions and fixed dock reachable. */
+@media (max-width: 640px) and (max-height: 579px) {
   body[data-workspace='discovery'] .hero-shell {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-areas: 'gallery copy' 'reveal reveal';
-    grid-template-rows: minmax(max-content, 1fr) auto;
-    align-items: center;
-    padding-top: 76px;
+    padding-top: max(76px, 4.75rem);
     padding-bottom: calc(80px + env(safe-area-inset-bottom));
     scroll-padding-block: 76px 80px;
-    gap: 8px 16px;
+    gap: 6px 16px;
+  }
+  body[data-workspace='discovery'] .hero-copy h1 { font-size: clamp(2.25rem, 8svh, 3rem); }
+  body[data-workspace='discovery'] .hero-description {
+    font-size: clamp(.9375rem, 3.125svh, 1rem);
+    margin-top: 4px;
+    line-height: 1.25;
+  }
+  .scene-gallery { padding-bottom: 0; }
+  .scene-sidebar > .search-reveal { min-height: 44px; padding: 10px 16px; }
+}
+/* Landscape phones put Search below the gallery, beside the copy. */
+@media (min-width: 520px) and (max-width: 640px) and (max-height: 579px) {
+  body[data-workspace='discovery'] .hero-shell {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: 'gallery copy' 'reveal copy';
+    grid-template-rows: max-content max-content;
+    align-content: safe center;
+  }
+}
+@media (min-width: 641px) and (max-height: 480px) {
+  body[data-workspace='discovery'] .hero-shell {
+    padding-block: 76px calc(80px + env(safe-area-inset-bottom));
+    scroll-padding-block: 76px 80px;
+    column-gap: 16px;
   }
   .scene-sidebar > .search-reveal { min-height: 44px; padding: 10px 16px; }
+}
+@media (min-width: 520px) and (max-height: 480px),
+       (min-width: 520px) and (max-width: 640px) and (max-height: 579px) {
+  body[data-workspace='discovery'] .hero-copy h1 { font-size: clamp(2rem, min(8.5vw, 11svh), 4rem); }
+  body[data-workspace='discovery'] .hero-description {
+    font-size: clamp(.875rem, min(2.65vw, 4.7svh), 1.25rem);
+    margin-top: 4px;
+    line-height: 1.25;
+  }
   .scene-gallery .scene-photo { height: 56px; }
   .scene-gallery .scene-photo span { left: 4px; right: 4px; overflow-wrap: anywhere; }
   .scene-gallery .scene-gallery-heading { gap: 4px; }
@@ -5232,11 +4813,10 @@ html body[data-workspace='discovery'] #explore-modal .explore-actions button {
       box-shadow: none !important;
       text-shadow: none !important;
     }
-    :where(.glass-regular, .glass-clear, .mobile-bottom-nav, .modal-backdrop, .modal-sheet,
+    :where(.glass-regular, .glass-clear, .modal-backdrop, .modal-sheet,
       .profile-sheet, #pax-popover, .compare-drawer-panel, .search-shell, .search-field,
       .flight-result, .filter-panel, .state-panel, .feedback-banner, .booking-card, .bookings-card,
       .offers-grid > div, #bookings-list-container > div, .support-box, .faq-item, .journey-tool,
-      .explore-preferences, .flight-detail-heading, .profile-identity-heading, .profile-details,
       .profile-action, .profile-language-row, .booking-progress, .passenger-panel,
       body:not([data-workspace='discovery']) #main-content) {
       background: var(--glass-solid) !important;
@@ -5263,7 +4843,7 @@ html body[data-workspace='discovery'] #explore-modal .explore-actions button {
   }
   @media screen and (forced-colors: active) {
     .hero-reading-layer, .modal-backdrop, .search-modal-backdrop, .modal-sheet,
-    .mobile-bottom-nav, #main-content, .glass-regular, .glass-clear, .search-shell,
+    #main-content, .glass-regular, .glass-clear, .search-shell,
     .booking-section, .booking-summary, .booking-review, .seat-map, .booking-progress > [id],
     .site-header .language-switcher button, button, select, input, textarea, summary {
       background: Canvas !important;
@@ -5282,6 +4862,17 @@ html body[data-workspace='discovery'] #explore-modal .explore-actions button {
     :focus-visible { outline: 3px solid Highlight !important; outline-offset: 3px !important; }
   }
   @media screen and (forced-colors: none) {
+    /* Text actions, list columns and controls inside existing fields inherit
+       their reading surface. Keep focus outlines and the actual inputs. */
+    :is(.scene-caption button, .journey-tool,
+        .faq-item, .faq-item summary, .profile-language-row, .pax-toggle,
+        body[data-workspace='results'] .search-shell) {
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
+    }
     :is(#booking-modal-body, #printable-ticket, #reschedule-modal-body, .booking-progress) {
       background: var(--glass-solid) !important;
       color: var(--on-accent) !important;
@@ -5383,5 +4974,146 @@ html body[data-workspace='discovery'] #explore-modal .explore-actions button {
     #printable-ticket :is(.ticket-passenger,.booking-review > div,.booking-summary,.feedback-banner) {
       break-inside: avoid !important;
     }
+  }
+}
+
+/* Trip gallery: a single glass frame around a photographic stage and filmstrip.
+   The sheet owns scrolling when text zoom or a short display needs it. */
+@media screen {
+  #gallery-modal > .gallery-sheet {
+    --frame: clamp(12px, 2.4vw, 24px);
+    display: block;
+    width: min(58rem, 100%);
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: auto;
+    scroll-padding-block: var(--frame);
+    padding: var(--frame);
+    isolation: isolate;
+  }
+  #gallery-modal .gallery-sheet > :is(.gallery-content, .gallery-choices) {
+    overflow: visible;
+    scrollbar-gutter: auto;
+    padding: 0;
+    margin: 0;
+    min-height: auto;
+  }
+  #gallery-modal .gallery-sheet .modal-heading {
+    position: static;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 0 var(--frame) !important;
+  }
+  #gallery-modal .gallery-trail { flex: 1; min-width: 0; max-width: 14rem; height: 3.25rem; opacity: .8; }
+  #gallery-modal #gallery-title { margin: 3px 0 0; font-size: clamp(1.25rem, 3vw, 1.875rem); line-height: 1.2; letter-spacing: -.04em; }
+  #gallery-modal .modal-heading .eyebrow { font-size: .625rem; letter-spacing: .16em; }
+  #gallery-modal .gallery-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    align-items: stretch;
+    justify-content: space-between;
+    isolation: isolate;
+    touch-action: pan-y pinch-zoom;
+  }
+  #gallery-modal .gallery-sheet > .gallery-content { min-height: clamp(19rem, 46dvh, 28rem); }
+  #gallery-modal .gallery-main-photo {
+    position: absolute; inset: 0; z-index: -1; overflow: hidden; margin: 0;
+    border-radius: 22px; background: var(--glass-solid);
+  }
+  #gallery-modal .gallery-main-photo img, #gallery-modal .gallery-choices img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit;
+  }
+  #gallery-modal .gallery-main-photo::after, #gallery-modal .gallery-choices button::before {
+    content: ''; position: absolute; inset: 0; border-radius: inherit;
+    background: linear-gradient(180deg, #031b1873, transparent 32%, #02141138 45%, #021411eb 100%);
+    box-shadow: inset 0 0 0 1px #ffffff52;
+    pointer-events: none;
+  }
+  #gallery-modal #gallery-credit {
+    position: absolute; left: var(--frame); top: calc(var(--frame) + 12px); z-index: 1;
+    color: #fff; font-size: .6875rem; text-shadow: 0 1px 4px #031a15;
+  }
+  #gallery-modal .gallery-controls, #gallery-modal .gallery-actions, #gallery-modal .gallery-location {
+    display: flex; align-items: center; gap: 8px;
+  }
+  #gallery-modal .gallery-controls { margin: var(--frame) var(--frame) 0 auto; }
+  #gallery-modal :is(#gallery-counter,.gallery-location) {
+    font: 500 .75rem/1.4 'IBM Plex Mono', monospace; letter-spacing: .09em; text-shadow: 0 1px 4px #071a13;
+  }
+  #gallery-modal .gallery-location svg { width: 16px; height: 16px; }
+  #gallery-modal .gallery-story {
+    display: flex; justify-content: space-between; align-items: end; gap: 16px;
+    padding: 0 var(--frame) var(--frame);
+  }
+  #gallery-modal #gallery-place { font-size: clamp(2rem, 5vw, 3.75rem); line-height: 1.1; letter-spacing: -.055em; margin: 6px 0; }
+  #gallery-modal #gallery-description { font-size: clamp(.8125rem, 1.6vw, 1rem); line-height: 1.5; }
+  #gallery-modal .gallery-actions { flex: none; }
+  #gallery-modal .gallery-content button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0; width: 46px; border-radius: 100px; }
+  #gallery-modal .gallery-content button svg { width: 20px; height: 20px; flex: none; }
+  #gallery-modal .gallery-content button.primary { width: auto; padding: 10px 18px; font-size: .875rem; }
+  #gallery-save[aria-pressed='true'] svg { fill: currentColor; }
+  #gallery-modal .gallery-sheet > .gallery-choices {
+    display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(8px, 1.6vw, 16px); margin-top: var(--frame);
+  }
+  #gallery-modal .gallery-choices button[data-gallery-index] {
+    position: relative; isolation: isolate; display: flex; align-items: end; justify-content: space-between;
+    min-width: 0; min-height: clamp(68px, 11dvh, 104px); padding: 12px 16px; gap: 4px;
+    text-align: left; font-size: .875rem; font-weight: 600; line-height: 1.3; border-radius: 16px;
+  }
+  #gallery-modal .gallery-choices button::before { background: linear-gradient(170deg, #03171311, #031713e0); z-index: 1; }
+  #gallery-modal .gallery-choices :is(span,svg) { position: relative; z-index: 2; }
+  #gallery-modal .gallery-choices svg { flex: none; width: 18px; height: 18px; stroke-width: 3; }
+  #gallery-modal .gallery-choices [aria-pressed='false'] svg { display: none; }
+  #gallery-modal .gallery-choices [aria-pressed='true']:not(:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
+  #gallery-modal .gallery-sheet button:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+}
+@media screen and (max-width: 650px) {
+  #gallery-modal .gallery-trail, #gallery-modal #gallery-credit { display: none; }
+  #gallery-modal .gallery-story { flex-direction: column; align-items: stretch; gap: 14px; }
+  #gallery-modal .gallery-actions .primary { flex: 1; }
+  #gallery-modal .gallery-content button.primary { padding-inline: 8px; font-size: .8125rem; }
+  #gallery-modal .gallery-choices button[data-gallery-index] { padding: 8px; font-size: .75rem; }
+  #gallery-modal .gallery-choices svg { position: absolute; top: 7px; right: 7px; width: 14px; height: 14px; }
+  #gallery-modal .gallery-main-photo::after { background: linear-gradient(180deg,#001d1840,transparent 24%,#001a16b8 55%,#031814f5); }
+}
+@media screen and (max-height: 560px) and (min-width: 520px) {
+  #gallery-modal > .gallery-sheet { --frame: 10px; }
+  #gallery-modal .modal-heading .eyebrow, #gallery-modal .gallery-trail { display: none; }
+  #gallery-modal .gallery-sheet > .gallery-content { min-height: clamp(144px, 49dvh, 240px); gap: 6px; }
+  #gallery-modal .gallery-story { flex-direction: row; align-items: end; gap: 8px; }
+  #gallery-modal #gallery-place { font-size: 1.625rem; margin: 2px 0; }
+  #gallery-modal #gallery-description { font-size: .75rem; }
+  #gallery-modal .gallery-choices button[data-gallery-index] { min-height: 48px; padding: 8px; }
+}
+@layer accessible-material {
+  @media screen and (forced-colors: none) {
+    #gallery-modal .gallery-sheet { background: var(--glass-solid) !important; }
+    #gallery-modal .gallery-content button, #gallery-modal #gallery-counter {
+      background: #062720ba !important; color: white !important; border: 1px solid #ffffff99 !important;
+    }
+    #gallery-modal #gallery-counter { border-radius: 24px; padding: 6px 10px; }
+    #gallery-modal .gallery-content button.primary, #gallery-modal #gallery-save[aria-pressed='true'] {
+      color: var(--ink) !important; background: var(--canvas) !important; text-shadow: none !important;
+    }
+    #gallery-modal .gallery-content button.primary svg, #gallery-modal #gallery-save svg { color: inherit !important; }
+    #gallery-modal .gallery-choices button[data-gallery-index] { border: 0 !important; box-shadow: none !important; }
+    @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      @media (prefers-reduced-transparency: no-preference) and (prefers-contrast: no-preference) {
+        #gallery-modal .gallery-sheet {
+          background: radial-gradient(ellipse at top left,#96ffe122,transparent 53%),linear-gradient(125deg,#0d30244a,#09271f59) !important;
+          -webkit-backdrop-filter: blur(22px) saturate(1.45) !important;
+          backdrop-filter: blur(22px) saturate(1.45) !important;
+          box-shadow: inset 0 1px 0 #ffffffc9, inset 0 -1px 0 #e1fff944, 0 22px 72px #03171066 !important;
+        }
+      }
+    }
+  }
+  @media screen and (forced-colors: active) {
+    #gallery-modal :is(.gallery-main-photo::after,.gallery-choices button::before) { display: none; }
+    #gallery-modal :is(.gallery-story, .gallery-choices span, .gallery-controls, #gallery-credit) { background: Canvas !important; color: CanvasText !important; }
   }
 }

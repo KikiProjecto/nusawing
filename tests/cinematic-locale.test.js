@@ -425,19 +425,20 @@ test('selected controller and profile match the search and seat integration base
   // Reviewed: Jakarta dates, legacy arrival clocks, transit stops, seat controls,
   // guest checkout, identity-bound saves and short-dialog focus/scroll handling.
   // Keep these pins independent of the selected sources to detect later drift.
-  assert.equal(createHash('sha256').update(controllerSource).digest('hex'), 'ed3902f20f6adf0d533c92302e84837d4c952653c8e9ad529e2b2700382b1ceb');
+  assert.equal(createHash('sha256').update(controllerSource).digest('hex'), 'f9c8749689d7d459d47fb3b45e276bf22be8a680a95a0e6716e3cadecf402485');
   assert.equal(createHash('sha256').update(profileSource).digest('hex'), '4fec87298c65946ddb0952d3437a5da56498897510afd3e9c5bb4a21477e612c');
 });
 
-test('all 333 original and 479 prior catalog pairs remain unchanged; account copy is appended explicitly', () => {
+test('reviewed base and discovery translations stay pinned; account copy is explicit', () => {
   const after = catalogFrom(source);
-  // Captured from the original assets/locale.js, not derived from the staged file.
-  // This remains stable when the parent eventually promotes the new locale.
+  // Reviewed itinerary and discovery copy. Pin the base and expanded catalogs separately.
   const originalPairs = Object.entries(after).slice(0, 333);
-  assert.equal(createHash('sha256').update(JSON.stringify(originalPairs)).digest('hex'), 'c2eb17be1e832fd9838de9d6113cf53f30760968986f41fd7b6fe210ca3e93b0');
-  const priorPairs = Object.entries(after).slice(0, 479);
-  assert.equal(createHash('sha256').update(JSON.stringify(priorPairs)).digest('hex'), '98be74558272b2394cc145b02959db922f612def2d58ad401452e6320a719d00');
+  assert.equal(createHash('sha256').update(JSON.stringify(originalPairs)).digest('hex'), 'd1518b437c381e18d429436426c8e09c2f66f7419430ee1c42ce9f588e33fb3f');
+  const priorPairs = Object.entries(after).slice(0, 471);
+  assert.equal(createHash('sha256').update(JSON.stringify(priorPairs)).digest('hex'), '5d15906acd04db33b4f7307e238a7eb8ca22f76e3ceeea447f9b27fabf9c1ef2');
   const compactPairs = [
+    ['Foto sebelumnya', 'Previous photo'],
+    ['Foto berikutnya', 'Next photo'],
     ['Jelajahi', 'Explore'],
     ['Galeri perjalanan', 'Trip gallery'],
     ['Buka galeri perjalanan', 'Open trip gallery'],
@@ -451,7 +452,7 @@ test('all 333 original and 479 prior catalog pairs remain unchanged; account cop
     ['Ruang untuk ritme pulau.', 'Make room for island time.'],
     ['Gugusan pulau, sejauh mata memandang.', 'Islands, as far as the eye can see.']
   ];
-  assert.deepEqual(Object.entries(after).slice(479 - compactPairs.length, 479), compactPairs);
+  assert.deepEqual(Object.entries(after).slice(471 - compactPairs.length, 471), compactPairs);
   const accountPairs = [
     ["RUANG PERJALANAN", "YOUR TRAVEL SPACE"],
     ["Akun saya", "My account"],
@@ -461,7 +462,7 @@ test('all 333 original and 479 prior catalog pairs remain unchanged; account cop
     ["Belum tersedia", "Not available"],
     ["Nama belum tersedia", "Name not available"],
     ["Menu akun", "Account menu"],
-    ["Pesanan & e-ticket", "Bookings & e-tickets"],
+    ["Pesanan & perjalanan", "Bookings & trips"],
     ["Destinasi tersimpan", "Saved destinations"],
     ["Preferensi akun", "Account preferences"],
     ["Keluar", "Log out"],
@@ -484,8 +485,8 @@ test('all 333 original and 479 prior catalog pairs remain unchanged; account cop
     ["Penerbangan ini tiba keesokan harinya. Pilih tanggal pulang pada atau setelah tanggal tiba.", "This flight arrives the next day. Choose a return date on or after arrival."],
     ["Pilih tanggal keberangkatan yang memungkinkan Anda tiba sebelum atau pada tanggal pulang.", "Choose a departure date that lets you arrive on or before the return date."],
   ];
-  assert.equal(Object.keys(after).length, 479 + accountPairs.length);
-  assert.deepEqual(Object.entries(after).slice(479), accountPairs);
+  assert.equal(Object.keys(after).length, 471 + accountPairs.length);
+  assert.deepEqual(Object.entries(after).slice(471), accountPairs);
   // Retain the existing complete-phrase translation, not the overwritten duplicate.
   assert.equal(after['Tiga teluk. Ritme yang berbeda.'], 'Three bays. A different rhythm.');
 });
@@ -573,7 +574,8 @@ test('all compact gallery/explore labels and accessible names switch through act
     ["#explore-modal button[onclick=\"navigateExplore('promo')\"]", null, 'Promo', 'Offers'],
     ["#explore-modal button[onclick=\"navigateExplore('bookings')\"]", null, 'Pesanan Saya', 'My bookings'],
     ['#explore-modal button[onclick="openHelpModal()"]', null, 'Bantuan', 'Help'],
-    ['.explore-preferences p', null, 'Simulasi pemesanan · tanpa pembayaran nyata', 'Booking simulation · no real payment'],
+    ['#gallery-prev', 'aria-label', 'Foto sebelumnya', 'Previous photo'],
+    ['#gallery-next', 'aria-label', 'Foto berikutnya', 'Next photo'],
     ['#recent-routes .route-chip-empty', null, 'Belum ada rute tersimpan. Cari penerbangan untuk memulainya.', 'No recent routes yet. Search for a flight to get started.'],
     ['.scene-caption button', null, 'Tentang NusaWing', 'About NusaWing'],
     ['.language-switcher', 'aria-label', 'Bahasa', 'Language'],
@@ -828,7 +830,7 @@ test('floating profile labels, accessible names and real language/material contr
     ['#profile-modal .profile-caption', null, 'Informasi akun', 'Account information'],
     ['#profile-modal .profile-detail-empty', null, 'Belum tersedia', 'Not available'],
     ['#profile-modal .profile-navigation', 'aria-label', 'Menu akun', 'Account menu'],
-    ["#profile-modal button[onclick=\"navigateProfile('bookings')\"] .profile-action-label", null, 'Pesanan & e-ticket', 'Bookings & e-tickets'],
+    ["#profile-modal button[onclick=\"navigateProfile('bookings')\"] .profile-action-label", null, 'Pesanan & perjalanan', 'Bookings & trips'],
     ['#profile-modal button[onclick="profileOpenExplore()"] .profile-action-label', null, 'Destinasi tersimpan', 'Saved destinations'],
     ['#profile-modal button[onclick="profileOpenGallery()"] .profile-action-label', null, 'Galeri perjalanan', 'Trip gallery'],
     ['#profile-modal button[onclick="profileOpenHelp()"] .profile-action-label', null, 'Bantuan', 'Help'],
@@ -995,7 +997,7 @@ test('floating profile actions execute the real bookings, saved destinations, ga
       assert.equal(app.data('state.currentView'), 'bookings');
       assert.equal(app.data('state.workspace'), 'task');
       assert.equal(app.document.activeElement, app.node('bookings-list-container'));
-      assert.match(copy(app, 'view-bookings'), language === 'id' ? /Pesanan & E-Ticket Saya/ : /My bookings & e-tickets/);
+      assert.match(copy(app, 'view-bookings'), language === 'id' ? /Pesanan & Rencana Perjalanan/ : /My bookings & itineraries/);
     }
     if (action.handler === 'profileOpenExplore()') {
       assert.equal(app.node('favorite-destinations').contains(app.document.activeElement), true);
@@ -1135,20 +1137,20 @@ test('every actual static text/accessibility/metadata surface has EN and ID or a
   app.language('en');
   assert.deepEqual(app.rawStatic.map(item => normalized(item.read())), en);
   assert.equal(app.document.querySelector('title').textContent, 'NusaWing | A new view starts here');
-  assert.match(app.document.querySelector('meta[name="description"]').getAttribute('content'), /sample fares.*booking simulation/);
+  assert.match(app.document.querySelector('meta[name="description"]').getAttribute('content'), /Compare fares.*save your itinerary/);
 });
 
-test('cinematic headline, search, glass preference and simulation honesty read naturally in both languages', async () => {
+test('cinematic headline, search, glass preference and itinerary copy read naturally in both languages', async () => {
   const app = await fixture();
   assert.equal(normalized(app.document.querySelector('h1').textContent).replace(/,\s*/g, ', '), 'A new view, a new story.');
   assert.match(app.document.querySelector('.hero-description').textContent, /Find flights across Indonesia\./);
   assert.match(app.document.querySelector('.hero-description').textContent, /Leave room for a new story\./);
-  assert.match(app.document.querySelector('.simulation-note').textContent, /Booking simulation · no real payment/);
+  assert.equal(app.document.querySelector('.simulation-note'), null);
   app.language('id');
   assert.equal(app.document.querySelector('title').textContent, 'NusaWing | Sudut baru dimulai di sini');
   assert.equal(normalized(app.document.querySelector('h1').textContent).replace(/,\s*/g, ', '), 'Sudut baru, cerita baru.');
   assert.equal(app.document.querySelector('.desktop-nav').getAttribute('aria-label'), 'Navigasi utama');
-  assert.match(app.document.querySelector('meta[name="description"]').getAttribute('content'), /Jelajahi Indonesia bersama NusaWing.*simulasi pemesanan/);
+  assert.match(app.document.querySelector('meta[name="description"]').getAttribute('content'), /Jelajahi Indonesia bersama NusaWing.*simpan rencana perjalanan/);
 });
 
 const untranslatedIndonesian = /\b(?:Penumpang|Pemesan|Pemesanan|pemesanan|penumpang|pemesan|Kursi|kursi|Tinjau|tinjauan|Ringkasan|Bagasi|bagasi|Hidangan|Memeriksa|Memuat|Menyimpan|memuat|tersimpan|diperiksa|pembatalan|Pembatalan|pembayaran|Pembayaran|asuransi|pengembalian|belum|Tidak|tidak|Silakan|silakan|Pilih|pilih|Lengkapi|Coba|Jadwal|jadwal|diubah|Simpan|Daftar|Masuk|Terbitkan|Perbarui|diterapkan|Potongan|potongan|Simulasi|simulasi)\b/;
@@ -1162,7 +1164,7 @@ test('all original 30 dynamic families remain fully translated and English gener
     ['Hapus GA-310 dari perbandingan', 'Remove GA-310 from comparison'],
     ['Kursi 2A, terisi', 'Seat 2A, occupied'],
     ['2 kursi', '2 seats'],
-    ['Status Simulasi (QRIS Instan)', 'Simulation status (Instant QRIS)'],
+    ['Preferensi pembayaran (QRIS Instan)', 'Payment preference (Instant QRIS)'],
     ['2 Penumpang', '2 passengers'],
     ['Kelas Bisnis', 'Business class'],
     ['Rute diperbarui: CGK → DPS', 'Route updated: CGK → DPS'],
@@ -1179,7 +1181,7 @@ test('all original 30 dynamic families remain fully translated and English gener
     ['Minimal transaksi Rp 1.000.000 untuk kode ini', 'Minimum spend Rp 1,000,000 for this code'],
     ['Kode NUSAWING50 berhasil diterapkan!', 'Code NUSAWING50 applied!'],
     ['Booking belum tersimpan: Booking gagal disimpan.', 'Booking not saved: The booking could not be saved.'],
-    ['Simulasi pemesanan berhasil. Kode: NW-SERVER123', 'Simulated booking created. Code: NW-SERVER123'],
+    ['Pemesanan berhasil disimpan. Kode: NW-SERVER123', 'Booking saved to your account. Code: NW-SERVER123'],
     ['Perubahan jadwal gagal: Tanggal keberangkatan tidak valid.', 'Reschedule failed: The departure date is invalid.'],
     ['Jadwal NW-SERVER123 berhasil diubah ke Sel, 1 Des 2026', 'Booking NW-SERVER123 moved to Tue, 1 Dec 2026'],
     ['Pembatalan gagal: Booking tidak ditemukan.', 'Cancellation failed: Booking not found.'],
@@ -1204,7 +1206,7 @@ test('new dynamic labels, uncertain-error prefixes, grammar and formatting are c
     ['Kursi penumpang 2', 'Passenger 2 seat'], ['Kursi: 12F', 'Seat: 12F'], ['Kursi: —', 'Seat: —'],
     ['Tanggal Pulang: Sel, 1 Des 2026', 'Return date: Tue, 1 Dec 2026'], ['1 Penumpang ·', '1 passenger ·'], ['3 Penumpang ·', '3 passengers ·'],
     ['Potongan saat ini: Rp 85.000', 'Current discount: Rp 85,000'],
-    ['Simulasi pemesanan tersimpan. Kode: NW-SERVER123', 'Simulated booking saved. Code: NW-SERVER123'],
+    ['Pemesanan tersimpan. Kode: NW-SERVER123', 'Booking saved. Code: NW-SERVER123'],
     ['Penyimpanan belum dimulai atau ditolak: Respons simpan tidak valid.', 'Save not started or rejected: The save response is invalid.'],
     ['Status belum dapat dipastikan: Tidak dapat terhubung. Silakan coba lagi.', 'Status is still uncertain: Unable to connect. Please try again.'],
     ['Status perubahan belum tersimpan atau belum pasti: Tanggal keberangkatan tidak valid.', 'The change has not been saved or its status is uncertain: The departure date is invalid.'],
@@ -1240,22 +1242,22 @@ test('actual search, flight details, comparison and offer producers localize thr
   assert.match(copy(app, 'route-subtitle'), /1 passenger • Business/);
   assert.match(copy(app, 'flight-list-container'), /Full Service/);
   assert.match(copy(app, 'flight-list-container'), /Non-stop/);
-  assert.match(copy(app, 'compare-drawer'), /Comparison of two simulated flights/);
+  assert.match(copy(app, 'compare-drawer'), /Comparison of two flights/);
   assert.equal(app.node('compare-drawer').querySelector('.compare-remove').getAttribute('aria-label'), 'Remove GA-310 from comparison');
   app.run('openFlightDetail(state.generatedFlights[2].id)');
   assert.match(copy(app, 'detail-modal-body'), /Itinerary details/);
   assert.match(copy(app, 'detail-modal-body'), /Business class/);
-  assert.match(copy(app, 'detail-modal-body'), /No airline reservation or real payment is made/);
+  assert.match(copy(app, 'detail-modal-body'), /Amenities/);
   for (const id of ['flight-list-container', 'compare-drawer', 'detail-modal-body', 'promo-cards-grid']) assertEnglish(app, id);
-  assert.match(copy(app, 'promo-cards-grid'), /Simulated discount of Rp 85,000/);
+  assert.match(copy(app, 'promo-cards-grid'), /Save Rp 85,000/);
   assert.match(copy(app, 'promo-cards-grid'), /no day or cabin restrictions/);
   assert.ok(app.deliveries > deliveries, 'new source nodes must reach the observer');
   const stateBefore = app.data('state');
   const canonical = app.node('origin-select').value;
   app.language('id');
-  assert.match(copy(app, 'compare-drawer'), /Perbandingan dua penerbangan simulasi/);
+  assert.match(copy(app, 'compare-drawer'), /Perbandingan dua penerbangan/);
   assert.match(copy(app, 'flight-list-container'), /Layanan penuh/);
-  assert.match(copy(app, 'detail-modal-body'), /Fasilitas simulasi/);
+  assert.match(copy(app, 'detail-modal-body'), /Fasilitas/);
   assert.equal(app.node('origin-select').value, canonical);
   assert.deepEqual(app.data('state'), stateBefore);
   app.language('en');
@@ -1308,7 +1310,7 @@ test('seat map, list choices, extras, review, promo replacement and payment labe
   assert.match(copy(app, 'booking-modal-body'), /Choose seats from a list/);
   assert.match(copy(app, 'booking-modal-body'), /Passenger 2 seat/);
   assert.match(copy(app, 'booking-modal-body'), /Assign automatically before review/);
-  assert.match(copy(app, 'booking-modal-body'), /No insurance policy or coverage is issued/);
+  assert.match(copy(app, 'booking-modal-body'), /Include insurance in your trip estimate/);
   const occupied = app.node('booking-modal-body').querySelector('[data-control="seat-1A"]');
   assert.equal(occupied.getAttribute('aria-label'), 'Seat 1A, occupied');
   assert.equal(occupied.disabled, true);
@@ -1323,7 +1325,7 @@ test('seat map, list choices, extras, review, promo replacement and payment labe
   assert.match(copy(app, 'booking-modal-body'), /BCA virtual account/);
   assert.match(copy(app, 'booking-modal-body'), /GoPay \/ e-wallet/);
   assert.match(copy(app, 'booking-modal-body'), /Do not enter payment details/);
-  assert.match(copy(app, 'booking-modal-body'), /No payment, insurance or airline reservation is processed/);
+  assert.match(copy(app, 'booking-modal-body'), /Save booking/);
   assert.match(copy(app, 'booking-modal-body'), /Round-trip fares are estimates/);
   const canonicalPaymentAction = app.node('booking-modal-body').querySelector('[data-control="payment-Virtual Account Mandiri"]').getAttribute('onclick');
   assert.equal(canonicalPaymentAction, "selectPaymentMethod('Virtual Account Mandiri')");
@@ -1372,16 +1374,16 @@ test('invalid contact/passenger and ineligible-promo paths are complete, not par
   assert.equal(app.node('promo-error').textContent, 'Minimum spend Rp 1,000,000 for this code');
 });
 
-test('saved ticket/booking views retain identity and show simulation/print warnings in both languages', async () => {
+test('saved ticket/booking views retain identity and show itinerary details in both languages', async () => {
   const app = await fixture();
   startDraft(app, { infant: true, roundtrip: true }); review(app); saveDraftAsBooking(app);
   app.run("openETicketModal('NW-SERVER123')");
-  assert.match(copy(app, 'printable-ticket'), /NUSAWING SIMULATION — NOT A TRAVEL DOCUMENT/);
-  assert.match(copy(app, 'printable-ticket'), /Not valid for check-in or boarding. No real payment has been made/);
+  assert.match(copy(app, 'printable-ticket'), /NusaWing · Itinerary/);
+  assert.match(copy(app, 'printable-ticket'), /NusaWing reference/);
   assert.match(copy(app, 'printable-ticket'), /Seat: 1B/);
   assert.match(copy(app, 'printable-ticket'), /Infant without a separate seat/);
-  assert.match(copy(app, 'printable-ticket'), /Simulation status \(Instant QRIS\)/);
-  assert.match(copy(app, 'bookings-list-container'), /ACTIVE · SIMULATION SAVED/);
+  assert.match(copy(app, 'printable-ticket'), /Payment preference \(Instant QRIS\)/);
+  assert.match(copy(app, 'bookings-list-container'), /SAVED BOOKING/);
   assert.match(copy(app, 'bookings-list-container'), /Return date:/);
   const identities = app.node('printable-ticket').querySelectorAll('[data-i18n-ignore]').map(node => [node, node.textContent]);
   const canonical = app.data('state.bookings');
@@ -1432,7 +1434,7 @@ test('loading, failed, signed-out and genuinely empty histories stay distinct an
   await app.run('retryBookingsLoad()'); app.flush();
   app.language('en');
   assert.match(copy(app, 'bookings-list-container'), /No bookings yet/);
-  assert.match(copy(app, 'bookings-list-container'), /Find a simulated flight and save your first booking/);
+  assert.match(copy(app, 'bookings-list-container'), /Find a flight and save your first booking/);
   app.run("state.bookingsStatus='idle'; renderBookingsList()");
   assert.match(copy(app, 'bookings-list-container'), /History not loaded yet/);
   assert.match(copy(app, 'bookings-list-container'), /Load bookings/);
@@ -1457,13 +1459,13 @@ test('save-pending feedback and success are observer-localized without mutating 
   app.run("selectPaymentMethod('Kartu Kredit / Debit')");
   const saving = app.run('finalizeBooking()');
   await until(app, () => postCount(app) === 1);
-  assert.match(copy(app, 'booking-feedback'), /Saving the simulation. Do not submit again/);
-  assert.equal(app.node('finalize-booking').textContent, 'Saving simulation…');
+  assert.match(copy(app, 'booking-feedback'), /Saving your booking. Do not submit again/);
+  assert.equal(app.node('finalize-booking').textContent, 'Saving booking…');
   assert.equal(app.node('finalize-booking').disabled, true);
   assert.equal(app.node('finalize-booking').getAttribute('aria-busy'), 'true');
   const payload = structuredClone(app.server.requests.find(request => request.method === 'POST').body);
   app.language('id');
-  assert.equal(app.node('finalize-booking').textContent, 'Menyimpan simulasi…');
+  assert.equal(app.node('finalize-booking').textContent, 'Menyimpan pesanan…');
   assert.match(copy(app, 'booking-feedback'), /Jangan kirim ulang/);
   app.language('en');
   assert.equal(payload.cabin, 'Ekonomi');
@@ -1477,11 +1479,11 @@ test('save-pending feedback and success are observer-localized without mutating 
   write.resolve(response({ booking: savedFrom(payload) }));
   await saving; app.flush();
   assert.equal(app.data('state.activeBookingDraft.saveState'), 'saved');
-  assert.match(copy(app, 'toast-container'), /Simulated booking created. Code: NW-SERVER123/);
-  assert.match(copy(app, 'printable-ticket'), /Simulation status \(Credit \/ debit card\)/);
+  assert.match(copy(app, 'toast-container'), /Booking saved to your account. Code: NW-SERVER123/);
+  assert.match(copy(app, 'printable-ticket'), /Payment preference \(Credit \/ debit card\)/);
   assertEnglish(app, 'printable-ticket');
   app.language('id');
-  assert.match(copy(app, 'toast-container'), /Simulasi pemesanan berhasil. Kode: NW-SERVER123/);
+  assert.match(copy(app, 'toast-container'), /Pemesanan berhasil disimpan. Kode: NW-SERVER123/);
 });
 
 test('uncertain save, failed checking, no match, duplicate-risk retry and ambiguous matches retain honest copy', async () => {
@@ -1550,12 +1552,12 @@ test('cancellation confirmation, pending, failure and completion expose truthful
   const app = await fixture();
   startDraft(app); review(app); saveDraftAsBooking(app);
   app.run("closeModal('booking-modal'); switchMainTab('bookings'); cancelBooking('NW-SERVER123')");
-  assert.match(copy(app, 'bookings-list-container'), /Cancel this simulated booking\?/);
-  assert.match(copy(app, 'bookings-list-container'), /Cancellation cannot be undone. No real refund is processed./);
+  assert.match(copy(app, 'bookings-list-container'), /Cancel this booking\?/);
+  assert.match(copy(app, 'bookings-list-container'), /Cancellation cannot be undone./);
   assert.match(copy(app, 'bookings-list-container'), /Keep booking/);
   assert.equal(app.node('bookings-list-container').querySelector('[role="group"]').getAttribute('aria-label'), 'Confirm cancellation');
   app.language('id');
-  assert.match(copy(app, 'bookings-list-container'), /Batalkan pesanan simulasi ini\?/);
+  assert.match(copy(app, 'bookings-list-container'), /Batalkan pesanan ini\?/);
   assert.equal(app.node('keep-NW-SERVER123').textContent, 'Pertahankan pesanan');
   app.language('en');
   const change = deferred();
@@ -1572,10 +1574,10 @@ test('cancellation confirmation, pending, failure and completion expose truthful
   app.server.handler = request => request.method === 'PATCH' ? response({ booking: { ...app.server.bookings[0], status: 'CANCELLED' } }) : undefined;
   await app.run("confirmCancellation('NW-SERVER123')"); app.flush();
   assert.match(copy(app, 'bookings-list-container'), /CANCELLED/);
-  assert.match(copy(app, 'bookings-list-container'), /Simulated cancellation complete · No funds were transferred/);
+  assert.match(copy(app, 'bookings-list-container'), /Booking cancelled./);
   assert.match(copy(app, 'toast-container'), /Booking NW-SERVER123 cancelled/);
   app.run("openETicketModal('NW-SERVER123')");
-  assert.match(copy(app, 'toast-container'), /An e-ticket is not available for this booking/);
+  assert.match(copy(app, 'toast-container'), /An itinerary is not available for this booking/);
 });
 
 test('actual reschedule validation, pending and uncertain failure stay bilingual without changing ISO dates', async () => {
@@ -1584,7 +1586,7 @@ test('actual reschedule validation, pending and uncertain failure stay bilingual
   app.run("openRescheduleModal('NW-SERVER123')");
   assert.match(copy(app, 'reschedule-modal-body'), /Current departure/);
   assert.match(copy(app, 'reschedule-modal-body'), /Only the departure date changes/);
-  assert.match(copy(app, 'reschedule-modal-body'), /no airline reservation is changed/);
+  assert.match(copy(app, 'reschedule-modal-body'), /fares and the return date stay the same/);
   app.node('new-reschedule-date').value = '2099-12-05';
   await app.run("submitReschedule({preventDefault(){}},'NW-SERVER123')"); app.flush();
   assert.match(copy(app, 'reschedule-modal-body'), /Enter a valid departure date no later than the return date./);
@@ -1620,9 +1622,9 @@ test('support validation, saving, uncertainty and acknowledgement use actual mes
   const write = deferred();
   app.server.handler = request => request.path === '/api/support' ? write.promise : undefined;
   const pending = app.run('handleHelpSubmit({preventDefault(){}})');
-  assert.equal(app.node('help-feedback').textContent, 'Saving simulated message…');
+  assert.equal(app.node('help-feedback').textContent, 'Saving message…');
   app.language('id');
-  assert.equal(app.node('help-feedback').textContent, 'Menyimpan pesan simulasi…');
+  assert.equal(app.node('help-feedback').textContent, 'Menyimpan pesan…');
   assert.equal(app.node('help-message').value, message);
   assert.equal(app.node('help-booking-code').value, 'NW-PRIVATE123');
   write.reject(new TypeError('Failed to fetch')); await pending; app.flush();
@@ -1632,9 +1634,9 @@ test('support validation, saving, uncertainty and acknowledgement use actual mes
   assert.deepEqual(app.server.requests.find(request => request.path === '/api/support').body, { email: '', bookingCode: 'NW-PRIVATE123', message });
   app.server.handler = request => request.path === '/api/support' ? response({ ok: true }) : undefined;
   await app.run('handleHelpSubmit({preventDefault(){}})'); app.flush();
-  assert.equal(app.node('help-feedback').textContent, 'Your support message was saved. This is not a live support service.');
+  assert.equal(app.node('help-feedback').textContent, 'Your support message was saved.');
   assert.equal(app.node('help-message').value, '');
-  assert.match(copy(app, 'toast-container'), /saved for this service simulation/);
+  assert.match(copy(app, 'toast-container'), /Your message has been saved/);
   assertEnglish(app, 'help-modal');
 });
 
@@ -1677,12 +1679,12 @@ test('observer handles new text, changed accessibility attributes, metadata cont
   assert.equal(region.querySelector('p').textContent, 'Passenger 2 (Infant)');
   const meta = app.document.querySelector('meta[name="description"]');
   const description = meta.getAttribute('content');
-  meta.setAttribute('content', 'Simulasi pemesanan · tanpa pembayaran nyata'); app.flush();
-  assert.equal(meta.getAttribute('content'), 'Booking simulation · no real payment');
+  meta.setAttribute('content', 'JADWAL & TARIF'); app.flush();
+  assert.equal(meta.getAttribute('content'), 'SCHEDULES & FARES');
   app.language('id');
   assert.equal(button.getAttribute('aria-label'), 'Kursi 2B');
   assert.equal(region.querySelector('p').textContent, 'Penumpang 2 (Bayi)');
-  assert.equal(meta.getAttribute('content'), 'Simulasi pemesanan · tanpa pembayaran nyata');
+  assert.equal(meta.getAttribute('content'), 'JADWAL & TARIF');
   meta.setAttribute('content', description); app.flush();
   assert.match(meta.getAttribute('content'), /Jelajahi Indonesia bersama NusaWing/);
   const count = app.deliveries;
@@ -1805,7 +1807,7 @@ test('recreated English review nodes reverse to ID while literal names, codes an
   assert.match(copy(app, 'booking-modal-body'), /Tinjau Data Pemesan/);
   assert.match(copy(app, 'booking-modal-body'), /Tiket Dasar \(2 Penumpang\)/);
   assert.match(copy(app, 'promo-applied'), /Potongan saat ini: Rp 85.000/);
-  assert.match(copy(app, 'booking-modal-body'), /Simulasikan & Terbitkan E-Ticket/);
+  assert.match(copy(app, 'booking-modal-body'), /Simpan pesanan/);
   assert.equal(app.node('promo-applied').querySelector('code').textContent, 'HEMATWEEKEND');
   assert.equal(body.querySelector('strong[data-i18n-ignore]').textContent, 'Kelas Rp 1.000 <Traveler>');
   assert.deepEqual(app.data('state.activeBookingDraft'), before);

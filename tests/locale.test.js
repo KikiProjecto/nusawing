@@ -124,8 +124,8 @@ test('generated seat counts, payment labels and whitespace fragments translate c
     ['1 kursi', '1 seat'], ['2 kursi', '2 seats'],
     ['Alur pemesanan', 'Booking progress'],
     ['Denah kursi, dapat digeser', 'Scrollable seat map'],
-    ['Status Simulasi (QRIS Instan)', 'Simulation status (Instant QRIS)'],
-    ['Status Simulasi (Kartu Kredit / Debit)', 'Simulation status (Credit / debit card)'],
+    ['Preferensi pembayaran (QRIS Instan)', 'Payment preference (Instant QRIS)'],
+    ['Preferensi pembayaran (Kartu Kredit / Debit)', 'Payment preference (Credit / debit card)'],
     ['Masukkan kode (misal: NUSAWING50)', 'Enter a code (e.g. NUSAWING50)'],
     ['nama@email.com', 'name@email.com'],
     ['20 kg + Kabin 7 kg', '20 kg + 7 kg cabin baggage']
@@ -207,7 +207,7 @@ test('actual generated flight, comparison, booking, ticket and account views loc
   assert.match(copy('flight-list-container'), /Non-stop/);
   assert.match(copy('flight-list-container'), /Compare/);
   app.run('toggleCompareFlight(state.generatedFlights[0].id); toggleCompareFlight(state.generatedFlights[1].id)');
-  assert.match(copy('compare-drawer'), /Comparison of two simulated flights/);
+  assert.match(copy('compare-drawer'), /Comparison of two flights/);
   assert.match(copy('compare-drawer'), /Remove GA-310 from comparison/);
   app.run("adoptSession({name:'Nama',email:'name@example.test',phone:'081234567890'}); startBookingFlow(state.generatedFlights[0].id)");
   assert.match(copy('booking-modal-body'), /Contact details/);
@@ -246,9 +246,9 @@ test('actual generated flight, comparison, booking, ticket and account views loc
   assert.equal(app.data('state.activeBookingDraft.paymentMethod'), 'QRIS Instan');
   app.run("acceptBookingsSnapshot([{...state.activeBookingDraft,bookingCode:'NW-123456',pnr:'ABC123',seats:['2A'],totalPaid:1000000,status:'CONFIRMED'}]); openETicketModal('NW-123456'); renderBookingsList()");
   assert.match(copy('printable-ticket'), /Passengers & seats/);
-  assert.match(copy('printable-ticket'), /Simulation status/);
-  assert.match(copy('bookings-list-container'), /ACTIVE · SIMULATION SAVED/);
-  assert.doesNotMatch(copy('bookings-list-container'), /E-TICKET ISSUED/, 'the generated history must retain honest simulation wording');
+  assert.match(copy('printable-ticket'), /Payment preference/);
+  assert.match(copy('bookings-list-container'), /SAVED BOOKING/);
+  assert.doesNotMatch(copy('bookings-list-container'), /E-TICKET ISSUED/, 'a saved booking must not claim ticket issuance');
   app.run("openRescheduleModal('NW-123456')");
   assert.match(copy('reschedule-modal-body'), /Choose a new departure date/);
   app.run('renderPromoCards(); state.currentUser=null; updateAuthUI()');

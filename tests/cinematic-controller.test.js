@@ -568,19 +568,19 @@ test('draft-based totals ignore later search pax; percentage promo recomputes ex
   app.run("selectPaymentMethod('Virtual Account BCA')"); assert.equal(app.node('promo-input').value, 'INVALID');
 });
 
-test('full pre-save review and printable simulation retain actual itinerary/contact/passenger/amount data', async () => {
+test('full pre-save review and printable itinerary retain actual itinerary/contact/passenger/amount data', async () => {
   const app = await fixture(); startDraft(app, { infant: true }); app.run("state.activeBookingDraft.tripType='roundtrip'"); review(app);
   const body = app.node('booking-modal-body');
   assert.ok(body.querySelector('.booking-layout')); assert.ok(body.querySelector('.booking-main')); assert.ok(body.querySelector('.booking-summary'));
   for (const value of ['traveler@example.test', '081200001234', 'ID-0-123456', 'ID-1-123456', '2099', 'Nama <Traveler>', 'Bayi & Nama', 'Bayi tanpa kursi terpisah']) assert.ok(body.textContent.includes(value), value);
   assert.match(body.textContent, /Tanggal Pulang/); assert.match(body.textContent, /tanpa pemilihan penerbangan pulang terpisah/);
-  assert.match(body.textContent, /Tidak ada pembayaran, asuransi, atau reservasi maskapai/);
+  assert.match(body.textContent, /Metode pilihan disimpan bersama pesanan/);
   assert.equal(body.querySelectorAll('#finalize-booking').length, 1);
   const snapshot = app.data("({...state.activeBookingDraft,seats:state.activeBookingDraft.selectedSeats,totalPaid:calculateBookingTotals().grandTotal})");
   app.context.fixtureBooking = savedFrom(snapshot); app.run("state.bookings=[fixtureBooking]; openETicketModal(fixtureBooking.bookingCode)");
   const ticket = app.node('printable-ticket');
   assert.equal(ticket.querySelectorAll('.ticket-passenger').length, 2);
-  assert.match(ticket.textContent, /(?:NOT A TRAVEL DOCUMENT|BUKAN DOKUMEN PERJALANAN)/); assert.match(ticket.textContent, /(?:Not valid for check-in|Tidak berlaku untuk check-in)/);
+  assert.match(ticket.textContent, /NusaWing · Rencana perjalanan/); assert.match(ticket.textContent, /Referensi NusaWing/);
   assert.doesNotMatch(ticket.innerHTML, /<barcode|qr-code|width:1px/);
 });
 
@@ -592,7 +592,7 @@ test('pending save survives rerender and prevents duplicate POST, then adopts au
   await until(() => postCount(app) === 1);
   app.run("renderBookingStep(2); renderBookingStep(3); finalizeBooking(); selectPaymentMethod('Virtual Account BCA')");
   assert.equal(postCount(app), 1); assert.equal(app.node('finalize-booking').disabled, true);
-  assert.match(app.node('booking-feedback').textContent, /Menyimpan simulasi/);
+  assert.match(app.node('booking-feedback').textContent, /Menyimpan pesanan/);
   assert.equal(app.data('state.activeBookingDraft.paymentMethod'), 'QRIS Instan');
   const posted = app.server.requests.find(request => request.method === 'POST' && request.path === '/api/bookings').body;
   wait.resolve(response({ booking: savedFrom(posted) }, 201)); await saving;
@@ -680,7 +680,7 @@ test('cancellation is an explicit in-app confirmation with pending guard; resche
   app.context.fixtureBooking = booking;
   app.run("closeModal('booking-modal'); state.bookings=[fixtureBooking]; state.bookingsStatus='ready'; switchMainTab('bookings'); cancelBooking(fixtureBooking.bookingCode)");
   assert.equal(app.server.requests.filter(request => request.method === 'PATCH').length, 0);
-  assert.match(app.node('bookings-list-container').textContent, /Batalkan pesanan simulasi ini/);
+  assert.match(app.node('bookings-list-container').textContent, /Batalkan pesanan ini/);
   app.run('dismissCancellation(); openRescheduleModal(fixtureBooking.bookingCode)');
   assert.equal(app.node('new-reschedule-date').max, '2099-12-04');
   app.node('new-reschedule-date').value = '2099-12-02';

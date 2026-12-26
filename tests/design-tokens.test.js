@@ -607,7 +607,7 @@ test('navigation source colors match native glass and meet analytical contrast b
   }
 });
 
-test('task navigation remains scenic while compact navigation uses one readable warm-frost plane', () => {
+test('task navigation remains scenic while compact navigation uses separate readable controls', () => {
   const legacy = "body:not([data-workspace='discovery'])";
   const task = "body:is([data-workspace='results'],[data-workspace='task'])";
   for (const glass of [false, true]) {
@@ -623,14 +623,15 @@ test('task navigation remains scenic while compact navigation uses one readable 
       }
     }
     const scenario = { glass, width: 390 };
-    const parent = ['.glass-regular', '.mobile-bottom-nav'];
-    for (const endpoint of glassBackdrops) {
-      for (const background of sourceBackgroundBounds(parent, scenario, endpoint)) {
-        contrast(color(declaration('color', parent, scenario)), background, 4.5, `compact navigation glass=${glass} / ${endpoint}`);
-        for (const active of [false, true]) {
-          const item = ['button', '.mobile-nav-item', '.mobile-bottom-nav .mobile-nav-item',
-            ...(active ? ['.mobile-nav-item.is-active', ".mobile-bottom-nav .mobile-nav-item:is(.is-active, [aria-current='page'])"] : [])];
-          contrast(color(declaration('color', item, scenario)), composite(color(declaration('background-color', item, scenario)), background), 4.5, `compact navigation active=${active}`);
+    const parent = ['.mobile-bottom-nav'];
+    assert.equal(color(declaration('background-color', parent, scenario))[3], 0);
+    noBackdrop(parent, scenario, 'unframed compact navigation');
+    for (const active of [false, true]) {
+      const item = ['button', '.mobile-nav-item', '.mobile-bottom-nav .mobile-nav-item',
+        ...(active ? ['.mobile-nav-item.is-active', ".mobile-bottom-nav .mobile-nav-item:is(.is-active, [aria-current='page'])"] : [])];
+      for (const endpoint of glassBackdrops) {
+        for (const background of sourceBackgroundBounds(item, scenario, endpoint)) {
+          contrast(color(declaration('color', item, scenario)), background, 4.5, `compact navigation active=${active} / ${endpoint}`);
         }
       }
     }
@@ -643,7 +644,6 @@ const outerSurfaces = [
   { label: 'desktop passenger popover', selectors: ['.glass-regular', '.passenger-panel', '.search-shell .passenger-panel', '#pax-popover'] },
   { label: 'compact passenger sheet', selectors: ['.glass-regular', '.modal-sheet', '#pax-sheet-modal .passenger-panel', '#pax-popover'] },
   { label: 'discovery search', selectors: ['.search-shell', "body[data-workspace='discovery'] .search-shell"] },
-  { label: 'mobile destination dock', selectors: ['.glass-regular', '.mobile-bottom-nav'] },
   { label: 'results/task workspace', selectors: ['#main-content', `${workspaceSelector} #main-content`] },
   { label: 'profile popover', selectors: ['.modal-sheet', '#profile-modal .profile-sheet'] },
   { label: 'auth/gallery/support/transaction sheets', selectors: ['.modal-sheet', `${modalSelector} > .modal-sheet`] },

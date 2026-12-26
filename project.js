@@ -118,8 +118,8 @@ const PROMOS = [
   },
   {
     code: 'HEMATWEEKEND',
-    title: 'Potongan Simulasi Rp 85.000',
-    desc: 'Potongan simulasi tanpa minimum transaksi. Kode tidak membatasi hari atau kelas kabin.',
+    title: 'Hemat Rp 85.000',
+    desc: 'Tanpa minimum transaksi. Berlaku setiap hari untuk semua kelas kabin.',
     discountType: 'flat',
     value: 85000,
     minTx: 0,
@@ -909,14 +909,14 @@ function renderCompareDrawer() {
     </div>`).join('');
   const table = state.compareFlights.length === 2 ? `
     <table class="compare-table">
-      <caption class="sr-only">Perbandingan dua penerbangan simulasi</caption>
+      <caption class="sr-only">Perbandingan dua penerbangan</caption>
       <thead><tr><th scope="col">Detail</th>${state.compareFlights.map(flight => `<th scope="col">${escapeHTML(flight.airline.name)}</th>`).join('')}</tr></thead>
       <tbody>
         <tr><th scope="row">Rute</th>${state.compareFlights.map(flight => `<td>${escapeHTML(flight.origin.code)} → ${escapeHTML(flight.dest.code)}</td>`).join('')}</tr>
         <tr><th scope="row">Waktu</th>${state.compareFlights.map(flight => `<td>${escapeHTML(flight.depTime)}–${arrivalClock(flight)}</td>`).join('')}</tr>
         <tr><th scope="row">Durasi</th>${state.compareFlights.map(flight => `<td>${escapeHTML(flight.durationText)}</td>`).join('')}</tr>
         <tr><th scope="row">Transit</th>${state.compareFlights.map(flight => `<td>${flight.transit === 0 ? 'Langsung' : '1 transit'}</td>`).join('')}</tr>
-        <tr><th scope="row">Harga simulasi</th>${state.compareFlights.map(flight => `<td><strong>${formatIDR(state.tripType === 'roundtrip' ? flight.pricePerAdult * 1.92 : flight.pricePerAdult)}</strong></td>`).join('')}</tr>
+        <tr><th scope="row">Tarif penerbangan</th>${state.compareFlights.map(flight => `<td><strong>${formatIDR(state.tripType === 'roundtrip' ? flight.pricePerAdult * 1.92 : flight.pricePerAdult)}</strong></td>`).join('')}</tr>
       </tbody>
     </table>` : '<p class="compare-hint">Pilih satu penerbangan lagi untuk melihat perbandingan berdampingan.</p>';
   drawer.innerHTML = `
@@ -1041,11 +1041,10 @@ function openFlightDetail(flightId) {
         <div><h4>${escapeHTML(flight.airline.name)} · ${escapeHTML(flight.flightNum)}</h4><p>${escapeHTML(flight.airline.aircraft)} · <span>Kelas ${escapeHTML(state.cabin)}</span></p></div>
       </section>
       ${renderItineraryReview({ flight, tripType: state.tripType, departDate: state.departDate, returnDate: state.returnDate, cabin: state.cabin })}
-      <section class="booking-review"><h4>Fasilitas simulasi</h4><dl>
+      <section class="booking-review"><h4>Fasilitas</h4><dl>
         <div><dt>Bagasi</dt><dd>${escapeHTML(flight.airline.baggage)}</dd></div>
         <div><dt>Hidangan</dt><dd>${flight.airline.meal ? 'Termasuk Makanan' : 'Tersedia Dibeli'}</dd></div>
       </dl></section>
-      <p class="feedback-banner">Jadwal, tarif, kursi, dan fasilitas adalah simulasi. Tidak ada reservasi maskapai atau pembayaran nyata.</p>
       ${returnBeforeArrival(flight) ? `<p class="feedback-banner">${RETURN_BEFORE_ARRIVAL}</p>` : ''}
       <div class="booking-actions"><button type="button" class="primary" onclick="closeModal('detail-modal'); startBookingFlow('${escapeHTML(flight.id)}')">${returnBeforeArrival(flight) ? 'Ubah tanggal pulang' : 'Lanjut Pesan Tiket Ini'}</button></div>
     </div>`;
@@ -1191,17 +1190,16 @@ function renderBookingFeedback(draft) {
   </div>`;
 }
 function renderBookingSummary(draft, totals, final = false) {
-  return `<aside class="booking-summary" aria-label="Ringkasan simulasi">
-    <h4>Ringkasan Pembayaran</h4><dl>
+  return `<aside class="booking-summary" aria-label="Ringkasan pemesanan">
+    <h4>Rincian Biaya</h4><dl>
       <div><dt>Tiket Dasar (${draft.paxList.length} Penumpang)</dt><dd>${formatIDR(totals.baseFare)}</dd></div>
       <div><dt>Pajak & Biaya Layanan Bandara</dt><dd>${formatIDR(totals.tax)}</dd></div>
-      ${draft.addons.extraBaggage ? '<div><dt>Bagasi ekstra simulasi</dt><dd>Rp 120.000</dd></div>' : ''}
-      ${draft.addons.travelInsurance ? '<div><dt>NusaSafe simulasi</dt><dd>Rp 45.000</dd></div>' : ''}
+      ${draft.addons.extraBaggage ? '<div><dt>Bagasi ekstra</dt><dd>Rp 120.000</dd></div>' : ''}
+      ${draft.addons.travelInsurance ? '<div><dt>NusaSafe</dt><dd>Rp 45.000</dd></div>' : ''}
       ${totals.discount ? `<div><dt>Diskon Promo <code data-i18n-ignore>${escapeHTML(draft.promoCode)}</code></dt><dd>−${formatIDR(totals.discount)}</dd></div>` : ''}
-      <div><dt>Total simulasi</dt><dd class="booking-total">${formatIDR(totals.grandTotal)}</dd></div>
+      <div><dt>Estimasi total</dt><dd class="booking-total">${formatIDR(totals.grandTotal)}</dd></div>
     </dl>
-    <p class="simulation-note">Simulasi NusaWing. Tidak ada pembayaran, asuransi, atau reservasi maskapai yang diproses.</p>
-    ${final ? `<div class="booking-actions"><button type="button" id="finalize-booking" class="primary" onclick="finalizeBooking()" ${isDraftLocked(draft) ? 'disabled' : ''} aria-busy="${['pending', 'checking'].includes(draft.saveState)}">${draft.saveState === 'pending' ? 'Menyimpan simulasi…' : draft.saveState === 'checking' ? 'Memeriksa status…' : draft.saveState === 'saved' ? 'Simulasi tersimpan' : 'Simulasikan & Terbitkan E-Ticket'}</button></div>` : ''}
+    ${final ? `<div class="booking-actions"><button type="button" id="finalize-booking" class="primary" onclick="finalizeBooking()" ${isDraftLocked(draft) ? 'disabled' : ''} aria-busy="${['pending', 'checking'].includes(draft.saveState)}">${draft.saveState === 'pending' ? 'Menyimpan pesanan…' : draft.saveState === 'checking' ? 'Memeriksa status…' : draft.saveState === 'saved' ? 'Pesanan tersimpan' : 'Simpan pesanan'}</button></div>` : ''}
   </aside>`;
 }
 function renderBookingStep(step, capture = true) {
@@ -1244,7 +1242,7 @@ function renderBookingStep(step, capture = true) {
     body.innerHTML = `<div class="booking-layout"><div class="booking-main">${feedback}
       <section class="booking-section"><h4 id="seat-map-title">Denah Kursi Kabin (${escapeHTML(draft.flight.airline.aircraft)})</h4>
         <p role="status">${draft.selectedSeats.filter(Boolean).length}/${draft.seatCountNeeded} kursi terpilih</p>
-        <p class="seat-map-hint" id="seat-map-help">Denah simulasi. Geser denah atau gunakan daftar pilihan kursi di bawahnya. Kursi yang belum dipilih akan diisi otomatis sebelum tinjauan.</p>
+        <p class="seat-map-hint" id="seat-map-help">Geser denah atau gunakan daftar pilihan kursi di bawahnya. Kursi yang belum dipilih akan diisi otomatis sebelum tinjauan.</p>
         <div class="seat-legend"><span>○ Tersedia</span><span>✓ Dipilih</span><span>× Terisi</span></div>
         <div class="seat-map" role="region" aria-labelledby="seat-map-title" aria-describedby="seat-map-help" tabindex="0"><div class="seat-map-inner">
           <p class="text-center mb-4">Kokpit / Depan Pesawat</p>
@@ -1256,8 +1254,8 @@ function renderBookingStep(step, capture = true) {
         </select></div>`).join('')}</div></div>
       </section>
       <section class="booking-section"><h4>Layanan Tambahan (Add-On)</h4><div class="space-y-4">
-        <label class="flex items-start gap-3"><input type="checkbox" data-control="extraBaggage" ${draft.addons.extraBaggage ? 'checked' : ''} ${disabled} onchange="toggleAddon('extraBaggage')"><span><strong>Bagasi Ekstra +15 kg</strong><br>+Rp 120.000 · <span>Tambahan simulasi per pemesanan, bukan pembelian bagasi.</span></span></label>
-        <label class="flex items-start gap-3"><input type="checkbox" data-control="travelInsurance" ${draft.addons.travelInsurance ? 'checked' : ''} ${disabled} onchange="toggleAddon('travelInsurance')"><span><strong>NusaSafe simulasi</strong><br>+Rp 45.000 · <span>Opsi demonstrasi saja. Tidak menerbitkan polis atau perlindungan asuransi.</span></span></label>
+        <label class="flex items-start gap-3"><input type="checkbox" data-control="extraBaggage" ${draft.addons.extraBaggage ? 'checked' : ''} ${disabled} onchange="toggleAddon('extraBaggage')"><span><strong>Bagasi Ekstra +15 kg</strong><br>+Rp 120.000 · <span>Biaya tambahan per pesanan.</span></span></label>
+        <label class="flex items-start gap-3"><input type="checkbox" data-control="travelInsurance" ${draft.addons.travelInsurance ? 'checked' : ''} ${disabled} onchange="toggleAddon('travelInsurance')"><span><strong>NusaSafe</strong><br>+Rp 45.000 · <span>Tambahkan biaya asuransi ke estimasi perjalanan.</span></span></label>
       </div></section>
       <div class="booking-actions"><button type="button" onclick="renderBookingStep(1)">Kembali</button><button type="button" class="primary" onclick="renderBookingStep(3)">Tinjau pemesanan</button></div>
     </div>${renderBookingSummary(draft, totals)}</div>`;
@@ -1270,7 +1268,7 @@ function renderBookingStep(step, capture = true) {
       </dl></section>
       <section class="booking-review"><h4>Daftar Penumpang & Nomor Kursi</h4><div class="space-y-4">${draft.paxList.map((person, index) => `<div class="passenger-row"><p><span>${escapeHTML(person.title)}</span> <strong data-i18n-ignore>${escapeHTML(person.name)}</strong> · <span>${escapeHTML(person.type)}</span></p><dl><div><dt>NIK / Nomor Identitas</dt><dd data-i18n-ignore>${escapeHTML(person.idNum)}</dd></div><div><dt>Kursi</dt><dd>${person.type === 'Bayi' ? 'Bayi tanpa kursi terpisah' : escapeHTML(draft.selectedSeats[draft.paxList.slice(0, index).filter(item => item.type !== 'Bayi').length] || '—')}</dd></div></dl></div>`).join('')}</div></section>
       ${renderItineraryReview(draft)}
-      <section class="booking-section"><h4>Pilih Metode Pembayaran</h4><p class="mb-4">Pilihan metode hanya dicatat untuk simulasi. Jangan masukkan data pembayaran.</p>
+      <section class="booking-section"><h4>Pilih Metode Pembayaran</h4><p class="mb-4">Metode pilihan disimpan bersama pesanan. Jangan masukkan data pembayaran.</p>
         <div class="payment-grid">${PAYMENT_METHODS.map(method => `<button type="button" data-control="payment-${escapeHTML(method)}" onclick="selectPaymentMethod('${method}')" aria-pressed="${draft.paymentMethod === method}" class="payment-method flex items-center justify-between" ${disabled}><span>${method}</span><i data-lucide="${draft.paymentMethod === method ? 'check-circle-2' : 'circle'}" aria-hidden="true"></i></button>`).join('')}</div>
       </section>
       <section class="booking-section"><label for="promo-input">Punya Kode Voucher Promo?</label><div class="payment-promo mt-2"><input id="promo-input" value="${escapeHTML(draft.promoInput)}" placeholder="Masukkan kode (misal: NUSAWING50)" ${disabled} ${draft.promoError ? 'aria-invalid="true" aria-describedby="promo-error"' : ''}><button type="button" onclick="applyBookingPromo()" ${disabled}>Terapkan</button></div>
@@ -1421,12 +1419,12 @@ function acceptSavedBooking(draft, booking) {
   if (!currentDraftOwner(draft)) return;
   draft.saveState = 'saved';
   draft.savedBookingCode = booking.bookingCode;
-  draft.feedback = { type: 'success', message: `Simulasi pemesanan tersimpan. Kode: ${booking.bookingCode}` };
+  draft.feedback = { type: 'success', message: `Pemesanan tersimpan. Kode: ${booking.bookingCode}` };
   acceptBookingsSnapshot([booking, ...state.bookings.filter(item => item.bookingCode !== booking.bookingCode)]);
   updateBookingBadge();
   renderBookingsList();
   if (state.activeBookingDraft === draft) renderBookingStep(draft.step);
-  showToast(`Simulasi pemesanan berhasil. Kode: ${booking.bookingCode}`);
+  showToast(`Pemesanan berhasil disimpan. Kode: ${booking.bookingCode}`);
   // A late response must not reopen a task the person has already dismissed.
   if (state.activeBookingDraft === draft && getTopDialog()?.id === 'booking-modal') {
     closeModal('booking-modal');
@@ -1450,7 +1448,7 @@ async function finalizeBooking(retryAfterCheck = false) {
   }));
   state.savingBooking = true;
   draft.saveState = 'pending';
-  draft.feedback = { type: 'info', message: 'Menyimpan simulasi. Jangan kirim ulang; status akan diperiksa bila respons terputus.' };
+  draft.feedback = { type: 'info', message: 'Menyimpan pesanan. Jangan kirim ulang; status akan diperiksa bila respons terputus.' };
   renderBookingStep(3);
   const priorUncertainAttempt = Boolean(draft.saveAttempt && retryAfterCheck);
   let writeStarted = false;
@@ -1548,23 +1546,22 @@ function updateBookingBadge() {
 function openETicketModal(bookingCode) {
   const booking = state.bookings.find(item => item.bookingCode === bookingCode);
   if (!booking || booking.status === 'CANCELLED') {
-    showToast('E-Ticket tidak tersedia untuk pesanan ini.', 'info');
+    showToast('Rencana perjalanan tidak tersedia untuk pesanan ini.', 'info');
     return;
   }
   let seatIndex = 0;
   document.getElementById('printable-ticket').innerHTML = `
     <div class="booking-main">
       <section class="booking-section"><div class="flex items-start justify-between gap-4 flex-wrap">
-        <div>${NUSAWING_BRAND_MARK}<p class="eyebrow">NusaWing · E-Ticket Simulasi</p><h4>${escapeHTML(booking.flight.airline.name)} · ${escapeHTML(booking.flight.flightNum)}</h4></div>
-        <div><p>Kode Booking / PNR</p><strong data-i18n-ignore>${escapeHTML(booking.bookingCode)} / ${escapeHTML(booking.pnr)}</strong></div>
+        <div>${NUSAWING_BRAND_MARK}<p class="eyebrow">NusaWing · Rencana perjalanan</p><h4>${escapeHTML(booking.flight.airline.name)} · ${escapeHTML(booking.flight.flightNum)}</h4></div>
+        <div><p>Referensi NusaWing</p><strong data-i18n-ignore>${escapeHTML(booking.bookingCode)} / ${escapeHTML(booking.pnr)}</strong></div>
       </div></section>
-      <p class="feedback-banner"><strong>SIMULASI NUSAWING — BUKAN DOKUMEN PERJALANAN</strong><br>Tidak berlaku untuk check-in atau naik pesawat. Tidak ada pembayaran nyata.</p>
       ${renderItineraryReview(booking)}
       <section class="booking-section"><h4>Daftar Penumpang & Nomor Kursi</h4><div class="space-y-4">
         ${booking.paxList.map((person, index) => `<div class="ticket-passenger"><div><p>${index + 1}. <span>${escapeHTML(person.title)}</span> <strong data-i18n-ignore>${escapeHTML(person.name)}</strong></p><p>${escapeHTML(person.type)}</p></div><span>${person.type === 'Bayi' ? 'Bayi tanpa kursi terpisah' : `Kursi: ${escapeHTML(booking.seats[seatIndex++] || '—')}`}</span></div>`).join('')}
       </div></section>
       <section class="booking-review"><h4>Data Pemesan</h4><dl><div><dt>Nama Pemesan</dt><dd data-i18n-ignore>${escapeHTML(booking.contact.name)}</dd></div><div><dt>Email Aktif</dt><dd data-i18n-ignore>${escapeHTML(booking.contact.email)}</dd></div><div><dt>Nomor HP / WA</dt><dd data-i18n-ignore>${escapeHTML(booking.contact.phone)}</dd></div></dl></section>
-      <section class="booking-summary"><h4>Status Simulasi (${escapeHTML(booking.paymentMethod)})</h4><dl><div><dt>Total simulasi tersimpan</dt><dd class="booking-total">${formatIDR(booking.totalPaid)}</dd></div></dl><p class="simulation-note">Pilihan metode hanya dicatat. Tidak ada pembayaran atau polis asuransi yang diterbitkan.</p></section>
+      <section class="booking-summary"><h4>Preferensi pembayaran (${escapeHTML(booking.paymentMethod)})</h4><dl><div><dt>Total estimasi biaya</dt><dd class="booking-total">${formatIDR(booking.totalPaid)}</dd></div></dl></section>
     </div>`;
   openModal('eticket-modal');
   lucide.createIcons();
@@ -1583,7 +1580,7 @@ function renderBookingsList(restoreFocus = false) {
   else if (state.bookingsStatus === 'loading') status = bookingsStatePanel('Memuat pesanan…', 'Mengambil riwayat pesanan dari akun Anda.', '', '', true);
   else if (state.bookingsStatus === 'error') status = bookingsStatePanel('Pesanan belum dapat dimuat', state.bookingsError, 'retryBookingsLoad()', 'Muat ulang pesanan');
   else if (state.bookingsStatus === 'idle') status = bookingsStatePanel('Riwayat belum dimuat', 'Muat riwayat untuk memeriksa pesanan tersimpan.', 'retryBookingsLoad()', 'Muat pesanan');
-  else if (!state.bookings.length) status = bookingsStatePanel('Belum Ada Riwayat Pemesanan', 'Mulai cari jadwal simulasi dan simpan pemesanan pertama Anda.', "switchMainTab('search')", 'Cari Tiket Sekarang');
+  else if (!state.bookings.length) status = bookingsStatePanel('Belum Ada Riwayat Pemesanan', 'Cari penerbangan dan simpan pesanan pertama Anda.', "switchMainTab('search')", 'Cari Tiket Sekarang');
   if (status && state.bookingsStatus !== 'error') {
     container.innerHTML = status;
     return;
@@ -1597,10 +1594,10 @@ function renderBookingsList(restoreFocus = false) {
     const change = state.bookingChanges[booking.bookingCode];
     const code = escapeHTML(booking.bookingCode);
     return `<div class="booking-card space-y-4">
-      <div class="flex items-start justify-between gap-4 flex-wrap"><div><p class="eyebrow">${cancelled ? 'DIBATALKAN' : 'AKTIF · SIMULASI TERSIMPAN'}</p><p data-i18n-ignore>${code}</p><h3>${booking.flight.origin.city} (${booking.flight.origin.code}) → ${booking.flight.dest.city} (${booking.flight.dest.code})</h3><p>${booking.flight.airline.name} · ${escapeHTML(booking.flight.flightNum)} · ${formatDateIndo(booking.departDate)}</p>${booking.tripType === 'roundtrip' ? `<p>Tanggal Pulang: ${formatDateIndo(booking.returnDate)}</p>` : ''}<p>${booking.paxList.length} Penumpang · <span>Kelas ${escapeHTML(booking.cabin)}</span></p></div><strong>${formatIDR(booking.totalPaid)}</strong></div>
+      <div class="flex items-start justify-between gap-4 flex-wrap"><div><p class="eyebrow">${cancelled ? 'DIBATALKAN' : 'PESANAN TERSIMPAN'}</p><p data-i18n-ignore>${code}</p><h3>${booking.flight.origin.city} (${booking.flight.origin.code}) → ${booking.flight.dest.city} (${booking.flight.dest.code})</h3><p>${booking.flight.airline.name} · ${escapeHTML(booking.flight.flightNum)} · ${formatDateIndo(booking.departDate)}</p>${booking.tripType === 'roundtrip' ? `<p>Tanggal Pulang: ${formatDateIndo(booking.returnDate)}</p>` : ''}<p>${booking.paxList.length} Penumpang · <span>Kelas ${escapeHTML(booking.cabin)}</span></p></div><strong>${formatIDR(booking.totalPaid)}</strong></div>
       ${change?.error ? `<div class="inline-error" role="alert">${escapeHTML(change.error)}</div>` : ''}
-      ${!cancelled ? `<div class="booking-actions"><button type="button" class="primary" onclick="openETicketModal('${code}')">Lihat E-Ticket</button><button type="button" ${change?.pending ? 'disabled' : ''} onclick="openRescheduleModal('${code}')">Reschedule</button><button type="button" ${change?.pending ? 'disabled' : ''} onclick="cancelBooking('${code}')">Batalkan</button></div>` : '<p>Simulasi pembatalan selesai · Tidak ada transaksi dana</p>'}
-      ${!cancelled && state.cancelConfirmation === booking.bookingCode ? `<section class="feedback-banner" role="group" aria-label="Konfirmasi pembatalan"><h4>Batalkan pesanan simulasi ini?</h4><p>Pembatalan tidak dapat dibatalkan. Tidak ada pengembalian dana nyata.</p><p data-i18n-ignore>${code}</p><div class="booking-actions"><button type="button" id="keep-${code}" onclick="dismissCancellation()" ${change?.pending ? 'disabled' : ''}>Pertahankan pesanan</button><button type="button" class="primary" onclick="confirmCancellation('${code}')" ${change?.pending ? 'disabled' : ''} aria-busy="${Boolean(change?.pending)}">${change?.pending ? 'Menyimpan pembatalan…' : 'Ya, batalkan simulasi'}</button></div></section>` : ''}
+      ${!cancelled ? `<div class="booking-actions"><button type="button" class="primary" onclick="openETicketModal('${code}')">Lihat perjalanan</button><button type="button" ${change?.pending ? 'disabled' : ''} onclick="openRescheduleModal('${code}')">Reschedule</button><button type="button" ${change?.pending ? 'disabled' : ''} onclick="cancelBooking('${code}')">Batalkan</button></div>` : '<p>Pesanan telah dibatalkan.</p><p>Tidak ada transaksi dana atau pengembalian uang.</p>'}
+      ${!cancelled && state.cancelConfirmation === booking.bookingCode ? `<section class="feedback-banner" role="group" aria-label="Konfirmasi pembatalan"><h4>Batalkan pesanan ini?</h4><p>Pesanan yang dibatalkan tidak dapat dipulihkan.</p><p>Tidak ada transaksi dana atau pengembalian uang.</p><p data-i18n-ignore>${code}</p><div class="booking-actions"><button type="button" id="keep-${code}" onclick="dismissCancellation()" ${change?.pending ? 'disabled' : ''}>Pertahankan pesanan</button><button type="button" class="primary" onclick="confirmCancellation('${code}')" ${change?.pending ? 'disabled' : ''} aria-busy="${Boolean(change?.pending)}">${change?.pending ? 'Menyimpan pembatalan…' : 'Ya, batalkan pesanan'}</button></div></section>` : ''}
     </div>`;
   }).join('')}`;
   lucide.createIcons();
@@ -1623,7 +1620,7 @@ function renderRescheduleForm(booking) {
   const oldControl = body.contains(document.activeElement) ? document.activeElement.id : '';
   body.innerHTML = `<form onsubmit="submitReschedule(event, '${escapeHTML(booking.bookingCode)}')" class="booking-main">
     <section class="booking-review"><h4>${booking.flight.origin.code} → ${booking.flight.dest.code}</h4><p>${booking.flight.airline.name} · <span data-i18n-ignore>${escapeHTML(booking.bookingCode)}</span></p><dl><div><dt>Jadwal saat ini</dt><dd>${formatDateIndo(booking.departDate)}</dd></div>${booking.tripType === 'roundtrip' ? `<div><dt>Tanggal Pulang</dt><dd>${formatDateIndo(booking.returnDate)}</dd></div>` : ''}</dl></section>
-    <p>Hanya tanggal keberangkatan yang diubah. Jadwal penerbangan, kursi, tarif simulasi, dan tanggal pulang tetap; tidak ada perubahan reservasi maskapai.</p>
+    <p>Hanya tanggal keberangkatan yang diubah. Jadwal penerbangan, kursi, tarif, dan tanggal pulang tetap.</p>
     ${change.error ? `<p class="inline-error" role="alert">${escapeHTML(change.error)}</p>` : ''}
     ${change.pending ? '<p class="feedback-banner" role="status">Menyimpan perubahan jadwal…</p>' : ''}
     <div><label for="new-reschedule-date">Pilih Tanggal Keberangkatan Baru</label><input class="w-full" type="date" id="new-reschedule-date" required value="${escapeHTML(change.newDate || booking.departDate)}" min="${localDate()}" ${booking.tripType === 'roundtrip' ? `max="${escapeHTML(latestDepartureFor(booking))}"` : ''} ${change.pending ? 'disabled' : ''}></div>
@@ -1713,7 +1710,7 @@ async function confirmCancellation(bookingCode) {
 function renderPromoCards() {
   const grid = document.getElementById('promo-cards-grid');
   if (!grid) return;
-  grid.innerHTML = PROMOS.map(promo => `<div class="offer-card flex flex-col justify-between gap-6"><div><p class="eyebrow mb-3">${escapeHTML(promo.badge)}</p><h3>${escapeHTML(promo.title)}</h3><p class="mt-3">${escapeHTML(promo.desc)}</p><p class="simulation-note">Berlaku untuk perhitungan simulasi, bukan penawaran maskapai.</p></div><div class="flex items-center justify-between gap-3 flex-wrap"><code data-i18n-ignore>${promo.code}</code><button type="button" class="primary" onclick="copyPromoCode('${promo.code}')">Salin Kode</button></div></div>`).join('');
+  grid.innerHTML = PROMOS.map(promo => `<div class="offer-card flex flex-col justify-between gap-6"><div><p class="eyebrow mb-3">${escapeHTML(promo.badge)}</p><h3>${escapeHTML(promo.title)}</h3><p class="mt-3">${escapeHTML(promo.desc)}</p></div><div class="flex items-center justify-between gap-3 flex-wrap"><code data-i18n-ignore>${promo.code}</code><button type="button" class="primary" onclick="copyPromoCode('${promo.code}')">Salin Kode</button></div></div>`).join('');
 }
 
 async function copyPromoCode(code) {
@@ -1903,13 +1900,13 @@ async function handleHelpSubmit(event) {
   if (!message || message.length > 5000) { formFeedback(form, 'help-feedback', 'Pesan bantuan wajib diisi, maksimal 5.000 karakter.'); return; }
   state.helpPending = true;
   setFormPending(form, true);
-  formFeedback(form, 'help-feedback', 'Menyimpan pesan simulasi…', 'info');
+  formFeedback(form, 'help-feedback', 'Menyimpan pesan…', 'info');
   try {
     await apiRequest('/api/support', { method: 'POST', body: JSON.stringify({ email: state.currentUser?.email || '', bookingCode, message }) });
     messageInput.value = '';
     codeInput.value = '';
-    formFeedback(form, 'help-feedback', 'Pesan bantuan tersimpan. Ini bukan layanan dukungan langsung.', 'info');
-    showToast('Pesan bantuan tersimpan untuk simulasi layanan pelanggan.');
+    formFeedback(form, 'help-feedback', 'Pesan bantuan tersimpan.', 'info');
+    showToast('Terima kasih. Pesan Anda telah disimpan.');
   } catch (error) {
     formFeedback(form, 'help-feedback', `Status pesan belum pasti: ${error.message}`);
   } finally {

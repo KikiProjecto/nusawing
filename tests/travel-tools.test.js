@@ -372,7 +372,7 @@ test('comparison caps two flights, removes selections and clears stale routes', 
   assert.deepEqual(app.data('state.compareFlights.map(flight => flight.id)'), ids.slice(0, 2));
   assert.match(app.notices.at(-1), /maksimal dua/);
   assert.match(app.node('compare-drawer').innerHTML, /<table/);
-  assert.match(app.node('compare-drawer').innerHTML, /Perbandingan dua penerbangan simulasi/);
+  assert.match(app.node('compare-drawer').innerHTML, /Perbandingan dua penerbangan/);
   app.run(`toggleCompareFlight(${JSON.stringify(ids[0])})`);
   assert.deepEqual(app.data('state.compareFlights.map(flight => flight.id)'), [ids[1]]);
   assert.doesNotMatch(app.node('compare-drawer').innerHTML, /<table/);
@@ -526,10 +526,10 @@ test('seat toggles respect the seat count and deselection, while locked saves re
   assert.deepEqual(app.data('state.activeBookingDraft.selectedSeats'), ['1B', '1C'], 'a full map cannot evict another passenger');
   app.run("toggleSeat('1B'); toggleSeat('2B'); renderBookingStep(3)");
   assert.deepEqual(app.data('state.activeBookingDraft.selectedSeats'), ['2B', '1C']);
-  app.run("state.activeBookingDraft.saveState = 'pending'; state.activeBookingDraft.feedback = {type:'info', message:'Menyimpan simulasi…'}; renderBookingStep(3)");
+  app.run("state.activeBookingDraft.saveState = 'pending'; state.activeBookingDraft.feedback = {type:'info', message:'Menyimpan pesanan…'}; renderBookingStep(3)");
   const before = app.data('state.activeBookingDraft');
   const markup = app.node('booking-modal-body').innerHTML;
-  assert.match(markup, /Menyimpan simulasi…/);
+  assert.match(markup, /Menyimpan pesanan…/);
   assert.match(markup, /id="finalize-booking"[^>]*disabled[^>]*aria-busy="true"/);
   app.run("toggleSeat('2C'); selectSeatForPassenger(0, '2C'); toggleAddon('extraBaggage'); selectPaymentMethod('Virtual Account BCA')");
   assert.deepEqual(app.data('state.activeBookingDraft.selectedSeats'), before.selectedSeats);

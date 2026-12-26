@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>NusaWing | A new view starts here</title>
-  <meta name="description" content="Explore Indonesia with NusaWing. Compare sample fares, choose seats and review a booking simulation.">
+  <meta name="description" content="Explore Indonesia with NusaWing. Compare fares, choose seats and save your itinerary.">
   <meta name="theme-color" content="#FFFCF6">
   <link rel="icon" type="image/svg+xml" href="/assets/nusawing-mark.svg">
   <link rel="preload" href="/assets/fonts/PlusJakartaSans-VF.ttf" as="font" type="font/ttf" crossorigin>
@@ -48,9 +48,9 @@
      </picture>
      <div class="hero-reading-layer" aria-hidden="true"></div>
      <div class="hero-copy">
-
       <h1><span>Sudut baru,</span><span>cerita baru.</span></h1>
       <p class="hero-description">Temukan penerbangan di Indonesia.<br>Sisakan ruang untuk cerita baru.</p>
+      <div class="scene-caption"><span data-i18n-ignore>Photo · Ash Edmonds / Unsplash</span><button type="button" aria-haspopup="dialog" aria-controls="help-modal" onclick="openHelpModal()">Tentang NusaWing</button></div>
      </div>
      <div class="hero-foreground">
       <div class="scene-sidebar"><aside class="place-context">
@@ -147,14 +147,12 @@
          </div>
          <div class="sf-submit"><button type="submit" class="search-submit primary">Cari penerbangan <i data-lucide="arrow-up-right" aria-hidden="true"></i></button></div>
         </form>
-        <p class="simulation-note">Simulasi pemesanan · tanpa pembayaran nyata</p>
         <p class="roundtrip-note">Pulang-pergi menggunakan estimasi tarif, tanpa pemilihan penerbangan pulang terpisah.</p>
        </div>
       </div>
-     <div class="scene-caption"><span data-i18n-ignore>Photo · Ash Edmonds / Unsplash</span><button type="button" onclick="openHelpModal()">Tentang NusaWing</button></div>
     </div>
     <section id="flight-results" class="results-section content-width" tabindex="-1" aria-labelledby="route-title">
-     <div class="results-heading"><span class="eyebrow">JADWAL & TARIF SIMULASI</span><h2 id="route-title">Jakarta → Labuan Bajo</h2><p>Jadwal dan tarif simulasi. Pilih yang paling pas untukmu.</p></div>
+     <div class="results-heading"><span class="eyebrow">JADWAL & TARIF</span><h2 id="route-title">Jakarta → Labuan Bajo</h2><p>Bandingkan waktu terbang dan harga tiket.</p></div>
      <div class="results-summary-bar"><div><p id="route-subtitle"></p><span id="trip-badge" class="trip-badge">Sekali Jalan</span></div>
       <div class="sort-controls" role="group" aria-labelledby="sort-group-label"><span id="sort-group-label" class="sort-label">Urutkan:</span><button type="button" id="sort-cheapest" aria-pressed="true" class="sort-pill" onclick="setSortBy('cheapest')">Termurah</button><button type="button" id="sort-earliest" aria-pressed="false" class="sort-pill" onclick="setSortBy('earliest')">Paling Awal</button><button type="button" id="sort-fastest" aria-pressed="false" class="sort-pill" onclick="setSortBy('fastest')">Tercepat</button></div>
      </div>
@@ -225,9 +223,9 @@
     <section id="view-bookings" class="hidden task-page content-width">
       <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
         <div>
-          <span class="section-kicker font-mono">RIWAYAT & E-TICKET</span>
-          <h2 class="text-3xl sm:text-4xl font-bold font-display text-charcoal-900">Pesanan & E-Ticket Saya</h2>
-          <p class="text-sm text-slate-500 mt-2">Kelola tiket aktif, lihat E-Ticket digital, ubah jadwal (Reschedule), atau batalkan pemesanan.</p>
+          <span class="section-kicker font-mono">RIWAYAT PERJALANAN</span>
+          <h2 class="text-3xl sm:text-4xl font-bold font-display text-charcoal-900">Pesanan & Rencana Perjalanan</h2>
+          <p class="text-sm text-slate-500 mt-2">Lihat rencana perjalanan, ubah jadwal, atau batalkan pesanan Anda.</p>
         </div>
         <button type="button" onclick="switchMainTab('search')" class="px-5 py-3 rounded bg-tealbrand hover:bg-tealbrand-dark text-white text-xs sm:text-sm font-bold flex items-center gap-2">
           <i data-lucide="plus-circle" class="w-4 h-4" aria-hidden="true"></i> Pesan Tiket Baru
@@ -237,7 +235,7 @@
     </section>
 
   </main>
-  <nav class="mobile-bottom-nav glass-regular no-print" aria-label="Navigasi seluler">
+  <nav class="mobile-bottom-nav no-print" aria-label="Navigasi seluler">
    <button type="button" id="m-nav-search" class="mobile-nav-item is-active" aria-current="page" onclick="focusFlightSearch()"><i data-lucide="search" aria-hidden="true"></i><span>Cari</span></button>
    <button type="button" id="m-nav-promo" class="mobile-nav-item" onclick="switchMainTab('promo')"><i data-lucide="ticket-percent" aria-hidden="true"></i><span>Promo</span></button>
    <button type="button" id="m-nav-bookings" class="mobile-nav-item" onclick="switchMainTab('bookings')"><i data-lucide="briefcase" aria-hidden="true"></i><span>Pesanan <span id="m-booking-badge">0</span></span></button>
@@ -247,12 +245,44 @@
 
  <div id="gallery-modal" role="dialog" aria-modal="true" aria-labelledby="gallery-title" class="hidden modal-backdrop gallery-modal">
   <div class="modal-sheet gallery-sheet">
-   <div class="modal-heading"><div><span class="eyebrow">NUSANTARA, DALAM BINGKAI</span><h2 id="gallery-title">Galeri perjalanan</h2></div><button type="button" class="modal-close" onclick="closeModal('gallery-modal')" aria-label="Tutup dialog"><i data-lucide="x" aria-hidden="true"></i></button></div>
-   <div class="gallery-content">
-    <figure class="gallery-main-photo"><img id="gallery-image" src="/assets/labuan-bajo.jpg" width="1000" height="667" alt="Perbukitan dan laut di Labuan Bajo"><figcaption id="gallery-credit">Unsplash · foto destinasi</figcaption></figure>
-    <div class="gallery-story"><span id="gallery-airport" class="eyebrow" data-i18n-ignore>LBJ / FLORES</span><h3 id="gallery-place">Labuan Bajo</h3><p id="gallery-description">Tiga teluk. Ritme yang berbeda.</p><button type="button" class="primary" onclick="searchGalleryRoute()">Jelajahi rute ini <i data-lucide="arrow-up-right" aria-hidden="true"></i></button><button type="button" id="gallery-save" class="gallery-save" aria-pressed="false" onclick="saveGalleryDestination()"><i data-lucide="bookmark" aria-hidden="true"></i><span>Simpan destinasi</span></button></div>
+   <div class="modal-heading">
+    <div>
+     <span class="eyebrow">NUSANTARA, DALAM BINGKAI</span>
+     <h2 id="gallery-title">Galeri perjalanan</h2>
+    </div>
+    <svg class="gallery-trail" viewBox="0 0 220 52" fill="none" stroke="currentColor" aria-hidden="true">
+     <circle cx="5" cy="36" r="3"/><path stroke-dasharray="3 5" stroke-linecap="round" d="M13 36C60 35 62 4 96 9C126 14 98 55 81 40S143 46 185 18"/>
+     <path fill="currentColor" stroke="none" d="M189 16l9-4-7-8 4-1 11 6 8-3q7-1 1 4l-8 4-3 12-4 2 1-12-8 3-4 5-2-1 1-6-5-4 2-1z"/>
+    </svg>
+    <button type="button" class="modal-close" onclick="closeModal('gallery-modal')" aria-label="Tutup dialog"><i data-lucide="x" aria-hidden="true"></i></button>
    </div>
-   <div class="gallery-choices" role="group" aria-label="Pilih foto destinasi"><button type="button" data-gallery-index="0" aria-pressed="false" onclick="selectGalleryPhoto(0)"><img src="/assets/bali.jpg" alt="" width="160" height="90"><span>Bali</span></button><button type="button" data-gallery-index="1" aria-pressed="true" onclick="selectGalleryPhoto(1)"><img src="/assets/labuan-bajo.jpg" alt="" width="160" height="90"><span>Labuan Bajo</span></button><button type="button" data-gallery-index="2" aria-pressed="false" onclick="selectGalleryPhoto(2)"><img src="/assets/raja-ampat.jpg" alt="" width="160" height="90"><span>Raja Ampat</span></button></div>
+   <div class="gallery-content">
+    <figure class="gallery-main-photo">
+     <img id="gallery-image" src="/assets/labuan-bajo.jpg" width="1000" height="667" alt="Perbukitan dan laut di Labuan Bajo" draggable="false">
+     <figcaption id="gallery-credit">Unsplash · foto destinasi</figcaption>
+    </figure>
+    <div class="gallery-controls">
+     <button type="button" id="gallery-prev" aria-label="Foto sebelumnya" aria-controls="gallery-image"><i data-lucide="chevron-left" aria-hidden="true"></i></button>
+     <span id="gallery-counter" data-i18n-ignore>02 / 03</span>
+     <button type="button" id="gallery-next" aria-label="Foto berikutnya" aria-controls="gallery-image"><i data-lucide="chevron-right" aria-hidden="true"></i></button>
+    </div>
+    <div class="gallery-story">
+     <div aria-live="polite" aria-atomic="true">
+      <div class="gallery-location"><i data-lucide="map-pin" aria-hidden="true"></i><span id="gallery-airport" data-i18n-ignore>LBJ / FLORES</span></div>
+      <h3 id="gallery-place">Labuan Bajo</h3>
+      <p id="gallery-description">Tiga teluk. Ritme yang berbeda.</p>
+     </div>
+     <div class="gallery-actions">
+      <button type="button" class="primary" onclick="searchGalleryRoute()">Jelajahi rute ini <i data-lucide="arrow-up-right" aria-hidden="true"></i></button>
+      <button type="button" id="gallery-save" class="gallery-save" aria-pressed="false" onclick="saveGalleryDestination()"><i data-lucide="bookmark" aria-hidden="true"></i><span class="sr-only">Simpan destinasi</span></button>
+     </div>
+    </div>
+   </div>
+   <div class="gallery-choices" role="group" aria-label="Pilih foto destinasi">
+    <button type="button" data-gallery-index="0" aria-pressed="false" onclick="selectGalleryPhoto(0)"><img src="/assets/bali.jpg" alt="" width="160" height="90"><span>Bali</span><i data-lucide="check" aria-hidden="true"></i></button>
+    <button type="button" data-gallery-index="1" aria-pressed="true" onclick="selectGalleryPhoto(1)"><img src="/assets/labuan-bajo.jpg" alt="" width="160" height="90"><span>Labuan Bajo</span><i data-lucide="check" aria-hidden="true"></i></button>
+    <button type="button" data-gallery-index="2" aria-pressed="false" onclick="selectGalleryPhoto(2)"><img src="/assets/raja-ampat.jpg" alt="" width="160" height="90"><span>Raja Ampat</span><i data-lucide="check" aria-hidden="true"></i></button>
+   </div>
   </div>
  </div>
  <div id="explore-modal" role="dialog" aria-modal="true" aria-labelledby="explore-title" class="hidden modal-backdrop explore-modal">
@@ -264,7 +294,6 @@
       <article class="journey-tool"><span class="eyebrow">RUTE TERAKHIR</span><h3>Mulai lagi dari tempat terakhir.</h3><div id="recent-routes" class="route-chip-list" aria-live="polite"></div></article>
       <article class="journey-tool"><span class="eyebrow">DESTINASI TERSIMPAN</span><h3>Daftar singkat tujuan pilihanmu.</h3><div id="favorite-destinations" class="favorite-list" aria-live="polite"></div></article>
      </div>
-    <div class="explore-preferences"><p>Simulasi pemesanan · tanpa pembayaran nyata</p></div>
    </div>
   </div>
  </div>
@@ -305,7 +334,7 @@
       <nav class="profile-navigation" aria-label="Menu akun">
         <button type="button" class="profile-action" onclick="navigateProfile('bookings')">
           <i data-lucide="briefcase" aria-hidden="true"></i>
-          <span class="profile-action-label">Pesanan &amp; e-ticket</span>
+          <span class="profile-action-label">Pesanan &amp; perjalanan</span>
           <span id="profile-booking-count" class="profile-booking-count" data-i18n-ignore></span>
           <i data-lucide="chevron-right" class="profile-action-arrow" aria-hidden="true"></i>
         </button>
@@ -385,7 +414,7 @@
         </div>
         <div class="h-px flex-1 bg-slate-300 mx-3"></div>
         <div id="step-ind-3" class="flex items-center gap-2 text-slate-400">
-          <span class="w-6 h-6 rounded bg-slate-200 text-slate-600 flex items-center justify-center font-mono">3</span> Tinjau & Simulasikan
+          <span class="w-6 h-6 rounded bg-slate-200 text-slate-600 flex items-center justify-center font-mono">3</span> Tinjau & Simpan
         </div>
       </div>
 
@@ -393,11 +422,11 @@
     </div>
   </div>
 
-  <div id="eticket-modal" role="dialog" aria-modal="true" aria-label="E-ticket simulasi" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop">
+  <div id="eticket-modal" role="dialog" aria-modal="true" aria-label="Rencana perjalanan" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop">
     <div class="modal-sheet bg-white max-w-2xl w-full overflow-hidden">
       <div class="modal-heading px-6 py-4 flex items-center justify-between no-print">
         <h3 class="font-bold text-base flex items-center gap-2">
-          <i data-lucide="qr-code" class="w-5 h-5 text-tealbrand" aria-hidden="true"></i> E-Ticket Simulasi NusaWing
+          <i data-lucide="map" class="w-5 h-5 text-tealbrand" aria-hidden="true"></i> Rencana Perjalanan NusaWing
         </h3>
         <div class="flex items-center gap-2">
           <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded bg-tealbrand hover:bg-tealbrand-dark text-white text-xs font-bold flex items-center gap-1.5">
@@ -465,7 +494,7 @@
           </div>
           <div>
             <h3 class="font-bold text-base">Pusat Bantuan NusaWing</h3>
-            <p class="text-[11px] text-slate-500">Tentang NusaWing & pesan bantuan simulasi</p>
+            <p class="text-[11px] text-slate-500">Tentang NusaWing & pusat bantuan</p>
           </div>
         </div>
         <button type="button" onclick="closeModal('help-modal')" aria-label="Tutup dialog" class="modal-close"><i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i></button>
@@ -486,7 +515,7 @@
               Apakah harga tiket sudah termasuk bagasi kabin?
               <i data-lucide="chevron-down" class="w-4 h-4 text-tealbrand" aria-hidden="true"></i>
             </summary>
-            <p class="text-xs text-slate-600 mt-2 leading-relaxed">Dalam simulasi ini, bagasi mengikuti rincian yang ditampilkan pada setiap penerbangan. Ini bukan penawaran dari maskapai.</p>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">Periksa jatah bagasi di bagian Fasilitas pada detail penerbangan Anda.</p>
           </details>
           <details class="group faq-item">
             <summary class="font-bold text-sm text-charcoal-900 cursor-pointer flex items-center justify-between">
