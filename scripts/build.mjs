@@ -24,7 +24,7 @@ for (const file of [
   'bali.jpg', 'labuan-bajo.jpg', 'raja-ampat.jpg', 'padar-landscape.webp', 'padar-portrait.webp',
   'nusawing-mark.svg', 'nusawing-mark-inverse.svg', 'nusawing-mark-ink.svg', 'nusawing-mark-badge.svg',
   'nusawing-mark-coral.svg', 'nusawing-mark-forest.svg', 'nusawing-mark-sand.svg', 'nusawing-wayfinder.svg',
-  'ATTRIBUTION.md', 'locale.js', 'discovery.js', 'profile.js'
+  'github-01.svg', 'ATTRIBUTION.md', 'locale.js', 'discovery.js', 'profile.js'
 ]) await cp(path.join(root, 'assets', file), path.join(output, 'assets', file));
 
 await mkdir(path.join(output, 'assets', 'fonts'), { recursive: true });

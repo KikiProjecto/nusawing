@@ -6,6 +6,7 @@
 - **Plus Jakarta Sans:** `fonts/PlusJakartaSans-VF.ttf` with `fonts/plusjakartasans-OFL.txt` (SIL OFL 1.1), used for interface and display copy.
 - **IBM Plex Mono Regular:** `fonts/IBMPlexMono-Regular.ttf` with `fonts/ibmplexmono-OFL.txt` (SIL OFL 1.1), used for compact travel metadata. These are the two active web font families.
 - **Lucide 0.468.0:** ISC license, copied with its license into `public/assets/vendor/`. **Tailwind CSS 3.4.19:** MIT license, compiled locally. Package versions and existing license notices are retained.
+- **GitHub header icon** (`github-01.svg`): “Github 01” by Pictonic, sourced from [SVG Repo](https://www.svgrepo.com/svg/508828/github-01/), under the SVG Repo-listed CC Attribution License. The icon is used in the NusaWing repository link in the site header.
 - **Padar Island daylight photograph by Ash Edmonds / Unsplash:** `padar-landscape.webp` (2400 × 1350) and `padar-portrait.webp` (1125 × 2000) are the approved natural crop derivatives, not the warm exploration variants. Primary photo: https://unsplash.com/photos/aerial-view-of-island-j0qd1HMMB8c . License recorded by the project: https://unsplash.com/license . No generated sky, sunset or scenery was added.
   - Landscape SHA-256: `8bf5d7931a0ca44489240f2094dfc7598cd7669cc4544cd88512c5d7a3f6ac91`.
   - Portrait SHA-256: `0f2369026055140242edd06bc195c97b58a480328813400730322a5121735c7a`.

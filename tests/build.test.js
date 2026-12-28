@@ -28,6 +28,7 @@ const readSource = file => readFile(sourceFile(file), 'utf8');
 const photos = ['padar-landscape.webp', 'padar-portrait.webp', 'bali.jpg', 'labuan-bajo.jpg', 'raja-ampat.jpg'];
 const marks = ['nusawing-mark.svg', 'nusawing-mark-inverse.svg', 'nusawing-mark-ink.svg', 'nusawing-mark-badge.svg',
   'nusawing-mark-coral.svg', 'nusawing-mark-forest.svg', 'nusawing-mark-sand.svg', 'nusawing-wayfinder.svg'];
+const icons = ['github-01.svg'];
 const fontFiles = ['PlusJakartaSans-VF.ttf', 'plusjakartasans-OFL.txt', 'IBMPlexMono-Regular.ttf', 'ibmplexmono-OFL.txt'];
 
 function attributesOf(source) {
@@ -220,7 +221,7 @@ function admittedReference(reference, owner) {
   assert.equal(url.origin, 'https://nusawing.test', `runtime resource must be local: ${reference}`);
   const admitted = new Set([
     '/project.js', '/redesign.css', '/assets/tailwind.css', '/assets/locale.js', '/assets/discovery.js', '/assets/profile.js',
-    '/assets/vendor/lucide-0.468.0.min.js', ...[...photos, ...marks, ...fontFiles.map(file => `fonts/${file}`)].map(file => `/assets/${file}`)
+    '/assets/vendor/lucide-0.468.0.min.js', ...[...photos, ...marks, ...icons, ...fontFiles.map(file => `fonts/${file}`)].map(file => `/assets/${file}`)
   ]);
   assert.ok(admitted.has(decodeURIComponent(url.pathname)), `${owner}: resource is outside the independent allowlist: ${reference}`);
   return url;
@@ -259,11 +260,46 @@ test('source resources and dynamic gallery photos use only the admitted local as
   assert.throws(() => admittedReference('https://example.test/remote.jpg', 'regression'), /must be local/);
 });
 
+test('GitHub repository link sits immediately beside Profile and centers the admitted SVG at exact sizes', async () => {
+  const html = await readSource('index.html');
+  const nodes = documentNodes(html);
+  const github = nodes.find(node => node.tag === 'a' && node.attributes.get('class')?.split(/\s+/).includes('github-button'));
+  assert.ok(github, 'the header exposes a GitHub link');
+  assert.equal(github.attributes.get('href'), 'https://github.com/KikiProjecto/nusawing');
+  assert.equal(github.attributes.get('target'), '_blank');
+  assert.equal(github.attributes.get('rel'), 'noopener noreferrer');
+  assert.equal(github.attributes.get('aria-label'), 'GitHub');
+  assert.ok(github.attributes.has('data-i18n-ignore'), 'the GitHub brand label stays invariant across locales');
+  const actions = nodes.find(node => node.attributes.get('class')?.split(/\s+/).includes('header-actions'));
+  assert.ok(actions && github.parent === actions, 'GitHub is a direct header action');
+  const profileControl = actions.children.find(node => node.attributes.get('id') === 'auth-area');
+  assert.ok(profileControl, 'the live profile/login mount remains present');
+  assert.equal(actions.children.indexOf(github) + 1, actions.children.indexOf(profileControl), 'GitHub is immediately left of Profile');
+  const icon = github.children.find(node => node.tag === 'img');
+  assert.equal(icon.attributes.get('src'), '/assets/github-01.svg');
+  assert.equal(icon.attributes.get('width'), '24');
+  assert.equal(icon.attributes.get('height'), '24');
+  assert.equal(icon.attributes.get('alt'), '');
+
+  const css = postcss.parse(await readSource('redesign.css'));
+  const button = declarations(css, '.site-header .github-button');
+  assert.equal(button.get('width'), '48px');
+  assert.equal(button.get('height'), '48px');
+  assert.equal(button.get('align-items'), 'center');
+  assert.equal(button.get('justify-content'), 'center');
+  const iconStyle = declarations(css, '.site-header .github-button img');
+  assert.equal(iconStyle.get('width'), '24px');
+  assert.equal(iconStyle.get('height'), '24px');
+  const compactButton = screenDeclarations(css, ['.site-header .github-button'], 393, 852);
+  assert.equal(compactButton.get('width'), '44px');
+  assert.equal(compactButton.get('height'), '44px');
+});
+
 test('build source admits the exact distribution assets and Tailwind scans both companion controllers', async () => {
   const build = await readSource('scripts/build.mjs');
   const copy = build.match(/for\s*\(const file of \[([^\]]+)\]\)\s*await cp\(path\.join\(root, 'assets', file\), path\.join\(output, 'assets', file\)\)/);
   assert.ok(copy, 'the asset copy is an explicit file allowlist, not an asset-directory copy');
-  assert.deepEqual([...copy[1].matchAll(/'([^']+)'/g)].map(([, file]) => file).sort(), [...photos, ...marks, 'ATTRIBUTION.md', 'locale.js', 'discovery.js', 'profile.js'].sort());
+  assert.deepEqual([...copy[1].matchAll(/'([^']+)'/g)].map(([, file]) => file).sort(), [...photos, ...marks, ...icons, 'ATTRIBUTION.md', 'locale.js', 'discovery.js', 'profile.js'].sort());
   const config = { exports: {} };
   vm.runInNewContext(await readSource('tailwind.config.cjs'), { module: config }, { filename: 'tailwind.config.cjs' });
   assert.deepEqual(Array.from(config.exports.content).sort(), ['./index.html', './project.js', './assets/locale.js', './assets/discovery.js', './assets/profile.js'].sort());
@@ -288,11 +324,11 @@ test('production source copies and every HTML/srcset/CSS/runtime asset reference
 });
 
 test('cinematic distribution contains only admitted photos, wing identity assets, two font binaries and their notices', builtOnly, async () => {
-  const expectedAssets = [...photos, ...marks, 'ATTRIBUTION.md', 'locale.js', 'discovery.js', 'profile.js', 'tailwind.css', 'fonts', 'vendor'];
+  const expectedAssets = [...photos, ...marks, ...icons, 'ATTRIBUTION.md', 'locale.js', 'discovery.js', 'profile.js', 'tailwind.css', 'fonts', 'vendor'];
   assert.deepEqual((await readdir(path.join(output, 'assets'))).sort(), expectedAssets.sort());
   assert.deepEqual((await readdir(path.join(output, 'assets/fonts'))).sort(), [...fontFiles].sort());
   assert.deepEqual((await readdir(path.join(output, 'assets/vendor'))).sort(), ['lucide-0.468.0.min.js', 'lucide-LICENSE'].sort());
-  for (const asset of [...photos, ...marks, 'ATTRIBUTION.md', 'locale.js', 'discovery.js', 'profile.js', ...fontFiles.map(file => `fonts/${file}`)]) {
+  for (const asset of [...photos, ...marks, ...icons, 'ATTRIBUTION.md', 'locale.js', 'discovery.js', 'profile.js', ...fontFiles.map(file => `fonts/${file}`)]) {
     assert.deepEqual(await readFile(path.join(output, 'assets', asset)), await readFile(path.join(root, 'assets', asset)), `${asset} retains source bytes`);
   }
   for (const [font, notice, copyright] of [
