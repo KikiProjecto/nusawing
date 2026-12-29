@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { once } from 'node:events';
 import http from 'node:http';
+import { randomUUID } from 'node:crypto';
 import { createApp } from '../server.js';
 import { createDatabase } from '../lib/database.js';
 
@@ -46,6 +47,7 @@ test('persistent sessions, booking ownership, mutations, and private files', asy
   assert.equal((await request('/api/auth/me', { cookie: owner })).status, 200);
   const date = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
   const created = await request('/api/bookings', { cookie: owner, method: 'POST', body: {
+    checkoutId: randomUUID(),
     contact: { name: 'Traveler', email: 'contact@example.test', phone: '081234567890' }, flight: { airline: { id: 'GA' }, origin: { code: 'CGK' }, dest: { code: 'DPS' } },
     departDate: date, tripType: 'oneway', paxList: [{ name: 'Traveler' }], seats: ['2A'], totalPaid: 1000000
   } });
@@ -100,6 +102,59 @@ async function isolatedApp(t, { database, env = {}, publicDirectory } = {}) {
   });
   return { request, db, directory };
 }
+
+test('authenticated profile updates validate fields and remain scoped to the current session', async t => {
+  const { request, db } = await isolatedApp(t);
+  const register = async (email, name) => {
+    const response = await request('/api/auth/register', {
+      method: 'POST',
+      body: { name, email, phone: '081200000001', password: 'test-only-password' }
+    });
+    assert.equal(response.status, 201);
+    return response.headers['set-cookie'][0].split(';')[0];
+  };
+  const owner = await register('profile-owner@example.test', 'Profile owner');
+  const other = await register('profile-other@example.test', 'Other profile');
+  const update = (cookie, body, headers = {}) => request('/api/auth/me', { method: 'PATCH', cookie, body, headers });
+
+  const saved = await update(owner, { name: 'Updated traveler', phone: '081233344455' }, {
+    'X-NusaWing-Account': encodeURIComponent('profile-owner@example.test')
+  });
+  assert.equal(saved.status, 200);
+  assert.deepEqual(saved.json(), { user: { name: 'Updated traveler', email: 'profile-owner@example.test', phone: '081233344455' } });
+  assert.deepEqual((await request('/api/auth/me', { cookie: owner })).json(), saved.json());
+
+  assert.equal((await update(owner, { name: 'Changed by another identity', phone: '' }, {
+    'X-NusaWing-Account': encodeURIComponent('profile-other@example.test')
+  })).status, 401);
+  assert.equal((await request('/api/auth/me', { cookie: other })).json().user.name, 'Other profile');
+
+  for (const body of [
+    {}, { name: '   ', phone: '' }, { name: 'x'.repeat(121), phone: '' },
+    { name: 'Valid name', phone: 'x'.repeat(33) }, { name: 'Valid name', phone: '', email: 'other@example.test' }
+  ]) assert.equal((await update(owner, body)).status, 400, JSON.stringify(body));
+  assert.equal((await update(owner, { name: 'x'.repeat(120), phone: 'x'.repeat(32) })).status, 200);
+  assert.equal((await db.get('SELECT name, phone FROM users WHERE email = ?', ['profile-owner@example.test'])).name, 'x'.repeat(120));
+  assert.equal((await db.get('SELECT name FROM users WHERE email = ?', ['profile-other@example.test'])).name, 'Other profile');
+});
+
+test('repeating one checkout ID returns its original booking without duplicate storage', async t => {
+  const { db, booking, create, createRaw, list } = await bookingClient(t);
+  const checkoutId = 'a821d454-e420-4d4d-ae90-b4b5938054a3';
+  assert.equal((await createRaw(booking)).status, 400, 'checkout ID is required');
+  assert.equal((await create({ checkoutId: 'not-a-uuid' })).status, 400, 'checkout ID must be a UUID');
+  assert.deepEqual(await list(), []);
+  const first = await create({ checkoutId });
+  assert.equal(first.status, 201);
+  assert.equal(first.json().booking.checkoutId, checkoutId);
+
+  const retry = await create({ checkoutId });
+  assert.equal(retry.status, 200);
+  assert.deepEqual(retry.json(), first.json());
+  assert.equal((await create({ checkoutId, totalPaid: booking.totalPaid + 1 })).status, 409);
+  assert.deepEqual(await list(), [first.json().booking]);
+  assert.equal((await db.get('SELECT COUNT(*) AS count FROM booking_requests')).count, 1);
+});
 
 test('Vercel HTTPS proxy uses Secure cookies and validates the routed origin', async t => {
   const { request } = await isolatedApp(t, { env: { VERCEL: '1' } });
@@ -179,12 +234,14 @@ test('remote uniqueness error metadata keeps registration and booking conflict r
   const error = Object.assign(new Error('Fixture constraint'), { code: 'SQLITE_CONSTRAINT', extendedCode: 'SQLITE_CONSTRAINT_UNIQUE', rawCode: 2067 });
   const { request } = await isolatedApp(t, { database: {
     async get() { return { id: 1, name: 'Remote fixture', email: 'fixture@example.test', phone: '' }; },
-    async run() { throw error; }
+    async run() { throw error; },
+    async batch() { throw error; }
   } });
   const registered = await request('/api/auth/register', { method: 'POST', body: { name: 'Fixture', email: 'fixture@example.test', password: 'test-password' } });
   assert.equal(registered.status, 409);
   assert.deepEqual(registered.json(), { error: 'Email sudah terdaftar.' });
   const booked = await request('/api/bookings', { method: 'POST', body: {
+    checkoutId: randomUUID(),
     contact: { name: 'Fixture', email: 'fixture@example.test', phone: '123' },
     flight: { airline: { id: 'GA' }, origin: { code: 'CGK' }, dest: { code: 'DPS' } },
     departDate: '2099-12-01', tripType: 'oneway', paxList: [{ name: 'Fixture' }], seats: ['2A'], totalPaid: 1
@@ -293,7 +350,8 @@ async function bookingClient(t) {
   };
   return {
     db, flight, booking,
-    create: changes => request('/api/bookings', { cookie, method: 'POST', body: { ...booking, ...changes } }),
+    create: (changes = {}) => request('/api/bookings', { cookie, method: 'POST', body: { ...booking, checkoutId: randomUUID(), ...changes } }),
+    createRaw: body => request('/api/bookings', { cookie, method: 'POST', body }),
     change: (code, departDate) => request(`/api/bookings/${code}`, { cookie, method: 'PATCH', body: { departDate } }),
     list: async () => (await request('/api/bookings', { cookie })).json().bookings
   };

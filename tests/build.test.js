@@ -413,7 +413,7 @@ test('compact discovery keeps the three real photo controls and recent/favorite 
   }
 });
 
-test('profile is a named read-only floating dialog with real account actions and protected data mounts', async () => {
+test('profile is a named floating account dialog with editable fields and protected data mounts', async () => {
   const { nodes, mount } = assertDocumentContract(await readSource('index.html'));
   const profile = mount('profile-modal');
   assert.equal(profile.attributes.get('aria-labelledby'), 'profile-title');
@@ -427,9 +427,32 @@ test('profile is a named read-only floating dialog with real account actions and
     assert.ok(within(field, profile), `${id} is private sheet content`);
     assert.ok(field.attributes.has('data-i18n-ignore'), `${id} cannot be rewritten by the locale presenter`);
   }
-  assert.equal(content.some(node => ['form', 'input', 'select', 'textarea'].includes(node.tag) || node.attributes.has('contenteditable')), false, 'profile does not invent account edit/save controls');
+  const edit = mount('profile-edit');
+  const form = mount('profile-form');
+  assert.equal(edit.tag, 'button');
+  assert.equal(edit.attributes.get('aria-controls'), 'profile-form');
+  assert.equal(edit.attributes.get('aria-expanded'), 'false');
+  assert.equal(form.tag, 'form');
+  assert.ok(within(form, profile));
+  assert.ok(hasClass(form, 'hidden'), 'profile form starts closed');
+  assert.equal(form.attributes.get('aria-labelledby'), 'profile-form-title');
+  assert.equal(form.attributes.get('onsubmit'), 'saveProfile(event)');
+  for (const [id, label] of [['profile-edit-name', 'Nama Lengkap'], ['profile-edit-phone', 'Telepon']]) {
+    const input = mount(id);
+    assert.equal(input.tag, 'input');
+    assert.ok(within(input, form));
+    const linkedLabel = content.find(node => node.tag === 'label' && node.attributes.get('for') === id);
+    assert.equal(linkedLabel?.attributes.get('data-i18n'), label);
+  }
+  const profileFeedback = mount('profile-feedback');
+  assert.ok(within(profileFeedback, form));
+  assert.equal(profileFeedback.attributes.get('role'), 'status');
+  assert.equal(profileFeedback.attributes.get('aria-live'), 'polite');
+  assert.equal(content.some(node => node.attributes.has('contenteditable')), false, 'profile remains a validated form, not an editable document');
   const actions = content.filter(node => node.tag === 'button');
-  for (const action of actions) assert.equal(action.attributes.get('type'), 'button');
+  for (const action of actions) assert.ok(['button', 'submit'].includes(action.attributes.get('type')));
+  assert.equal(content.filter(node => within(node, form) && node.tag === 'button').length, 2);
+  assert.equal(content.filter(node => node.tag === 'button' && node.attributes.get('type') === 'submit').length, 1);
   for (const handler of ["closeModal('profile-modal')", "navigateProfile('bookings')", 'profileOpenExplore()', 'profileOpenGallery()', 'profileOpenHelp()', "profileSetLanguage('en')", "profileSetLanguage('id')", 'profileLogout()']) {
     assert.equal(actions.filter(node => node.attributes.get('onclick') === handler).length, 1, `${handler} is declared exactly once in the actual sheet`);
   }

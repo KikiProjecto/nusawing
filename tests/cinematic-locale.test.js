@@ -9,7 +9,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { createHash } from 'node:crypto';
+import { createHash, webcrypto } from 'node:crypto';
 import vm from 'node:vm';
 
 function resolveSources(suiteURL, stagedSetting) {
@@ -282,6 +282,7 @@ async function fixture({ saved, failure = '', controller = true, handler, compac
   // Browser globals and window share one object, including companion-script exports.
   const context = vm.createContext(Object.assign(window, {
     document, window, navigator: {}, console, Date, URL, Intl,
+    crypto: webcrypto,
     CustomEvent: class { constructor(type, options) { this.type = type; this.detail = options.detail; } },
     MutationObserver: class {
       constructor(callback) { this.callback = callback; this.records = []; observers.push(this); }
@@ -422,11 +423,10 @@ test('default/copy source resolution is root-only; staging requires an explicit 
 });
 
 test('selected controller and profile match the search and seat integration baseline', () => {
-  // Reviewed: Jakarta dates, legacy arrival clocks, transit stops, seat controls,
-  // guest checkout, identity-bound saves and short-dialog focus/scroll handling.
-  // Keep these pins independent of the selected sources to detect later drift.
-  assert.equal(createHash('sha256').update(controllerSource).digest('hex'), 'f9c8749689d7d459d47fb3b45e276bf22be8a680a95a0e6716e3cadecf402485');
-  assert.equal(createHash('sha256').update(profileSource).digest('hex'), '4fec87298c65946ddb0952d3437a5da56498897510afd3e9c5bb4a21477e612c');
+  // Reviewed: identity-bound saves, stale booking-response fences, secure
+  // checkout IDs, profile editing, and short-dialog focus/scroll handling.
+  assert.equal(createHash('sha256').update(controllerSource).digest('hex'), 'eca59e231fbea6867ff7952d337c202251d1ccffa35527a94e73c2d37fa6f0ef');
+  assert.equal(createHash('sha256').update(profileSource).digest('hex'), '988702b5e722a89450d02d15882210ce3363e3631227fa4dfe9db26dd764ca08');
 });
 
 test('reviewed base and discovery translations stay pinned; account copy is explicit', () => {
@@ -434,8 +434,8 @@ test('reviewed base and discovery translations stay pinned; account copy is expl
   // Reviewed itinerary and discovery copy. Pin the base and expanded catalogs separately.
   const originalPairs = Object.entries(after).slice(0, 333);
   assert.equal(createHash('sha256').update(JSON.stringify(originalPairs)).digest('hex'), 'd1518b437c381e18d429436426c8e09c2f66f7419430ee1c42ce9f588e33fb3f');
-  const priorPairs = Object.entries(after).slice(0, 471);
-  assert.equal(createHash('sha256').update(JSON.stringify(priorPairs)).digest('hex'), '5d15906acd04db33b4f7307e238a7eb8ca22f76e3ceeea447f9b27fabf9c1ef2');
+  const priorPairs = Object.entries(after).slice(0, 472);
+  assert.equal(createHash('sha256').update(JSON.stringify(priorPairs)).digest('hex'), 'e7ea23e91ba82a05d5c22859b12ec253927d2a8a1a7e1c82496071838eb2d985');
   const compactPairs = [
     ['Foto sebelumnya', 'Previous photo'],
     ['Foto berikutnya', 'Next photo'],
@@ -452,7 +452,7 @@ test('reviewed base and discovery translations stay pinned; account copy is expl
     ['Ruang untuk ritme pulau.', 'Make room for island time.'],
     ['Gugusan pulau, sejauh mata memandang.', 'Islands, as far as the eye can see.']
   ];
-  assert.deepEqual(Object.entries(after).slice(471 - compactPairs.length, 471), compactPairs);
+  assert.deepEqual(Object.entries(after).slice(472 - compactPairs.length, 472), compactPairs);
   const accountPairs = [
     ["RUANG PERJALANAN", "YOUR TRAVEL SPACE"],
     ["Akun saya", "My account"],
@@ -484,9 +484,17 @@ test('reviewed base and discovery translations stay pinned; account copy is expl
     ["Ubah tanggal pulang", "Change return date"],
     ["Penerbangan ini tiba keesokan harinya. Pilih tanggal pulang pada atau setelah tanggal tiba.", "This flight arrives the next day. Choose a return date on or after arrival."],
     ["Pilih tanggal keberangkatan yang memungkinkan Anda tiba sebelum atau pada tanggal pulang.", "Choose a departure date that lets you arrive on or before the return date."],
+    ["Edit profil", "Edit profile"],
+    ["Tutup editor profil", "Close profile editor"],
+    ["Simpan profil", "Save profile"],
+    ["Sedang menyimpan perubahan…", "Saving changes…"],
+    ["Profil berhasil diperbarui.", "Profile updated."],
+    ["Profil belum dapat diperbarui. Coba lagi.", "Could not update your profile. Try again."],
+    ["Periksa nama dan nomor telepon.", "Check the name and phone number."],
+    ["Browser ini tidak menyediakan kriptografi aman untuk melindungi pemesanan. Muat ulang halaman pada koneksi tepercaya lalu coba lagi.", "This browser cannot create a secure booking key. Reload this page over a trusted connection and try again."],
   ];
-  assert.equal(Object.keys(after).length, 471 + accountPairs.length);
-  assert.deepEqual(Object.entries(after).slice(471), accountPairs);
+  assert.equal(Object.keys(after).length, 472 + accountPairs.length);
+  assert.deepEqual(Object.entries(after).slice(472), accountPairs);
   // Retain the existing complete-phrase translation, not the overwritten duplicate.
   assert.equal(after['Tiga teluk. Ritme yang berbeda.'], 'Three bays. A different rhythm.');
 });
@@ -940,7 +948,7 @@ test('floating profile private values remain ignored through actual renders, des
 test('floating profile actual status producers and unavailable private-field copy follow both languages', async () => {
   const app = await fixture();
   app.signedIn('');
-  app.context.fixtureUser = { name: '', email: '', phone: '' };
+  app.context.fixtureUser = { name: '', email: 'penerbangan@example.test', phone: '' };
   app.run('adoptSession(fixtureUser); state.bookingsStatus = "ready"; updateBookingBadge()');
   openParsedProfile(app);
   const states = [
@@ -958,7 +966,8 @@ test('floating profile actual status producers and unavailable private-field cop
       assert.equal(app.node('profile-status').textContent, language === 'id' ? id : en);
       assert.equal(app.node('profile-name').textContent, language === 'id' ? 'Nama belum tersedia' : 'Name not available');
       assert.equal(app.node('profile-avatar').textContent, 'NW');
-      for (const field of ['profile-email', 'profile-phone']) assert.equal(app.node(field).textContent, '');
+      assert.equal(app.node('profile-email').textContent, 'penerbangan@example.test');
+      assert.equal(app.node('profile-phone').textContent, '');
       assert.equal(app.node('profile-booking-count').textContent, count);
     }
   }
@@ -968,7 +977,7 @@ test('floating profile actual status producers and unavailable private-field cop
   const messagesSource = profileSource.match(/const messages = \{([\s\S]*?)\n  \};/)?.[1];
   assert.ok(messagesSource, 'actual profile canonical status producer map');
   const messages = [...messagesSource.matchAll(/^\s+\w+:\s*'([^']+)'/gm)].map(match => match[1]);
-  assert.equal(messages.length, 10, 'all actual profile status producer keys');
+  assert.equal(messages.length, 16, 'all actual profile status producer keys');
   for (const message of messages) assert.equal(Object.hasOwn(catalog, message), true, message);
 });
 
@@ -1536,16 +1545,17 @@ test('uncertain save, failed checking, no match, duplicate-risk retry and ambigu
   assertEnglish(app, 'booking-modal-body');
 });
 
-test('preflight save rejection and account-change errors localize recursively without suggesting a successful save', async () => {
+test('a preflight session mismatch clears checkout and localizes the session-loss message', async () => {
   const app = await fixture();
   startDraft(app); review(app);
   app.server.user = { name: 'Other', email: 'other@example.test' };
   await app.run('finalizeBooking()'); app.flush();
-  assert.match(copy(app, 'booking-feedback'), /Save not started or rejected: The account has changed. Log in again before saving./);
+  assert.match(copy(app, 'toast-container'), /Please log in to access your bookings./);
   assert.equal(postCount(app), 0);
-  assert.equal(app.data('state.activeBookingDraft.saveState'), 'idle');
+  assert.equal(app.data('state.currentUser'), null);
+  assert.equal(app.data('state.activeBookingDraft'), null);
   app.language('id');
-  assert.match(copy(app, 'booking-feedback'), /Penyimpanan belum dimulai atau ditolak: Akun berubah. Masuk kembali sebelum menyimpan./);
+  assert.match(copy(app, 'toast-container'), /Silakan masuk untuk mengakses pesanan./);
 });
 
 test('cancellation confirmation, pending, failure and completion expose truthful copy and preserve booking codes', async () => {

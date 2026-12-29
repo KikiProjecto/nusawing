@@ -274,6 +274,38 @@ test('long profile names do not displace navigation between tablet and desktop w
   assert.equal(await page.textContent('#profile-name'), name);
 });
 
+test('profile editor saves only the current account and survives a reload', async t => {
+  const page = await visit(t, 390, 844);
+  await page.locator('.auth-trigger').click();
+  await page.click('#tab-register-btn');
+  await page.fill('#auth-name', 'Profile Editor');
+  await page.fill('#auth-email', 'profile-editor@example.test');
+  await page.fill('#auth-phone', '08000000009');
+  await page.fill('#auth-password', 'test-only-profile');
+  await page.click('#auth-submit-btn');
+  await page.locator('#auth-modal').waitFor({ state: 'hidden' });
+
+  await page.click('#profile-trigger');
+  await page.click('#profile-edit');
+  await page.locator('#profile-form').waitFor({ state: 'visible' });
+  assert.equal(await page.inputValue('#profile-edit-name'), 'Profile Editor');
+  assert.equal(await page.inputValue('#profile-edit-phone'), '08000000009');
+
+  await page.fill('#profile-edit-name', 'Updated Profile Editor');
+  await page.fill('#profile-edit-phone', '08000000010');
+  await page.click('#profile-form button[type="submit"]');
+  await page.waitForFunction(() => state.currentUser?.name === 'Updated Profile Editor' &&
+    state.currentUser?.phone === '08000000010');
+  assert.equal(await page.textContent('#profile-name'), 'Updated Profile Editor');
+  assert.equal(await page.textContent('#profile-phone'), '08000000010');
+
+  await page.reload();
+  await page.waitForFunction(() => state.sessionStatus === 'authenticated');
+  await page.click('#profile-trigger');
+  assert.equal(await page.textContent('#profile-name'), 'Updated Profile Editor');
+  assert.equal(await page.textContent('#profile-phone'), '08000000010');
+});
+
 test('mobile gallery saves a destination and route notices leave results controls clickable', async t => {
   const page = await visit(t, 320, 568);
   await page.locator('.scene-photo').first().click();

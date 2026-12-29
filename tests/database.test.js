@@ -26,7 +26,7 @@ test('local SQLite data survives closing/reopening the explicit temporary file',
   connection = null;
   const reopened = connection = await createDatabase({ env });
   assert.equal((await reopened.get('SELECT name FROM users WHERE email = ?', ['local@example.test'])).name, 'Local traveler');
-  assert.equal((await reopened.all("SELECT name FROM sqlite_master WHERE type = 'table' AND name IN ('users', 'bookings', 'sessions', 'support_tickets')")).length, 4);
+  assert.equal((await reopened.all("SELECT name FROM sqlite_master WHERE type = 'table' AND name IN ('users', 'bookings', 'sessions', 'support_tickets', 'booking_requests')")).length, 5);
 });
 
 test('remote adapter follows web client execute/batch contracts without importing local SQLite', async () => {
@@ -48,8 +48,13 @@ test('remote adapter follows web client execute/batch contracts without importin
   });
   assert.equal(db.kind, 'libsql');
   assert.equal(calls[0].mode, 'write');
-  assert.equal(calls[0].statements.length, 4);
-  assert.ok(calls[0].statements.every(statement => statement.sql.startsWith('CREATE TABLE IF NOT EXISTS') && statement.args.length === 0));
+  assert.equal(calls[0].statements.length, 7);
+  const schema = calls[0].statements.map(statement => statement.sql);
+  assert.ok(schema.every(sql => /^CREATE (?:TABLE|INDEX) IF NOT EXISTS/.test(sql)));
+  assert.ok(calls[0].statements.every(statement => statement.args.length === 0));
+  assert.ok(schema.some(sql => sql.includes('booking_requests') && sql.includes('PRIMARY KEY (email, checkout_id)')));
+  assert.ok(schema.some(sql => sql.includes('bookings_history')));
+  assert.ok(schema.some(sql => sql.includes('sessions_expiration')));
   assert.equal(await db.get('SELECT id, email FROM users WHERE id = ?', [7]), row);
   assert.deepEqual(await db.all('SELECT * FROM users'), [row]);
   assert.equal((await db.run('UPDATE users SET name = ? WHERE id = ?', ['Remote fixture', 7])).lastInsertRowid, 7n);

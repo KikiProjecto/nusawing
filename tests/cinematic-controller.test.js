@@ -7,6 +7,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
+import { webcrypto } from 'node:crypto';
 
 function resolveSources(suiteURL, stagedSetting) {
   if (stagedSetting !== undefined && !['0', '1'].includes(stagedSetting)) {
@@ -256,6 +257,7 @@ async function fixture({ saved = {}, blockedStorage = false, compact = false, lo
   // resolve through the actual inline handlers instead of fixture-side stubs.
   const context = vm.createContext(Object.assign(window, {
     document, window, navigator: {}, console, Date, URL,
+    crypto: webcrypto,
     matchMedia: query => ({ matches: compact && query === '(max-width: 767px)', addEventListener() {} }),
     MutationObserver: class { observe() {} }, CustomEvent: class { constructor(type, options) { this.type = type; Object.assign(this, options); } },
     lucide: { createIcons() {} }, setTimeout() {}, clearTimeout() {}, requestAnimationFrame() { return 1; }, cancelAnimationFrame() {},
@@ -421,6 +423,7 @@ test('successful auth with failed booking hydration has no null dereference or f
   app.node('auth-email').value = user.email; app.node('auth-password').value = 'fixture-password';
   app.run("openAuthModal('login')");
   await app.run('handleAuthSubmit({preventDefault(){}})');
+  await until(() => app.data('state.bookingsStatus') === 'error');
   assert.equal(app.data('state.currentUser.email'), user.email);
   assert.equal(app.data('state.bookingsStatus'), 'error');
   assert.equal(app.node('auth-password').value, '');
@@ -584,6 +587,25 @@ test('full pre-save review and printable itinerary retain actual itinerary/conta
   assert.doesNotMatch(ticket.innerHTML, /<barcode|qr-code|width:1px/);
 });
 
+test('checkout falls back to secure UUID bytes and refuses a non-idempotent save when crypto is unavailable', async () => {
+  const app = await fixture(); startDraft(app); review(app);
+  const wait = deferred();
+  app.context.crypto = app.context.window.crypto = {
+    getRandomValues(bytes) { bytes.fill(0); return bytes; }
+  };
+  app.server.handler = request => request.method === 'POST' && request.path === '/api/bookings' ? wait.promise : undefined;
+  const saving = app.run('finalizeBooking()'); await until(() => postCount(app) === 1);
+  const posted = app.server.requests.find(request => request.method === 'POST' && request.path === '/api/bookings').body;
+  assert.equal(posted.checkoutId, '00000000-0000-4000-8000-000000000000');
+  wait.resolve(response({ booking: savedFrom(posted) }, 201)); await saving;
+
+  const unsupported = await fixture(); startDraft(unsupported); review(unsupported);
+  unsupported.context.crypto = unsupported.context.window.crypto = undefined;
+  await unsupported.run('finalizeBooking()');
+  assert.equal(postCount(unsupported), 0);
+  assert.match(unsupported.node('booking-feedback').textContent, /kriptografi aman/);
+});
+
 test('pending save survives rerender and prevents duplicate POST, then adopts authoritative server identity', async () => {
   const app = await fixture(); startDraft(app); review(app);
   const wait = deferred();
@@ -638,9 +660,11 @@ test('uncertain save blocks retry until reconciliation succeeds; a no-match retr
   assert.equal(app.data('state.activeBookingDraft.saveState'), 'not-found');
   assert.match(app.node('booking-feedback').textContent, /pesanan ganda/);
   assert.equal(app.node('finalize-booking').disabled, true);
+  const checkoutId = app.data('state.activeBookingDraft.saveAttempt.snapshot.checkoutId');
   await app.run('finalizeBooking()'); assert.equal(writes, 1);
   app.server.handler = request => request.path === '/api/bookings' && request.method === 'POST' ? response({ booking: savedFrom(request.body, 'NW-RETRY123') }, 201) : undefined;
   await app.run('retryBookingAfterCheck()'); assert.equal(postCount(app), 2);
+  assert.equal(app.server.requests.filter(request => request.path === '/api/bookings' && request.method === 'POST').at(-1).body.checkoutId, checkoutId);
   assert.equal(app.data('state.activeBookingDraft.savedBookingCode'), 'NW-RETRY123');
 });
 
@@ -1408,6 +1432,33 @@ for (const mutation of ['cancel', 'reschedule']) {
   });
 }
 
+test('late reschedule response cannot replace a newer cancelled booking from refreshed history', async () => {
+  const app = await fixture(); startDraft(app); review(app);
+  const booking = savedFrom(app.data('({...state.activeBookingDraft,seats:state.activeBookingDraft.selectedSeats,totalPaid:calculateBookingTotals().grandTotal})'), 'NW-STALEPATCH');
+  app.server.bookings = [booking]; app.run("closeModal('booking-modal')"); await app.run('loadBookings()');
+  const delayedPatch = deferred();
+  app.server.handler = request => {
+    if (request.path === '/api/bookings' && request.method === 'GET') return response({ bookings: app.server.bookings });
+    if (request.method === 'PATCH') return delayedPatch.promise;
+  };
+  app.run("openRescheduleModal('NW-STALEPATCH')");
+  app.node('new-reschedule-date').value = '2099-12-02';
+  const rescheduling = app.run("submitReschedule({preventDefault(){}},'NW-STALEPATCH')");
+  await until(() => app.server.requests.some(request => request.method === 'PATCH'));
+
+  app.server.bookings = [{ ...booking, status: 'CANCELLED' }];
+  await app.run('loadBookings()');
+  assert.equal(app.data('state.bookings[0].status'), 'CANCELLED');
+
+  delayedPatch.resolve(response({ booking: { ...booking, departDate: '2099-12-02' } }));
+  await rescheduling;
+  assert.equal(app.data('state.bookings[0].status'), 'CANCELLED');
+  assert.equal(app.run('state.rescheduleCode'), null);
+  assert.equal(app.run('getTopDialog()'), null);
+  assert.doesNotMatch(app.notices.join(' '), /berhasil diubah/);
+  assert.match(app.node('bookings-list-container').textContent, /DIBATALKAN/);
+});
+
 for (const matchCount of [0, 1, 2]) {
   test(`real uncertain-save reconciliation with ${matchCount} matches invalidates older history without a second POST`, async () => {
     const app = await fixture(); startDraft(app); review(app);
@@ -1416,7 +1467,7 @@ for (const matchCount of [0, 1, 2]) {
       if (request.path === '/api/bookings' && request.method === 'GET' && ++reads === 1) return oldHistory.promise;
       if (request.path === '/api/bookings' && request.method === 'POST') {
         app.server.bookings = matchCount ? Array.from({ length: matchCount }, (_, index) => savedFrom(request.body, `NW-RECOVER${index}`))
-          : [savedFrom({ ...request.body, contact: { ...request.body.contact, name: 'A different saved itinerary' } }, 'NW-UNRELATED')];
+          : [savedFrom({ ...request.body, checkoutId: undefined, contact: { ...request.body.contact, name: 'A different saved itinerary' } }, 'NW-UNRELATED')];
         throw new Error('POST response lost');
       }
     };

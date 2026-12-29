@@ -196,9 +196,13 @@ const DESTINATION_SHORTLIST = [
 ];
 
 async function apiRequest(path, options = {}) {
+  const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
+  if (state.currentUser && (path.startsWith('/api/bookings') || (path === '/api/auth/me' && options.method === 'PATCH'))) {
+    headers['X-NusaWing-Account'] = encodeURIComponent(userIdentity());
+  }
   const response = await fetch(path, {
     ...options,
-    headers: { 'Content-Type': 'application/json', ...(options.headers || {}) }
+    headers
   });
   const payload = await response.json().catch(() => ({}));
   if (!response.ok) {
@@ -248,7 +252,25 @@ function adoptSession(user) {
   updateAuthUI();
 }
 function validSessionUser(user) {
-  return user && typeof user.name === 'string' && typeof user.email === 'string';
+  return user && typeof user.name === 'string' && Boolean(userIdentity(user));
+}
+// Call only after checking the request's identity epoch and freshness. A login
+// rejection, an offline history read and an expired private session differ.
+function handleSessionLoss(error) {
+  if (error.status !== 401) return false;
+  adoptSession(null);
+  renderBookingsList();
+  if (!getTopDialog() && !state.logoutPending) openAuthModal('login');
+  showToast('Silakan masuk untuk mengakses pesanan.', 'info');
+  return true;
+}
+async function verifyDraftSession(draft) {
+  const session = await apiRequest('/api/auth/me');
+  if (!currentDraftOwner(draft)) return false;
+  if (!validSessionUser(session.user)) throw new Error('Respons akun tidak valid.');
+  if (userIdentity(session.user) === draft.owner) return true;
+  handleSessionLoss({ status: 401 });
+  return false;
 }
 async function hydrateFromApi() {
   const request = ++hydrationRequest;
@@ -288,11 +310,11 @@ async function loadBookings() {
     const result = await apiRequest('/api/bookings');
     if (request !== bookingsRequest || epoch !== state.identityEpoch) return;
     if (!Array.isArray(result.bookings)) throw new Error('Respons pesanan tidak valid.');
-    state.bookings = result.bookings.map(safeBooking).filter(Boolean);
-    state.bookingsStatus = 'ready';
+    acceptBookingsSnapshot(result.bookings.map(safeBooking).filter(Boolean));
   } catch (error) {
     if (request !== bookingsRequest || epoch !== state.identityEpoch) return;
-    // A history failure is not a logout; keep the known identity and any last snapshot.
+    if (handleSessionLoss(error)) return;
+    // Keep the last snapshot on a transient history failure.
     state.bookingsStatus = 'error';
     state.bookingsError = error.message;
   }
@@ -306,6 +328,18 @@ function acceptBookingsSnapshot(bookings) {
   state.bookings = bookings;
   state.bookingsStatus = 'ready';
   state.bookingsError = '';
+  for (const { bookingCode: code, status, departDate } of bookings) {
+    const change = state.bookingChanges[code];
+    if (change?.pending) continue;
+    if (status === 'CANCELLED' || (change?.error && change.newDate === departDate)) {
+      delete state.bookingChanges[code];
+      if (state.cancelConfirmation === code) state.cancelConfirmation = null;
+      if (state.rescheduleCode === code) {
+        state.rescheduleCode = null;
+        closeModal('reschedule-modal');
+      }
+    }
+  }
 }
 function retryBookingsLoad() {
   return state.sessionStatus === 'authenticated' ? loadBookings() : hydrateFromApi();
@@ -1412,8 +1446,27 @@ function bookingFingerprint(booking) {
     seats: booking.seats, method: booking.paymentMethod, total: booking.totalPaid
   });
 }
+function createCheckoutId() {
+  try {
+    const crypto = window.crypto;
+    if (typeof crypto?.randomUUID === 'function') return crypto.randomUUID();
+    if (typeof crypto?.getRandomValues !== 'function') return '';
+    const bytes = crypto.getRandomValues(new Uint8Array(16));
+    bytes[6] = (bytes[6] & 0x0f) | 0x40;
+    bytes[8] = (bytes[8] & 0x3f) | 0x80;
+    return [...bytes].map((byte, index) => `${[4, 6, 8, 10].includes(index) ? '-' : ''}${byte.toString(16).padStart(2, '0')}`).join('');
+  } catch {
+    return '';
+  }
+}
 function matchingSavedBookings(attempt, bookings) {
-  return bookings.filter(booking => !attempt.baselineCodes.includes(booking.bookingCode) && bookingFingerprint(booking) === bookingFingerprint(attempt.snapshot));
+  const baseline = new Set(attempt.baselineCodes);
+  const fingerprint = bookingFingerprint(attempt.snapshot);
+  return bookings.filter(booking => {
+    if (baseline.has(booking.bookingCode)) return false;
+    if (attempt.snapshot.checkoutId && booking.checkoutId) return booking.checkoutId === attempt.snapshot.checkoutId;
+    return bookingFingerprint(booking) === fingerprint;
+  });
 }
 function acceptSavedBooking(draft, booking) {
   if (!currentDraftOwner(draft)) return;
@@ -1440,12 +1493,24 @@ async function finalizeBooking(retryAfterCheck = false) {
   if (validation) { draft.feedback = { type: 'error', message: validation }; renderBookingStep(1); return; }
   captureBookingInputs();
   autoAssignDraftSeats(draft);
-  const snapshot = JSON.parse(JSON.stringify({
-    flight: draft.flight, tripType: draft.tripType, departDate: draft.departDate, returnDate: draft.returnDate,
-    cabin: draft.cabin, paxList: draft.paxList, contact: draft.contact, seats: draft.selectedSeats,
-    paymentMethod: draft.paymentMethod, totalPaid: calculateBookingTotals().grandTotal,
-    addons: draft.addons, promoCode: draft.promoCode, pricing: calculateBookingTotals(), simulation: true
-  }));
+  // Keep the original request unchanged on an explicit retry, including its ID.
+  let snapshot = retryAfterCheck && draft.saveAttempt ? draft.saveAttempt.snapshot : null;
+  if (!snapshot) {
+    const checkoutId = createCheckoutId();
+    if (!checkoutId) {
+      draft.saveState = 'idle';
+      draft.feedback = { type: 'error', message: 'Browser ini tidak menyediakan kriptografi aman untuk melindungi pemesanan. Muat ulang halaman pada koneksi tepercaya lalu coba lagi.' };
+      renderBookingStep(3);
+      return;
+    }
+    snapshot = JSON.parse(JSON.stringify({
+      checkoutId,
+      flight: draft.flight, tripType: draft.tripType, departDate: draft.departDate, returnDate: draft.returnDate,
+      cabin: draft.cabin, paxList: draft.paxList, contact: draft.contact, seats: draft.selectedSeats,
+      paymentMethod: draft.paymentMethod, totalPaid: calculateBookingTotals().grandTotal,
+      addons: draft.addons, promoCode: draft.promoCode, pricing: calculateBookingTotals(), simulation: true
+    }));
+  }
   state.savingBooking = true;
   draft.saveState = 'pending';
   draft.feedback = { type: 'info', message: 'Menyimpan pesanan. Jangan kirim ulang; status akan diperiksa bila respons terputus.' };
@@ -1454,13 +1519,19 @@ async function finalizeBooking(retryAfterCheck = false) {
   let writeStarted = false;
   let uncertain = false;
   try {
-    const session = await apiRequest('/api/auth/me');
-    if (!currentDraftOwner(draft)) return;
-    if (userIdentity(session.user) !== draft.owner) throw new Error('Akun berubah. Masuk kembali sebelum menyimpan.');
+    if (!await verifyDraftSession(draft) || !currentDraftOwner(draft)) return;
+    const historyVersion = bookingsRequest;
     const baseline = await apiRequest('/api/bookings');
     if (!currentDraftOwner(draft)) return;
     if (!Array.isArray(baseline.bookings)) throw new Error('Respons pesanan tidak valid.');
     const bookings = baseline.bookings.map(safeBooking).filter(Boolean);
+    // A slow or failed post-login read must not lose earlier trips when the
+    // save publishes its new record and supersedes that read.
+    if (historyVersion === bookingsRequest && state.bookingsStatus !== 'ready') {
+      acceptBookingsSnapshot(bookings);
+      updateBookingBadge();
+      renderBookingsList();
+    }
     // Before an acknowledged risky retry, check the previous attempt again against fresh data.
     if (draft.saveAttempt) {
       const previousMatches = matchingSavedBookings(draft.saveAttempt, bookings);
@@ -1479,7 +1550,9 @@ async function finalizeBooking(retryAfterCheck = false) {
     acceptSavedBooking(draft, saved);
   } catch (error) {
     if (!currentDraftOwner(draft)) return;
+    if (handleSessionLoss(error)) return;
     uncertain = priorUncertainAttempt || (writeStarted && !(error.status >= 400 && error.status < 500));
+    if (!uncertain) draft.saveAttempt = null;
     draft.saveState = uncertain ? 'uncertain' : 'idle';
     draft.feedback = { type: 'error', message: uncertain
       ? 'Respons penyimpanan terputus. Pesanan mungkin sudah tersimpan; status akan diperiksa sebelum mencoba lagi.'
@@ -1500,9 +1573,7 @@ async function reconcilePendingBooking() {
   draft.feedback = { type: 'info', message: 'Memeriksa pesanan tersimpan. Tidak mengirim pemesanan baru.' };
   renderBookingStep(draft.step);
   try {
-    const session = await apiRequest('/api/auth/me');
-    if (!currentDraftOwner(draft)) return;
-    if (userIdentity(session.user) !== draft.owner) throw new Error('Akun berubah. Masuk kembali untuk memeriksa pesanan.');
+    if (!await verifyDraftSession(draft) || !currentDraftOwner(draft)) return;
     const result = await apiRequest('/api/bookings');
     if (!currentDraftOwner(draft)) return;
     if (!Array.isArray(result.bookings)) throw new Error('Respons pesanan tidak valid.');
@@ -1520,6 +1591,7 @@ async function reconcilePendingBooking() {
     }
   } catch (error) {
     if (!currentDraftOwner(draft)) return;
+    if (handleSessionLoss(error)) return;
     draft.saveState = 'uncertain';
     draft.feedback = { type: 'error', message: `Status belum dapat dipastikan: ${error.message}` };
   } finally {
@@ -1651,18 +1723,25 @@ async function submitReschedule(event, bookingCode) {
     return;
   }
   const epoch = state.identityEpoch;
+  const bookingVersion = bookingsRequest;
   state.bookingChanges[bookingCode] = { pending: true, newDate: departDate };
   renderRescheduleForm(booking);
   renderBookingsList();
   try {
     const result = await apiRequest(`/api/bookings/${encodeURIComponent(bookingCode)}`, { method: 'PATCH', body: JSON.stringify({ departDate }) });
     if (epoch !== state.identityEpoch) return;
+    if (bookingVersion !== bookingsRequest) {
+      state.bookingChanges[bookingCode] = { pending: false, newDate: departDate, error: 'Riwayat berubah saat jadwal diperbarui. Memeriksa status terbaru sebelum menampilkan perubahan.' };
+      await loadBookings();
+      return;
+    }
     const saved = adoptBookingResponse(result, bookingCode);
     delete state.bookingChanges[bookingCode];
     if (state.rescheduleCode === bookingCode) { state.rescheduleCode = null; closeModal('reschedule-modal'); }
     showToast(`Jadwal ${bookingCode} berhasil diubah ke ${formatDateIndo(saved.departDate)}`);
   } catch (error) {
     if (epoch !== state.identityEpoch) return;
+    if (handleSessionLoss(error)) return;
     state.bookingChanges[bookingCode] = { pending: false, newDate: departDate, error: `Status perubahan belum tersimpan atau belum pasti: ${error.message}` };
     if (state.rescheduleCode === bookingCode) renderRescheduleForm(booking);
   }
@@ -1687,17 +1766,24 @@ async function confirmCancellation(bookingCode) {
   const booking = state.bookings.find(item => item.bookingCode === bookingCode);
   if (state.cancelConfirmation !== bookingCode || !booking || booking.status === 'CANCELLED' || state.bookingChanges[bookingCode]?.pending) return;
   const epoch = state.identityEpoch;
+  const bookingVersion = bookingsRequest;
   state.bookingChanges[bookingCode] = { pending: true };
   renderBookingsList();
   try {
     const result = await apiRequest(`/api/bookings/${encodeURIComponent(bookingCode)}`, { method: 'PATCH', body: JSON.stringify({ status: 'CANCELLED' }) });
     if (epoch !== state.identityEpoch) return;
+    if (bookingVersion !== bookingsRequest) {
+      state.bookingChanges[bookingCode] = { pending: false, error: 'Riwayat berubah saat pembatalan diproses. Memeriksa status terbaru sebelum menampilkan perubahan.' };
+      await loadBookings();
+      return;
+    }
     adoptBookingResponse(result, bookingCode);
     delete state.bookingChanges[bookingCode];
     if (state.cancelConfirmation === bookingCode) state.cancelConfirmation = null;
     showToast(`Pesanan ${bookingCode} berhasil dibatalkan`, 'info');
   } catch (error) {
     if (epoch !== state.identityEpoch) return;
+    if (handleSessionLoss(error)) return;
     state.bookingChanges[bookingCode] = { pending: false, error: `Status pembatalan belum pasti. Perbarui riwayat sebelum mencoba lagi: ${error.message}` };
   }
   updateBookingBadge();
@@ -1808,28 +1894,24 @@ async function handleAuthSubmit(event) {
     if (!validSessionUser(result.user)) throw new Error('Respons akun tidak valid.');
     adoptSession(result.user);
     authenticated = true;
-    const identity = userIdentity();
     for (const id of ['auth-name', 'auth-email', 'auth-phone', 'auth-password']) {
       const input = document.getElementById(id);
       input.value = '';
       input.setCustomValidity?.('');
     }
-    updateAuthUI();
-    await loadBookings();
-    // History loading has its own error state; a successful account response stays successful.
-    if (userIdentity() === identity) {
-      const selection = guestFlight;
-      const resume = selection && getTopDialog()?.id === 'auth-modal' &&
-        state.workspace === 'results' && state.generatedFlights.includes(selection);
-      closeModal('auth-modal');
-      showToast(`Selamat datang, ${state.currentUser?.name || ''}!`);
-      if (resume) startBookingFlow(selection.id);
-    }
+    const selection = guestFlight;
+    const resume = selection && getTopDialog()?.id === 'auth-modal' &&
+      state.workspace === 'results' && state.generatedFlights.includes(selection);
+    closeModal('auth-modal');
+    showToast(`Selamat datang, ${state.currentUser.name}!`);
+    if (resume) startBookingFlow(selection.id);
+    void loadBookings();
   } catch (error) {
     formFeedback(form, 'auth-feedback', error.message);
     showToast(error.message, 'error');
   } finally {
     state.authPending = false;
+    window.renderProfileMenu?.();
     setFormPending(form, false);
     for (const id of ['tab-login-btn', 'tab-register-btn']) document.getElementById(id).disabled = false;
     if (authenticated) formFeedback(form, 'auth-feedback', '');
@@ -1991,6 +2073,7 @@ function closeModal(id, preserveInputs = true) {
     password.value = '';
     password.setCustomValidity?.('');
   }
+  if (id === 'profile-modal') window.cancelProfileEdit?.(false);
   if (preserveInputs && id === 'booking-modal') captureBookingInputs();
   if (preserveInputs && id === 'reschedule-modal') {
     const date = document.getElementById('new-reschedule-date');

@@ -363,6 +363,14 @@
     "Ubah tanggal pulang": "Change return date",
     "Penerbangan ini tiba keesokan harinya. Pilih tanggal pulang pada atau setelah tanggal tiba.": "This flight arrives the next day. Choose a return date on or after arrival.",
     "Pilih tanggal keberangkatan yang memungkinkan Anda tiba sebelum atau pada tanggal pulang.": "Choose a departure date that lets you arrive on or before the return date.",
+    "Edit profil": "Edit profile",
+    "Tutup editor profil": "Close profile editor",
+    "Simpan profil": "Save profile",
+    "Sedang menyimpan perubahan…": "Saving changes…",
+    "Profil berhasil diperbarui.": "Profile updated.",
+    "Profil belum dapat diperbarui. Coba lagi.": "Could not update your profile. Try again.",
+    "Periksa nama dan nomor telepon.": "Check the name and phone number.",
+    "Browser ini tidak menyediakan kriptografi aman untuk melindungi pemesanan. Muat ulang halaman pada koneksi tepercaya lalu coba lagi.": "This browser cannot create a secure booking key. Reload this page over a trusted connection and try again.",
   };
   let language = 'en';
   try { if (window.localStorage.getItem('nusawing_language') === 'id') language = 'id'; } catch { /* Optional preference. */ }

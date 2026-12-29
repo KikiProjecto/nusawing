@@ -334,6 +334,22 @@
         </dl>
       </section>
 
+      <button type="button" class="profile-action" id="profile-edit" onclick="editProfile()" aria-expanded="false" aria-controls="profile-form">
+        <i data-lucide="pencil" aria-hidden="true"></i><span id="profile-edit-label" class="profile-action-label" data-i18n="Edit profil">Edit profil</span>
+      </button>
+      <form id="profile-form" class="hidden space-y-3" aria-labelledby="profile-form-title" onsubmit="saveProfile(event)">
+        <h3 id="profile-form-title" data-i18n="Edit profil">Edit profil</h3>
+        <label class="block" for="profile-edit-name" data-i18n="Nama Lengkap">Nama Lengkap</label>
+        <input id="profile-edit-name" type="text" autocomplete="name" maxlength="120" class="w-full rounded px-3 py-2" required />
+        <label class="block" for="profile-edit-phone" data-i18n="Telepon">Telepon</label>
+        <input id="profile-edit-phone" type="tel" autocomplete="tel" maxlength="32" class="w-full rounded px-3 py-2" />
+        <p id="profile-feedback" class="hidden" role="status" aria-live="polite"></p>
+        <div class="booking-actions">
+          <button type="button" onclick="cancelProfileEdit()" data-i18n="Batalkan">Batalkan</button>
+          <button type="submit" class="primary" data-i18n="Simpan profil">Simpan profil</button>
+        </div>
+      </form>
+
       <nav class="profile-navigation" aria-label="Menu akun">
         <button type="button" class="profile-action" onclick="navigateProfile('bookings')">
           <i data-lucide="briefcase" aria-hidden="true"></i>
@@ -465,15 +481,15 @@
         <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-4">
           <div id="auth-name-field" class="hidden">
             <label for="auth-name" class="block text-xs font-bold text-slate-600 mb-1">Nama Lengkap</label>
-            <input type="text" id="auth-name" placeholder="Nama lengkap" class="w-full px-3.5 py-2.5 bg-surface border border-slate-200 rounded text-sm font-semibold focus:outline-none focus:border-tealbrand" />
+            <input type="text" id="auth-name" autocomplete="name" maxlength="120" placeholder="Nama lengkap" class="w-full px-3.5 py-2.5 bg-surface border border-slate-200 rounded text-sm font-semibold focus:outline-none focus:border-tealbrand" />
           </div>
           <div>
             <label for="auth-email" class="block text-xs font-bold text-slate-600 mb-1">Alamat Email</label>
-            <input type="email" autocomplete="email" id="auth-email" required placeholder="nama@email.com" class="w-full px-3.5 py-2.5 bg-surface border border-slate-200 rounded text-sm font-semibold focus:outline-none focus:border-tealbrand" />
+            <input type="email" autocomplete="email" id="auth-email" maxlength="254" required placeholder="nama@email.com" class="w-full px-3.5 py-2.5 bg-surface border border-slate-200 rounded text-sm font-semibold focus:outline-none focus:border-tealbrand" />
           </div>
           <div id="auth-phone-field" class="hidden">
             <label for="auth-phone" class="block text-xs font-bold text-slate-600 mb-1">Nomor WhatsApp</label>
-            <input type="tel" id="auth-phone" placeholder="0812xxxxxxxx" class="w-full px-3.5 py-2.5 bg-surface border border-slate-200 rounded text-sm font-semibold focus:outline-none focus:border-tealbrand" />
+            <input type="tel" id="auth-phone" autocomplete="tel" maxlength="32" placeholder="0812xxxxxxxx" class="w-full px-3.5 py-2.5 bg-surface border border-slate-200 rounded text-sm font-semibold focus:outline-none focus:border-tealbrand" />
           </div>
           <div>
             <label for="auth-password" class="block text-xs font-bold text-slate-600 mb-1">Kata Sandi</label>

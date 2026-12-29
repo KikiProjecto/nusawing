@@ -1970,6 +1970,52 @@ body:is([data-workspace='results'],[data-workspace='task']) #main-content :is(.s
   overflow-wrap: anywhere;
 }
 
+#profile-modal #profile-form:not(.hidden) {
+  display: grid;
+  gap: .5rem;
+  margin-block: .75rem;
+  padding: .875rem;
+  background: var(--canvas, #FFFCF6);
+  border: 1px solid var(--line-strong, #7D8278);
+  border-radius: var(--radius-sm, 12px);
+}
+
+#profile-modal #profile-form h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+#profile-modal #profile-form label {
+  margin-top: .25rem;
+  font-size: .75rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+#profile-modal #profile-form input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: .625rem .75rem;
+  color: var(--ink, #202A26);
+  background: var(--surface, #FFFFFF);
+  border: 1px solid var(--line-strong, #7D8278);
+  border-radius: var(--radius-sm, 12px);
+  font: inherit;
+}
+
+#profile-modal #profile-feedback:not(:empty) {
+  margin: 0;
+  font-size: .8125rem;
+  line-height: 1.5;
+}
+
+#profile-modal #profile-form .booking-actions {
+  margin-top: .5rem;
+}
+
 #profile-modal .profile-action > i,
 #profile-modal .profile-action > svg,
 #profile-modal .profile-preference-label > i,
@@ -5152,20 +5198,20 @@ html body[data-workspace='discovery'] #explore-modal .explore-actions button {
   }
 }
 
-/* Keep discovery copy and every menu in the visual center on phones. */
+/* Keep discovery copy on its shared right edge at every compact width. */
 @media screen and (max-width: 640px) {
   body[data-workspace='discovery'] .hero-copy {
-    align-items: center;
-    text-align: center;
+    align-items: flex-end;
+    text-align: right;
   }
 
   body[data-workspace='discovery'] .hero-description {
-    margin-inline: auto;
+    margin-inline: 0;
   }
 
   body[data-workspace='discovery'] .scene-caption {
-    justify-content: center;
-    text-align: center;
+    justify-content: flex-end;
+    text-align: right;
   }
 
   :is(#auth-modal, #gallery-modal, #explore-modal, #help-modal, #detail-modal, #booking-modal, #eticket-modal, #reschedule-modal, #profile-modal) {
