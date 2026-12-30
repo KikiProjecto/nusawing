@@ -97,7 +97,7 @@ test('favorite toggles retain keyboard focus without moving unrelated focus', ()
   assert.equal(document.activeElement, searchInput);
 });
 
-test('compact gallery selects all eight admitted photos and ignores invalid indices', async () => {
+test('compact gallery selects all thirteen admitted photos and ignores invalid indices', async () => {
   const app = fixture();
   await initializeDiscovery(app);
   assert.equal(app.context.document.getElementById('not-a-real-source-mount'), null, 'discovery mode cannot manufacture a missing HTML mount');
@@ -115,7 +115,12 @@ test('compact gallery selects all eight admitted photos and ignores invalid indi
     [4, 'belitung.webp', 'Belitung', 'TJQ / BELITUNG', 'Pantai dan batu granit di Belitung'],
     [5, 'banyuwangi.webp', 'Banyuwangi', 'BWX / JAWA TIMUR', 'Kawah Ijen di Banyuwangi'],
     [6, 'ternate.webp', 'Ternate', 'TTE / MALUKU UTARA', 'Pulau vulkanik di Ternate'],
-    [7, 'wakatobi.webp', 'Wakatobi', 'WNI / SULAWESI TENGGARA', 'Perairan jernih Kepulauan Wakatobi']
+    [7, 'wakatobi.webp', 'Wakatobi', 'WNI / SULAWESI TENGGARA', 'Perairan jernih Kepulauan Wakatobi'],
+    [8, 'padang.webp', 'Padang', 'PDG / SUMATRA BARAT', 'Atap gonjong rumah adat Minangkabau'],
+    [9, 'manado.webp', 'Manado', 'MDC / SULAWESI UTARA', 'Penyu hijau di atas terumbu karang Bunaken'],
+    [10, 'malang.webp', 'Malang', 'MLG / JAWA TIMUR', 'Puncak Gunung Bromo di atas kabut pagi'],
+    [11, 'palembang.webp', 'Palembang', 'PLM / SUMATRA SELATAN', 'Jembatan Ampera melintasi Sungai Musi'],
+    [12, 'semarang.webp', 'Semarang', 'SRG / JAWA TENGAH', 'Menara kembar Lawang Sewu di Semarang']
   ]) {
     app.run(`window.selectGalleryPhoto(${index})`);
     assert.equal(app.node('gallery-image').src, `/assets/${file}`);
@@ -126,7 +131,7 @@ test('compact gallery selects all eight admitted photos and ignores invalid indi
   }
   const photo = app.node('gallery-image');
   const before = [photo.src, photo.alt, app.node('gallery-place').textContent, app.node('gallery-description').textContent];
-  for (const value of ['-1', '8', '0.5', "'0'", 'NaN', 'Infinity', 'null', '{}']) app.run(`window.selectGalleryPhoto(${value})`);
+  for (const value of ['-1', '13', '0.5', "'0'", 'NaN', 'Infinity', 'null', '{}']) app.run(`window.selectGalleryPhoto(${value})`);
   assert.deepEqual([photo.src, photo.alt, app.node('gallery-place').textContent, app.node('gallery-description').textContent], before);
   app.run("closeModal('gallery-modal')");
   assert.equal(app.node('explore-modal').getAttribute('aria-modal'), 'true', 'closing a nested gallery restores the real Explore menu');
@@ -191,8 +196,8 @@ test('gallery saves use canonical existing preferences without network calls or 
   assert.equal(requests, 0);
 });
 
-test('all eight gallery routes use the canonical search/results controller', async () => {
-  for (const [index, destination] of ['DPS', 'LBJ', 'SOQ', 'LOP', 'TJQ', 'BWX', 'TTE', 'WNI'].entries()) {
+test('all thirteen gallery routes use the canonical search/results controller', async () => {
+  for (const [index, destination] of ['DPS', 'LBJ', 'SOQ', 'LOP', 'TJQ', 'BWX', 'TTE', 'WNI', 'PDG', 'MDC', 'MLG', 'PLM', 'SRG'].entries()) {
     const app = fixture();
     await initializeDiscovery(app);
     app.node('depart-date').value = '2099-12-01';
@@ -405,7 +410,7 @@ test('comparison refreshes fares after cabin change and ignores unknown IDs', ()
 test('airport options preserve every canonical route code and results show the active route, not retired telemetry', () => {
   const app = fixture();
   app.run('populateAirportSelects()');
-  const codes = ['CGK', 'DPS', 'SUB', 'UPG', 'AMQ', 'KNO', 'YIA', 'BPN', 'LBJ', 'SOQ', 'DJJ', 'LOP', 'TJQ', 'BWX', 'TTE', 'WNI'];
+  const codes = ['CGK', 'DPS', 'SUB', 'UPG', 'AMQ', 'KNO', 'YIA', 'BPN', 'LBJ', 'SOQ', 'DJJ', 'LOP', 'TJQ', 'BWX', 'TTE', 'WNI', 'PDG', 'MDC', 'MLG', 'PLM', 'SRG'];
   for (const id of ['origin-select', 'dest-select']) {
     assert.deepEqual([...app.node(id).innerHTML.matchAll(/<option value="([A-Z]{3})"/g)].map(match => match[1]), codes);
   }

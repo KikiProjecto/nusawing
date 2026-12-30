@@ -1,5 +1,15 @@
 # NusaWing image & font sources
 
+## Gallery additions — local WebP derivatives
+
+Photographs from Unsplash, resized and converted to WebP under the [Unsplash License](https://unsplash.com/license).
+
+- `padang.webp` — [Erlia Abdul Hak](https://unsplash.com/photos/brown-and-gray-concrete-building-under-blue-sky-during-daytime-_LkozG9nItM): The sweeping roof of a traditional Minangkabau house.
+- `manado.webp` — [Claus Giering](https://unsplash.com/photos/a-green-turtle-swimming-over-a-coral-reef-XDaVYRJ05sg): A green sea turtle above the reef at Bunaken.
+- `malang.webp` — [Kevin Zhang](https://unsplash.com/photos/brown-mountain-under-white-clouds-during-daytime-dzFB8xeWg1M): Mount Bromo rising above the morning mist.
+- `palembang.webp` — [Hadi Utama](https://unsplash.com/photos/red-bridge-over-river-under-blue-sky-during-daytime-qVJQx90xARI): Ampera Bridge across the Musi River.
+- `semarang.webp` — [Muhamad Guntur](https://unsplash.com/photos/white-and-brown-concrete-building-_XfxFa-yjoY): The twin towers of Lawang Sewu in Semarang.
+
 ## Destination cards — December 30, 2026
 
 These five files are optimized WebP derivatives of the staged JPEGs in `/tmp/nusawing-photos-r2minu9i/` (orientation applied; metadata stripped; maximum 2000 px; WebP quality 80). The visual subjects below describe what is actually visible in each staged image. **Provenance limitation:** Pixabay’s photo pages were inaccessible to the verification browser during this pass (Cloudflare challenge), and the staged JPEGs contain no dependable creator/title attribution. The Pixabay IDs below were supplied as candidates, not established as the exact source for each staged byte. Do not treat the Pixabay candidate IDs as verified image matches or credit an unverified creator; creator/title confirmation remains outstanding for those four images. Pixabay license overview: https://pixabay.com/service/license-summary/ .

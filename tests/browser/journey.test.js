@@ -19,8 +19,8 @@ after(async () => {
   await db?.close();
 });
 
-async function visit(t, width, height) {
-  const page = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce' });
+async function visit(t, width, height, reducedMotion = 'reduce') {
+  const page = await browser.newPage({ viewport: { width, height }, reducedMotion });
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   t.after(async () => { await page.close(); assert.deepEqual(errors, []); });
@@ -30,7 +30,7 @@ async function visit(t, width, height) {
   return page;
 }
 
-test('discovery keeps the enlarged heading, subline and About action on one right edge', async t => {
+test('discovery centers the heading, subline and About on phones only', async t => {
   const page = await visit(t, 1440, 900);
   for (const language of ['en', 'id']) {
     await page.click(`[data-language="${language}"]`);
@@ -42,21 +42,23 @@ test('discovery keeps the enlarged heading, subline and About action on one righ
           const el = document.querySelector(selector);
           const { top, right, bottom, height, x, width } = el.getBoundingClientRect();
           const style = getComputedStyle(el);
-          return { top, right, bottom, height, size: parseFloat(style.fontSize), align: style.textAlign,
+          return { top, right, bottom, height, center: x + width / 2, size: parseFloat(style.fontSize), align: style.textAlign,
             hit: el.contains(document.elementFromPoint(x + width / 2, top + height / 2)) };
         };
         const dock = box('.mobile-bottom-nav');
         return {
-          header: box('.site-header').bottom, limit: dock.height ? dock.top : innerHeight,
+          copy: box('.hero-copy'), header: box('.site-header').bottom, limit: dock.height ? dock.top : innerHeight,
           title: box('.hero-copy h1'), description: box('.hero-description'),
           about: box('.hero-copy .scene-caption button'), search: box('#search-reveal')
         };
       });
       const { title, description, about, search, header, limit } = layout;
       const label = `${language} ${width} × ${height}`;
+      const alignment = width <= 640 ? 'center' : 'right';
       for (const item of [title, description, about]) {
-        assert.equal(item.align, 'right', label);
-        assert.ok(Math.abs(item.right - about.right) < 1, label);
+        assert.equal(item.align, alignment, label);
+        assert.ok(Math.abs(item[alignment] - layout.copy[alignment]) < 1, label);
+        if (width <= 640 && height > width) assert.ok(Math.abs(item.center - width / 2) < 1, label);
       }
       if (width === 1440) assert.ok(title.size >= 110 && description.size >= 30, label);
       if (width === 390) assert.ok(title.size >= 55 && description.size >= 18, label);
@@ -66,6 +68,69 @@ test('discovery keeps the enlarged heading, subline and About action on one righ
     }
   }
 });
+
+for (const [width, height] of [[390, 844], [1440, 900]]) {
+  test(`gallery moves right, fades, and keeps both sets interactive at ${width}px`, async t => {
+    const page = await visit(t, width, height, 'no-preference');
+    const strip = page.locator('.scene-photo-strip');
+    const track = strip.locator('.scene-photo-track').first();
+    const copy = strip.locator('[aria-hidden="true"]').first();
+    assert.equal(await page.textContent('.place-context .eyebrow'), 'The Archipelago awaits');
+    assert.equal(await page.innerText('#scene-gallery-title'), 'Trip gallery');
+    assert.match(await strip.evaluate(el => getComputedStyle(el).maskImage), /linear-gradient/);
+    assert.equal(await copy.isVisible(), true);
+    assert.ok(await copy.locator('button').evaluateAll(cards => cards.every(el => el.tabIndex === -1)));
+    await strip.hover();
+    const geometry = await strip.evaluate(el => {
+      const [original, repeat] = el.children;
+      const animations = [...el.children].map(node => node.getAnimations()[0]);
+      const synchronized = animations[0].currentTime === animations[1].currentTime;
+      const { duration, iterations } = animations[0].effect.getTiming();
+      const place = fraction => {
+        for (const animation of animations) animation.currentTime = fraction * duration;
+        return original.getBoundingClientRect().left - el.getBoundingClientRect().left;
+      };
+      const start = place(0), middle = place(.5), end = place(1);
+      place(.1);
+      return { start, middle, end, synchronized, loops: iterations === Infinity,
+        paused: animations.every(a => a.playState === 'paused'),
+        seam: original.firstElementChild.getBoundingClientRect().left - repeat.lastElementChild.getBoundingClientRect().right,
+        gap: parseFloat(getComputedStyle(original).columnGap) };
+    });
+    assert.ok(geometry.synchronized && geometry.paused && geometry.loops);
+    assert.ok(geometry.middle > geometry.start && Math.abs(geometry.end - geometry.start) < 1);
+    assert.ok(Math.abs(geometry.seam - geometry.gap) < 1);
+    await copy.locator('button').last().click();
+    assert.equal(await page.textContent('#gallery-place'), 'Semarang');
+    assert.equal(await page.innerText('.gallery-controls'), '');
+    await page.click('#gallery-next');
+    assert.equal(await page.textContent('#gallery-place'), 'Bali');
+    await page.keyboard.press('Escape');
+    await page.locator('.gallery-more').focus();
+    await page.keyboard.press('Tab');
+    assert.equal(await copy.isVisible(), false);
+    assert.equal(await track.locator('button').first().evaluate(el => document.activeElement === el), true);
+    await page.keyboard.press('Shift+Tab');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    assert.equal(await copy.isVisible(), false);
+    assert.equal(await track.evaluate(el => el.getAnimations().length), 0);
+    assert.equal(await strip.evaluate(el => getComputedStyle(el).overflowX), 'auto');
+  });
+
+  test(`Search flights uses the Login glass and corner radii at ${width}px`, async t => {
+    const page = await visit(t, width, height);
+    const glass = selector => page.locator(selector).evaluate(el => {
+      const s = getComputedStyle(el);
+      return [s.borderRadius, s.backgroundColor, s.backgroundImage, s.backdropFilter];
+    });
+    assert.deepEqual(await glass('#search-reveal'), await glass('#auth-area button'));
+    await page.click('#auth-area button');
+    const login = await glass('#auth-modal .modal-sheet');
+    await page.keyboard.press('Escape');
+    await page.click('#search-reveal');
+    assert.deepEqual(await glass('#flight-search .search-shell'), login);
+  });
+}
 
 test('About, Explore lists and nested controls stay frameless without losing focus or actions', async t => {
   const page = await visit(t, 1440, 900);

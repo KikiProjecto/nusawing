@@ -17,7 +17,12 @@ const AIRPORTS = [
   { code: 'TJQ', city: 'Belitung', name: 'H.A.S. Hanandjoeddin', tz: 'WIB', offset: 7, lat: -2.745, lon: 107.755 },
   { code: 'BWX', city: 'Banyuwangi', name: 'Blimbingsari', tz: 'WIB', offset: 7, lat: -8.310, lon: 114.340 },
   { code: 'TTE', city: 'Ternate', name: 'Sultan Babullah', tz: 'WIT', offset: 9, lat: 0.832, lon: 127.381 },
-  { code: 'WNI', city: 'Wakatobi', name: 'Matahora', tz: 'WITA', offset: 8, lat: -5.293, lon: 123.636 }
+  { code: 'WNI', city: 'Wakatobi', name: 'Matahora', tz: 'WITA', offset: 8, lat: -5.293, lon: 123.636 },
+  { code: 'PDG', city: 'Padang', name: 'Minangkabau Intl', tz: 'WIB', offset: 7, lat: -0.786, lon: 100.280 },
+  { code: 'MDC', city: 'Manado', name: 'Sam Ratulangi Intl', tz: 'WITA', offset: 8, lat: 1.549, lon: 124.926 },
+  { code: 'MLG', city: 'Malang', name: 'Abdul Rachman Saleh', tz: 'WIB', offset: 7, lat: -7.929, lon: 112.714 },
+  { code: 'PLM', city: 'Palembang', name: 'Sultan Mahmud Badaruddin II', tz: 'WIB', offset: 7, lat: -2.898, lon: 104.698 },
+  { code: 'SRG', city: 'Semarang', name: 'Jenderal Ahmad Yani', tz: 'WIB', offset: 7, lat: -6.971, lon: 110.373 }
 ];
 
 const AIRLINES = [
@@ -202,7 +207,12 @@ const DESTINATION_SHORTLIST = [
   { code: 'TJQ', name: 'Belitung', note: 'Pantai batu granit' },
   { code: 'BWX', name: 'Banyuwangi', note: 'Gerbang menuju Ijen' },
   { code: 'TTE', name: 'Ternate', note: 'Kepulauan rempah' },
-  { code: 'WNI', name: 'Wakatobi', note: 'Taman laut Sulawesi' }
+  { code: 'WNI', name: 'Wakatobi', note: 'Taman laut Sulawesi' },
+  { code: 'PDG', name: 'Padang', note: 'Dataran tinggi Minangkabau' },
+  { code: 'MDC', name: 'Manado', note: 'Terumbu Bunaken' },
+  { code: 'MLG', name: 'Malang', note: 'Fajar di Bromo' },
+  { code: 'PLM', name: 'Palembang', note: 'Tepian Musi' },
+  { code: 'SRG', name: 'Semarang', note: 'Menara Lawang Sewu' }
 ];
 
 async function apiRequest(path, options = {}) {

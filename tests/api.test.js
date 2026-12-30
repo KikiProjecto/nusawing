@@ -389,7 +389,12 @@ test('new airport UTC offsets are accepted consistently at checkout and reschedu
     { code: 'BWX', arrTime: '23:30', arrivalDayOffset: 0 },
     { code: 'LOP', arrTime: '00:30', arrivalDayOffset: 1 },
     { code: 'WNI', arrTime: '00:30', arrivalDayOffset: 1 },
-    { code: 'TTE', arrTime: '01:30', arrivalDayOffset: 1 }
+    { code: 'TTE', arrTime: '01:30', arrivalDayOffset: 1 },
+    { code: 'PDG', arrTime: '23:30', arrivalDayOffset: 0 },
+    { code: 'MDC', arrTime: '00:30', arrivalDayOffset: 1 },
+    { code: 'MLG', arrTime: '23:30', arrivalDayOffset: 0 },
+    { code: 'PLM', arrTime: '23:30', arrivalDayOffset: 0 },
+    { code: 'SRG', arrTime: '23:30', arrivalDayOffset: 0 }
   ];
 
   for (const { code, arrTime, arrivalDayOffset } of airports) {

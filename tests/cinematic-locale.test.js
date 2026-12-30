@@ -402,10 +402,11 @@ function catalogFrom(text) {
 // These identities/units are deliberately not translated. New copy is not silently
 // admitted here: a new invariant must be named and justified in a review.
 const staticInvariants = new Set([
-  '0', '1', '2', '3', 'EN', 'ID', '01 / BALI', 'Denpasar (DPS)', '02 / LABUAN BAJO', 'Labuan Bajo (LBJ)',
-  '03 / RAJA AMPAT', 'Raja Ampat (SOQ)', 'Jakarta → Labuan Bajo', '05:00 - 11:59', '12:00 - 17:59', '18:00 - 23:59', '0812xxxxxxxx',
+  '0', '1', '2', '3', 'EN', 'ID', 'Denpasar (DPS)', 'Labuan Bajo (LBJ)',
+  'Raja Ampat (SOQ)', 'Jakarta → Labuan Bajo', '05:00 - 11:59', '12:00 - 17:59', '18:00 - 23:59', '0812xxxxxxxx',
   // Canonical gallery/shortlist place names, not untranslated descriptive prose.
-  'Bali', 'Labuan Bajo', 'Raja Ampat', 'Lombok', 'Belitung', 'Banyuwangi', 'Ternate', 'Wakatobi'
+  'Bali', 'Labuan Bajo', 'Raja Ampat', 'Lombok', 'Belitung', 'Banyuwangi', 'Ternate', 'Wakatobi',
+  'Padang', 'Manado', 'Malang', 'Palembang', 'Semarang'
 ]);
 
 test('default/copy source resolution is root-only; staging requires an explicit environment switch', () => {
@@ -439,7 +440,7 @@ test('default/copy source resolution is root-only; staging requires an explicit 
 test('selected controller and profile match the search and seat integration baseline', () => {
   // Reviewed: identity-bound saves, stale booking-response fences, secure
   // checkout IDs, profile editing, and short-dialog focus/scroll handling.
-  assert.equal(createHash('sha256').update(controllerSource).digest('hex'), 'a124c1cc6f542df01ff4cc05799234acce517b9b4cc5bb3d29749939b85eecb7');
+  assert.equal(createHash('sha256').update(controllerSource).digest('hex'), 'ad66146df6fae0653d6e858e7646d058c9a1fae861c40f41b5acb1ca0974cf0e');
   assert.equal(createHash('sha256').update(profileSource).digest('hex'), '988702b5e722a89450d02d15882210ce3363e3631227fa4dfe9db26dd764ca08');
 });
 
@@ -449,7 +450,7 @@ test('reviewed base and discovery translations stay pinned with explicit account
   const originalPairs = Object.entries(after).slice(0, 333);
   assert.equal(createHash('sha256').update(JSON.stringify(originalPairs)).digest('hex'), 'd1518b437c381e18d429436426c8e09c2f66f7419430ee1c42ce9f588e33fb3f');
   const priorPairs = Object.entries(after).slice(0, 472);
-  assert.equal(createHash('sha256').update(JSON.stringify(priorPairs)).digest('hex'), 'e7ea23e91ba82a05d5c22859b12ec253927d2a8a1a7e1c82496071838eb2d985');
+  assert.equal(createHash('sha256').update(JSON.stringify(priorPairs)).digest('hex'), '97b504028e19eb440b7d4ee368481bdaca45905262266c47f86c2584aba43cb8');
   const compactPairs = [
     ['Foto sebelumnya', 'Previous photo'],
     ['Foto berikutnya', 'Next photo'],
@@ -509,6 +510,7 @@ test('reviewed base and discovery translations stay pinned with explicit account
   ];
   const addedGalleryPhotos = galleryPhotos.slice(3);
   const galleryPairs = [
+    ['Navigasi foto', 'Photo navigation'],
     ['Destinasi pilihan', 'Featured destinations'],
     ...addedGalleryPhotos.flatMap(({ alt, description }) => [[alt.id, alt.en], [description.id, description.en]]),
     ...addedGalleryPhotos.map(({ note }) => [note.id, note.en])
@@ -581,7 +583,27 @@ const galleryPhotos = [
   { index: 7, code: 'WNI', place: 'Wakatobi', airport: 'WNI / SULAWESI TENGGARA', file: 'wakatobi.webp',
     alt: { id: 'Perairan jernih Kepulauan Wakatobi', en: 'The clear waters of the Wakatobi Islands' },
     description: { id: 'Kepulauan di jantung segitiga karang.', en: 'Islands at the heart of the Coral Triangle.' },
-    note: { id: 'Taman laut Sulawesi', en: "Sulawesi's marine park" } }
+    note: { id: 'Taman laut Sulawesi', en: "Sulawesi's marine park" } },
+  { index: 8, code: 'PDG', place: 'Padang', airport: 'PDG / SUMATRA BARAT', file: 'padang.webp',
+    alt: { id: 'Atap gonjong rumah adat Minangkabau', en: 'The sweeping roof of a traditional Minangkabau house' },
+    description: { id: 'Dari Padang, telusuri dataran tinggi Minangkabau.', en: 'From Padang, head into the Minangkabau highlands.' },
+    note: { id: 'Dataran tinggi Minangkabau', en: 'Minangkabau highlands' } },
+  { index: 9, code: 'MDC', place: 'Manado', airport: 'MDC / SULAWESI UTARA', file: 'manado.webp',
+    alt: { id: 'Penyu hijau di atas terumbu karang Bunaken', en: 'A green sea turtle above the reef at Bunaken' },
+    description: { id: 'Berenang bersama penyu di Bunaken.', en: 'Swim with sea turtles at Bunaken.' },
+    note: { id: 'Terumbu Bunaken', en: 'Bunaken reefs' } },
+  { index: 10, code: 'MLG', place: 'Malang', airport: 'MLG / JAWA TIMUR', file: 'malang.webp',
+    alt: { id: 'Puncak Gunung Bromo di atas kabut pagi', en: 'Mount Bromo rising above the morning mist' },
+    description: { id: 'Saksikan fajar di atas lautan pasir Bromo.', en: 'Watch dawn break over the sea of sand at Bromo.' },
+    note: { id: 'Fajar di Bromo', en: 'Dawn at Bromo' } },
+  { index: 11, code: 'PLM', place: 'Palembang', airport: 'PLM / SUMATRA SELATAN', file: 'palembang.webp',
+    alt: { id: 'Jembatan Ampera melintasi Sungai Musi', en: 'Ampera Bridge across the Musi River' },
+    description: { id: 'Susuri Sungai Musi di bawah Jembatan Ampera.', en: 'Cruise beneath Ampera Bridge on the Musi River.' },
+    note: { id: 'Tepian Musi', en: 'Musi riverfront' } },
+  { index: 12, code: 'SRG', place: 'Semarang', airport: 'SRG / JAWA TENGAH', file: 'semarang.webp',
+    alt: { id: 'Menara kembar Lawang Sewu di Semarang', en: 'The twin towers of Lawang Sewu in Semarang' },
+    description: { id: 'Jelajahi lorong-lorong panjang Lawang Sewu.', en: 'Wander the long galleries of Lawang Sewu.' },
+    note: { id: 'Menara Lawang Sewu', en: 'Lawang Sewu towers' } }
 ];
 function parsedControl(app, selector) {
   const control = app.document.querySelector(selector);
@@ -602,6 +624,7 @@ test('all compact gallery/explore labels and accessible names switch through act
     ['#scene-gallery-title', null, 'Galeri perjalanan', 'Trip gallery'],
     ['.scene-photo-strip', 'aria-label', 'Destinasi pilihan', 'Featured destinations'],
     ['.gallery-more', 'aria-label', 'Buka galeri perjalanan', 'Open trip gallery'],
+    ['.place-context .eyebrow', null, 'Nusantara menunggu', 'The Archipelago awaits'],
     ['#gallery-modal .modal-heading .eyebrow', null, 'NUSANTARA, DALAM BINGKAI', 'THE ISLANDS, IN FOCUS'],
     ['#gallery-title', null, 'Galeri perjalanan', 'Trip gallery'],
     ['#gallery-modal .modal-close', 'aria-label', 'Tutup dialog', 'Close dialog'],
@@ -792,7 +815,7 @@ test('gallery navigation wraps in both directions and preserves the current phot
   }
 });
 
-test('all eight gallery destinations can be saved and searched in both languages through Explore', async () => {
+test('all thirteen gallery destinations can be saved and searched in both languages through Explore', async () => {
   for (const language of ['en', 'id']) {
     const app = await fixture({ saved: language });
     const requestCount = app.server.requests.length;

@@ -128,9 +128,54 @@ body[data-workspace='discovery'] .scene-sidebar button:focus-visible{outline-col
 .scene-sidebar{display:flex;flex-direction:column;gap:24px;min-width:0}
 .scene-gallery{min-width:0}
 .scene-gallery-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:8px}
-.scene-gallery-heading h2{font-size:.75rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.place-context .eyebrow,.scene-gallery-heading h2{text-transform:none;letter-spacing:.015em}
+.scene-gallery-heading h2{font-size:.875rem;font-weight:600}
 .gallery-more{display:grid;place-items:center;width:44px;min-height:44px;border-radius:999px}
-.scene-photo-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+/* A single scrollable set is the fallback for reduced motion and keyboard use. */
+.scene-photo-strip {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+}
+.scene-photo-track {
+  display: flex;
+  flex: none;
+  gap: 10px;
+  /* Include the seam in the distance travelled by each set. */
+  padding-right: 10px;
+}
+.scene-photo-track[aria-hidden='true'] { display: none; }
+.scene-photo-track .scene-photo { flex: none; width: clamp(124px, 15vw, 174px); }
+body[data-workspace='discovery'] .scene-photo-track .scene-photo:focus-visible { outline-offset: -4px; }
+@keyframes destination-marquee {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .scene-photo-strip:not(:has(:focus-visible)) { overflow: clip; }
+  /* Wait for the duplicate so both tracks start on the same frame. */
+  .scene-photo-strip:not(:has(:focus-visible)) .scene-photo-track:not(:only-child) {
+    animation: destination-marquee 64s linear infinite var(--marquee-state, running);
+  }
+  .scene-photo-strip:not(:has(:focus-visible)) .scene-photo-track[aria-hidden='true'] {
+    display: flex;
+    order: -1;
+  }
+  .scene-photo-strip:active, body:has(#gallery-modal:not(.hidden)) .scene-photo-strip {
+    --marquee-state: paused;
+  }
+  @media (hover: hover) {
+    .scene-photo-strip:hover { --marquee-state: paused; }
+  }
+  @media not ((forced-colors: active) or (prefers-contrast: more) or (prefers-reduced-transparency: reduce)) {
+    .scene-photo-strip:not(:has(:focus-visible)) {
+      --fade: linear-gradient(90deg, transparent, #0004 3%, #000d 8%, #000 13% 87%, #000d 92%, #0004 97%, transparent);
+      -webkit-mask-image: var(--fade);
+      mask-image: var(--fade);
+    }
+  }
+}
 .scene-photo{min-width:44px;height:88px;position:relative;border-radius:16px;overflow:hidden;color:#FFF;text-align:left;padding:0;background:var(--ink);border:0}
 .scene-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform var(--motion) var(--ease)}
 .scene-photo::after{content:'';position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#10221CEF)}
@@ -471,8 +516,8 @@ button.bg-tealbrand,button.bg-coral,button.bg-charcoal-900{border-radius:var(--r
  .sf-pax .pax-toggle{min-height:44px;padding:0;font-size:.8125rem}.sf-pax .pax-toggle>span{min-width:0;overflow-wrap:anywhere}#pax-summary-text{font-size:.8125rem}#cabin-summary-text{font-size:.6875rem}
  .search-submit{min-height:48px;padding:10px 12px;font-size:.875rem}.roundtrip-note{font-size:.6875rem;line-height:1.5;margin-top:8px}
  .sf-dates{gap:8px}.sf-dates:has(#return-date-wrap:not(.hidden)){grid-column:1/-1;grid-template-columns:1fr 1fr}.search-form:has(#return-date-wrap:not(.hidden)) .sf-pax{grid-column:1/-1}
- .scene-gallery-heading{margin-bottom:4px;min-height:44px}.scene-gallery-heading h2{font-size:.6875rem}.gallery-more{width:44px;height:44px;min-height:44px;padding:0}
- .scene-photo{height:80px;border-radius:16px}.scene-photo span{font-size:.6875rem;left:8px;bottom:6px}.scene-photo-strip{gap:8px}
+ .scene-gallery-heading{margin-bottom:4px;min-height:44px}.gallery-more{width:44px;height:44px;min-height:44px;padding:0}
+ .scene-photo{height:80px;border-radius:16px}.scene-photo span{font-size:.6875rem;left:8px;bottom:6px}
  .mobile-bottom-nav{bottom:max(8px,env(safe-area-inset-bottom))}.mobile-nav-item{gap:2px;padding:4px;min-height:48px}.mobile-nav-item span{font-size:.6875rem}
  .gallery-modal,.explore-modal{padding:12px;align-items:flex-end}.gallery-sheet,.explore-sheet{max-height:calc(100dvh - 24px);border-radius:24px}
  .gallery-sheet .modal-heading,.explore-sheet .modal-heading{padding:16px}.gallery-sheet h2,.explore-sheet h2{font-size:1.25rem}
@@ -4056,6 +4101,10 @@ body[data-workspace='discovery'] #flight-search:not(.is-collapsed) .search-shell
   border-radius: var(--radius-pill);
 }
 .search-panel-heading .search-dismiss svg { width: 20px; height: 20px; }
+body[data-workspace='discovery'] .search-reveal,
+body[data-workspace='discovery'] #auth-area > .auth-trigger:not(.profile-trigger) {
+  border-radius: var(--radius-md);
+}
 .search-reveal {
   display: inline-flex;
   align-items: center;
@@ -4064,7 +4113,6 @@ body[data-workspace='discovery'] #flight-search:not(.is-collapsed) .search-shell
   margin: 16px 0 0;
   padding: 18px 40px;
   min-height: 68px;
-  border-radius: var(--radius-pill);
   background-color: var(--glass-control);
   background-image: var(--glass-green-gradient);
   color: var(--on-accent);
@@ -4583,17 +4631,6 @@ body:not([data-workspace='discovery']) .site-header .brand.brand-lockup .brand-m
 
 /* Discovery exceptions to the shared glass material. Keep after all shared
    control and accessibility rules so the intended surfaces win the cascade. */
-body[data-workspace='discovery'] #flight-search:not(.is-collapsed) .search-shell {
-  background: transparent !important;
-  background-image: none !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  padding: 0 !important;
-  overflow: visible;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-}
 html body[data-workspace='discovery'] #explore-modal .explore-actions button {
   border: 0 !important;
   border-radius: 16px !important;
@@ -4609,7 +4646,6 @@ html body[data-workspace='discovery'] #explore-modal .explore-actions button {
   }
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  body[data-workspace='discovery'] #flight-search:not(.is-collapsed) .search-shell,
   html body[data-workspace='discovery'] #explore-modal .explore-actions button {
     background: var(--canvas) !important;
     color: var(--ink) !important;
@@ -4618,7 +4654,6 @@ html body[data-workspace='discovery'] #explore-modal .explore-actions button {
   }
 }
 @media (forced-colors: active) {
-  body[data-workspace='discovery'] #flight-search:not(.is-collapsed) .search-shell,
   html body[data-workspace='discovery'] #explore-modal .explore-actions button {
     background: Canvas !important;
     color: CanvasText !important;
@@ -4845,7 +4880,7 @@ html body[data-workspace='discovery'] #explore-modal .explore-actions button {
   .scene-gallery .scene-photo { height: 56px; }
   .scene-gallery .scene-photo span { left: 4px; right: 4px; overflow-wrap: anywhere; }
   .scene-gallery .scene-gallery-heading { gap: 4px; }
-  .scene-gallery .scene-gallery-heading h2 { font-size: .625rem; }
+  .scene-gallery .scene-gallery-heading h2 { font-size: .8125rem; }
 }
 /* Give short windows a usable scroll area even with the keyboard open. */
 @media screen and (max-height: 500px) {
@@ -5121,7 +5156,7 @@ html body[data-workspace='discovery'] #explore-modal .explore-actions button {
     display: flex; align-items: center; gap: 8px;
   }
   #gallery-modal .gallery-controls { margin: var(--frame) var(--frame) 0 auto; }
-  #gallery-modal :is(#gallery-counter,.gallery-location) {
+  #gallery-modal .gallery-location {
     font: 500 .75rem/1.4 'IBM Plex Mono', monospace; letter-spacing: .09em; text-shadow: 0 1px 4px #071a13;
   }
   #gallery-modal .gallery-location svg { width: 16px; height: 16px; }
@@ -5172,10 +5207,9 @@ html body[data-workspace='discovery'] #explore-modal .explore-actions button {
 @layer accessible-material {
   @media screen and (forced-colors: none) {
     #gallery-modal .gallery-sheet { background: var(--glass-solid) !important; }
-    #gallery-modal .gallery-content button, #gallery-modal #gallery-counter {
+    #gallery-modal .gallery-content button {
       background: #062720ba !important; color: white !important; border: 1px solid #ffffff99 !important;
     }
-    #gallery-modal #gallery-counter { border-radius: 24px; padding: 6px 10px; }
     #gallery-modal .gallery-content button.primary, #gallery-modal #gallery-save[aria-pressed='true'] {
       color: var(--ink) !important; background: var(--canvas) !important; text-shadow: none !important;
     }
@@ -5206,16 +5240,12 @@ html body[data-workspace='discovery'] #explore-modal .explore-actions button {
   }
 
   body[data-workspace='discovery'] .scene-caption {
+    width: 100%;
     justify-content: center;
   }
 
   body[data-workspace='discovery'] .scene-caption button {
     text-align: center;
-  }
-
-  body[data-workspace='discovery'] .search-reveal,
-  body[data-workspace='discovery'] #auth-area > .auth-trigger:not(.profile-trigger) {
-    border-radius: var(--radius-md);
   }
 
   :is(#auth-modal, #gallery-modal, #explore-modal, #help-modal, #detail-modal, #booking-modal, #eticket-modal, #reschedule-modal, #profile-modal) {

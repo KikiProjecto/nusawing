@@ -25,7 +25,8 @@ const sourceFile = file => {
 };
 const builtOnly = { skip: staged ? 'NUSAWING_STAGED=1: generated-output checks await parent promotion/build' : false };
 const readSource = file => readFile(sourceFile(file), 'utf8');
-const galleryPhotos = ['bali.jpg', 'labuan-bajo.jpg', 'raja-ampat.jpg', 'lombok.webp', 'belitung.webp', 'banyuwangi.webp', 'ternate.webp', 'wakatobi.webp'];
+const galleryPhotos = ['bali.jpg', 'labuan-bajo.jpg', 'raja-ampat.jpg', 'lombok.webp', 'belitung.webp', 'banyuwangi.webp', 'ternate.webp', 'wakatobi.webp',
+  'padang.webp', 'manado.webp', 'malang.webp', 'palembang.webp', 'semarang.webp'];
 const photos = ['padar-landscape.webp', 'padar-portrait.webp', ...galleryPhotos];
 const marks = ['nusawing-mark.svg', 'nusawing-mark-inverse.svg', 'nusawing-mark-ink.svg', 'nusawing-mark-badge.svg',
   'nusawing-mark-coral.svg', 'nusawing-mark-forest.svg', 'nusawing-mark-sand.svg', 'nusawing-wayfinder.svg'];
@@ -367,7 +368,7 @@ test('replacement source keeps unique live controls, associated labels and dialo
   assert.doesNotMatch(controller, /updateHeroRouteProfile|initializeFlightScroll|hero-aircraft|profile-distance/);
 });
 
-test('compact discovery authors eight photo cards and gives the gallery dialog two named navigation controls', async () => {
+test('compact discovery authors thirteen photo cards and gives the gallery dialog two named navigation controls', async () => {
   const html = await readSource('index.html');
   const { nodes, mount } = assertDocumentContract(html);
   const hasClass = (node, name) => node.attributes.get('class')?.split(/\s+/).includes(name);

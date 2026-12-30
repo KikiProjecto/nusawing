@@ -9,7 +9,12 @@
   { code:'TJQ', place:'Belitung', airport:'TJQ / BELITUNG', file:'belitung.webp', alt:'Pantai dan batu granit di Belitung', description:'Pantai tenang dan batu granit.' },
   { code:'BWX', place:'Banyuwangi', airport:'BWX / JAWA TIMUR', file:'banyuwangi.webp', alt:'Kawah Ijen di Banyuwangi', description:'Gerbang menuju birunya Kawah Ijen.' },
   { code:'TTE', place:'Ternate', airport:'TTE / MALUKU UTARA', file:'ternate.webp', alt:'Pulau vulkanik di Ternate', description:'Jejak kepulauan rempah.' },
-  { code:'WNI', place:'Wakatobi', airport:'WNI / SULAWESI TENGGARA', file:'wakatobi.webp', alt:'Perairan jernih Kepulauan Wakatobi', description:'Kepulauan di jantung segitiga karang.' }
+  { code:'WNI', place:'Wakatobi', airport:'WNI / SULAWESI TENGGARA', file:'wakatobi.webp', alt:'Perairan jernih Kepulauan Wakatobi', description:'Kepulauan di jantung segitiga karang.' },
+  { code:'PDG', place:'Padang', airport:'PDG / SUMATRA BARAT', file:'padang.webp', alt:'Atap gonjong rumah adat Minangkabau', description:'Dari Padang, telusuri dataran tinggi Minangkabau.' },
+  { code:'MDC', place:'Manado', airport:'MDC / SULAWESI UTARA', file:'manado.webp', alt:'Penyu hijau di atas terumbu karang Bunaken', description:'Berenang bersama penyu di Bunaken.' },
+  { code:'MLG', place:'Malang', airport:'MLG / JAWA TIMUR', file:'malang.webp', alt:'Puncak Gunung Bromo di atas kabut pagi', description:'Saksikan fajar di atas lautan pasir Bromo.' },
+  { code:'PLM', place:'Palembang', airport:'PLM / SUMATRA SELATAN', file:'palembang.webp', alt:'Jembatan Ampera melintasi Sungai Musi', description:'Susuri Sungai Musi di bawah Jembatan Ampera.' },
+  { code:'SRG', place:'Semarang', airport:'SRG / JAWA TENGAH', file:'semarang.webp', alt:'Menara kembar Lawang Sewu di Semarang', description:'Jelajahi lorong-lorong panjang Lawang Sewu.' }
  ];
  let current = 1;
  const t = value => window.NusaWingLocale?.translate(value) || value;
@@ -30,15 +35,9 @@
  if (track) {
   const copy = track.cloneNode(true);
   copy.setAttribute('aria-hidden', 'true');
-  copy.inert = true;
+  // Keep the repeated cards tappable without repeating keyboard stops.
   copy.querySelectorAll('button').forEach(button => button.tabIndex = -1);
   track.after(copy);
-  strip.addEventListener('focusin', () => strip.classList.add('is-paused'));
-  strip.addEventListener('focusout', event => {
-   if (!strip.contains(event.relatedTarget)) strip.classList.remove('is-paused');
-  });
-  strip.addEventListener('pointerenter', () => strip.classList.add('is-paused'));
-  strip.addEventListener('pointerleave', () => strip.classList.remove('is-paused'));
  }
  function stepPhoto(delta) {
   selectGalleryPhoto((current + delta + photos.length) % photos.length);
