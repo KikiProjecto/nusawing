@@ -284,17 +284,20 @@ test('GitHub repository link sits immediately beside Profile and centers the adm
   assert.equal(icon.attributes.get('alt'), '');
 
   const css = postcss.parse(await readSource('redesign.css'));
-  const button = declarations(css, '.site-header .github-button');
-  assert.equal(button.get('width'), '48px');
-  assert.equal(button.get('height'), '48px');
-  assert.equal(button.get('align-items'), 'center');
-  assert.equal(button.get('justify-content'), 'center');
-  const iconStyle = declarations(css, '.site-header .github-button img');
-  assert.equal(iconStyle.get('width'), '24px');
-  assert.equal(iconStyle.get('height'), '24px');
-  const compactButton = screenDeclarations(css, ['.site-header .github-button'], 393, 852);
-  assert.equal(compactButton.get('width'), '44px');
-  assert.equal(compactButton.get('height'), '44px');
+  for (const [selector, icon] of [['.site-header .github-button', 'img'], ['#auth-area #profile-trigger', 'svg']]) {
+    const iconStyle = declarations(css, `${selector} ${icon}`);
+    assert.equal(iconStyle.get('width'), '24px');
+    assert.equal(iconStyle.get('height'), '24px');
+    for (const [width, height] of compactViewports) {
+      const button = screenDeclarations(css, [selector], width, height);
+      const size = width < 768 ? '44px' : '48px';
+      assert.equal(button.get('width'), size);
+      assert.equal(button.get('height'), size);
+      assert.equal(button.get('border-radius'), 'var(--radius-pill)');
+      assert.equal(button.get('align-items'), 'center');
+      assert.equal(button.get('justify-content'), 'center');
+    }
+  }
 });
 
 test('build source admits the exact distribution assets and Tailwind scans both companion controllers', async () => {

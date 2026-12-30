@@ -4015,8 +4015,7 @@ body[data-workspace='results'] #main-content .pax-toggle {
   border-color: #FFFFFFE8 !important;
 }
 
-/* 2. Header account name must be white on the glass trigger. */
-#auth-area #profile-trigger-name,
+/* 2. Keep the account controls white on glass. */
 #auth-area [data-i18n-ignore],
 #auth-area .auth-trigger span {
   color: var(--on-accent) !important;
@@ -4806,21 +4805,23 @@ html body[data-workspace='discovery'] #explore-modal .explore-actions button {
   #filter-toggle[aria-expanded='true'] svg:last-child { transform: rotate(180deg); }
   #filter-toggle[aria-expanded='false'] + #flight-filters { display: none; }
 }
-@media (max-width: 767px) {
-  #auth-area #profile-trigger svg:last-child { display: none; }
-}
 
-/* The GitHub link shares the account trigger's glass finish and exact center. */
-.site-header .github-button {
-  display: inline-flex;
+/* Keep the two circular header actions and their icons the same size. */
+.site-header .github-button,
+#auth-area #profile-trigger {
+  display: flex;
   align-items: center;
   justify-content: center;
   flex: none;
   width: 48px;
   height: 48px;
+  min-height: 44px;
+  max-width: none;
+  padding: 8px;
   border-radius: var(--radius-pill);
 }
-.site-header .github-button img {
+.site-header .github-button img,
+#auth-area #profile-trigger svg {
   display: block;
   flex: none;
   width: 24px;
@@ -4830,7 +4831,8 @@ html body[data-workspace='discovery'] #explore-modal .explore-actions button {
   outline-color: currentColor;
 }
 @media (max-width: 767px) {
-  .site-header .github-button {
+  .site-header .github-button,
+  #auth-area #profile-trigger {
     width: 44px;
     height: 44px;
   }
@@ -4891,28 +4893,13 @@ html body[data-workspace='discovery'] #explore-modal .explore-actions button {
   #booking-modal > .modal-sheet .modal-heading { padding: 8px 12px !important; }
 }
 
-/* Keep the full name in the profile, and bound only its header preview. */
 @media screen and (min-width: 768px) {
   .site-header .desktop-nav { flex: none; }
   .site-header .header-actions, .site-header #auth-area { min-width: 0; }
-  #auth-area #profile-trigger {
-    display: inline-flex;
-    align-items: center;
-    max-width: min(100%, clamp(148px, 16vw, 240px));
-    min-width: 0;
-  }
-  #auth-area #profile-trigger-name {
-    min-width: 0;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-  }
-  #profile-trigger > svg { flex: none; }
 }
 @media screen and (min-width: 961px) and (max-width: 1199px) {
   .site-header .header-inner { gap: 12px; }
   .site-header .desktop-nav .nav-tab, .site-header .header-help { padding-inline: 12px; }
-  #auth-area #profile-trigger { max-width: 144px; }
 }
 
 /* Important rules in this layer take precedence over legacy unlayered glass.

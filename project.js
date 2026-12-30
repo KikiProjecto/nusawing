@@ -1945,7 +1945,7 @@ function updateAuthUI() {
     else {
       const profile = document.getElementById('profile-modal');
       const expanded = Boolean(profile && !profile.classList.contains('hidden'));
-      area.innerHTML = `<button type="button" id="profile-trigger" class="auth-trigger profile-trigger" onclick="openProfileMenu()" aria-haspopup="dialog" aria-controls="profile-modal" aria-expanded="${expanded}" title="Akun NusaWing"><i data-lucide="user-circle-2" aria-hidden="true"></i><span id="profile-trigger-name" data-i18n-ignore>${escapeHTML(state.currentUser.name)}</span><i data-lucide="chevron-down" aria-hidden="true"></i></button>`;
+      area.innerHTML = `<button type="button" id="profile-trigger" class="auth-trigger profile-trigger" onclick="openProfileMenu()" aria-haspopup="dialog" aria-controls="profile-modal" aria-expanded="${expanded}" aria-label="Akun NusaWing" aria-describedby="profile-trigger-name" title="Akun NusaWing"><i data-lucide="user-circle-2" aria-hidden="true"></i><span id="profile-trigger-name" hidden data-i18n-ignore>${escapeHTML(state.currentUser.name)}</span></button>`;
     }
     lucide.createIcons();
   }

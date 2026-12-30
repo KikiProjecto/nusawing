@@ -925,6 +925,9 @@ test('guest Explore account action uses the real auth form, then the signed-in h
   assert.equal(trigger.getAttribute('aria-haspopup'), 'dialog');
   assert.equal(trigger.getAttribute('aria-controls'), 'profile-modal');
   assert.equal(trigger.getAttribute('aria-expanded'), 'false');
+  assert.equal(trigger.getAttribute('aria-describedby'), 'profile-trigger-name');
+  assert.equal(app.node('profile-trigger-name').hasAttribute('hidden'), true);
+  assert.equal(trigger.querySelectorAll('[data-lucide]').length, 1);
   assert.equal(app.node('profile-trigger-name').textContent, user.name);
   assert.equal(app.node('profile-trigger-name').getAttribute('data-i18n-ignore'), '');
   trigger.focus(); app.click(trigger);

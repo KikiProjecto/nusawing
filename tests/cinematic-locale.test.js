@@ -439,8 +439,8 @@ test('default/copy source resolution is root-only; staging requires an explicit 
 
 test('selected controller and profile match the search and seat integration baseline', () => {
   // Reviewed: identity-bound saves, stale booking-response fences, secure
-  // checkout IDs, profile editing, and short-dialog focus/scroll handling.
-  assert.equal(createHash('sha256').update(controllerSource).digest('hex'), 'ad66146df6fae0653d6e858e7646d058c9a1fae861c40f41b5acb1ca0974cf0e');
+  // checkout IDs, profile editing, icon-only trigger, and short-dialog focus/scroll handling.
+  assert.equal(createHash('sha256').update(controllerSource).digest('hex'), 'd44478bf1fc7c94232c1f2b5d81d6ae5632d4a91e04e0d03a9e918eeb9858c91');
   assert.equal(createHash('sha256').update(profileSource).digest('hex'), '988702b5e722a89450d02d15882210ce3363e3631227fa4dfe9db26dd764ca08');
 });
 
@@ -972,6 +972,7 @@ test('floating profile labels, accessible names and real language/material contr
     const app = await fixture({ saved: initial });
     app.signedIn();
     assert.equal(app.node('profile-trigger').getAttribute('title'), initial === 'id' ? 'Akun NusaWing' : 'NusaWing account');
+    assert.equal(app.node('profile-trigger').getAttribute('aria-label'), app.node('profile-trigger').getAttribute('title'));
     openParsedProfile(app);
     const controls = app.node('profile-modal').querySelectorAll('button').map(node => ({ node, action: node.getAttribute('onclick') }));
     const privateBefore = profilePrivateFields.map(id => [app.node(id), app.node(id).textContent]);
