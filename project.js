@@ -12,7 +12,12 @@ const AIRPORTS = [
   { code: 'BPN', city: 'Balikpapan', name: 'SAMS Sepinggan', tz: 'WITA', offset: 8, lat: -1.268, lon: 116.894 },
   { code: 'LBJ', city: 'Labuan Bajo', name: 'Komodo', tz: 'WITA', offset: 8, lat: -8.486, lon: 119.889 },
   { code: 'SOQ', city: 'Sorong', name: 'Domine Eduard Osok', tz: 'WIT', offset: 9, lat: -0.894, lon: 131.287 },
-  { code: 'DJJ', city: 'Jayapura', name: 'Sentani', tz: 'WIT', offset: 9, lat: -2.576, lon: 140.516 }
+  { code: 'DJJ', city: 'Jayapura', name: 'Sentani', tz: 'WIT', offset: 9, lat: -2.576, lon: 140.516 },
+  { code: 'LOP', city: 'Lombok', name: 'Lombok Intl', tz: 'WITA', offset: 8, lat: -8.757, lon: 116.276 },
+  { code: 'TJQ', city: 'Belitung', name: 'H.A.S. Hanandjoeddin', tz: 'WIB', offset: 7, lat: -2.745, lon: 107.755 },
+  { code: 'BWX', city: 'Banyuwangi', name: 'Blimbingsari', tz: 'WIB', offset: 7, lat: -8.310, lon: 114.340 },
+  { code: 'TTE', city: 'Ternate', name: 'Sultan Babullah', tz: 'WIT', offset: 9, lat: 0.832, lon: 127.381 },
+  { code: 'WNI', city: 'Wakatobi', name: 'Matahora', tz: 'WITA', offset: 8, lat: -5.293, lon: 123.636 }
 ];
 
 const AIRLINES = [
@@ -192,7 +197,12 @@ let state = {
 const DESTINATION_SHORTLIST = [
   { code: 'DPS', name: 'Bali', note: 'Ritme pulau' },
   { code: 'LBJ', name: 'Labuan Bajo', note: 'Timur yang tenang' },
-  { code: 'SOQ', name: 'Raja Ampat', note: 'Gerbang Sorong' }
+  { code: 'SOQ', name: 'Raja Ampat', note: 'Gerbang Sorong' },
+  { code: 'LOP', name: 'Lombok', note: 'Di kaki Rinjani' },
+  { code: 'TJQ', name: 'Belitung', note: 'Pantai batu granit' },
+  { code: 'BWX', name: 'Banyuwangi', note: 'Gerbang menuju Ijen' },
+  { code: 'TTE', name: 'Ternate', note: 'Kepulauan rempah' },
+  { code: 'WNI', name: 'Wakatobi', note: 'Taman laut Sulawesi' }
 ];
 
 async function apiRequest(path, options = {}) {

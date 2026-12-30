@@ -97,9 +97,9 @@ test('favorite toggles retain keyboard focus without moving unrelated focus', ()
   assert.equal(document.activeElement, searchInput);
 });
 
-test('compact gallery loads the declared companion, selects only admitted photos and ignores invalid indices', async () => {
+test('compact gallery selects all eight admitted photos and ignores invalid indices', async () => {
   const app = fixture();
-  const { choices } = await initializeDiscovery(app);
+  await initializeDiscovery(app);
   assert.equal(app.context.document.getElementById('not-a-real-source-mount'), null, 'discovery mode cannot manufacture a missing HTML mount');
   app.run('window.openExploreMenu(); window.openTripGallery(1)');
   assert.equal(app.node('explore-modal').classList.contains('hidden'), false);
@@ -110,7 +110,12 @@ test('compact gallery loads the declared companion, selects only admitted photos
   for (const [index, file, place, airport, alt] of [
     [0, 'bali.jpg', 'Bali', 'DPS / BALI', 'Pemandangan alam Bali'],
     [1, 'labuan-bajo.jpg', 'Labuan Bajo', 'LBJ / FLORES', 'Perbukitan dan laut di Labuan Bajo'],
-    [2, 'raja-ampat.jpg', 'Raja Ampat', 'SOQ / PAPUA BARAT', 'Gugusan pulau di Raja Ampat']
+    [2, 'raja-ampat.jpg', 'Raja Ampat', 'SOQ / PAPUA BARAT', 'Gugusan pulau di Raja Ampat'],
+    [3, 'lombok.webp', 'Lombok', 'LOP / LOMBOK', 'Gunung Rinjani dan lanskap Lombok'],
+    [4, 'belitung.webp', 'Belitung', 'TJQ / BELITUNG', 'Pantai dan batu granit di Belitung'],
+    [5, 'banyuwangi.webp', 'Banyuwangi', 'BWX / JAWA TIMUR', 'Kawah Ijen di Banyuwangi'],
+    [6, 'ternate.webp', 'Ternate', 'TTE / MALUKU UTARA', 'Pulau vulkanik di Ternate'],
+    [7, 'wakatobi.webp', 'Wakatobi', 'WNI / SULAWESI TENGGARA', 'Perairan jernih Kepulauan Wakatobi']
   ]) {
     app.run(`window.selectGalleryPhoto(${index})`);
     assert.equal(app.node('gallery-image').src, `/assets/${file}`);
@@ -118,12 +123,11 @@ test('compact gallery loads the declared companion, selects only admitted photos
     assert.equal(app.node('gallery-place').textContent, place);
     assert.equal(app.node('gallery-airport').textContent, airport);
     assert.ok(app.node('gallery-description').textContent.trim());
-    assert.deepEqual(choices.map(button => button.getAttribute('aria-pressed')), [0, 1, 2].map(value => String(value === index)));
   }
   const photo = app.node('gallery-image');
-  const before = [photo.src, photo.alt, app.node('gallery-place').textContent, app.node('gallery-description').textContent, ...choices.map(button => button.getAttribute('aria-pressed'))];
-  for (const value of ['-1', '3', '0.5', "'0'", 'NaN', 'Infinity', 'null', '{}']) app.run(`window.selectGalleryPhoto(${value})`);
-  assert.deepEqual([photo.src, photo.alt, app.node('gallery-place').textContent, app.node('gallery-description').textContent, ...choices.map(button => button.getAttribute('aria-pressed'))], before);
+  const before = [photo.src, photo.alt, app.node('gallery-place').textContent, app.node('gallery-description').textContent];
+  for (const value of ['-1', '8', '0.5', "'0'", 'NaN', 'Infinity', 'null', '{}']) app.run(`window.selectGalleryPhoto(${value})`);
+  assert.deepEqual([photo.src, photo.alt, app.node('gallery-place').textContent, app.node('gallery-description').textContent], before);
   app.run("closeModal('gallery-modal')");
   assert.equal(app.node('explore-modal').getAttribute('aria-modal'), 'true', 'closing a nested gallery restores the real Explore menu');
 });
@@ -187,8 +191,8 @@ test('gallery saves use canonical existing preferences without network calls or 
   assert.equal(requests, 0);
 });
 
-test('gallery route actions close both floating menus and use the real canonical search/results controller', async () => {
-  for (const [index, destination] of ['DPS', 'LBJ', 'SOQ'].entries()) {
+test('all eight gallery routes use the canonical search/results controller', async () => {
+  for (const [index, destination] of ['DPS', 'LBJ', 'SOQ', 'LOP', 'TJQ', 'BWX', 'TTE', 'WNI'].entries()) {
     const app = fixture();
     await initializeDiscovery(app);
     app.node('depart-date').value = '2099-12-01';
@@ -401,7 +405,7 @@ test('comparison refreshes fares after cabin change and ignores unknown IDs', ()
 test('airport options preserve every canonical route code and results show the active route, not retired telemetry', () => {
   const app = fixture();
   app.run('populateAirportSelects()');
-  const codes = ['CGK', 'DPS', 'SUB', 'UPG', 'AMQ', 'KNO', 'YIA', 'BPN', 'LBJ', 'SOQ', 'DJJ'];
+  const codes = ['CGK', 'DPS', 'SUB', 'UPG', 'AMQ', 'KNO', 'YIA', 'BPN', 'LBJ', 'SOQ', 'DJJ', 'LOP', 'TJQ', 'BWX', 'TTE', 'WNI'];
   for (const id of ['origin-select', 'dest-select']) {
     assert.deepEqual([...app.node(id).innerHTML.matchAll(/<option value="([A-Z]{3})"/g)].map(match => match[1]), codes);
   }

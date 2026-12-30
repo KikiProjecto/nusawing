@@ -371,6 +371,23 @@
     "Profil belum dapat diperbarui. Coba lagi.": "Could not update your profile. Try again.",
     "Periksa nama dan nomor telepon.": "Check the name and phone number.",
     "Browser ini tidak menyediakan kriptografi aman untuk melindungi pemesanan. Muat ulang halaman pada koneksi tepercaya lalu coba lagi.": "This browser cannot create a secure booking key. Reload this page over a trusted connection and try again.",
+    "Galeri perjalanan": "Trip gallery",
+    "Destinasi pilihan": "Featured destinations",
+    "Gunung Rinjani dan lanskap Lombok": "Mount Rinjani and the Lombok landscape",
+    "Lanskap vulkanik di kaki Rinjani.": "Volcanic landscapes at the foot of Rinjani.",
+    "Pantai dan batu granit di Belitung": "Beaches and granite boulders in Belitung",
+    "Pantai tenang dan batu granit.": "Quiet beaches and granite boulders.",
+    "Kawah Ijen di Banyuwangi": "Ijen Crater in Banyuwangi",
+    "Gerbang menuju birunya Kawah Ijen.": "A gateway to the blue of Ijen Crater.",
+    "Pulau vulkanik di Ternate": "The volcanic island of Ternate",
+    "Jejak kepulauan rempah.": "Traces of the Spice Islands.",
+    "Perairan jernih Kepulauan Wakatobi": "The clear waters of the Wakatobi Islands",
+    "Kepulauan di jantung segitiga karang.": "Islands at the heart of the Coral Triangle.",
+    "Di kaki Rinjani": "At the foot of Rinjani",
+    "Pantai batu granit": "Granite shores",
+    "Gerbang menuju Ijen": "Gateway to Ijen",
+    "Kepulauan rempah": "The Spice Islands",
+    "Taman laut Sulawesi": "Sulawesi's marine park",
   };
   let language = 'en';
   try { if (window.localStorage.getItem('nusawing_language') === 'id') language = 'id'; } catch { /* Optional preference. */ }

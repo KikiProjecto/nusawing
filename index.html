@@ -57,18 +57,25 @@
      </div>
      <div class="hero-foreground">
       <div class="scene-sidebar"><aside class="place-context">
-       <span class="eyebrow">01 / NUSANTARA MENUNGGU</span>
+       <span class="eyebrow">Nusantara menunggu</span>
        <h2>Tiga teluk.<br>Ritme yang berbeda.</h2>
        <p>Pulau Padar, melalui Labuan Bajo · LBJ</p>
        <button type="button" class="scene-link glass-clear" onclick="exploreDestination('LBJ')">Jelajahi rute ini <i data-lucide="arrow-up-right" aria-hidden="true"></i></button>
 
       </aside>
       <section class="scene-gallery" aria-labelledby="scene-gallery-title">
-       <div class="scene-gallery-heading"><h2 id="scene-gallery-title">Galeri perjalanan <span data-i18n-ignore> / 03</span></h2><button type="button" class="gallery-more glass-clear" aria-label="Buka galeri perjalanan" aria-haspopup="dialog" aria-controls="gallery-modal" onclick="openTripGallery(1)"><i data-lucide="arrow-up-right" aria-hidden="true"></i></button></div>
-       <div class="scene-photo-strip">
-        <button type="button" class="scene-photo" aria-haspopup="dialog" aria-controls="gallery-modal" onclick="openTripGallery(0)"><img src="/assets/bali.jpg" width="180" height="100" alt=""><span>Bali</span></button>
-        <button type="button" class="scene-photo" aria-haspopup="dialog" aria-controls="gallery-modal" onclick="openTripGallery(1)"><img src="/assets/labuan-bajo.jpg" width="180" height="100" alt=""><span>Labuan Bajo</span></button>
-        <button type="button" class="scene-photo" aria-haspopup="dialog" aria-controls="gallery-modal" onclick="openTripGallery(2)"><img src="/assets/raja-ampat.jpg" width="180" height="100" alt=""><span>Raja Ampat</span></button>
+       <div class="scene-gallery-heading"><h2 id="scene-gallery-title">Galeri perjalanan</h2><button type="button" class="gallery-more glass-clear" aria-label="Buka galeri perjalanan" aria-haspopup="dialog" aria-controls="gallery-modal" onclick="openTripGallery(1)"><i data-lucide="arrow-up-right" aria-hidden="true"></i></button></div>
+       <div class="scene-photo-strip" aria-label="Destinasi pilihan">
+        <div class="scene-photo-track">
+         <button type="button" class="scene-photo" aria-haspopup="dialog" aria-controls="gallery-modal" onclick="openTripGallery(0)"><img src="/assets/bali.jpg" width="180" height="100" alt=""><span>Bali</span></button>
+         <button type="button" class="scene-photo" aria-haspopup="dialog" aria-controls="gallery-modal" onclick="openTripGallery(1)"><img src="/assets/labuan-bajo.jpg" width="180" height="100" alt=""><span>Labuan Bajo</span></button>
+         <button type="button" class="scene-photo" aria-haspopup="dialog" aria-controls="gallery-modal" onclick="openTripGallery(2)"><img src="/assets/raja-ampat.jpg" width="180" height="100" alt=""><span>Raja Ampat</span></button>
+         <button type="button" class="scene-photo" aria-haspopup="dialog" aria-controls="gallery-modal" onclick="openTripGallery(3)"><img src="/assets/lombok.webp" width="180" height="100" alt=""><span>Lombok</span></button>
+         <button type="button" class="scene-photo" aria-haspopup="dialog" aria-controls="gallery-modal" onclick="openTripGallery(4)"><img src="/assets/belitung.webp" width="180" height="100" alt=""><span>Belitung</span></button>
+         <button type="button" class="scene-photo" aria-haspopup="dialog" aria-controls="gallery-modal" onclick="openTripGallery(5)"><img src="/assets/banyuwangi.webp" width="180" height="100" alt=""><span>Banyuwangi</span></button>
+         <button type="button" class="scene-photo" aria-haspopup="dialog" aria-controls="gallery-modal" onclick="openTripGallery(6)"><img src="/assets/ternate.webp" width="180" height="100" alt=""><span>Ternate</span></button>
+         <button type="button" class="scene-photo" aria-haspopup="dialog" aria-controls="gallery-modal" onclick="openTripGallery(7)"><img src="/assets/wakatobi.webp" width="180" height="100" alt=""><span>Wakatobi</span></button>
+        </div>
        </div>
        </section>
        <button type="button" id="search-reveal" class="search-reveal glass-clear" aria-haspopup="dialog" aria-expanded="false" aria-controls="flight-search" onclick="toggleSearchDock()">
@@ -266,7 +273,6 @@
     </figure>
     <div class="gallery-controls">
      <button type="button" id="gallery-prev" aria-label="Foto sebelumnya" aria-controls="gallery-image"><i data-lucide="chevron-left" aria-hidden="true"></i></button>
-     <span id="gallery-counter" data-i18n-ignore>02 / 03</span>
      <button type="button" id="gallery-next" aria-label="Foto berikutnya" aria-controls="gallery-image"><i data-lucide="chevron-right" aria-hidden="true"></i></button>
     </div>
     <div class="gallery-story">
@@ -280,11 +286,6 @@
       <button type="button" id="gallery-save" class="gallery-save" aria-pressed="false" onclick="saveGalleryDestination()"><i data-lucide="bookmark" aria-hidden="true"></i><span class="sr-only">Simpan destinasi</span></button>
      </div>
     </div>
-   </div>
-   <div class="gallery-choices" role="group" aria-label="Pilih foto destinasi">
-    <button type="button" data-gallery-index="0" aria-pressed="false" onclick="selectGalleryPhoto(0)"><img src="/assets/bali.jpg" alt="" width="160" height="90"><span>Bali</span><i data-lucide="check" aria-hidden="true"></i></button>
-    <button type="button" data-gallery-index="1" aria-pressed="true" onclick="selectGalleryPhoto(1)"><img src="/assets/labuan-bajo.jpg" alt="" width="160" height="90"><span>Labuan Bajo</span><i data-lucide="check" aria-hidden="true"></i></button>
-    <button type="button" data-gallery-index="2" aria-pressed="false" onclick="selectGalleryPhoto(2)"><img src="/assets/raja-ampat.jpg" alt="" width="160" height="90"><span>Raja Ampat</span><i data-lucide="check" aria-hidden="true"></i></button>
    </div>
   </div>
  </div>

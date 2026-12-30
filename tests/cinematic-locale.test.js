@@ -49,6 +49,7 @@ const voidTags = new Set(['AREA', 'BASE', 'BR', 'COL', 'EMBED', 'HR', 'IMG', 'IN
 
 class TextNode {
   constructor(value) { this.nodeType = 3; this._value = value; this.parentElement = null; }
+  cloneNode() { return new TextNode(this.nodeValue); }
   get nodeValue() { return this._value; }
   set nodeValue(value) {
     if (this._value === value) return;
@@ -135,7 +136,19 @@ class Element {
   removeAttribute(key) { this.attributes.delete(key); if (key === 'style') this.style = {}; }
   appendChild(child) { child.remove?.(); child.parentElement = this; this.childNodes.push(child); this.ownerDocument?.recordMutation?.({ type: 'childList', target: this, addedNodes: [child] }); return child; }
   prepend(child) { child.remove?.(); child.parentElement = this; this.childNodes.unshift(child); this.ownerDocument?.recordMutation?.({ type: 'childList', target: this, addedNodes: [child] }); }
-  insertBefore(child, next) { child.remove?.(); child.parentElement = this; const index = this.childNodes.indexOf(next); this.childNodes.splice(index < 0 ? this.childNodes.length : index, 0, child); }
+  insertBefore(child, next) {
+    child.remove?.(); child.parentElement = this;
+    const index = this.childNodes.indexOf(next);
+    this.childNodes.splice(index < 0 ? this.childNodes.length : index, 0, child);
+    this.ownerDocument?.recordMutation?.({ type: 'childList', target: this, addedNodes: [child] });
+  }
+  after(child) { this.parentElement?.insertBefore(child, this.nextSibling); }
+  cloneNode(deep = false) {
+    const copy = new Element(this.tagName, this.ownerDocument);
+    copy.attributes = new Map(this.attributes);
+    if (deep) for (const child of this.childNodes) copy.appendChild(child.cloneNode(true));
+    return copy;
+  }
   remove() { if (this.parentElement) { const siblings = this.parentElement.childNodes; siblings.splice(siblings.indexOf(this), 1); this.parentElement = null; } }
   contains(node) { if (!node) return false; for (let current = node; current; current = current.parentElement) if (current === this) return true; return false; }
   matches(selector) {
@@ -321,14 +334,15 @@ async function fixture({ saved, failure = '', controller = true, handler, compac
       assert.equal(Boolean(control.closest('[inert]')), false, 'do not invoke an inert control');
       assert.ok(control.getClientRects().length, 'do not invoke a hidden control');
       const handler = control.getAttribute('onclick');
-      assert.ok(handler, 'execute the control’s actual inline handler');
+      const callbacks = control.listeners.get('click') || [];
+      assert.ok(handler || callbacks.length, 'execute the control’s actual inline handler or registered click listener');
       // Snapshot the event path before the handler can replace a route chip.
       const path = [];
       for (let current = control; current && current !== document; current = current.parentElement) path.push(current);
       control.focus();
       const event = { target: control, defaultPrevented: false, preventDefault() { this.defaultPrevented = true; } };
       context.fixtureControl = control; context.fixtureEvent = event;
-      const result = run(`(function(event) { ${handler} }).call(fixtureControl, fixtureEvent)`);
+      const result = handler ? run(`(function(event) { ${handler} }).call(fixtureControl, fixtureEvent)`) : undefined;
       for (const current of path) for (const callback of current.listeners.get('click') || []) callback(event);
       document.emit('click', event);
       return result;
@@ -391,7 +405,7 @@ const staticInvariants = new Set([
   '0', '1', '2', '3', 'EN', 'ID', '01 / BALI', 'Denpasar (DPS)', '02 / LABUAN BAJO', 'Labuan Bajo (LBJ)',
   '03 / RAJA AMPAT', 'Raja Ampat (SOQ)', 'Jakarta → Labuan Bajo', '05:00 - 11:59', '12:00 - 17:59', '18:00 - 23:59', '0812xxxxxxxx',
   // Canonical gallery/shortlist place names, not untranslated descriptive prose.
-  'Bali', 'Labuan Bajo', 'Raja Ampat'
+  'Bali', 'Labuan Bajo', 'Raja Ampat', 'Lombok', 'Belitung', 'Banyuwangi', 'Ternate', 'Wakatobi'
 ]);
 
 test('default/copy source resolution is root-only; staging requires an explicit environment switch', () => {
@@ -425,11 +439,11 @@ test('default/copy source resolution is root-only; staging requires an explicit 
 test('selected controller and profile match the search and seat integration baseline', () => {
   // Reviewed: identity-bound saves, stale booking-response fences, secure
   // checkout IDs, profile editing, and short-dialog focus/scroll handling.
-  assert.equal(createHash('sha256').update(controllerSource).digest('hex'), 'eca59e231fbea6867ff7952d337c202251d1ccffa35527a94e73c2d37fa6f0ef');
+  assert.equal(createHash('sha256').update(controllerSource).digest('hex'), 'a124c1cc6f542df01ff4cc05799234acce517b9b4cc5bb3d29749939b85eecb7');
   assert.equal(createHash('sha256').update(profileSource).digest('hex'), '988702b5e722a89450d02d15882210ce3363e3631227fa4dfe9db26dd764ca08');
 });
 
-test('reviewed base and discovery translations stay pinned; account copy is explicit', () => {
+test('reviewed base and discovery translations stay pinned with explicit account and expanded gallery copy', () => {
   const after = catalogFrom(source);
   // Reviewed itinerary and discovery copy. Pin the base and expanded catalogs separately.
   const originalPairs = Object.entries(after).slice(0, 333);
@@ -493,8 +507,15 @@ test('reviewed base and discovery translations stay pinned; account copy is expl
     ["Periksa nama dan nomor telepon.", "Check the name and phone number."],
     ["Browser ini tidak menyediakan kriptografi aman untuk melindungi pemesanan. Muat ulang halaman pada koneksi tepercaya lalu coba lagi.", "This browser cannot create a secure booking key. Reload this page over a trusted connection and try again."],
   ];
-  assert.equal(Object.keys(after).length, 472 + accountPairs.length);
-  assert.deepEqual(Object.entries(after).slice(472), accountPairs);
+  const addedGalleryPhotos = galleryPhotos.slice(3);
+  const galleryPairs = [
+    ['Destinasi pilihan', 'Featured destinations'],
+    ...addedGalleryPhotos.flatMap(({ alt, description }) => [[alt.id, alt.en], [description.id, description.en]]),
+    ...addedGalleryPhotos.map(({ note }) => [note.id, note.en])
+  ];
+  // The gallery heading already belongs to the compact catalog above.
+  assert.equal(Object.keys(after).length, 472 + accountPairs.length + galleryPairs.length);
+  assert.deepEqual(Object.entries(after).slice(472), [...accountPairs, ...galleryPairs]);
   // Retain the existing complete-phrase translation, not the overwritten duplicate.
   assert.equal(after['Tiga teluk. Ritme yang berbeda.'], 'Three bays. A different rhythm.');
 });
@@ -540,7 +561,27 @@ const galleryPhotos = [
   { index: 2, code: 'SOQ', place: 'Raja Ampat', airport: 'SOQ / PAPUA BARAT', file: 'raja-ampat.jpg',
     alt: { id: 'Gugusan pulau di Raja Ampat', en: 'The islands of Raja Ampat' },
     description: { id: 'Gugusan pulau, sejauh mata memandang.', en: 'Islands, as far as the eye can see.' },
-    note: { id: 'Gerbang Sorong', en: 'Gateway: Sorong' } }
+    note: { id: 'Gerbang Sorong', en: 'Gateway: Sorong' } },
+  { index: 3, code: 'LOP', place: 'Lombok', airport: 'LOP / LOMBOK', file: 'lombok.webp',
+    alt: { id: 'Gunung Rinjani dan lanskap Lombok', en: 'Mount Rinjani and the Lombok landscape' },
+    description: { id: 'Lanskap vulkanik di kaki Rinjani.', en: 'Volcanic landscapes at the foot of Rinjani.' },
+    note: { id: 'Di kaki Rinjani', en: 'At the foot of Rinjani' } },
+  { index: 4, code: 'TJQ', place: 'Belitung', airport: 'TJQ / BELITUNG', file: 'belitung.webp',
+    alt: { id: 'Pantai dan batu granit di Belitung', en: 'Beaches and granite boulders in Belitung' },
+    description: { id: 'Pantai tenang dan batu granit.', en: 'Quiet beaches and granite boulders.' },
+    note: { id: 'Pantai batu granit', en: 'Granite shores' } },
+  { index: 5, code: 'BWX', place: 'Banyuwangi', airport: 'BWX / JAWA TIMUR', file: 'banyuwangi.webp',
+    alt: { id: 'Kawah Ijen di Banyuwangi', en: 'Ijen Crater in Banyuwangi' },
+    description: { id: 'Gerbang menuju birunya Kawah Ijen.', en: 'A gateway to the blue of Ijen Crater.' },
+    note: { id: 'Gerbang menuju Ijen', en: 'Gateway to Ijen' } },
+  { index: 6, code: 'TTE', place: 'Ternate', airport: 'TTE / MALUKU UTARA', file: 'ternate.webp',
+    alt: { id: 'Pulau vulkanik di Ternate', en: 'The volcanic island of Ternate' },
+    description: { id: 'Jejak kepulauan rempah.', en: 'Traces of the Spice Islands.' },
+    note: { id: 'Kepulauan rempah', en: 'The Spice Islands' } },
+  { index: 7, code: 'WNI', place: 'Wakatobi', airport: 'WNI / SULAWESI TENGGARA', file: 'wakatobi.webp',
+    alt: { id: 'Perairan jernih Kepulauan Wakatobi', en: 'The clear waters of the Wakatobi Islands' },
+    description: { id: 'Kepulauan di jantung segitiga karang.', en: 'Islands at the heart of the Coral Triangle.' },
+    note: { id: 'Taman laut Sulawesi', en: "Sulawesi's marine park" } }
 ];
 function parsedControl(app, selector) {
   const control = app.document.querySelector(selector);
@@ -553,20 +594,13 @@ function assertGalleryPhoto(app, photo, language) {
   assert.equal(app.node('gallery-place').textContent, photo.place);
   assert.equal(app.node('gallery-airport').textContent, photo.airport);
   assert.equal(app.node('gallery-description').textContent, photo.description[language]);
-  const choices = app.document.querySelectorAll('[data-gallery-index]');
-  assert.equal(choices.length, galleryPhotos.length);
-  choices.forEach((choice, index) => {
-    assert.equal(choice.dataset.galleryIndex, String(index));
-    assert.equal(choice.getAttribute('aria-pressed'), String(index === photo.index));
-    assert.equal(normalized(choice.textContent), galleryPhotos[index].place);
-    assert.equal(choice.querySelector('img').getAttribute('alt'), '', 'named buttons have decorative thumbnails');
-  });
 }
 
 test('all compact gallery/explore labels and accessible names switch through actual parsed language controls', async () => {
   const copyCases = [
     ['button[aria-controls="explore-modal"]', null, 'Jelajahi', 'Explore'],
-    ['#scene-gallery-title', null, 'Galeri perjalanan / 03', 'Trip gallery / 03'],
+    ['#scene-gallery-title', null, 'Galeri perjalanan', 'Trip gallery'],
+    ['.scene-photo-strip', 'aria-label', 'Destinasi pilihan', 'Featured destinations'],
     ['.gallery-more', 'aria-label', 'Buka galeri perjalanan', 'Open trip gallery'],
     ['#gallery-modal .modal-heading .eyebrow', null, 'NUSANTARA, DALAM BINGKAI', 'THE ISLANDS, IN FOCUS'],
     ['#gallery-title', null, 'Galeri perjalanan', 'Trip gallery'],
@@ -574,7 +608,6 @@ test('all compact gallery/explore labels and accessible names switch through act
     ['#gallery-credit', null, 'Unsplash · foto destinasi', 'Unsplash · destination photography'],
     ['#gallery-modal button[onclick="searchGalleryRoute()"]', null, 'Jelajahi rute ini', 'Explore this route'],
     ['#gallery-save', null, 'Simpan destinasi', 'Save destination'],
-    ['.gallery-choices', 'aria-label', 'Pilih foto destinasi', 'Choose destination photo'],
     ['#explore-modal .modal-heading .eyebrow', null, 'DALAM SATU TEMPAT', 'EVERYTHING, IN ONE PLACE'],
     ['#explore-title', null, 'Jelajahi NusaWing', 'Explore NusaWing'],
     ['#explore-modal .modal-close', 'aria-label', 'Tutup dialog', 'Close dialog'],
@@ -600,8 +633,18 @@ test('all compact gallery/explore labels and accessible names switch through act
       assert.equal(app.node(id).getAttribute('role'), 'dialog');
       assert.equal(app.node(id).getAttribute('aria-labelledby'), title);
     }
-    const immutable = app.document.querySelectorAll('.scene-photo, [data-gallery-index], [data-language]').map(node => ({
-      node, action: node.getAttribute('onclick'), index: node.dataset.galleryIndex, language: node.dataset.language
+    const tracks = app.document.querySelectorAll('.scene-photo-strip .scene-photo-track');
+    assert.equal(tracks.length, 2);
+    const [track, clone] = tracks;
+    const cards = track.querySelectorAll('.scene-photo');
+    assert.equal(cards.length, galleryPhotos.length);
+    assert.equal(track.inert, false);
+    assert.equal(clone.getAttribute('aria-hidden'), 'true');
+    const clonedButtons = clone.querySelectorAll('button');
+    assert.equal(clonedButtons.length, galleryPhotos.length);
+    for (const button of clonedButtons) assert.equal(button.tabIndex, -1);
+    const immutable = [...cards, app.node('gallery-prev'), app.node('gallery-next'), ...app.document.querySelectorAll('[data-language]')].map(node => ({
+      node, action: node.getAttribute('onclick'), language: node.dataset.language
     }));
     assert.equal(app.api.language, initial);
     assertGalleryPhoto(app, galleryPhotos[1], initial);
@@ -634,60 +677,113 @@ test('all compact gallery/explore labels and accessible names switch through act
       assert.deepEqual(tools.map(tool => normalized(tool.querySelector('h3').textContent)), language === 'id' ? ['Mulai lagi dari tempat terakhir.', 'Daftar singkat tujuan pilihanmu.'] : ['Pick up where you left off.', 'A shortlist of saved destinations.']);
       const favorites = app.node('favorite-destinations').querySelectorAll('button');
       assert.equal(favorites.length, galleryPhotos.length);
-      const strip = app.document.querySelectorAll('.scene-photo');
-      assert.equal(strip.length, galleryPhotos.length);
       galleryPhotos.forEach((photo, index) => {
-        assert.equal(normalized(strip[index].textContent), photo.place);
-        assert.equal(strip[index].querySelector('img').getAttribute('alt'), '');
-        assert.equal(strip[index].querySelector('img').getAttribute('src'), `/assets/${photo.file}`);
-        assert.equal(strip[index].getAttribute('aria-haspopup'), 'dialog');
-        assert.equal(strip[index].getAttribute('aria-controls'), 'gallery-modal');
+        const card = cards[index];
+        assert.equal(normalized(card.textContent), photo.place);
+        assert.equal(card.querySelector('img').getAttribute('alt'), '');
+        assert.equal(card.querySelector('img').getAttribute('src'), `/assets/${photo.file}`);
+        assert.equal(card.getAttribute('aria-haspopup'), 'dialog');
+        assert.equal(card.getAttribute('aria-controls'), 'gallery-modal');
         assert.equal(favorites[index].querySelector('span').textContent, photo.place);
         assert.equal(favorites[index].querySelector('small').textContent, photo.note[language]);
         assert.equal(favorites[index].getAttribute('aria-pressed'), 'false');
       });
       assert.equal(app.node('gallery-save').getAttribute('aria-pressed'), 'false');
-      assert.equal(parsedControl(app, '.gallery-choices').getAttribute('role'), 'group');
       assertGalleryPhoto(app, galleryPhotos[1], language);
       for (const item of immutable) {
         assert.ok(item.node.isConnected, 'translation must preserve parsed control identity');
         assert.equal(item.node.getAttribute('onclick'), item.action);
-        assert.equal(item.node.dataset.galleryIndex, item.index);
         assert.equal(item.node.dataset.language, item.language);
       }
     }
   }
 });
 
-test('every real gallery selection updates its alt/story in both locales without translating canonical places or taking focus', async () => {
+test('cloned strip cards stay clickable without adding tab stops', async () => {
+  const app = await fixture({ saved: 'id' });
+  const clone = parsedControl(app, '.scene-photo-track[aria-hidden="true"]');
+  assert.equal(clone.inert, false, 'inert would prevent pointer activation');
+  const cards = clone.querySelectorAll('button');
+  for (const photo of galleryPhotos) {
+    const card = cards[photo.index];
+    assert.equal(card.tabIndex, -1);
+    app.click(card);
+    assert.equal(app.node('gallery-modal').getAttribute('aria-modal'), 'true');
+    assertGalleryPhoto(app, photo, 'id');
+    app.click(parsedControl(app, '#gallery-modal .modal-close'));
+  }
+});
+
+test('gallery arrow keys and horizontal swipes wrap without moving focus', async () => {
+  const app = await fixture({ saved: 'en', compact: true });
+  app.click(parsedControl(app, '.scene-photo-track .scene-photo'));
+  const gallery = app.node('gallery-modal');
+  const image = app.node('gallery-image');
+  const next = app.node('gallery-next');
+  next.focus();
+  function emit(type, options) {
+    const event = { type, defaultPrevented: false, preventDefault() { this.defaultPrevented = true; }, ...options };
+    for (const callback of gallery.listeners.get(type) || []) callback(event);
+    app.flush();
+    return event;
+  }
+  function swipe(dx, dy, target = image) {
+    emit('touchstart', { target, touches: [{ clientX: 160, clientY: 160 }] });
+    emit('touchend', { target, changedTouches: [{ clientX: 160 + dx, clientY: 160 + dy }] });
+  }
+  assert.equal(emit('keydown', { target: next, key: 'ArrowLeft' }).defaultPrevented, true);
+  assertGalleryPhoto(app, galleryPhotos.at(-1), 'en');
+  assert.equal(emit('keydown', { target: next, key: 'ArrowRight' }).defaultPrevented, true);
+  assertGalleryPhoto(app, galleryPhotos[0], 'en');
+  assert.equal(emit('keydown', { target: next, key: 'ArrowLeft', altKey: true }).defaultPrevented, false);
+  assertGalleryPhoto(app, galleryPhotos[0], 'en');
+  swipe(100, 5);
+  assertGalleryPhoto(app, galleryPhotos.at(-1), 'en');
+  swipe(-100, 5);
+  assertGalleryPhoto(app, galleryPhotos[0], 'en');
+  swipe(-70, 120);
+  assertGalleryPhoto(app, galleryPhotos[0], 'en');
+  swipe(-100, 0, next);
+  assertGalleryPhoto(app, galleryPhotos[0], 'en');
+  assert.equal(app.document.activeElement, next);
+});
+
+test('gallery navigation wraps in both directions and preserves the current photo and focus across languages', async () => {
   for (const initial of ['en', 'id']) {
     const app = await fixture({ saved: initial });
     const image = app.node('gallery-image');
+    const cards = parsedControl(app, '.scene-photo-track').querySelectorAll('.scene-photo');
+    const previous = app.node('gallery-prev');
+    const next = app.node('gallery-next');
+    const other = initial === 'en' ? 'id' : 'en';
     for (const photo of galleryPhotos) {
-      const trigger = app.document.querySelectorAll('.scene-photo')[photo.index];
+      const trigger = cards[photo.index];
       app.click(trigger);
       assert.equal(app.node('gallery-modal').classList.contains('hidden'), false);
       assert.equal(app.node('gallery-modal').getAttribute('aria-modal'), 'true');
       assert.equal(app.node('app-background').inert, true);
       assertGalleryPhoto(app, photo, initial);
-      const choices = app.document.querySelectorAll('[data-gallery-index]');
-      const next = galleryPhotos[(photo.index + 1) % galleryPhotos.length];
-      app.click(choices[next.index]);
-      assertGalleryPhoto(app, next, initial);
-      app.click(choices[photo.index]);
-      assertGalleryPhoto(app, photo, initial);
+      const nextPhoto = galleryPhotos[(photo.index + 1) % galleryPhotos.length];
       const state = app.data('state');
       const requestCount = app.server.requests.length;
-      for (const language of [initial === 'en' ? 'id' : 'en', initial]) {
-        // Public locale API while the background toggle is inert; this is not
-        // presented as a user click through modal isolation.
-        app.language(language);
-        assertGalleryPhoto(app, photo, language);
-        assert.equal(app.node('gallery-image'), image);
-        assert.equal(app.document.activeElement, choices[photo.index]);
-        assert.deepEqual(app.data('state'), state);
-        assert.equal(app.server.requests.length, requestCount);
-      }
+
+      app.click(next);
+      assertGalleryPhoto(app, nextPhoto, initial);
+      assert.equal(app.document.activeElement, next);
+      app.language(other);
+      assertGalleryPhoto(app, nextPhoto, other);
+      assert.equal(app.document.activeElement, next);
+
+      app.click(previous);
+      assertGalleryPhoto(app, photo, other);
+      assert.equal(app.document.activeElement, previous);
+      app.language(initial);
+      assertGalleryPhoto(app, photo, initial);
+      assert.equal(app.document.activeElement, previous);
+      assert.equal(app.node('gallery-image'), image);
+      assert.deepEqual(app.data('state'), state);
+      assert.equal(app.server.requests.length, requestCount);
+
       app.click(parsedControl(app, '#gallery-modal .modal-close'));
       assert.equal(app.node('gallery-modal').classList.contains('hidden'), true);
       assert.equal(app.node('app-background').inert, false);
@@ -696,20 +792,21 @@ test('every real gallery selection updates its alt/story in both locales without
   }
 });
 
-test('gallery save/search handlers retain DPS/LBJ/SOQ and bilingual feedback through the floating explore entry', async () => {
+test('all eight gallery destinations can be saved and searched in both languages through Explore', async () => {
   for (const language of ['en', 'id']) {
     const app = await fixture({ saved: language });
     const requestCount = app.server.requests.length;
-    const favorites = [];
     for (const photo of galleryPhotos) {
       app.click(parsedControl(app, '.header-help'));
       assert.equal(app.node('explore-modal').classList.contains('hidden'), false);
       app.click(parsedControl(app, '#explore-modal button[onclick="openTripGallery(1)"]'));
       assert.equal(app.node('explore-modal').inert, true);
-      app.click(app.document.querySelectorAll('[data-gallery-index]')[photo.index]);
+      assertGalleryPhoto(app, galleryPhotos[1], language);
+      if (photo.index === 0) app.click(app.node('gallery-prev'));
+      for (let index = 1; index < photo.index; index++) app.click(app.node('gallery-next'));
       assertGalleryPhoto(app, photo, language);
       app.click(app.node('gallery-save'));
-      favorites.unshift(photo.code);
+      const favorites = galleryPhotos.slice(Math.max(0, photo.index - 3), photo.index + 1).reverse().map(({ code }) => code);
       assert.equal(app.node('gallery-save').getAttribute('aria-pressed'), 'true');
       assert.deepEqual(app.data('state.favoriteDestinations'), favorites);
       assert.deepEqual(JSON.parse(app.values.get('nusawing_favorite_destinations')), favorites);

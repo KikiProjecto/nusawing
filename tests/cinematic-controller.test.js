@@ -47,6 +47,7 @@ const voidTags = new Set(['AREA', 'BASE', 'BR', 'COL', 'EMBED', 'HR', 'IMG', 'IN
 
 class TextNode {
   constructor(value) { this.nodeType = 3; this.nodeValue = value; this.parentElement = null; }
+  cloneNode() { return new TextNode(this.nodeValue); }
   get outerHTML() { return encode(this.nodeValue); }
   get textContent() { return this.nodeValue; }
 }
@@ -145,6 +146,13 @@ class Element {
   appendChild(child) { child.remove?.(); child.parentElement = this; this.childNodes.push(child); return child; }
   prepend(child) { child.remove?.(); child.parentElement = this; this.childNodes.unshift(child); }
   insertBefore(child, next) { child.remove?.(); child.parentElement = this; const index = this.childNodes.indexOf(next); this.childNodes.splice(index < 0 ? this.childNodes.length : index, 0, child); }
+  after(child) { this.parentElement?.insertBefore(child, this.nextSibling); }
+  cloneNode(deep = false) {
+    const copy = new Element(this.tagName, this.ownerDocument);
+    copy.attributes = new Map(this.attributes);
+    if (deep) for (const child of this.childNodes) copy.appendChild(child.cloneNode(true));
+    return copy;
+  }
   remove() { if (this.parentElement) { const siblings = this.parentElement.childNodes; siblings.splice(siblings.indexOf(this), 1); this.parentElement = null; } }
   contains(node) { if (!node) return false; for (let current = node; current; current = current.parentElement) if (current === this) return true; return false; }
   matches(selector) {
@@ -983,8 +991,8 @@ test('profile gallery route and task navigation reveal the workspace rather than
   openFromExplore();
   activateProfile(app, 'profileOpenGallery()');
   assert.equal(app.run('getTopDialog().id'), 'gallery-modal');
-  const choice = app.node('gallery-modal').querySelector('[data-gallery-index="2"]');
-  choice.focus(); app.click(choice);
+  const next = app.node('gallery-next');
+  next.focus(); app.click(next);
   assert.equal(app.node('gallery-image').src, '/assets/raja-ampat.jpg');
   const search = app.node('gallery-modal').querySelector('button[onclick="searchGalleryRoute()"]');
   search.focus(); app.click(search);

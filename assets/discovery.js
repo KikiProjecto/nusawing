@@ -4,7 +4,12 @@
  const photos = [
   { code:'DPS', place:'Bali', airport:'DPS / BALI', file:'bali.jpg', alt:'Pemandangan alam Bali', description:'Ruang untuk ritme pulau.' },
   { code:'LBJ', place:'Labuan Bajo', airport:'LBJ / FLORES', file:'labuan-bajo.jpg', alt:'Perbukitan dan laut di Labuan Bajo', description:'Tiga teluk. Ritme yang berbeda.' },
-  { code:'SOQ', place:'Raja Ampat', airport:'SOQ / PAPUA BARAT', file:'raja-ampat.jpg', alt:'Gugusan pulau di Raja Ampat', description:'Gugusan pulau, sejauh mata memandang.' }
+  { code:'SOQ', place:'Raja Ampat', airport:'SOQ / PAPUA BARAT', file:'raja-ampat.jpg', alt:'Gugusan pulau di Raja Ampat', description:'Gugusan pulau, sejauh mata memandang.' },
+  { code:'LOP', place:'Lombok', airport:'LOP / LOMBOK', file:'lombok.webp', alt:'Gunung Rinjani dan lanskap Lombok', description:'Lanskap vulkanik di kaki Rinjani.' },
+  { code:'TJQ', place:'Belitung', airport:'TJQ / BELITUNG', file:'belitung.webp', alt:'Pantai dan batu granit di Belitung', description:'Pantai tenang dan batu granit.' },
+  { code:'BWX', place:'Banyuwangi', airport:'BWX / JAWA TIMUR', file:'banyuwangi.webp', alt:'Kawah Ijen di Banyuwangi', description:'Gerbang menuju birunya Kawah Ijen.' },
+  { code:'TTE', place:'Ternate', airport:'TTE / MALUKU UTARA', file:'ternate.webp', alt:'Pulau vulkanik di Ternate', description:'Jejak kepulauan rempah.' },
+  { code:'WNI', place:'Wakatobi', airport:'WNI / SULAWESI TENGGARA', file:'wakatobi.webp', alt:'Perairan jernih Kepulauan Wakatobi', description:'Kepulauan di jantung segitiga karang.' }
  ];
  let current = 1;
  const t = value => window.NusaWingLocale?.translate(value) || value;
@@ -13,16 +18,28 @@
   current = index;
   const photo=photos[index],image=document.getElementById('gallery-image');
   image.src=`/assets/${photo.file}`;image.alt=t(photo.alt);
-  const number = value => String(value).padStart(2, '0');
-  document.getElementById('gallery-counter').textContent = `${number(index + 1)} / ${number(photos.length)}`;
   document.getElementById('gallery-place').textContent=photo.place;
   document.getElementById('gallery-airport').textContent=photo.airport;
   document.getElementById('gallery-description').textContent=t(photo.description);
-  document.querySelectorAll('[data-gallery-index]').forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.galleryIndex)===index)));
   syncFavorite();
  }
  function syncFavorite(){document.getElementById('gallery-save')?.setAttribute('aria-pressed',String(state.favoriteDestinations.includes(photos[current].code)));}
  const gallery = document.getElementById('gallery-modal');
+ const strip = document.querySelector('.scene-photo-strip');
+ const track = strip?.querySelector('.scene-photo-track');
+ if (track) {
+  const copy = track.cloneNode(true);
+  copy.setAttribute('aria-hidden', 'true');
+  copy.inert = true;
+  copy.querySelectorAll('button').forEach(button => button.tabIndex = -1);
+  track.after(copy);
+  strip.addEventListener('focusin', () => strip.classList.add('is-paused'));
+  strip.addEventListener('focusout', event => {
+   if (!strip.contains(event.relatedTarget)) strip.classList.remove('is-paused');
+  });
+  strip.addEventListener('pointerenter', () => strip.classList.add('is-paused'));
+  strip.addEventListener('pointerleave', () => strip.classList.remove('is-paused'));
+ }
  function stepPhoto(delta) {
   selectGalleryPhoto((current + delta + photos.length) % photos.length);
  }
@@ -33,9 +50,6 @@
   if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
   event.preventDefault();
   stepPhoto(event.key === 'ArrowRight' ? 1 : -1);
-  if (event.target.hasAttribute('data-gallery-index')) {
-   gallery.querySelector('[data-gallery-index][aria-pressed="true"]').focus();
-  }
  });
  let swipe;
  gallery.addEventListener('touchstart', event => {

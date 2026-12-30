@@ -25,7 +25,8 @@ const sourceFile = file => {
 };
 const builtOnly = { skip: staged ? 'NUSAWING_STAGED=1: generated-output checks await parent promotion/build' : false };
 const readSource = file => readFile(sourceFile(file), 'utf8');
-const photos = ['padar-landscape.webp', 'padar-portrait.webp', 'bali.jpg', 'labuan-bajo.jpg', 'raja-ampat.jpg'];
+const galleryPhotos = ['bali.jpg', 'labuan-bajo.jpg', 'raja-ampat.jpg', 'lombok.webp', 'belitung.webp', 'banyuwangi.webp', 'ternate.webp', 'wakatobi.webp'];
+const photos = ['padar-landscape.webp', 'padar-portrait.webp', ...galleryPhotos];
 const marks = ['nusawing-mark.svg', 'nusawing-mark-inverse.svg', 'nusawing-mark-ink.svg', 'nusawing-mark-badge.svg',
   'nusawing-mark-coral.svg', 'nusawing-mark-forest.svg', 'nusawing-mark-sand.svg', 'nusawing-wayfinder.svg'];
 const icons = ['github-01.svg'];
@@ -251,7 +252,7 @@ test('source resources and dynamic gallery photos use only the admitted local as
   for (const reference of cssReferences(await readSource('redesign.css'))) admittedReference(reference, 'redesign.css');
   const discovery = await readSource('assets/discovery.js');
   const files = galleryPhotoFiles(discovery);
-  assert.deepEqual(files, ['bali.jpg', 'labuan-bajo.jpg', 'raja-ampat.jpg'], 'runtime photo choices agree with the independently admitted destinations');
+  assert.deepEqual(files, galleryPhotos, 'runtime photo choices agree with the independently admitted destinations');
   for (const file of files) admittedReference(`/assets/${file}`, 'assets/discovery.js');
   for (const companion of ['assets/discovery.js', 'assets/profile.js']) {
     assert.doesNotMatch(await readSource(companion), /\b(?:fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon)\s*\(|(?:local|session)Storage/, `${companion} delegates to the existing controller without its own network/storage layer`);
@@ -366,7 +367,7 @@ test('replacement source keeps unique live controls, associated labels and dialo
   assert.doesNotMatch(controller, /updateHeroRouteProfile|initializeFlightScroll|hero-aircraft|profile-distance/);
 });
 
-test('compact discovery keeps the three real photo controls and recent/favorite mounts inside named floating dialogs', async () => {
+test('compact discovery authors eight photo cards and gives the gallery dialog two named navigation controls', async () => {
   const html = await readSource('index.html');
   const { nodes, mount } = assertDocumentContract(html);
   const hasClass = (node, name) => node.attributes.get('class')?.split(/\s+/).includes(name);
@@ -378,33 +379,40 @@ test('compact discovery keeps the three real photo controls and recent/favorite 
   for (const id of ['recent-routes', 'favorite-destinations']) assert.equal(mount(id).attributes.get('aria-live'), 'polite');
   for (const id of ['gallery-image', 'gallery-place', 'gallery-airport', 'gallery-description', 'gallery-save']) assert.ok(within(mount(id), gallery), id);
   assert.equal(mount('gallery-image').tag, 'img');
+  assert.equal(mount('gallery-image').attributes.get('src'), '/assets/labuan-bajo.jpg');
   assert.ok(mount('gallery-image').attributes.get('alt')?.trim(), 'the main gallery photo has a descriptive alternative');
   assert.equal(mount('gallery-save').attributes.get('onclick'), 'saveGalleryDestination()');
   assert.equal(mount('gallery-save').attributes.get('aria-pressed'), 'false');
   assert.ok(nodes.some(node => within(node, gallery) && node.tag === 'button' && node.attributes.get('onclick') === 'searchGalleryRoute()'), 'the current gallery photo has a working route action');
+  const tracks = nodes.filter(node => hasClass(node, 'scene-photo-track'));
+  assert.equal(tracks.length, 1, 'the source authors one track');
+  const [track] = tracks;
+  assert.ok(hasClass(track.parent, 'scene-photo-strip'));
+  assert.equal(track.attributes.has('aria-hidden'), false);
   const scenePhotos = nodes.filter(node => hasClass(node, 'scene-photo'));
-  assert.equal(scenePhotos.length, 3, 'all three photo controls remain visible in the compact scene');
-  const expected = ['bali.jpg', 'labuan-bajo.jpg', 'raja-ampat.jpg'];
-  const choices = nodes.filter(node => node.attributes.has('data-gallery-index'));
-  assert.equal(choices.length, 3);
-  assert.equal(choices[0].parent.attributes.get('role'), 'group');
-  assert.ok(choices[0].parent.attributes.get('aria-label') || choices[0].parent.attributes.get('aria-labelledby'));
+  assert.equal(scenePhotos.length, galleryPhotos.length);
   for (const [index, photo] of scenePhotos.entries()) {
     assert.equal(photo.tag, 'button');
+    assert.equal(photo.parent, track);
     assert.ok(within(photo, mount('view-search')) && !within(photo, mount('flight-search')), 'photos are independent of the sole booking form');
     assert.equal(photo.attributes.get('aria-haspopup'), 'dialog');
     assert.equal(photo.attributes.get('aria-controls'), 'gallery-modal');
     assert.equal(photo.attributes.get('onclick'), `openTripGallery(${index})`);
-    assert.equal(photo.children.find(node => node.tag === 'img')?.attributes.get('src'), `/assets/${expected[index]}`);
-    const choice = choices[index];
-    assert.equal(choice.tag, 'button');
-    assert.ok(within(choice, gallery));
-    assert.equal(choice.parent, choices[0].parent);
-    assert.equal(choice.attributes.get('data-gallery-index'), String(index));
-    assert.equal(choice.attributes.get('onclick'), `selectGalleryPhoto(${index})`);
-    assert.equal(choice.attributes.get('aria-pressed'), String(index === 1));
-    assert.equal(choice.children.find(node => node.tag === 'img')?.attributes.get('src'), `/assets/${expected[index]}`);
+    const image = photo.children.find(node => node.tag === 'img');
+    assert.equal(image?.attributes.get('src'), `/assets/${galleryPhotos[index]}`);
+    assert.equal(image.attributes.get('alt'), '');
   }
+  for (const [id, label] of [['gallery-prev', 'Foto sebelumnya'], ['gallery-next', 'Foto berikutnya']]) {
+    const control = mount(id);
+    assert.ok(within(control, gallery), id);
+    assert.equal(control.tag, 'button');
+    assert.equal(control.attributes.get('type'), 'button');
+    assert.equal(control.attributes.get('aria-controls'), 'gallery-image');
+    assert.equal(control.attributes.get('aria-label'), label);
+  }
+  assert.ok(nodes.every(node => !node.attributes.has('data-gallery-index') && !hasClass(node, 'gallery-choices')));
+  assert.match(html, /<aside class="place-context">\s*<span class="eyebrow">\s*Nusantara menunggu\s*<\/span>/);
+  assert.match(html, /<h2\b[^>]*\bid="scene-gallery-title"[^>]*>\s*Galeri perjalanan\s*<\/h2>/);
   assert.deepEqual(nodes.filter(node => node.tag === 'script').map(node => node.attributes.get('src')), [
     '/assets/vendor/lucide-0.468.0.min.js', '/assets/locale.js', '/project.js', '/assets/discovery.js', '/assets/profile.js'
   ], 'the declared companion is a local runtime dependency, not a fixture-only feature');

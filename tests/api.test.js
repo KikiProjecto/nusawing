@@ -382,6 +382,41 @@ test('overnight limits apply on both create and reschedule, including older save
   assert.equal((await create({ ...sameDay, tripType: 'oneway' })).status, 201);
 });
 
+test('new airport UTC offsets are accepted consistently at checkout and reschedule', async t => {
+  const { booking, create, change } = await bookingClient(t);
+  const airports = [
+    { code: 'TJQ', arrTime: '23:30', arrivalDayOffset: 0 },
+    { code: 'BWX', arrTime: '23:30', arrivalDayOffset: 0 },
+    { code: 'LOP', arrTime: '00:30', arrivalDayOffset: 1 },
+    { code: 'WNI', arrTime: '00:30', arrivalDayOffset: 1 },
+    { code: 'TTE', arrTime: '01:30', arrivalDayOffset: 1 }
+  ];
+
+  for (const { code, arrTime, arrivalDayOffset } of airports) {
+    const flight = {
+      airline: booking.flight.airline,
+      origin: { code: 'CGK' },
+      dest: { code },
+      depTime: '22:30',
+      durationMins: 60,
+      arrTime,
+      arrivalDayOffset
+    };
+    const latestDeparture = arrivalDayOffset ? booking.departDate : booking.returnDate;
+    const tooLate = arrivalDayOffset ? booking.returnDate : '2100-01-02';
+    assert.equal((await create({ flight, departDate: tooLate })).status, 400, `${code} checkout after the limit`);
+    assert.equal((await create({ flight, departDate: latestDeparture })).status, 201, `${code} checkout at the limit`);
+
+    const created = await create({ flight, departDate: '2099-12-30' });
+    assert.equal(created.status, 201, `${code} initial checkout`);
+    const saved = created.json().booking;
+    assert.equal((await change(saved.bookingCode, tooLate)).status, 400, `${code} reschedule after the limit`);
+    const changed = await change(saved.bookingCode, latestDeparture);
+    assert.equal(changed.status, 200, `${code} reschedule at the limit`);
+    assert.deepEqual(changed.json().booking, { ...saved, departDate: latestDeparture });
+  }
+});
+
 test('only usable routes, passenger groups and unique available seats reach storage', async t => {
   const { flight, booking, create, list } = await bookingClient(t);
   for (const changes of [

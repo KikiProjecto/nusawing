@@ -21,7 +21,8 @@ for (const file of ['index.html', 'project.js', 'redesign.css']) {
   await cp(path.join(root, file), path.join(output, file));
 }
 for (const file of [
-  'bali.jpg', 'labuan-bajo.jpg', 'raja-ampat.jpg', 'padar-landscape.webp', 'padar-portrait.webp',
+  'bali.jpg', 'labuan-bajo.jpg', 'raja-ampat.jpg', 'lombok.webp', 'belitung.webp', 'banyuwangi.webp',
+  'ternate.webp', 'wakatobi.webp', 'padar-landscape.webp', 'padar-portrait.webp',
   'nusawing-mark.svg', 'nusawing-mark-inverse.svg', 'nusawing-mark-ink.svg', 'nusawing-mark-badge.svg',
   'nusawing-mark-coral.svg', 'nusawing-mark-forest.svg', 'nusawing-mark-sand.svg', 'nusawing-wayfinder.svg',
   'github-01.svg', 'ATTRIBUTION.md', 'locale.js', 'discovery.js', 'profile.js'
