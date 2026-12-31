@@ -14,6 +14,25 @@
   <script src="/assets/locale.js" defer></script>
 </head>
 <body data-workspace="discovery">
+ <!-- Shared artwork for full and compact routes. -->
+ <svg width="0" height="0" aria-hidden="true" class="absolute">
+  <defs>
+   <g id="trail-markers">
+    <circle cx="5" cy="36" r="3"/>
+    <path id="trail-plane" fill="currentColor" stroke="none" d="M189 16l9-4-7-8 4-1 11 6 8-3q7-1 1 4l-8 4-3 12-4 2 1-12-8 3-4 5-2-1 1-6-5-4 2-1z"/>
+   </g>
+   <g id="trail-markers-short">
+    <circle cx="5" cy="28" r="3"/>
+    <use href="#trail-plane" transform="translate(-40 1) scale(.8)"/>
+   </g>
+   <mask id="compare-trail" mask-type="alpha">
+    <g transform="scale(.8)" stroke="white" stroke-width="1.5" fill="none">
+     <use href="#trail-markers-short"/>
+     <path stroke-dasharray="3 5" stroke-linecap="round" d="M12 28C45 28 42 7 64 7S82 27 105 15M24 32Q57 39 78 20"/>
+    </g>
+   </mask>
+  </defs>
+ </svg>
  <div id="app-background">
   <a class="skip-link" href="#main-content">Langsung ke konten utama</a>
   <header class="site-header">
@@ -64,7 +83,14 @@
 
       </aside>
       <section class="scene-gallery" aria-labelledby="scene-gallery-title">
-       <div class="scene-gallery-heading"><h2 id="scene-gallery-title">Galeri perjalanan</h2><button type="button" class="gallery-more glass-clear" aria-label="Buka galeri perjalanan" aria-haspopup="dialog" aria-controls="gallery-modal" onclick="openTripGallery(1)"><i data-lucide="arrow-up-right" aria-hidden="true"></i></button></div>
+       <div class="scene-gallery-heading">
+        <h2 id="scene-gallery-title">Galeri perjalanan</h2>
+        <svg class="flight-trail" viewBox="0 0 220 52" aria-hidden="true">
+         <use href="#trail-markers"/>
+         <path d="M13 36C47 36 60 8 86 9C115 10 108 42 86 42C62 42 64 13 92 23S143 47 183 18"/>
+        </svg>
+        <button type="button" class="gallery-more glass-clear" aria-label="Buka galeri perjalanan" aria-haspopup="dialog" aria-controls="gallery-modal" onclick="openTripGallery(1)"><i data-lucide="arrow-up-right" aria-hidden="true"></i></button>
+       </div>
        <div class="scene-photo-strip" aria-label="Destinasi pilihan">
         <div class="scene-photo-track">
          <button type="button" class="scene-photo" aria-haspopup="dialog" aria-controls="gallery-modal" onclick="openTripGallery(0)"><img src="/assets/bali.jpg" width="180" height="100" alt=""><span>Bali</span></button>
@@ -90,7 +116,14 @@
       </div>
        <div id="flight-search" class="search-dock search-modal-backdrop is-collapsed hidden" role="dialog" aria-modal="false" aria-hidden="true" aria-labelledby="flight-search-title" tabindex="-1">
        <div class="search-shell">
-        <div class="search-panel-heading"><span id="flight-search-title" class="eyebrow">PERJALANAN BERIKUTNYA</span><button type="button" class="text-link edit-search-link" onclick="focusFlightSearch()">Ubah pencarian</button><button type="button" class="search-dismiss glass-clear" aria-label="Tutup dialog" onclick="toggleSearchDock(false)"><i data-lucide="x" aria-hidden="true"></i></button></div>
+        <div class="search-panel-heading">
+         <span id="flight-search-title" class="eyebrow">PERJALANAN BERIKUTNYA</span>
+         <svg class="flight-trail" viewBox="0 0 220 52" aria-hidden="true">
+          <use href="#trail-markers"/>
+          <path d="M13 36C51 40 73 6 100 8C129 10 116 41 99 39C80 37 93 16 114 23S156 34 183 18"/>
+         </svg>
+         <button type="button" class="text-link edit-search-link" onclick="focusFlightSearch()">Ubah pencarian</button><button type="button" class="search-dismiss glass-clear" aria-label="Tutup dialog" onclick="toggleSearchDock(false)"><i data-lucide="x" aria-hidden="true"></i></button>
+        </div>
         <div class="trip-toggle" role="radiogroup" aria-label="Jenis perjalanan">
          <button type="button" id="trip-oneway" class="sub-tab" role="radio" aria-checked="true" tabindex="0" onclick="setTripType('oneway')">Sekali Jalan</button>
          <button type="button" id="trip-roundtrip" class="sub-tab" role="radio" aria-checked="false" tabindex="-1" onclick="setTripType('roundtrip')">Pulang-Pergi</button>
@@ -113,7 +146,12 @@
           <span class="field-label">Penumpang & Kelas</span>
           <button type="button" id="pax-toggle" aria-expanded="false" aria-controls="pax-popover" onclick="togglePaxPopover()" class="pax-toggle"><span><span id="pax-summary-text">1 Penumpang</span><span id="cabin-summary-text">Ekonomi</span></span><i data-lucide="chevron-down" aria-hidden="true"></i></button>
               <div id="pax-popover" aria-label="Penumpang dan kelas kabin" class="hidden passenger-panel glass-regular">
-                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 font-mono mb-3">Jumlah Penumpang</p>
+                <p class="trail-caption text-xs font-semibold uppercase tracking-wider text-slate-500 font-mono mb-3">Jumlah Penumpang
+                 <svg class="flight-trail" viewBox="0 0 136 40" aria-hidden="true">
+                  <use href="#trail-markers-short"/>
+                  <path d="M12 28C38 30 39 5 58 7S80 29 105 15"/>
+                 </svg>
+                </p>
                 <div class="space-y-3 mb-4">
                   <div class="pax-row flex items-center justify-between">
                     <div>
@@ -167,7 +205,15 @@
       </div>
     </div>
     <section id="flight-results" class="results-section content-width" tabindex="-1" aria-labelledby="route-title">
-     <div class="results-heading"><span class="eyebrow">JADWAL & TARIF</span><h2 id="route-title">Jakarta → Labuan Bajo</h2><p>Bandingkan waktu terbang dan harga tiket.</p></div>
+     <div class="results-heading">
+      <span class="trail-caption eyebrow">JADWAL & TARIF
+       <svg class="flight-trail" viewBox="0 0 136 40" aria-hidden="true">
+        <use href="#trail-markers-short"/>
+        <path d="M12 28C41 28 43 8 61 8S84 25 105 15"/>
+       </svg>
+      </span>
+      <h2 id="route-title">Jakarta → Labuan Bajo</h2><p>Bandingkan waktu terbang dan harga tiket.</p>
+     </div>
      <div class="results-summary-bar"><div><p id="route-subtitle"></p><span id="trip-badge" class="trip-badge">Sekali Jalan</span></div>
       <div class="sort-controls" role="group" aria-labelledby="sort-group-label"><span id="sort-group-label" class="sort-label">Urutkan:</span><button type="button" id="sort-cheapest" aria-pressed="true" class="sort-pill" onclick="setSortBy('cheapest')">Termurah</button><button type="button" id="sort-earliest" aria-pressed="false" class="sort-pill" onclick="setSortBy('earliest')">Paling Awal</button><button type="button" id="sort-fastest" aria-pressed="false" class="sort-pill" onclick="setSortBy('fastest')">Tercepat</button></div>
      </div>
@@ -185,7 +231,13 @@
               </div>
 
               <div class="mb-5">
-                <p class="filter-group-label font-mono mb-2.5">Maskapai</p>
+                <p class="trail-caption filter-group-label font-mono mb-2.5">Maskapai
+                 <svg class="flight-trail" viewBox="0 0 136 40" aria-hidden="true">
+                  <use href="#trail-markers-short"/>
+                  <path d="M12 28Q31 28 47 16M59 14Q83 21 105 15"/>
+                  <circle cx="53" cy="13" r="3"/>
+                 </svg>
+                </p>
                 <div id="airline-filters" class="space-y-2"></div>
               </div>
 
@@ -227,7 +279,12 @@
     <!-- TAB 2: PROMO -->
     <section id="view-promo" class="hidden task-page content-width">
       <div class="mb-8">
-        <span class="section-kicker font-mono">PENAWARAN NUSAWING</span>
+        <span class="trail-caption section-kicker font-mono">PENAWARAN NUSAWING
+         <svg class="flight-trail" viewBox="0 0 136 40" aria-hidden="true">
+          <use href="#trail-markers-short"/>
+          <path d="M12 28C28 28 47 8 55 31C18 6 53 -2 55 13C65 -4 85 12 55 31Q75 32 105 15"/>
+         </svg>
+        </span>
         <h2 class="text-3xl sm:text-4xl font-bold font-display text-charcoal-900">Promo Tiket Pesawat & Kode Voucher</h2>
         <p class="text-sm text-slate-500 mt-2">Salin kode promo di bawah ini dan gunakan saat proses pembayaran tiket Anda.</p>
       </div>
@@ -238,7 +295,12 @@
     <section id="view-bookings" class="hidden task-page content-width">
       <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
         <div>
-          <span class="section-kicker font-mono">RIWAYAT PERJALANAN</span>
+          <span class="trail-caption section-kicker font-mono">RIWAYAT PERJALANAN
+           <svg class="flight-trail" viewBox="0 0 136 40" aria-hidden="true">
+            <use href="#trail-markers-short"/>
+            <path d="M12 28C38 28 36 6 58 7S77 34 56 33S32 8 105 15"/>
+           </svg>
+          </span>
           <h2 class="text-3xl sm:text-4xl font-bold font-display text-charcoal-900">Pesanan & Rencana Perjalanan</h2>
           <p class="text-sm text-slate-500 mt-2">Lihat rencana perjalanan, ubah jadwal, atau batalkan pesanan Anda.</p>
         </div>
@@ -265,9 +327,9 @@
      <span class="eyebrow">NUSANTARA, DALAM BINGKAI</span>
      <h2 id="gallery-title">Galeri perjalanan</h2>
     </div>
-    <svg class="gallery-trail" viewBox="0 0 220 52" fill="none" stroke="currentColor" aria-hidden="true">
-     <circle cx="5" cy="36" r="3"/><path stroke-dasharray="3 5" stroke-linecap="round" d="M13 36C60 35 62 4 96 9C126 14 98 55 81 40S143 46 185 18"/>
-     <path fill="currentColor" stroke="none" d="M189 16l9-4-7-8 4-1 11 6 8-3q7-1 1 4l-8 4-3 12-4 2 1-12-8 3-4 5-2-1 1-6-5-4 2-1z"/>
+    <svg class="flight-trail" viewBox="0 0 220 52" aria-hidden="true">
+     <use href="#trail-markers"/>
+     <path d="M13 36C60 35 62 4 96 9C126 14 98 55 81 40S143 46 185 18"/>
     </svg>
     <button type="button" class="modal-close" onclick="closeModal('gallery-modal')" aria-label="Tutup dialog"><i data-lucide="x" aria-hidden="true"></i></button>
    </div>
@@ -296,7 +358,14 @@
  </div>
  <div id="explore-modal" role="dialog" aria-modal="true" aria-labelledby="explore-title" class="hidden modal-backdrop explore-modal">
   <div class="modal-sheet explore-sheet">
-   <div class="modal-heading"><div><span class="eyebrow">DALAM SATU TEMPAT</span><h2 id="explore-title">Jelajahi NusaWing</h2></div><button type="button" class="modal-close" onclick="closeModal('explore-modal')" aria-label="Tutup dialog"><i data-lucide="x" aria-hidden="true"></i></button></div>
+   <div class="modal-heading">
+    <div><span class="eyebrow">DALAM SATU TEMPAT</span><h2 id="explore-title">Jelajahi NusaWing</h2></div>
+    <svg class="flight-trail" viewBox="0 0 220 52" aria-hidden="true">
+     <use href="#trail-markers"/>
+     <path d="M13 36C55 37 68 5 89 7C119 10 108 45 84 43C61 41 64 15 89 24S141 47 183 18"/>
+    </svg>
+    <button type="button" class="modal-close" onclick="closeModal('explore-modal')" aria-label="Tutup dialog"><i data-lucide="x" aria-hidden="true"></i></button>
+   </div>
    <div class="explore-content">
     <div class="explore-actions"><button type="button" onclick="openProfileMenu()" aria-haspopup="dialog" aria-controls="profile-modal"><i data-lucide="user-circle-2" aria-hidden="true"></i><span>Akun saya</span><i data-lucide="arrow-up-right" aria-hidden="true"></i></button><button type="button" onclick="openTripGallery(1)"><i data-lucide="images" aria-hidden="true"></i><span>Galeri perjalanan</span><i data-lucide="arrow-up-right" aria-hidden="true"></i></button><button type="button" onclick="navigateExplore('promo')"><i data-lucide="ticket-percent" aria-hidden="true"></i><span>Promo</span><i data-lucide="arrow-up-right" aria-hidden="true"></i></button><button type="button" onclick="navigateExplore('bookings')"><i data-lucide="briefcase" aria-hidden="true"></i><span>Pesanan Saya</span><i data-lucide="arrow-up-right" aria-hidden="true"></i></button><button type="button" onclick="openHelpModal()"><i data-lucide="circle-help" aria-hidden="true"></i><span>Bantuan</span><i data-lucide="arrow-up-right" aria-hidden="true"></i></button></div>
 <div class="journey-tools-grid">
@@ -314,6 +383,10 @@
         <span class="eyebrow">RUANG PERJALANAN</span>
         <h2 id="profile-title">Akun saya</h2>
       </div>
+      <svg class="flight-trail" viewBox="0 0 136 40" aria-hidden="true">
+       <use href="#trail-markers-short"/>
+       <path d="M12 28C35 29 39 6 61 6C82 6 76 35 56 32C39 30 44 13 62 20S86 26 105 15"/>
+      </svg>
       <button type="button" class="modal-close" onclick="closeModal('profile-modal')" aria-label="Tutup dialog">
         <i data-lucide="x" aria-hidden="true"></i>
       </button>
@@ -411,6 +484,10 @@
         <h3 class="font-bold text-base flex items-center gap-2">
           <i data-lucide="info" class="w-4 h-4 text-tealbrand" aria-hidden="true"></i> Detail Penerbangan & Fasilitas
         </h3>
+        <svg class="flight-trail" viewBox="0 0 136 40" aria-hidden="true">
+         <use href="#trail-markers-short"/>
+         <path d="M12 28C37 28 45 8 64 10S88 24 105 15"/>
+        </svg>
         <button type="button" onclick="closeModal('detail-modal')" aria-label="Tutup dialog" class="modal-close"><i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i></button>
       </div>
       <div id="detail-modal-body" class="p-6 max-h-[80vh] overflow-y-auto custom-scroll"></div>
@@ -426,6 +503,10 @@
           </h3>
           <p id="booking-modal-route" class="text-xs font-mono text-slate-500 mt-0.5"></p>
         </div>
+        <svg class="flight-trail" viewBox="0 0 220 52" aria-hidden="true">
+         <use href="#trail-markers"/>
+         <path d="M13 36C57 35 65 4 94 8C127 12 121 44 99 44C77 44 82 20 106 26Q143 42 183 18"/>
+        </svg>
         <button type="button" onclick="closeModal('booking-modal')" aria-label="Tutup dialog" class="modal-close"><i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i></button>
       </div>
 
@@ -453,6 +534,10 @@
         <h3 class="font-bold text-base flex items-center gap-2">
           <i data-lucide="map" class="w-5 h-5 text-tealbrand" aria-hidden="true"></i> Rencana Perjalanan NusaWing
         </h3>
+        <svg class="flight-trail" viewBox="0 0 220 52" aria-hidden="true">
+         <use href="#trail-markers"/>
+         <path d="M13 36C51 36 54 12 77 13S117 52 149 36L183 18"/>
+        </svg>
         <div class="flex items-center gap-2">
           <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded bg-tealbrand hover:bg-tealbrand-dark text-white text-xs font-bold flex items-center gap-1.5">
             <i data-lucide="printer" class="w-3.5 h-3.5" aria-hidden="true"></i> Cetak / PDF
@@ -479,11 +564,15 @@
       </div>
 
       <div class="p-6">
-        <div class="grid grid-cols-2 gap-2 border-b border-slate-200 pb-3 mb-5">
+        <div class="grid grid-cols-2 gap-2">
           <button type="button" id="tab-login-btn" onclick="switchAuthTab('login')" class="py-2 rounded text-xs font-bold bg-white text-charcoal-900">Login</button>
           <button type="button" id="tab-register-btn" onclick="switchAuthTab('register')" class="py-2 rounded text-xs font-bold text-slate-500">Daftar Baru</button>
         </div>
 
+        <svg class="flight-trail auth-trail" viewBox="0 0 136 40" aria-hidden="true">
+         <use href="#trail-markers-short"/>
+         <path d="M12 28C33 28 37 7 56 8C81 10 68 37 50 32C37 28 45 16 62 23Q82 31 105 15"/>
+        </svg>
         <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-4">
           <div id="auth-name-field" class="hidden">
             <label for="auth-name" class="block text-xs font-bold text-slate-600 mb-1">Nama Lengkap</label>
@@ -527,7 +616,12 @@
 
       <div class="p-6 max-h-[80vh] overflow-y-auto custom-scroll space-y-5">
         <div class="space-y-2.5">
-          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 font-mono">Pertanyaan Populer (FAQ)</p>
+          <p class="trail-caption text-xs font-semibold uppercase tracking-wider text-slate-500 font-mono">Pertanyaan Populer (FAQ)
+           <svg class="flight-trail" viewBox="0 0 136 40" aria-hidden="true">
+            <use href="#trail-markers-short"/>
+            <path d="M12 28Q35 30 43 14C54 -5 81 11 63 24C49 34 77 35 105 15"/>
+           </svg>
+          </p>
           <details class="group faq-item" open>
             <summary class="font-bold text-sm text-charcoal-900 cursor-pointer flex items-center justify-between">
               Bagaimana cara melakukan Reschedule jadwal penerbangan?
@@ -573,6 +667,10 @@
         <h3 class="font-bold text-base flex items-center gap-2">
           <i data-lucide="calendar-clock" class="w-5 h-5 text-coral" aria-hidden="true"></i> Ubah Jadwal Penerbangan
         </h3>
+        <svg class="flight-trail" viewBox="0 0 136 40" aria-hidden="true">
+         <use href="#trail-markers-short"/>
+         <path d="M12 28C30 28 39 6 61 7S85 35 61 34S47 13 60 18Q81 26 105 15"/>
+        </svg>
         <button type="button" onclick="closeModal('reschedule-modal')" aria-label="Tutup dialog" class="modal-close"><i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i></button>
       </div>
       <div id="reschedule-modal-body" class="p-6"></div>
