@@ -153,7 +153,16 @@ body[data-workspace='discovery'] .scene-photo-track .scene-photo:focus-visible {
   to { transform: translateX(0); }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
-  .scene-photo-strip:not(:has(:focus-visible)) { overflow: clip; }
+  .scene-photo-strip:not(:has(:focus-visible)) {
+    overflow: clip;
+    --fade: linear-gradient(90deg, transparent, #0004 3%, #000d 8%, #000 13% 87%, #000d 92%, #0004 97%, transparent);
+    -webkit-mask-image: var(--fade);
+    mask-image: var(--fade);
+  }
+  /* An unsupported preference must not disable the fade on desktop. */
+  @media (forced-colors: active), (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
+    .scene-photo-strip:not(:has(:focus-visible)) { --fade: none; }
+  }
   /* Wait for the duplicate so both tracks start on the same frame. */
   .scene-photo-strip:not(:has(:focus-visible)) .scene-photo-track:not(:only-child) {
     animation: destination-marquee 64s linear infinite var(--marquee-state, running);
@@ -167,13 +176,6 @@ body[data-workspace='discovery'] .scene-photo-track .scene-photo:focus-visible {
   }
   @media (hover: hover) {
     .scene-photo-strip:hover { --marquee-state: paused; }
-  }
-  @media not ((forced-colors: active) or (prefers-contrast: more) or (prefers-reduced-transparency: reduce)) {
-    .scene-photo-strip:not(:has(:focus-visible)) {
-      --fade: linear-gradient(90deg, transparent, #0004 3%, #000d 8%, #000 13% 87%, #000d 92%, #0004 97%, transparent);
-      -webkit-mask-image: var(--fade);
-      mask-image: var(--fade);
-    }
   }
 }
 .scene-photo{min-width:44px;height:88px;position:relative;border-radius:16px;overflow:hidden;color:#FFF;text-align:left;padding:0;background:var(--ink);border:0}
