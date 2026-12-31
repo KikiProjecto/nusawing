@@ -447,7 +447,7 @@ button.bg-tealbrand,button.bg-coral,button.bg-charcoal-900{border-radius:var(--r
 }
 @media(max-width:767px){
  .content-width{width:calc(100% - 40px)}.site-header{top:28px;left:28px;right:28px}.header-inner{gap:8px}.brand{padding:0;gap:8px;min-height:44px}.brand-wordmark{font-size:1.125rem}.brand-mark{width:24px;height:18px}
- .header-actions{gap:8px}.header-actions #auth-area>button{width:44px;height:44px;min-width:44px;padding:8px;font-size:0}.header-actions #auth-area>button svg{width:20px;height:20px}.header-actions #auth-area>button span{display:none}
+ .header-actions{gap:8px}
  #auth-area>div>div{display:none}.language-switcher{padding:0}.language-switcher button{min-width:44px;padding:8px 4px}.language-switcher{min-width:88px}
  .hero-shell{margin:0;border:0;border-radius:0;padding:96px 24px 96px;gap:24px;min-height:0}.hero-landscape,.hero-reading-layer{border-radius:0}
  .hero-landscape img{object-position:center top}.hero-reading-layer{background:linear-gradient(180deg,#102A24B8 0%,#10241B80 30%,#11291FA6 65%,#10251CF2 100%)}
@@ -508,7 +508,7 @@ button.bg-tealbrand,button.bg-coral,button.bg-charcoal-900{border-radius:var(--r
  .search-dock{grid-area:form;width:100%}.scene-gallery{grid-area:gallery;width:100%}
  .site-header{top:16px;left:16px;right:16px}.brand{margin:0;min-height:44px;padding:0}.brand-mark{width:28px;height:20px}.brand-wordmark{font-size:1.25rem;letter-spacing:-.06em}
  .header-inner{flex-wrap:wrap;gap:8px}.header-actions{gap:8px;flex-shrink:0}.language-switcher{padding:0;min-width:88px}.language-switcher button{min-width:44px;padding:8px 6px}
- #auth-area>button{width:44px!important;min-width:44px;padding:8px!important;min-height:44px}#auth-area>div{gap:4px}#auth-area>div>div{display:none}
+ #auth-area>div{gap:4px}#auth-area>div>div{display:none}
  .search-shell{padding:12px;border-radius:24px}.trip-toggle{margin-bottom:8px;gap:8px}.sub-tab{padding:8px 12px;min-height:44px;font-size:.8125rem}
  .search-form{gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sf-origin{grid-column:1}.sf-dest{grid-column:2}.sf-dates,.sf-pax{grid-column:auto}
  .search-field{min-height:64px;padding:4px 8px 0;border-radius:12px}.search-field>select,.search-field>input{min-height:44px;font-size:.8125rem;padding:2px 16px 2px 0}.search-field label,.search-field .field-label{font-size:.6875rem}
@@ -3600,13 +3600,6 @@ body[data-workspace='task'] #main-content .offers-grid > div button {
     gap: 6px;
   }
   .site-header .header-help svg { width: 16px; height: 16px; }
-  #auth-area > button,
-  #auth-area .auth-trigger {
-    width: 44px !important;
-    min-width: 44px;
-    padding: 8px !important;
-    min-height: 44px;
-  }
 
   /* 3. Search form: one column so airport names fit; swap sits in the gap. */
   .search-shell .search-form {
@@ -4100,10 +4093,6 @@ body[data-workspace='discovery'] #flight-search:not(.is-collapsed) .search-shell
   border-radius: var(--radius-pill);
 }
 .search-panel-heading .search-dismiss svg { width: 20px; height: 20px; }
-body[data-workspace='discovery'] .search-reveal,
-body[data-workspace='discovery'] #auth-area > .auth-trigger:not(.profile-trigger) {
-  border-radius: var(--radius-md);
-}
 .search-reveal {
   display: inline-flex;
   align-items: center;
@@ -4112,6 +4101,7 @@ body[data-workspace='discovery'] #auth-area > .auth-trigger:not(.profile-trigger
   margin: 16px 0 0;
   padding: 18px 40px;
   min-height: 68px;
+  border-radius: var(--radius-pill);
   background-color: var(--glass-control);
   background-image: var(--glass-green-gradient);
   color: var(--on-accent);
@@ -4806,9 +4796,9 @@ html body[data-workspace='discovery'] #explore-modal .explore-actions button {
   #filter-toggle[aria-expanded='false'] + #flight-filters { display: none; }
 }
 
-/* Keep the two circular header actions and their icons the same size. */
+/* Keep the account circle beside GitHub the same size before and after login. */
 .site-header .github-button,
-#auth-area #profile-trigger {
+#auth-area .auth-trigger {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -4820,19 +4810,22 @@ html body[data-workspace='discovery'] #explore-modal .explore-actions button {
   padding: 8px;
   border-radius: var(--radius-pill);
 }
-.site-header .github-button img,
-#auth-area #profile-trigger svg {
+.site-header .github-button img {
   display: block;
   flex: none;
   width: 24px;
   height: 24px;
+}
+#auth-area .auth-trigger svg {
+  width: 20px;
+  height: 20px;
 }
 .site-header .github-button:focus-visible {
   outline-color: currentColor;
 }
 @media (max-width: 767px) {
   .site-header .github-button,
-  #auth-area #profile-trigger {
+  #auth-area .auth-trigger {
     width: 44px;
     height: 44px;
   }

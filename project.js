@@ -1941,7 +1941,7 @@ async function handleAuthSubmit(event) {
 function updateAuthUI() {
   const area = document.getElementById('auth-area');
   if (area) {
-    if (!validSessionUser(state.currentUser)) area.innerHTML = `<button type="button" class="auth-trigger" onclick="openAuthModal('login')" aria-label="Daftar / Login"><i data-lucide="user-circle-2" aria-hidden="true"></i><span>Daftar / Login</span></button>`;
+    if (!validSessionUser(state.currentUser)) area.innerHTML = `<button type="button" class="auth-trigger" onclick="openAuthModal('login')" aria-label="Daftar / Login" title="Daftar / Login"><i data-lucide="user-circle-2" aria-hidden="true"></i></button>`;
     else {
       const profile = document.getElementById('profile-modal');
       const expanded = Boolean(profile && !profile.classList.contains('hidden'));

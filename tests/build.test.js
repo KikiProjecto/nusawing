@@ -284,10 +284,10 @@ test('GitHub repository link sits immediately beside Profile and centers the adm
   assert.equal(icon.attributes.get('alt'), '');
 
   const css = postcss.parse(await readSource('redesign.css'));
-  for (const [selector, icon] of [['.site-header .github-button', 'img'], ['#auth-area #profile-trigger', 'svg']]) {
+  for (const [selector, icon, iconSize] of [['.site-header .github-button', 'img', '24px'], ['#auth-area .auth-trigger', 'svg', '20px']]) {
     const iconStyle = declarations(css, `${selector} ${icon}`);
-    assert.equal(iconStyle.get('width'), '24px');
-    assert.equal(iconStyle.get('height'), '24px');
+    assert.equal(iconStyle.get('width'), iconSize);
+    assert.equal(iconStyle.get('height'), iconSize);
     for (const [width, height] of compactViewports) {
       const button = screenDeclarations(css, [selector], width, height);
       const size = width < 768 ? '44px' : '48px';

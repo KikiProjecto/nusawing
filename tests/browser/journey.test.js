@@ -117,18 +117,39 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
     assert.equal(await strip.evaluate(el => getComputedStyle(el).overflowX), 'auto');
   });
 
-  test(`Search flights uses the Login glass and corner radii at ${width}px`, async t => {
+  test(`Account stays circular before and after login at ${width}px`, async t => {
+    const page = await visit(t, width, height);
+    const account = page.locator('#auth-area button');
+    const size = width < 768 ? 44 : 48;
+    for (const label of ['Sign up / Log in', 'NusaWing account']) {
+      if (label === 'NusaWing account') await page.evaluate(() => adoptSession({ name: 'Traveler', email: 'layout@example.test' }));
+      assert.equal(await account.getAttribute('aria-label'), label);
+      assert.equal(await account.innerText(), '');
+      const button = await account.boundingBox();
+      const icon = await account.locator('svg[data-lucide="user-circle-2"]').boundingBox();
+      assert.deepEqual([button.width, button.height], [size, size]);
+      assert.ok(await account.evaluate(el => parseFloat(getComputedStyle(el).borderRadius) >= el.offsetWidth / 2));
+      assert.deepEqual([icon.width, icon.height], [20, 20]);
+      assert.deepEqual([icon.x - button.x, icon.y - button.y], [(size - 20) / 2, (size - 20) / 2]);
+    }
+  });
+
+  test(`Search flights uses the language switcher pill and Login glass at ${width}px`, async t => {
     const page = await visit(t, width, height);
     const glass = selector => page.locator(selector).evaluate(el => {
       const s = getComputedStyle(el);
       return [s.borderRadius, s.backgroundColor, s.backgroundImage, s.backdropFilter];
     });
-    assert.deepEqual(await glass('#search-reveal'), await glass('#auth-area button'));
+    const [pillRadius] = await glass('.language-switcher');
+    const [radius, ...finish] = await glass('#search-reveal');
+    assert.equal(radius, pillRadius);
+    assert.deepEqual(finish, (await glass('#auth-area button')).slice(1));
     await page.click('#auth-area button');
     const login = await glass('#auth-modal .modal-sheet');
     await page.keyboard.press('Escape');
     await page.click('#search-reveal');
     assert.deepEqual(await glass('#flight-search .search-shell'), login);
+    assert.equal((await glass('#flight-search .search-submit'))[0], pillRadius);
   });
 }
 
