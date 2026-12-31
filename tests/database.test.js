@@ -1,10 +1,28 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, rm, access } from 'node:fs/promises';
+import { mkdtemp, rm, access, mkdir, copyFile } from 'node:fs/promises';
+import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
 const databaseModule = import('../lib/database.js');
+
+test('production builds reject missing database settings before generating any public files', async t => {
+  const directory = await mkdtemp(path.join(tmpdir(), 'nusawing-build-'));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  for (const file of ['scripts/build.mjs', 'lib/database.js', 'package.json']) {
+    const target = path.join(directory, file);
+    await mkdir(path.dirname(target), { recursive: true });
+    await copyFile(new URL(`../${file}`, import.meta.url), target);
+  }
+  const build = spawnSync(process.execPath, ['scripts/build.mjs'], {
+    cwd: directory, encoding: 'utf8', env: { VERCEL: '1', VERCEL_ENV: 'production', TURSO_AUTH_TOKEN: 'test-private-value' }
+  });
+  assert.equal(build.status, 1);
+  assert.match(build.stderr, /TURSO_DATABASE_URL/);
+  assert.doesNotMatch(build.stderr, /test-private-value/);
+  await assert.rejects(access(path.join(directory, 'public')), { code: 'ENOENT' });
+});
 
 test('local SQLite data survives closing/reopening the explicit temporary file', async t => {
   const { createDatabase, isUniqueConstraintError } = await databaseModule;
@@ -72,6 +90,7 @@ test('Vercel and partial/unsafe remote configuration never fall back to local fi
   const filename = path.join(directory, 'must-not-exist.db');
   const invalid = [
     { VERCEL: '1' },
+    { VERCEL_ENV: 'production' },
     { VERCEL: '1', DATABASE_PATH: filename },
     { TURSO_DATABASE_URL: 'libsql://contract.example.test' },
     { TURSO_AUTH_TOKEN: 'fixture-token' },

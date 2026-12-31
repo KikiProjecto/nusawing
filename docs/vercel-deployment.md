@@ -14,7 +14,7 @@ npm run build
 npm start
 ```
 
-`npm test` builds the static output first and runs API tests against temporary databases. `npm run build` never opens a database or requires cloud credentials. `npm run dev` builds first and then watches the server; rebuild after editing browser source files. Edit the root `index.html`, `project.js`, `redesign.css`, and `assets/` files, not generated `public/` files.
+`npm test` builds the static output first and runs API tests against temporary databases. `npm run build` never opens a database. Local builds need no cloud credentials. With `VERCEL_ENV=production`, the build checks both settings and the database URL format before replacing `public/`. `npm run dev` builds first and then watches the server; rebuild after editing browser source files. Edit the root `index.html`, `project.js`, `redesign.css`, and `assets/` files, not generated `public/` files.
 
 ## Persistent storage
 
@@ -41,6 +41,13 @@ Local SQLite data is **not automatically uploaded or migrated**. Existing local 
 
 The install command includes development dependencies because Tailwind and Lucide are build inputs. Package lifecycle scripts are disabled. Node 26 is pinned rather than relying on a moving default. Source databases, credentials, native design artifacts, browser reports, tests, and unused historical images are excluded from the deployment upload.
 
+## Recovering from a signup outage
+
+1. Check `GET /api/health` on the affected deployment. A working home page alone does not mean accounts are available.
+2. In the **nusawing** Vercel project, check **Settings → Environment Variables → Production**. Set `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` for the same persistent libSQL database. Use the original database if accounts already exist. Keep the token secret. Preview settings do not configure Production.
+3. Create a new Production deployment with the updated settings; [existing deployments retain their previous values](https://vercel.com/docs/environment-variables). Verify `/api/health` returns HTTP 200 and `database: "libsql"`. If it still fails, check the database's availability, token validity and schema permissions. The build check does not connect to the provider.
+4. Test signup, reload, logout and login using a designated test account on an isolated preview database. Do not use real customer details.
+
 ## Acceptance on the real deployment
 
 Local checks do not prove hosted-database connectivity, provider limits, deployed latency, or physical-phone performance. Before approving a production deployment, check a Vercel preview with the configured remote database:
@@ -48,7 +55,7 @@ Local checks do not prove hosted-database connectivity, provider limits, deploye
 - `/` and `/index.html` display the same complete UI.
 - `/assets/tailwind.css`, `/assets/vendor/lucide-0.468.0.min.js`, `/assets/padar-landscape.webp`, `/assets/padar-portrait.webp`, `/assets/discovery.js`, `/assets/profile.js`, the two active font files, and all three destination photos return 200 with correct content types.
 - `/server.js`, `/nusawing.db`, `/.env`, and `/package.json` return 404.
-- `/api/health` confirms database initialization; a bad/missing database configuration must not appear healthy. It is not a continuous availability probe: verify live reads and writes below too.
+- `/api/health` confirms initialization and a live database read; verify writes below too.
 - Register a designated test account, inspect `Secure`, `HttpOnly` and `SameSite` on its session cookie, and verify login/logout and session restoration on HTTPS. Use only a separate preview/test database or explicitly approved test account.
 - Create, reload, reschedule and cancel a simulated test booking; another test account must not read or change it. Confirm persistence through separate backend instances, not just one warm process.
 - An unrelated request origin must receive 403 on a modifying API call; normal same-origin calls must succeed.

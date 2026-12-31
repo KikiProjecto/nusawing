@@ -356,6 +356,7 @@
     "Pilihan bahasa belum tersedia. Tutup lalu coba lagi.": "Language options are not available yet. Close this menu and try again.",
     "Kembali ke pencarian": "Back to search",
     "Terlalu banyak percobaan. Coba lagi nanti.": "Too many attempts. Please try again later.",
+    "Layanan NusaWing sementara tidak tersedia. Coba lagi nanti.": "NusaWing is temporarily unavailable. Please try again later.",
     "Alamat email tidak valid.": "The email address is not valid.",
     "Kode booking tidak valid.": "The booking code is not valid.",
     "Lepaskan satu kursi atau ubah pilihan di daftar penumpang.": "Deselect a seat or change it in the passenger list.",

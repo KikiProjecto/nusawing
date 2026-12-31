@@ -19,7 +19,7 @@ test('persistent sessions, booking ownership, mutations, and private files', asy
   const start = async () => {
     server = spawn(process.execPath, ['server.js'], {
       // Never inherit remote/Vercel selection into an isolated test database.
-      env: { ...process.env, TURSO_DATABASE_URL: '', TURSO_AUTH_TOKEN: '', VERCEL: '', PORT: String(port), DATABASE_PATH: path.join(directory, 'test.db') },
+      env: { ...process.env, TURSO_DATABASE_URL: '', TURSO_AUTH_TOKEN: '', VERCEL: '', VERCEL_ENV: '', PORT: String(port), DATABASE_PATH: path.join(directory, 'test.db') },
       stdio: ['ignore', 'pipe', 'pipe']
     });
     await Promise.race([
@@ -230,6 +230,19 @@ test('asynchronous database rejections reach the Express 4 JSON error handler', 
   }
 });
 
+test('remote service failures after startup are not reported as rejected credentials or duplicate accounts', async t => {
+  const offline = async () => { throw Object.assign(new Error('Private upstream details'), { code: 'SERVER_ERROR' }); };
+  const { request } = await isolatedApp(t, { database: { kind: 'libsql', get: offline, batch: offline } });
+  for (const route of ['login', 'register']) {
+    const response = await request(`/api/auth/${route}`, { method: 'POST', body: {
+      name: 'Fixture', email: 'outage@example.test', password: 'test-only'
+    } });
+    assert.equal(response.status, 503);
+    assert.equal(response.headers['set-cookie'], undefined);
+    assert.doesNotMatch(response.text, /Private upstream/);
+  }
+});
+
 test('remote uniqueness error metadata keeps registration and booking conflict responses', async t => {
   const error = Object.assign(new Error('Fixture constraint'), { code: 'SQLITE_CONSTRAINT', extendedCode: 'SQLITE_CONSTRAINT_UNIQUE', rawCode: 2067 });
   const { request } = await isolatedApp(t, { database: {
@@ -289,17 +302,23 @@ test('Vercel API fails closed without remote configuration and creates no local 
   const server = app.listen(0, '127.0.0.1');
   await once(server, 'listening');
   t.after(() => new Promise(resolve => server.close(resolve)));
-  for (let attempt = 0; attempt < 2; attempt++) {
-    const response = await fetch(`http://127.0.0.1:${server.address().port}/api/health`);
-    assert.equal(response.status, 500);
-    assert.deepEqual(await response.json(), { error: 'Permintaan tidak dapat diproses.' });
+  for (const route of ['health', 'auth/me', 'auth/register', 'auth/login', 'bookings', 'support']) {
+    const post = ['auth/register', 'auth/login', 'support'].includes(route);
+    const response = await fetch(`http://127.0.0.1:${server.address().port}/api/${route}`, post ? {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: 'Fixture', email: 'outage@example.test', password: 'test-only', message: 'Test' })
+    } : {});
+    assert.equal(response.status, 503, route);
+    assert.equal(response.headers.get('cache-control'), 'no-store');
+    assert.equal(response.headers.get('set-cookie'), null);
+    assert.deepEqual(await response.json(), { error: 'Layanan NusaWing sementara tidak tersedia. Coba lagi nanti.' });
   }
   await assert.rejects(access(filename), { code: 'ENOENT' });
 });
 
 test('failed initialization can recover on the next request while concurrent calls share an attempt', async t => {
   let attempts = 0;
-  const recovered = { kind: 'libsql' };
+  const recovered = { kind: 'libsql', async get() { return { ok: 1 }; } };
   const app = createApp({ env: { VERCEL: '1' }, databaseFactory: async () => {
     attempts++;
     if (attempts === 1) throw new Error('Temporary database initialization failure');
@@ -317,6 +336,23 @@ test('failed initialization can recover on the next request while concurrent cal
   assert.equal(attempts, 2);
   assert.equal(await app.locals.databaseReady(), recovered);
   assert.equal(attempts, 2);
+});
+
+test('health checks live reads after initialization and recovers without restarting', async t => {
+  let online = true;
+  const { request } = await isolatedApp(t, { database: {
+    kind: 'libsql', async get() {
+      if (!online) throw new Error('Private upstream details');
+      return { ok: 1 };
+    }
+  } });
+  assert.equal((await request('/api/health')).status, 200);
+  online = false;
+  const outage = await request('/api/health');
+  assert.equal(outage.status, 503);
+  assert.doesNotMatch(outage.text, /Private upstream/);
+  online = true;
+  assert.deepEqual((await request('/api/health')).json(), { ok: true, service: 'nusawing', database: 'libsql' });
 });
 
 test('only generated public files are served; backend source and SQLite stay private', async t => {

@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import { chromium } from 'playwright';
 import { createApp } from '../../server.js';
+import { createDatabase } from '../../lib/database.js';
 
 let server, browser, db;
 before(async () => {
@@ -235,6 +236,37 @@ for (const [width, height] of [[320, 568], [568, 320], [600, 320], [640, 360], [
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
   });
 }
+
+test('mobile signup shows one localized outage message and can retry after storage recovers', async t => {
+  let ready = false;
+  const app = createApp({ env: { VERCEL: '1' }, databaseFactory: async options => ready ? db : createDatabase(options) });
+  const temporary = app.listen(0, '127.0.0.1');
+  await once(temporary, 'listening');
+  const page = await browser.newPage({ viewport: { width: 360, height: 600 }, reducedMotion: 'reduce' });
+  t.after(async () => { await page.close(); temporary.close(); });
+  await page.goto(`http://127.0.0.1:${temporary.address().port}/`);
+  await page.waitForFunction(() => state.sessionStatus === 'error');
+  await page.click('[data-language="en"]');
+  await page.click('#auth-area .auth-trigger');
+  await page.click('#tab-register-btn');
+  await page.fill('#auth-name', 'Retry Traveler');
+  await page.fill('#auth-email', 'retry@example.test');
+  await page.fill('#auth-password', 'retry-test-only');
+  await page.click('#auth-submit-btn');
+  const error = page.locator('#auth-feedback[role="alert"]');
+  await error.waitFor();
+  assert.equal(await error.textContent(), 'NusaWing is temporarily unavailable. Please try again later.');
+  assert.equal(await page.locator('#toast-container').textContent(), '');
+  await assertReachable(error);
+  assert.equal(await page.inputValue('#auth-email'), 'retry@example.test');
+  assert.equal(await page.isEnabled('#auth-submit-btn'), true);
+  ready = true;
+  await page.click('#auth-submit-btn');
+  await page.locator('#profile-trigger').waitFor();
+  await page.reload();
+  await page.waitForFunction(() => state.sessionStatus === 'authenticated');
+  assert.equal(await page.evaluate(() => state.currentUser.email), 'retry@example.test');
+});
 
 test('guest to e-ticket, reload, reschedule and cancellation with two assigned seats', async t => {
   const page = await visit(t, 375, 667);

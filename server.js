@@ -9,6 +9,8 @@ import { createDatabase, isUniqueConstraintError } from './lib/database.js';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const derivePassword = promisify(scrypt);
 const asyncRoute = handler => (req, res, next) => Promise.resolve().then(() => handler(req, res, next)).catch(next);
+const storageUnavailable = res => res.status(503).json({ error: 'Layanan NusaWing sementara tidak tersedia. Coba lagi nanti.' });
+const remoteUnavailable = error => ['SERVER_ERROR', 'HRANA_CLOSED_ERROR', 'HRANA_WEBSOCKET_ERROR'].includes(error.code);
 
 function externalOrigin(req, env) {
   const host = req.get('host');
@@ -54,7 +56,14 @@ export function createApp({ database, databaseFactory = createDatabase, env = pr
     }
     next();
   });
-  app.use('/api', asyncRoute(async (_req, _res, next) => { await app.locals.databaseReady(); next(); }));
+  app.use('/api', asyncRoute(async (_req, res, next) => {
+    try {
+      await app.locals.databaseReady();
+    } catch {
+      return storageUnavailable(res);
+    }
+    next();
+  }));
   const sessionDuration = 7 * 24 * 60 * 60 * 1000;
   const sessionToken = req => (req.headers.cookie || '').split(';').map(part => part.trim()).find(part => part.startsWith('nw_session='))?.slice(11);
   const cookieOptions = req => ({ httpOnly: true, sameSite: 'strict', secure: req.externalOrigin.startsWith('https://'), path: '/' });
@@ -122,7 +131,15 @@ export function createApp({ database, databaseFactory = createDatabase, env = pr
     return expectedHash.length === actualHash.length && timingSafeEqual(expectedHash, actualHash);
   };
 
-  app.get('/api/health', (_req, res) => res.json({ ok: true, service: 'nusawing', database: db.kind }));
+  app.get('/api/health', asyncRoute(async (_req, res) => {
+    // Initialization is cached, but storage can become unavailable on a warm instance.
+    try {
+      await db.get('SELECT 1 AS ok');
+    } catch {
+      return storageUnavailable(res);
+    }
+    res.json({ ok: true, service: 'nusawing', database: db.kind });
+  }));
 
   app.post('/api/auth/register', authThrottle, asyncRoute(async (req, res) => {
     const { name, email, phone = '', password } = req.body || {};
@@ -142,6 +159,7 @@ export function createApp({ database, databaseFactory = createDatabase, env = pr
       return res.status(201).json({ user });
     } catch (error) {
       if (isUniqueConstraintError(error)) return res.status(409).json({ error: 'Email sudah terdaftar.' });
+      if (remoteUnavailable(error)) throw error;
       return res.status(500).json({ error: 'Registrasi gagal.' });
     }
   }));
@@ -203,6 +221,7 @@ export function createApp({ database, databaseFactory = createDatabase, env = pr
       }]);
       res.status(201).json({ booking });
     } catch (error) {
+      if (remoteUnavailable(error)) throw error;
       if (!isUniqueConstraintError(error)) return res.status(500).json({ error: 'Booking gagal disimpan.' });
       const row = await db.get(`SELECT request_hash, payload FROM booking_requests JOIN bookings USING (email, booking_code)
         WHERE email = ? AND checkout_id = ?`, [req.user.email, checkoutId]);
@@ -253,6 +272,7 @@ export function createApp({ database, databaseFactory = createDatabase, env = pr
   app.use((_req, res) => res.status(404).send('Tidak ditemukan.'));
   app.use((error, _req, res, next) => {
     if (res.headersSent) return next(error);
+    if (remoteUnavailable(error)) return storageUnavailable(res);
     res.status(error.status || 500).json({ error: error.status === 400 ? 'JSON tidak valid.' : 'Permintaan tidak dapat diproses.' });
   });
   return app;

@@ -1867,6 +1867,7 @@ function openAuthModal(mode = 'login', flight = null) {
 }
 function switchAuthTab(mode) {
   if (state.authPending || !['login', 'register'].includes(mode)) return;
+  if (document.getElementById('auth-feedback')) formFeedback(document.getElementById('auth-form'), 'auth-feedback', '');
   authMode = mode;
   const register = mode === 'register';
   syncChoice(document.getElementById('tab-login-btn'), !register);
@@ -1927,8 +1928,14 @@ async function handleAuthSubmit(event) {
     if (resume) startBookingFlow(selection.id);
     void loadBookings();
   } catch (error) {
-    formFeedback(form, 'auth-feedback', error.message);
-    showToast(error.message, 'error');
+    if (getTopDialog()?.id === 'auth-modal') {
+      formFeedback(form, 'auth-feedback', error.message);
+      document.getElementById('auth-feedback')?.scrollIntoView?.({ block: 'nearest' });
+    } else {
+      showToast(error.message, 'error');
+    }
+    // Submission invalidated the pending session read. Retry only that read, never credentials.
+    if (state.sessionStatus === 'loading') void hydrateFromApi();
   } finally {
     state.authPending = false;
     window.renderProfileMenu?.();

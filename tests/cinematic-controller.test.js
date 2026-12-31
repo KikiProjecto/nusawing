@@ -808,6 +808,26 @@ test('auth/support pending guards keep form feedback and drafts without duplicat
   assert.match(app.node('help-feedback').textContent, /Status pesan belum pasti/);
 });
 
+test('failed sign-in during session restoration does not leave history stuck loading', async () => {
+  const app = await fixture();
+  const stale = deferred();
+  app.server.handler = () => stale.promise;
+  const hydrating = app.run('hydrateFromApi()');
+  app.server.handler = request => request.path === '/api/auth/me'
+    ? response({ error: 'Offline' }, 503) : response({ error: 'Invalid credentials' }, 401);
+  app.run("openAuthModal('login')");
+  await app.run('handleAuthSubmit({preventDefault(){}})');
+  stale.resolve(response({ user: { name: 'Old', email: 'old@example.test' } }));
+  await hydrating;
+  await until(() => app.data('state.sessionStatus') !== 'loading');
+  assert.equal(app.data('state.currentUser'), null);
+  assert.equal(app.data('state.sessionStatus'), 'error');
+  assert.ok(app.node('bookings-list-container').querySelector('[onclick="retryBookingsLoad()"]'));
+  assert.equal(app.node('auth-feedback').textContent, 'Invalid credentials');
+  app.run("switchAuthTab('register')");
+  assert.equal(app.node('auth-feedback').textContent, '');
+});
+
 test('stale session response cannot replace a newly authenticated identity', async () => {
   const app = await fixture(); const wait = deferred();
   app.server.handler = request => request.path === '/api/auth/me' ? wait.promise : undefined;

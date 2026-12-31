@@ -439,8 +439,9 @@ test('default/copy source resolution is root-only; staging requires an explicit 
 
 test('selected controller and profile match the search and seat integration baseline', () => {
   // Reviewed: identity-bound saves, stale booking-response fences, secure
-  // checkout IDs, profile editing, icon-only trigger, and short-dialog focus/scroll handling.
-  assert.equal(createHash('sha256').update(controllerSource).digest('hex'), 'd44478bf1fc7c94232c1f2b5d81d6ae5632d4a91e04e0d03a9e918eeb9858c91');
+  // checkout IDs, profile editing, icon-only trigger, short-dialog focus/scroll handling,
+  // single auth error feedback and session restoration after failed sign-in.
+  assert.equal(createHash('sha256').update(controllerSource).digest('hex'), '39999109c3df0270e1a1c97359acbef9e0aa92f7e86130d6bc556e55af468092');
   assert.equal(createHash('sha256').update(profileSource).digest('hex'), '988702b5e722a89450d02d15882210ce3363e3631227fa4dfe9db26dd764ca08');
 });
 
@@ -492,6 +493,7 @@ test('reviewed base and discovery translations stay pinned with explicit account
     ["Pilihan bahasa belum tersedia. Tutup lalu coba lagi.", "Language options are not available yet. Close this menu and try again."],
     ["Kembali ke pencarian", "Back to search"],
     ["Terlalu banyak percobaan. Coba lagi nanti.", "Too many attempts. Please try again later."],
+    ["Layanan NusaWing sementara tidak tersedia. Coba lagi nanti.", "NusaWing is temporarily unavailable. Please try again later."],
     ["Alamat email tidak valid.", "The email address is not valid."],
     ["Kode booking tidak valid.", "The booking code is not valid."],
     ["Lepaskan satu kursi atau ubah pilihan di daftar penumpang.", "Deselect a seat or change it in the passenger list."],
